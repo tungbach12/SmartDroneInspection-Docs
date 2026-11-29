@@ -13,6 +13,7 @@ source: "report3-software-requirement-specification.docx"
 | 27 Nov 2026 | M | Project Team | Final release revision covering Inspector withdrawal recovery, self-attested flight permits, re-inspection workflow, and SRS terminology alignment. |
 | 27 Nov 2026 | M | Project Team | Added detailed core use-case specifications, Customer mobile screen inventory, lifecycle state-transition matrix, verifiable operational threshold table, structured IEEE-style external interfaces, and Vietnamese UAV regulatory reference mapping. |
 | 27 Nov 2026 | M | Project Team | Made Service Request minimum scheduling lead time Admin-configurable (`0–365` calendar days, default `20`) via Platform Operations Settings (`V81`) and exposed `GET /api/v1/contracts/requests/scheduling-policy` for Web and Mobile clients (`BR-18`, `FE-08`). |
+| 29 Nov 2026 | M | Project Team | Required front and back citizen ID (CCCD) image upload/persistence (`V84`, MinIO + scoped review endpoints) on Partner Inspector onboarding (`FE-02`), removed the Google sign-in button from shared Web auth forms, and restricted Web Inspector registration OTP to Email (`FE-01`). |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

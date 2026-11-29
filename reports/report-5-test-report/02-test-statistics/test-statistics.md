@@ -10,19 +10,19 @@ round.
 | --- | --- |
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
-| Test round | Final Release — Round 3 (All 24 modules). Inventory comprises 90 rows across 24 features: 87 active verified cases and 3 retired/superseded N/A cases (`WF2-008`, `WF2-009`, `WF2-015`). Round 1 retains 52 Passed, 0 Failed, 9 Pending, 29 N/A; Round 3 records 87 Passed, 0 Failed, 0 Pending, 3 N/A. |
-| Last updated | 2026-11-28 (Report 5 v3.24). Re-verified `FE-09` (`WF2-034`) across Web unit tests and live UI for Cancelled occurrence lock and Step 4 `Adjust schedule` UX. |
+| Test round | Final Release — Round 3 (All 24 modules). Inventory comprises 91 rows across 24 features: 88 active verified cases and 3 retired/superseded N/A cases (`WF2-008`, `WF2-009`, `WF2-015`). Round 1 retains 52 Passed, 0 Failed, 10 Pending, 29 N/A; Round 3 records 88 Passed, 0 Failed, 0 Pending, 3 N/A. |
+| Last updated | 2026-11-29 (Report 5 v3.25). Verified `FE-02` (`WF1-024`) mandatory front/back Citizen ID (CCCD) photo capture, `V84` PostgreSQL/MinIO persistence, scoped review UI, Email-only Inspector OTP, and Google button removal from Web auth layout. |
 
 ### Round scope
 
-The historical Round 1 subtotal is 56 cases (45/56 Passed). Final Release Round 3 executes all 87 active cases across all 24 features (`87/87 Passed`, `0 Failed`, `0 Pending`, and `3 N/A` for superseded `WF2-008`/`WF2-009` and retired mobile case `WF2-015`).
+The historical Round 1 subtotal is 56 cases (45/56 Passed). Final Release Round 3 executes all 88 active cases across all 24 features (`88/88 Passed`, `0 Failed`, `0 Pending`, and `3 N/A` for superseded `WF2-008`/`WF2-009` and retired mobile case `WF2-015`).
 
 ## Module summary
 
 | No | Module code | Passed | Failed | Pending | N/A | Number of test cases |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | FE-01 Account Authentication, OTP & 4-Role Access Control | 7 | 0 | 0 | 0 | 7 |
-| 2 | FE-02 Partner Inspector Application & Qualification Management | 4 | 0 | 0 | 0 | 4 |
+| 2 | FE-02 Partner Inspector Application & Qualification Management | 5 | 0 | 0 | 0 | 5 |
 | 3 | FE-03 Inspector-Owned Drone Registration & Fleet Management | 3 | 0 | 0 | 0 | 3 |
 | 4 | FE-04 Interactive Location Map & No-Fly Zone Airspace Screening | 3 | 0 | 0 | 0 | 3 |
 | 5 | FE-05 Financial History & Revenue/Payment Ledger | 2 | 0 | 0 | 0 | 2 |
@@ -45,11 +45,11 @@ The historical Round 1 subtotal is 56 cases (45/56 Passed). Final Release Round 
 | 22 | FE-22 Partner Inspector Payout Reconciliation | 2 | 0 | 0 | 0 | 2 |
 | 23 | FE-23 Evidence-Backed Refunds & Receivable Recovery | 2 | 0 | 0 | 0 | 2 |
 | 24 | FE-24 Post-Remediation Re-inspection & Defect Verification | 3 | 0 | 0 | 0 | 3 |
-| **Current Round 3 subtotal** |  | **87** | **0** | **0** | **3** | **90** |
-| **Current Round 1 subtotal** |  | **52** | **0** | **9** | **29** | **90** |
+| **Current Round 3 subtotal** |  | **88** | **0** | **0** | **3** | **91** |
+| **Current Round 1 subtotal** |  | **52** | **0** | **10** | **29** | **91** |
 | **Historical Round 1 subtotal** |  | **45** | **0** | **8** | **3** | **56** |
 | **Historical Review 2 baseline (original eight-feature snapshot)** |  | **60** | **0** | **4** | **0** | **64** |
 | **Historical implementation-specific pending** |  | **0** | **0** | **1** | **0** | **1** |
-| **Round 3 executed cases** |  | **87** | **0** | **0** | **0** | **87** |
+| **Round 3 executed cases** |  | **88** | **0** | **0** | **0** | **88** |
 | **V29 Round 3 cases** |  | **2** | **0** | **0** | **0** | **2** |
-| **Current inventory** |  |  |  |  |  | **90** |
+| **Current inventory** |  |  |  |  |  | **91** |
