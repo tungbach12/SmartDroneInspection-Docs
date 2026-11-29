@@ -231,7 +231,7 @@
         <mxCell id="a8" value="Upload signed paper contract" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=11.5;fontFamily=Helvetica;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
           <mxGeometry x="345" y="444" width="220" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="a_dep_qr" value="Pay non-refundable deposit&lt;br&gt;(Sepay QR / VNPay)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=11.5;fontFamily=Helvetica;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+        <mxCell id="a_dep_qr" value="Pay non-refundable deposit&lt;br&gt;(Sepay VietQR or VNPay)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=11.5;fontFamily=Helvetica;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
           <mxGeometry x="53" y="515" width="224" height="46" as="geometry" />
         </mxCell>
         <mxCell id="a_dep_sys" value="Render PDF receipt, allocate&lt;br&gt;deposit &amp;amp; unlock dispatch" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=11.5;fontFamily=Helvetica;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
