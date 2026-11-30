@@ -34,11 +34,6 @@ def chapter_blocks(source):
 def blocks(reports):
     history = parse_markdown(reports / SOURCES[0], strict_tables=False)
     manual = chapter_blocks(reports / SOURCES[1])
-    previous_step = False
-    for block in manual:
-        if block.kind == "paragraph" and block.text.startswith("**Step "):
-            block.page_break_before = previous_step
-            previous_step = True
     return history + manual
 
 
