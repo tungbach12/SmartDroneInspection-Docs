@@ -101,6 +101,8 @@ Table inspector_applications {
   updated_at timestamptz [not null]
   signed_contract_file_key varchar(1000)
   signed_contract_sha256 varchar(128)
+  citizen_id_front_file_key varchar(1000)
+  citizen_id_back_file_key varchar(1000)
 }
 
 Table inspector_profiles {
@@ -131,6 +133,8 @@ Table inspector_profiles {
   payout_bank_account_number varchar(64)
   payout_bank_account_holder varchar(200)
   payout_bank_branch varchar(200)
+  citizen_id_front_file_key varchar(1000)
+  citizen_id_back_file_key varchar(1000)
 }
 
 Table pilot_license_classes {
@@ -337,6 +341,33 @@ Table service_requests {
   manager_assigned_at timestamptz
   manager_assigned_by_user_id uuid
   inspection_items jsonb [not null]
+  deposit_rate "numeric(5,2)" [not null]
+  deposit_status varchar(24) [not null]
+  deposit_amount "numeric(15,2)"
+  deposit_method varchar(30)
+  deposit_order_code bigint
+  deposit_reference varchar(255)
+  deposit_note varchar(500)
+  deposit_receipt_object_key varchar(1000)
+  deposit_receipt_file_name varchar(255)
+  deposit_receipt_content_type varchar(128)
+  deposit_receipt_size_bytes bigint
+  deposit_receipt_checksum varchar(128)
+  deposit_confirmed_at timestamptz
+  deposit_confirmed_by_user_id uuid
+  deposit_remittance_status varchar(32) [not null]
+  deposit_remittance_reference varchar(255)
+  deposit_remittance_note varchar(500)
+  deposit_remittance_object_key varchar(1000)
+  deposit_remittance_file_name varchar(255)
+  deposit_remittance_content_type varchar(128)
+  deposit_remittance_size_bytes bigint
+  deposit_remittance_checksum varchar(128)
+  deposit_remittance_submitted_at timestamptz
+  deposit_remittance_submitted_by_user_id uuid
+  deposit_remittance_reviewed_at timestamptz
+  deposit_remittance_reviewed_by_user_id uuid
+  deposit_remittance_rejection_reason varchar(500)
 }
 
 Table service_request_messages {
@@ -417,6 +448,7 @@ Table service_request_occurrences {
   row_version bigint [not null]
   last_timeout_cancelled_at timestamptz
   last_timeout_inspector_id uuid
+  deposit_allocated_amount "numeric(15,2)"
 }
 
 Table inspections {
@@ -700,6 +732,7 @@ Table service_invoices {
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
   row_version bigint [not null]
+  tncn_threshold_amount "numeric(15,2)"
 }
 
 Table service_payments {
@@ -717,6 +750,14 @@ Table service_payments {
   refund_status varchar(24) [not null]
   payment_due_at timestamptz
   payment_overdue_notified_at timestamptz
+  deposit_rate "numeric(5,2)" [not null]
+  deposit_amount "numeric(15,2)"
+  balance_amount "numeric(15,2)"
+  deposit_status varchar(24) [not null]
+  deposit_order_code bigint
+  deposit_payment_method varchar(30)
+  deposit_payment_reference varchar(255)
+  deposit_paid_at timestamptz
 }
 
 Table gateway_inbound_transactions {
@@ -838,6 +879,8 @@ Table inspection_finance_settings {
   tncn_rate "numeric(5,2)"
   updated_by_user_id uuid
   updated_at timestamptz [not null]
+  tncn_threshold_amount "numeric(15,2)" [not null]
+  deposit_rate "numeric(5,2)" [not null]
 }
 
 Table platform_ai_settings {
@@ -854,6 +897,8 @@ Table platform_operations_settings {
   assignment_acceptance_timeout_hours integer [not null]
   updated_by_user_id uuid
   updated_at timestamptz [not null]
+  service_request_lead_days integer [not null]
+  api_request_timeout_seconds integer [not null]
 }
 
 Table notifications {
@@ -925,6 +970,9 @@ Ref: service_requests.source_inspection_id >? inspections.id
 Ref: service_requests.assigned_manager_id >? users.id
 Ref: service_requests.accepted_by_user_id >? users.id
 Ref: service_requests.manager_assigned_by_user_id >? users.id
+Ref: service_requests.deposit_confirmed_by_user_id >? users.id
+Ref: service_requests.deposit_remittance_submitted_by_user_id >? users.id
+Ref: service_requests.deposit_remittance_reviewed_by_user_id >? users.id
 Ref: service_request_messages.request_id > service_requests.id
 Ref: service_request_messages.author_user_id > users.id
 Ref: service_request_message_attachments.message_id > service_request_messages.id
