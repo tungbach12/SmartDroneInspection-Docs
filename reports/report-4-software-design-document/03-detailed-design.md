@@ -76,7 +76,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 ### 3.2 FE-02 Inspector Application and Qualification
 
-A prospective Inspector submits a licence and supporting documents. The Manager reviews the application and provisions the account after approval. Administrators can view the review queue. Dispatch checks that qualifications are current for the planned flight.
+A prospective Inspector submits front and back citizen ID (CCCD) images, a pilot licence, and supporting documents. The Manager reviews the application and provisions the account after approval, copying the verified citizen ID references onto the active Inspector profile (and purging application scans upon rejection). Administrators retain read-only oversight. Dispatch checks that qualifications are current for the planned flight.
 
 #### 3.2.1 Class Diagram
 
@@ -116,6 +116,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | WF1-007 | Prevent self-granted access during Inspector onboarding. | An application does not create a role. Manager approval provisions an Inspector account. Duplicate email responses disclose no account details. |
 | WF1-008 | Approve a qualified Inspector application before a drone is registered. | Create the partner account and pilot profile. Review any drone later through fleet registration. |
 | WF1-010 | End-to-end Platform-provisioned Inspector and 3-document owned-drone approval walkthrough on staging. | Inspector is active in `INSPECTOR_PARTNER` zone and owned drone transitions to `ACTIVE` with `inspector_owner_id` set in `drones`. |
+| WF1-024 | Require front and back citizen ID scans on Partner Inspector onboarding. | Store front and back CCCD object keys during application, copy them to `inspector_profiles` on approval, delete rejected scans from object storage, and enforce Manager, Admin, and self-Inspector read scope. |
 
 ### 3.3 FE-03 Drone Registration and Fleet
 
@@ -390,7 +391,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 ### 3.9 FE-09 Signed Contracts and Dispatch
 
-The accepted quotation sets the schedule. A Manager uploads the signed paper agreement before assigning an Inspector and a drone. Dispatch checks qualification and schedule conflicts for each visit.
+The accepted quotation sets the schedule and snapshots the configured non-refundable contract deposit percentage. A Manager uploads the signed paper agreement and online deposit settlement completes (`Sepay VietQR`, `VNPay`, or `0%` waived) before assigning an Inspector and a drone. Dispatch checks qualification and schedule conflicts for each visit.
 
 #### 3.9.1 Class Diagram
 
@@ -402,7 +403,7 @@ The accepted quotation sets the schedule. A Manager uploads the signed paper agr
 
 | No | Class or Component | Responsibility |
 | :---: | :--- | :--- |
-| 01 | ContractWorkflowService | Freezes accepted terms, creates visits, stores the signed agreement, and records assignment or cancellation. |
+| 01 | ContractWorkflowService | Freezes accepted terms and deposit rate, creates visits, stores the signed agreement, handles online contract deposit settlement, renders official PDF deposit receipts, and records assignment or cancellation. |
 | 02 | PartnerRegistryService and assignment adapter | Check the Inspector and drone for valid qualifications, equipment, and availability on the scheduled date. |
 | 03 | Occurrence dispatch workspace | Lets the Manager review candidates, assign a team, or reschedule, reassign, or cancel a visit. |
 
@@ -427,7 +428,7 @@ The accepted quotation sets the schedule. A Manager uploads the signed paper agr
 | Step | Record Used | Rule |
 | --- | --- | --- |
 | Quote preparation | Request assignment and quotation version | The assigned Manager records the price and scope. Changing the active quote returns it to an explicit Customer decision. |
-| Agreement and schedule | Accepted quotation and signed agreement | The accepted version defines the initial and recurring dates. The contract upload enables assignment actions. |
+| Agreement and schedule | Accepted quotation, signed agreement, and settled deposit | The accepted version defines the initial and recurring dates. Both signed contract upload and settled online contract deposit enable assignment actions and PDF deposit receipt access. |
 | Occurrence assignment | Selected Inspector and drone | Assignment checks qualification and scheduling conflicts. The Inspector receives an offer for that occurrence. |
 | Cancellation | Open or quoted request, or contracted occurrence | The Manager can cancel an open request before acceptance or cancel an eligible scheduled visit after signing. The system records the reason. |
 
@@ -454,7 +455,8 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | WF2-003 | Attempt dispatch or recovery with the wrong role or request scope. | Restrict quotation, agreement, and dispatch changes to authorized Managers. |
 | WF2-024 | Open an inspection review from the Manager dispatch screen. | Open the field audit when it is incomplete. Proceed to the report decision after the required audit. |
 | WF2-016 | Follow a contracted visit from dispatch through field completion. | Complete the workflow after assignment and permit checks. Measure API latency against the Report 5 target. |
-| WF2-034 | Manager cancels a scheduled occurrence after Inspector withdrawal | The inspection becomes CANCELLED. reassignmentRequired is false. The Inspector identity, withdrawal reason and Manager cancellation reason remain in the response. |
+| WF2-034 | Manager cancels a scheduled occurrence after Inspector withdrawal | The inspection becomes CANCELLED and `reassignmentRequired` is false; cancelling all remaining contracted occurrences transitions the parent `ServiceRequest` cleanly to `CANCELLED`. |
+| WF2-036 | Enforce online contract deposit before dispatch and serve PDF receipt proof | Reject occurrence dispatch before online deposit settlement; allocate deposit across occurrences upon `Sepay VietQR` or `VNPay` settlement (non-refundable on cancellation) and serve on-demand PDF deposit receipts. |
 
 ### 3.10 FE-10 Order, Partner, and Inspection Chat
 

@@ -13,7 +13,7 @@ weight: 70
 | Requirements and business rules | III | Report 3 Software Requirement Specification |
 | Architecture, database and detailed design | IV | Report 4 Software Design Document |
 | Testing strategy and verified results | V | Report 5 Test Documentation |
-| Test cases and round results | V references the companion workbook | Report 5 Test Report workbook v3.20 |
+| Test cases and round results | V references the companion workbook | Report 5 Test Report workbook v3.26 |
 | Installation and operating instructions | VI | Report 6 Software User Guides |
 
 Use the feature ID in Chapter III to find its design entry and verification cases in Chapter IV. Chapter V explains the execution status of those cases. Chapter VI shows how each role performs the related tasks on the web portal or Customer mobile app.

@@ -37,7 +37,7 @@ The historical Round 1 subtotal is 56 cases (45/56 Passed). Final Release Round 
 | 14 | FE-14 On-Site Field Session & SmartDroneHub MAVLink Telemetry | 5 | 0 | 0 | 0 | 5 |
 | 15 | FE-15 Field Evidence Intake & Chunked Video Processing Pipeline | 5 | 0 | 0 | 0 | 5 |
 | 16 | FE-16 AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation | 7 | 0 | 0 | 0 | 7 |
-| 17 | FE-17 AI Case/Standard Retrieval (`pgvector` RAG), Note Drafting & Report Summary | 3 | 0 | 0 | 0 | 3 |
+| 17 | FE-17 AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary | 3 | 0 | 0 | 0 | 3 |
 | 18 | FE-18 Inspection Report Compilation, Independent Review & Official Publication | 4 | 0 | 0 | 0 | 4 |
 | 19 | FE-19 Customer Report Acceptance & Clarification Workflow | 2 | 0 | 0 | 0 | 2 |
 | 20 | FE-20 Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | 3 | 0 | 0 | 0 | 3 |

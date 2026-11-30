@@ -43,9 +43,9 @@ Follow the hardware, software, and component setup instructions below to run the
 | Software | Name / Version | Description |
 | --- | --- | --- |
 | Operating System | Windows 11, macOS 14+, or Ubuntu 22.04+ | Host platform supporting Docker Engine and local client toolchains. |
-| Container Runtime | Docker Engine 27+ with Docker Compose v2 | Runs PostgreSQL 17 (`pgvector`), MinIO, FastAPI YOLO11s, SmartDroneHub, and the Spring Boot API. |
-| Java Development Kit | Eclipse Temurin Java 21 (LTS) | Required to build and run the Spring Boot 4.1 Modulith backend and Maven tests. |
-| Relational Database | PostgreSQL 17 with `pgvector` extension | Stores all 53 application tables and 384-dimensional knowledge embeddings. |
+| Container Runtime | Docker Engine 27+ with Docker Compose v2 | Runs PostgreSQL 17, MinIO, FastAPI YOLO11s, SmartDroneHub, and the backend API service. |
+| Java Development Kit | Eclipse Temurin Java 21 (LTS) | Required to build and run the backend service and verification suite. |
+| Relational Database | PostgreSQL 17 with vector search support | Stores platform operational data and knowledge-retrieval embeddings. |
 | Object Storage | MinIO (Docker Compose image) | S3-compatible storage hosting inspection photos, chunked video, permits, and signed contracts in `inspection-evidence`. |
 | Node.js Runtime | Node.js 22+ and npm 10+ | Runs the React 19 + TypeScript + Vite web portal development server and Vitest suite. |
 | Mobile SDK | Flutter 3.x and Android SDK (API 34+) | Builds and runs the Customer-only Android mobile application. |
@@ -68,12 +68,12 @@ docker compose up -d --build
 
 4. Check container status with `docker compose ps` and open `http://localhost:8080/actuator/health`. Wait until the endpoint returns `{"status":"UP"}` before connecting the web or mobile clients.
 
-#### 2.2.2 Database (PostgreSQL 17 & Flyway)
+#### 2.2.2 Database Setup & Verification
 
-PostgreSQL 17 with `pgvector` starts automatically inside Docker Compose. During Spring Boot startup, Flyway applies the forward release migrations and seeds baseline reference tables. For the schema integrity test, start the Docker engine so Testcontainers can create an isolated PostgreSQL instance. Run the Maven wrapper from the backend directory.
+PostgreSQL 17 with vector search starts automatically inside Docker Compose. During backend startup, the platform applies release database setup and seeds baseline reference data automatically. To verify database setup locally, start Docker Engine and run the backend verification suite from the backend directory:
 
 ```bash
-.\mvnw.cmd test -Dtest=FullDatabaseSchemaMigrationTest
+.\mvnw.cmd test
 ```
 
 #### 2.2.3 Web Portal (React & Vite)

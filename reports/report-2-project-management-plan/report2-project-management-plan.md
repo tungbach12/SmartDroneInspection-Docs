@@ -37,7 +37,7 @@ The estimate covers 24 features across `MF1`–`MF4` and totals 208 man-days. Si
 | --- | --- | --- | --- |
 | 1 | Onboarding, Airspace Map & Financial Ledger (`FE-01`–`FE-05`) | Complex | 43 |
 | 2 | Buildings, Commercial Service, Chat & Notifications (`MF2`, `FE-06`–`FE-12`) | Complex | 45 |
-| 3 | Field Execution, AI Inference/RAG & Report Publication (`MF3` + `FE-18`, `FE-13`–`FE-18`) | Complex | 48 |
+| 3 | Field Execution, AI Inference, RAG & Report Publication (`MF3` + `FE-18`, `FE-13`–`FE-18`) | Complex | 48 |
 | 4 | Acceptance, Payment Settlement, Payouts & Re-inspection (`MF4`, `FE-19`–`FE-24`) | Complex | 42 |
 | 5 | Cross-cutting foundation | Complex | 18 |
 | 6 | Verification, coordination & documentation | Medium | 12 |

@@ -29,14 +29,14 @@ This document defines the testing scope, strategy, plan, and execution results f
 | `FE-14` Field Sessions and Telemetry | Multi-Flight Sessions, MAVLink Logs, and Abort Recovery | Inspector, Manager, Customer | Verify session start, telemetry ingestion, completion, and Customer visibility of stored flight logs only after report publication. |
 | `FE-15` Evidence Pipeline | Image Upload, Chunked Video Upload, and Signed Media Tickets | Inspector, Manager, Customer | Verify upload validation, single-use scoped media tickets, and cross-customer access denial. |
 | `FE-16` Defect Detection | YOLO11 Inference, Fallback Review, and Findings Confirmation | Inspector | Verify automated candidate detection, graceful fallback when AI is offline, manual bounding boxes, and findings baseline lock. |
-| `FE-17` Knowledge Retrieval | DroneKnowledgeAI Retrieval-Augmented Generation (RAG) and Note Drafting | Inspector, Customer | Verify `pgvector` semantic search, keyword fallback, tenant isolation, and clean hiding of empty mobile reference strips. |
+| `FE-17` Knowledge Retrieval | DroneKnowledgeAI Retrieval-Augmented Generation (RAG) and Note Drafting | Inspector, Customer | Verify semantic vector search, keyword fallback, customer isolation, and clean hiding of empty mobile reference strips. |
 | `FE-18` Report Publication | Draft Authoring, Independent Manager Review, and Two-Step Publish | Inspector, Manager | Verify separation of duties (author cannot review), payout-before-publish gate, and read-only enforcement for Administrators. |
 | `FE-19` Report Acceptance | Customer Deliverable Review, Acceptance, and Clarification | Customer, Manager | Verify Customer access gating until `PUBLISHED`, formal acceptance timestamping, and clarification request handling. |
 | `FE-20` Online Settlement | Sepay VietQR and VNPay Checkout and Webhook Verification | Customer, Manager | Verify payment initiation, signature validation, idempotent webhook ledger persistence, and amount-mismatch rejection. |
 | `FE-21` Payment Deadlines and Documents | Payment Due Date, Overdue Reminders, Notice and Receipt Portable Document Format (PDF) | Customer, Manager | Verify due-date assignment on acceptance, PDF generation states (`409` before acceptance, notice after acceptance, receipt after payment), and single overdue reminders. |
 | `FE-22` Inspector Payouts | Partner Bank Details, Sepay Payout QR, and Settlement Confirmation | Manager, Inspector | Verify bank-account prerequisite checks, payout calculation, hold enforcement during refunds, and settlement confirmation. |
 | `FE-23` Refunds and Receivables | Offline Refund Allocation and Post-Payout Inspector Receivables | Manager, Inspector | Verify five-way refund allocation balance, immutable paid payouts, receivable recovery tracking, and masked Inspector projections. |
-| `FE-24` Post-Remediation Re-inspection | Linked Re-inspection Creation, Three-Way Verification, and Verdict Expiry | Customer, Manager, Inspector, Admin | Verify role guards, duplicate open re-inspection blocking (`REINSPECTION_ALREADY_OPEN`), fresh in-session evidence checks, report locks, and 14-day verdict expiry warnings. |
+| `FE-24` Post-Remediation Re-inspection | Linked Re-inspection Creation, Three-Way Verification, and Verdict Expiry | Customer, Manager, Inspector, Admin | Verify role guards, duplicate open re-inspection blocking, fresh in-session evidence checks, report locks, and 14-day verdict expiry warnings. |
 
 Chapter III, Section 3.26 of the Software Requirement Specification (SRS) defines out-of-scope boundaries, including corrective maintenance execution, live aircraft piloting, and 3D reconstruction. Payment tests run against sandbox credentials and simulated gateway callbacks.
 
@@ -57,11 +57,11 @@ Unit tests verify domain entities, value objects, state machines, service busine
 
 #### 1.2.2 Integration Testing
 
-Integration tests verify REST controllers, JPA repositories, Flyway schema migrations, Spring Security filters, object storage tickets, payment webhooks, and the event outbox against containerized PostgreSQL 17 (`pgvector:pg17`) and S3Mock services.
+Integration tests verify API endpoints, persistence mappings, forward schema migrations, role security filters, object storage tickets, payment callbacks, and the event outbox against containerized PostgreSQL 17 and S3-compatible storage services.
 
 #### 1.2.3 System Testing
 
-System tests verify end-to-end connected main flows (`ConnectedMainFlowE2eIntegrationTest`), cross-module Spring Modulith boundaries, AI service degradation paths, and non-functional thresholds across the integrated stack.
+System tests verify end-to-end connected main flows, cross-module boundaries, AI service degradation paths, and non-functional thresholds across the integrated stack.
 
 #### 1.2.4 Acceptance Testing
 
@@ -73,7 +73,7 @@ A feature or defect fix satisfies the Definition of Done when:
 
 - Automated unit and integration tests pass with zero failures and meet the JaCoCo coverage gate.
 - Spotless formatting (`spotless:check`), frontend lint (`npm run lint`), TypeScript compilation (`tsc --noEmit`), and `flutter analyze` exit with zero errors.
-- Cross-module architecture boundaries pass `ModulithArchitectureTest`.
+- Architecture module-boundary checks pass cleanly with zero cross-module violations.
 - Companion acceptance cases in `Report5_Test Report.xlsx` and traceability links are updated.
 
 #### 1.2.6 User Acceptance Testing (UAT)
@@ -84,7 +84,7 @@ UAT executes role-scoped walkthroughs across the four web portals (`ADMIN`, `MAN
 
 #### 1.3.1 Assumptions
 
-- Docker Desktop is available on the test workstation to run Testcontainers (`pgvector:pg17` and `adobe/s3mock`) during full backend verification.
+- Docker Desktop is available on the test workstation to run containerized PostgreSQL 17 and local object-storage mocks during full backend verification.
 - Third-party payment gateways (Sepay VietQR and VNPay sandbox) and SMTP servers are emulated through deterministic fixtures and signed webhook payloads in automated suites.
 - Demonstration accounts represent each canonical role with realistic building and aircraft compliance metadata.
 
@@ -98,29 +98,29 @@ UAT executes role-scoped walkthroughs across the four web portals (`ADMIN`, `MAN
 
 | Design Domain (Report 4) | Roles | Representative Functions | Verified By |
 | --- | --- | --- | --- |
-| `users` | All Roles | Registration, OTP, JWT sign-in, password reset, partner onboarding | `AuthControllerIntegrationTest`, `OnboardingWorkflowIntegrationTest`, `LoginPage.test.tsx`, `auth_repository_test.dart` |
-| `assets` | Customer, Manager, Inspector, Admin | Building CRUD, airspace advisory, drone fleet, document and feature config | `AirspaceAdvisoryServiceTest`, `AssetCatalogPage.test.tsx`, `InspectorDroneRegistrationPage.test.tsx` |
-| `contracts` | Customer, Manager, Inspector | Service requests, VND quotes, signed contracts, dispatch, Order and Partner chat, Sepay/VNPay, payouts, refunds | `ContractWorkflowServiceTest`, `SepayPaymentIntegrationTest`, `VnPayPaymentIntegrationTest`, `PaymentDueAndDocumentApiIntegrationTest`, `ContractsPage.test.tsx` |
-| `inspections` | Inspector, Manager, Customer, Admin | Permits, multi-flight sessions, evidence tickets, AI findings, RAG notes, reports, re-inspection verifications | `ReinspectionWorkflowIntegrationTest`, `InspectionRecoveryFlowIntegrationTest`, `InspectionCreationLifecycleTest`, `ReportServiceReviewerScopeTest`, `ReinspectionWorkflow.test.tsx` |
-| `notifications` | All Roles | Bilingual in-app notifications, read-all guard, critical SMTP emails | `NotificationWorkflowIntegrationTest`, `NotificationsPage.test.tsx`, `notificationFeed.test.ts` |
-| `dashboard` | All Roles | Role-scoped analytics, queues, revenue charts | `DashboardAnalyticsServiceTest`, `DashboardPage.test.tsx` |
-| `shared` and `database` | System | Spring Modulith boundaries, Flyway schema migrations, 55-table inventory | `ModulithArchitectureTest`, `FullDatabaseSchemaMigrationTest`, `RuntimePersistenceInventoryTest` |
-| `mobile` | Customer | Customer-only sign-in, building list, requests, chat, report view, payment PDFs, verdict expiry chips | `flutter test` (58 tests), `flutter analyze` |
+| `users` | All Roles | Registration, OTP, JWT sign-in, password reset, partner onboarding (with front and back citizen ID checks) | Authentication, onboarding integration, Web login, and Mobile auth test suites |
+| `assets` | Customer, Manager, Inspector, Admin | Building CRUD, airspace advisory, drone fleet, document and feature config | Airspace advisory, building catalog, and drone registration test suites |
+| `contracts` | Customer, Manager, Inspector | Service requests, VND quotes, signed contracts, online deposits and receipts, dispatch, chat, Sepay VietQR and VNPay, payouts, refunds | Contract workflow, Sepay VietQR, VNPay, payment document, and Web contracts suites |
+| `inspections` | Inspector, Manager, Customer, Admin | Permits, multi-flight sessions, evidence tickets, AI findings, RAG notes, reports, re-inspection verifications | Re-inspection, abort recovery, lifecycle, independent review, and Web report suites |
+| `notifications` | All Roles | Bilingual in-app notifications, read-all guard, critical email alerts | Notification workflow integration and Web notification feed suites |
+| `dashboard` | All Roles | Role-scoped analytics, queues, revenue charts | Dashboard analytics service and Web dashboard suites |
+| `shared` and `database` | System | Module boundaries, forward schema migrations, 55-table inventory | Module architecture, schema migration, and persistence inventory suites |
+| `mobile` | Customer | Customer-only sign-in, building list, requests, chat, report view, payment PDFs, verdict expiry chips | Mobile unit/widget suite (`64` tests, `0` analyzer issues) |
 
 ### 1.5 Non-Screen System Functions
 
 | No. | Non-Screen System Function |
 | --- | --- |
-| 1 | Flyway automated schema migration across 53 application tables (55 total tables in `public`). |
-| 2 | Spring Modulith event publication registry and transactional outbox delivery between domain modules. |
+| 1 | Automated schema migration maintaining the 53 application tables (55 total tables). |
+| 2 | Transactional event outbox delivery between domain modules. |
 | 3 | Scheduled drone registration and pilot licence expiry scanner triggering 30-, 7-, 1-, and 0-day reminders. |
 | 4 | Scheduled pending-acceptance timeout monitor flagging expired Inspector assignments for Manager reassignment. |
-| 5 | Scheduled payment-overdue scanner issuing one reminder per unpaid accepted report past `payment_due_at`. |
-| 6 | Sepay VietQR webhook `Authorization: Apikey` signature verification and idempotent `gateway_inbound_transactions` ledger persistence. |
-| 7 | VNPay HMAC-SHA512 return and Instant Payment Notification (IPN) verification plus automatic order release on cancel or expiry. |
-| 8 | Scoped single-object signed media ticket issuance and expiry validation for MinIO evidence downloads. |
-| 9 | Local multilingual embedding generation and `pgvector` indexing with automatic keyword fallback (`HYBRID_MATCH`) when embeddings are unavailable. |
-| 10 | Server-side re-inspection integrity guards blocking duplicate open re-inspections (`REINSPECTION_ALREADY_OPEN`), non-fresh evidence (`EVIDENCE_NOT_FRESH`, `EVIDENCE_REUSED`), and expired `RESOLVED` verdicts (`RESOLUTION_EXPIRED`). |
+| 5 | Scheduled payment-overdue scanner issuing one reminder per unpaid accepted report past its due date. |
+| 6 | Sepay VietQR gateway authentication verification and idempotent inbound transaction deduplication. |
+| 7 | VNPay signature return and Instant Payment Notification (IPN) verification plus automatic order release on cancellation or expiry. |
+| 8 | Scoped single-object signed media ticket issuance and expiry validation for evidence downloads. |
+| 9 | Local multilingual semantic similarity search with automatic keyword-matching fallback when embeddings are unavailable. |
+| 10 | Server-side re-inspection integrity guards blocking duplicate open re-inspections, non-fresh evidence, and expired `Resolved` verdicts. |
 
 ## 2. Test Strategy
 
@@ -149,7 +149,7 @@ Integration and system tests verify evidence pipelines, AI fallback behavior, pa
 | Purpose | Tool | Vendor/In-house | Version |
 | --- | --- | --- | --- |
 | Backend unit and integration testing | JUnit Jupiter, Spring Boot Test, MockMvc | Open Source / Broadcom | `JUnit 6.x` / `4.1.0` |
-| Containerized database and storage harness | Testcontainers (`pgvector:pg17`, `adobe/s3mock`) | AtomicJar / Docker | `1.20.x` / `PostgreSQL 17` |
+| Containerized database and storage harness | Testcontainers (PostgreSQL 17 and S3Mock) | AtomicJar and Docker | `1.20.x` (`PostgreSQL 17`) |
 | Architectural boundary verification | Spring Modulith Test | Broadcom | `2.1.1` |
 | Backend coverage measurement | JaCoCo Maven Plugin | EclEmma | `0.8.13` |
 | Frontend component and unit testing | Vitest, React Testing Library, JSDOM | Open Source | `5.0.1` / `16.3.3` |
@@ -177,7 +177,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 | Application runtime | Java 21 with Spring Boot Modulith | Eclipse Temurin / Broadcom | `Java 21` / `4.1.0` |
 | Relational database | PostgreSQL (`53` application tables / `55` total in `public`, forward Flyway release baseline) | PostgreSQL Global Development Group | `17` |
 | Object storage | MinIO (`inspection-evidence` bucket) | MinIO Inc. | `RELEASE.2025` |
-| Test containers | Testcontainers with `pgvector:pg17` and `adobe/s3mock` | AtomicJar / Docker | `PostgreSQL 17` |
+| Test containers | Testcontainers with PostgreSQL 17 and S3Mock | AtomicJar and Docker | `PostgreSQL 17` |
 | Computer vision service | FastAPI with Ultralytics YOLO11s | Python / Ultralytics | `YOLO11s` |
 | Web client under test | Chrome and Edge (desktop) | Google / Microsoft | Evergreen |
 | Mobile client under test | Flutter test runner and Android client | Google | `Flutter 3.x` |
@@ -195,7 +195,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ## 4. Test Cases
 
-The companion workbooks—`Report5_Test Report.xlsx` (version 3.22, 90 rows across 24 feature sheets `Feature 1` to `Feature 24`, with 87 active verified cases and 3 retired/superseded N/A cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets / 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
+The companion workbooks—`Report5_Test Report.xlsx` (version 3.26, 92 rows across 24 feature sheets `Feature 1` to `Feature 24`, with 89 active verified cases and 3 retired/superseded N/A cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
 
 ## 5. Test Reports
 
@@ -208,7 +208,7 @@ This section summarizes automated suite executions, acceptance test round outcom
 | Backend full suite | `.\mvnw.cmd verify` | Domain, service, controller, repository, migration, storage, architecture, and knowledge retrieval tests | Full rerun on 26 Nov 2026: 1,060 passed, 0 failures, 0 errors. JaCoCo coverage checks passed. |
 | Backend focused reruns | `.\mvnw.cmd spotless:apply test` | Flight-data ownership, publication, and assignment withdrawal | 26 Nov 2026: 86/86 contract and creation lifecycle checks passed. The 14 flight-log checks and 31 report API checks passed. |
 | Backend connected rerun | `.\mvnw.cmd -o surefire:test` | End-to-end onboarding through publication and migrated schema inventory | All 4 connected and schema inventory checks passed. |
-| Backend FE-24 and settlement follow-up | `.\mvnw.cmd -B verify` | Re-inspection creation in both orders, concurrent creation, cancellation, fresh evidence, and Sepay settlement | 27 Nov 2026, revision `aa7e5f2`: 1,066 passed and the JaCoCo gate passed. `ReinspectionWorkflowIntegrationTest` passed 5/5 and `SepayPaymentIntegrationTest` passed 3/3. [Backend PR #178](https://github.com/tungbach12/SmartDroneInspection-Backend/pull/178) |
+| Backend FE-24 and settlement follow-up | `.\mvnw.cmd -B verify` | Re-inspection creation in both orders, concurrent creation, cancellation, fresh evidence, and Sepay settlement | 27 Nov 2026, revision `aa7e5f2`: 1,066 passed and the JaCoCo gate passed. Re-inspection workflow integration checks passed 5/5 and Sepay payment integration checks passed 3/3. [Backend PR #178](https://github.com/tungbach12/SmartDroneInspection-Backend/pull/178) |
 | Web release baseline | `npm test` and `npx tsc --noEmit` | Components, pages, access policy, API clients, settlement, and notifications | Release revision `bcb7b48` on 26 Nov 2026: 831 passed. Lint, TypeScript, and build exited 0. |
 | Web report follow-up | `npm run lint`, `npm run build`, and `npm test -- --run` | Shared expiry banner, Manager and Customer page rendering, missing defect labels, and Sepay QR dialog | 27 Nov 2026: 846 passed and 4 skipped in the full suite. The final focused rerun passed 39/39 and the build exited 0 at `7dba2b3`. [Frontend PR #158](https://github.com/tungbach12/SmartDroneInspection-Frontend/pull/158) |
 | Mobile | `flutter test --reporter expanded` and `flutter analyze` | Customer-only access, localization, verdict expiry chips, payment PDFs, chat, knowledge references, and Customer screens | 27 Nov 2026, revision `ba5dc62`: 58 passed and analysis reported 0 issues. |
@@ -225,44 +225,44 @@ During the initial shared-checkout web run, Vite denied the MapLibre worker path
 
 | Main Flow and Features | Cases | Passed | Failed | Pending | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MF1 Onboarding and assets (`FE-01` to `FE-07`) | 24 | 24 | 0 | 0 | 0 |
-| MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 21 | 20 | 0 | 0 | 1 |
+| MF1 Onboarding and assets (`FE-01` to `FE-07`) | 25 | 25 | 0 | 0 | 0 |
+| MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 22 | 21 | 0 | 0 | 1 |
 | MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 26 | 24 | 0 | 0 | 2 |
 | MF4 Reports, settlement, and re-inspection (`FE-18` to `FE-24`) | 19 | 19 | 0 | 0 | 0 |
-| Total | 90 | 87 | 0 | 0 | 3 |
+| Total | 92 | 89 | 0 | 0 | 3 |
 
-In Round 1, 52 of 61 applicable cases passed and 9 remained pending (29 N/A including post-Round 1 additions). By Final Release Round 3, all 87 active cases passed with zero failures and zero pending items (`100%` execution and pass rate), while 3 rows are `N/A` (`WF2-008`/`WF2-009` superseded by self-attested Flight Permits and `WF2-015` retired because mobile access is Customer-only). Live `agent-browser` walkthroughs verified `WF1-010`, `WF3-012`, and `WF3-032` alongside Nov 26–27 automated regression suites.
+In Round 1, 52 of 61 applicable cases passed and 9 remained pending (31 N/A including post-Round 1 additions). By Final Release Round 3, all 89 active cases passed with zero failures and zero pending items (`100%` execution and pass rate), while 3 rows are `N/A` (`WF2-008` and `WF2-009` superseded by self-attested Flight Permits, and `WF2-015` retired because mobile access is Customer-only). Live walkthroughs and post-release runs also verified `WF1-010`, `WF1-024`, `WF2-036`, `WF3-012`, and `WF3-032` alongside automated regression suites.
 
 The assignment-withdrawal regression passed all 15 checks across the recovery integration and inspection lifecycle suites:
 
 - **WF2-032 (`FE-11`):** The assigned Inspector withdrew before field work, and the scheduled occurrence required Manager reassignment.
-- **WF2-033 (`FE-13`):** Withdrawal after a field abort was rejected with HTTP `409 ASSIGNMENT_FIELD_WORK_STARTED`.
+- **WF2-033 (`FE-13`):** Withdrawal after a field abort was disabled in the interface and rejected by the server.
 - **WF2-034 (`FE-09`):** The Manager cancelled the occurrence after withdrawal, preserving both reasons and clearing the reassignment flag.
 
 ### 5.3 Cross-Cutting Assertions
 
 | Assertion | Test | What It Verifies |
 | --- | --- | --- |
-| Database schema matches the release | `FullDatabaseSchemaMigrationTest` | Flyway applies `V1` to `V4` and `V60` to `V80` and confirms all 55 expected tables in `public`, including the event outbox and Flyway schema history. |
-| Module boundaries hold | `ModulithArchitectureTest` | No module accesses another outside its declared `allowedDependencies`. |
-| Lifecycle is connected | `ConnectedMainFlowE2eIntegrationTest` | Building and drone setup, request and quotation, dispatch, field evidence, findings, Manager review, partner payout, and publication execute in one connected run. |
-| A report author cannot publish | `ReportServiceReviewerScopeTest` | Publication requires a `MANAGER` reviewer who is not the author, while `ADMIN` remains read-only (`REPORT_SCOPE_DENIED`). |
-| Customer flight data requires publication | `InspectionFieldSessionControllerFlightLogTest`, `InspectionDroneHubFlightLogTest` | The owning Customer sees progress before publication without flight logs and gains access to stored flight records only after publication. Other Customers are denied. |
-| Flight permit self-attestation holds | `FlightPermitPolicyTest`, `FlightPermitVerificationIntegrationTest` | Valid permit upload moves status to `APPROVED`; drone changes or out-of-window reschedules reset to `PENDING_REVIEW`. |
-| Media is scoped | `EvidenceServiceTest` | A signed media ticket grants access to one evidence record and expires cleanly. |
-| Payment needs a verified signature | `SepayWebhookControllerTest`, `VnPayWebhookAndGatewayTest` | Browser redirects never settle payments; invalid `Authorization: Apikey` or VNPay HMAC-SHA512 signatures are rejected, and Sepay callbacks persist idempotently in `gateway_inbound_transactions`. |
-| Knowledge retrieval and note drafting | `HistoricalCaseServiceTest`, `HistoricalCaseApiIntegrationTest`, `KnowledgeRecommendationPanel.test.tsx`, `knowledge_recommendation_test.dart` | Covers `PGVECTOR_RAG`, `HYBRID_MATCH` fallback, and `AI_VISION_RAG` note drafting while excluding other Customers' records and hiding empty mobile reference strips. |
-| Payment deadline and documents over HTTP | `PaymentDueAndDocumentApiIntegrationTest` | Acceptance sets `payment_due_at` once; the document API returns `409` before acceptance, a payment notice after acceptance, and a receipt after payment. Other Customers receive `404`. |
-| Duplicate open re-inspection is blocked | `ReinspectionWorkflowIntegrationTest` | MF2 and quick creation reject a competing follow-up for the same `sourceInspectionId` in both orders and in concurrent requests. A cancelled quick inspection allows a new MF2 request. |
-| Expired re-inspection verdict is surfaced across roles | `ReinspectionWorkflow.test.tsx`, `ManagerReportReviewPage.test.tsx`, `CustomerReportSettlementCard.test.tsx`, `inspection_customer_sync_test.dart`, `verdict_expiry_test.dart` | The shared Web component and Customer Mobile flag expiry within 14 days. The Manager review page shows informational copy after publication, and Customer Web directs the Customer to the original paid report. The backend blocks authoring, submission, approval, and publication with `409 RESOLUTION_EXPIRED`. |
+| Database schema matches the release | Schema migration inventory suite | Automated migration checks apply all release scripts cleanly and confirm all 55 expected tables, including the event outbox and migration history. |
+| Module boundaries hold | Module architecture suite | No module accesses another outside its declared module boundaries. |
+| Lifecycle is connected | End-to-end connected main-flow suite | Building and drone setup, request and quotation, dispatch, field evidence, findings, Manager review, partner payout, and publication execute in one connected run. |
+| A report author cannot publish | Reviewer scope test suite | Publication requires a `MANAGER` reviewer who is not the author, while `ADMIN` remains read-only. |
+| Customer flight data requires publication | Field log access suites | The owning Customer sees progress before publication without flight logs and gains access to stored flight records only after publication. Other Customers are denied. |
+| Flight permit self-attestation holds | Flight permit policy and verification suites | Valid permit upload takes effect immediately via Inspector self-attestation without Manager approval; drone changes or out-of-window reschedules reset readiness and require Inspector re-upload. |
+| Media is scoped | Evidence security suite | A signed media ticket grants access to one evidence record and expires cleanly. |
+| Payment needs a verified signature | Gateway callback verification suites | Browser redirects never settle payments; invalid Sepay or VNPay callback signatures are rejected, and callbacks persist idempotently without duplicate settlement. |
+| Knowledge retrieval and note drafting | Knowledge retrieval Web and Mobile suites | Covers semantic similarity, keyword fallback, and vision-assisted note drafting while excluding other Customers' records and hiding empty mobile reference strips. |
+| Payment deadline and documents | Payment deadline and document suite | Acceptance sets the due date once; the payment document request is blocked before acceptance, returns a payment notice after acceptance, and returns a receipt after payment. Other Customers are denied. |
+| Duplicate open re-inspection is blocked | Re-inspection workflow suite | Both MF2 and quick creation reject a competing follow-up for the same source inspection in either order and in concurrent requests. A cancelled quick inspection allows a new MF2 request. |
+| Expired re-inspection verdict is surfaced across roles | Cross-platform re-inspection expiry suites | Web and Customer Mobile flag expiry within 14 days. The Manager review view shows informational copy after publication, and Customer Web directs the Customer to the original paid report. Authoring, submission, approval, and publication are blocked whenever any `Resolved` verdict has expired. |
 
 ### 5.4 Release Workflow Verification
 
-`ConnectedMainFlowE2eIntegrationTest` runs one complete inspection across `MF1` to `MF4` using isolated role accounts to verify cross-module state transitions.
+The connected end-to-end integration suite runs one complete inspection across `MF1` to `MF4` using isolated role accounts to verify cross-module state transitions.
 
 #### MF1: Onboarding and Readiness
 
-The connected test provisions distinct Customer, Manager, and Inspector accounts, registers the Inspector's drone, and creates the Customer's building with inspection items. Schema tests separately verify all 55 tables after applying every Flyway migration.
+The connected test provisions distinct Customer, Manager, and Inspector accounts, registers the Inspector's drone, and creates the Customer's building with inspection items. Schema checks separately verify all 55 tables after applying forward migrations.
 
 #### MF2: Quotation and Dispatch
 
@@ -281,6 +281,6 @@ The Manager approves the submitted report, settles the partner payout fixture, a
 | ID | Severity | Status | Description | Impact |
 | --- | --- | --- | --- | --- |
 | `DEF-01` | Low | Resolved | The mobile `UserRole` enum previously included the retired `MAINTENANCE_ENGINEER` value. It now matches the four canonical platform roles. | `flutter analyze` and all 58 mobile tests pass, restricting mobile sign-in to Customers. |
-| `DEF-02` | Low | Open | The older backend E2E runner script resolves its frontend root to a directory that does not exist in the current multi-repo workspace. | `ConnectedMainFlowE2eIntegrationTest` and Playwright web checks provide the active end-to-end verification path. |
+| `DEF-02` | Low | Open | The older backend E2E runner script resolves its frontend root to a directory that does not exist in the current multi-repo workspace. | The connected end-to-end integration suite and Playwright web checks provide the active end-to-end verification path. |
 
 The companion workbook preserves all historical acceptance round results, including pending cases. Automated Surefire and Vitest suites verify the underlying service, controller, and UI assertions, while full manual walkthroughs remain tracked in the workbook.

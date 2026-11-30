@@ -84,9 +84,9 @@ coverage below them:
 With the active 73-case inventory (`64` historical cases + `3` unexecuted standalone cases `WF3-032`, `WF2-021`, `WF3-033` + `6` executed MF2 manager-flow cases `WF2-022`–`WF2-027`), Round 1 has `51 Passed`, `0 Failed`, `9 Pending`, and `13 N/A` (`51 / 60 = 85.00%`). Retired maintenance cases are excluded from active counts. Keep workbook formulas and change underlying statuses in the feature Markdown files.
 
 The generated statistics sheet places twenty-four module rows at `11–34`, current Round 1
-subtotal at row `35`, historical active-scope Round 1 at row `36` (`45/0/8/3/56`), Round 3 executed
-cases at row `37` (`13/13`), the V29 Round 3 subset at row `38` (`2/2`), spacer at row `39`, and coverage
-at rows `40–41` (`83.33%`). Round 3 executed totals include only Passed/Failed cases
+subtotal at row `35`, historical active-scope Round 1 at row `36` (`45 Passed, 0 Failed, 8 Pending, 3 N/A, 56 Total`), Round 3 executed
+cases at row `37` (`13 of 13`), the V29 Round 3 subset at row `38` (`2 of 2`), spacer at row `39`, and coverage
+at rows `40–41` (`83.33%`). Round 3 executed totals include only Passed and Failed cases
 (`13` cases: `WF3-005`, `WF3-006`, `WF3-009`, `WF3-016`, `WF3-018`, `WF3-019`, `WF3-021`, `WF3-026`–`WF3-031`). The V29 subset covers `WF3-018` and `WF3-019`, both Round 3 `Passed`.
 
 ## Feature sheets (supplied template and generated workbook)
@@ -123,7 +123,7 @@ its values back out by formula:
 
 | Cell | Label | Formula |
 | --- | --- | --- |
-| `A2`/`B2` | `Feature` | Feature name, e.g. `Evidence Intake, YOLO11 Detection, Auto-Compiled Report & PayOS` |
+| `A2`/`B2` | `Feature` | Feature name, e.g. `Evidence Intake, YOLO11 Detection, Auto-Compiled Report & Sepay VietQR` |
 | `A3`/`B3` | `Test requirement` | One-line description of what this sheet tests |
 | `A4`/`B4` | `Number of TCs` | Supplied template: `=COUNTA(A12:A1000)` / `=COUNTA(A12:A998)`. Generated copies count only stable WFx case IDs in `A11:A1000`, excluding FE function bars. |
 | `A5:E5` | `Testing Round` | Column headers `Passed`, `Failed`, `Pending`, `N/A` |
@@ -156,7 +156,7 @@ the `Feature sheet summary` table in each matching `fe-0N-…md` file. Populate
 | `FE-14` On-Site Field Session & SmartDroneHub MAVLink Telemetry (`§3.15`) | `Feature 14` | `WF2-011`, `WF2-012`, `WF2-017`, `WF2-018`, `WF3-020` (5 cases) |
 | `FE-15` Field Evidence Intake & Chunked Video Processing Pipeline (`§3.16`) | `Feature 15` | `WF3-002`, `WF3-022`–`025` (5 cases) |
 | `FE-16` AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation (`§3.17`) | `Feature 16` | `WF3-001`, `WF3-003`, `WF3-004`, `WF3-007`, `WF3-008`, `WF3-010`, `WF3-017` (7 cases) |
-| `FE-17` AI Case/Standard Retrieval (`pgvector` RAG), Note Drafting & Report Summary (`§3.18`) | `Feature 17` | `WF3-029`, `WF3-030` (2 cases) |
+| `FE-17` AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary (`§3.18`) | `Feature 17` | `WF3-029`, `WF3-030` (2 cases) |
 | `FE-18` Inspection Report Compilation, Independent Review & Official Publication (`§3.19`) | `Feature 18` | `WF3-005`, `WF3-006`, `WF3-009`, `WF3-016` (4 cases) |
 | `FE-19` Customer Report Acceptance & Clarification Workflow (`§3.20`) | `Feature 19` | `WF3-012` (1 case) |
 | `FE-20` Online Service Fee Payment (`Sepay` VietQR & `VNPay`) (`§3.21`) | `Feature 20` | `WF3-018`, `WF3-019` (2 cases) |
@@ -211,7 +211,7 @@ byte-for-byte identical to the supplied workbook (both SHA-256
 
 The independent exporter [export_report5.py](../../tools/export_report5.py)
 uses this original workbook as a read-only format source. It clones the
-original case/function/history row styles, preserving sheet names, column
+original case, function, and history row styles, preserving sheet names, column
 order, widths, legend, comments, printer settings and theme/style parts.
 
 In output copies only, case totals use `COUNTIF` over stable WFx IDs so
