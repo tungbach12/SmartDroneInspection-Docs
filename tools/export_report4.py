@@ -22,10 +22,7 @@ def blocks(reports):
     for index, block in enumerate(result):
         if block.kind == "heading":
             block.keep_with_next = True
-            # Each page groups a design view with its explanation, or a full
-            # set of checks for one feature. The diagrams stay at reading size.
-            if (block.level == 1
-                    or re.match(r"^(?:3\.\d+ FE-|3\.\d+\.(?:[2-9]|\d{2,}) )", block.text)):
+            if block.level == 1:
                 block.page_break_before = True
         if block.kind == "table":
             header = block.rows[0][0]

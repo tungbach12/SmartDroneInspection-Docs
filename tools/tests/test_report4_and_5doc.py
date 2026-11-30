@@ -33,6 +33,13 @@ class Report4And5DocTests(unittest.TestCase):
                        if node.localName == "p" and WordDocument.text(node) == "I. Record of Changes")
         self.assertEqual(body[history - 1].localName, "sdt")
         self.assertTrue(descendants(body[history], "pageBreakBefore"))
+        mid_body_breaks = [
+            WordDocument.text(node) for node in body[history + 1:]
+            if node.localName == "p"
+            and descendants(node, "pageBreakBefore")
+            and WordDocument.text(node) != "II. Software Design Document"
+        ]
+        self.assertEqual(mid_body_breaks, [])
         tables = [node for node in body if node.localName == "tbl"]
         self.assertEqual(len(tables), 59)
         for table in tables:
