@@ -19,7 +19,7 @@ source: "report3-software-requirement-specification.docx"
 | 30 Nov 2026 | M | Project Team | Clarified final payment validation against the exact remaining balance after a confirmed deposit, and replaced Customer Mobile fixed-percentage wording with localized `Amount due` (`FE-20`, `FE-21`). |
 | 30 Nov 2026 | M | Project Team | Updated payment PDFs to show stored totals and confirmed deposit breakdown without VAT rows, with Vietnamese text preserved (`FE-21`). |
 | 30 Nov 2026 | M | Project Team | Aligned `FE-18`, `FE-20` to `FE-22`, `UC-17` to `UC-19`, and `BR-46` with the operating flow: publish first, settle the Customer balance, then disburse Inspector payout. |
-|  |  |  |  |
+| 30 Nov 2026 | M | Project Team | Clarified the Web collection amount after deposit, percentage-free Customer balance label, and publication-before-payout guidance (`FE-18`, `FE-20`–`FE-22`). |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
