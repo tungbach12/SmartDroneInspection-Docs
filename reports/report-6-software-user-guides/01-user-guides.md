@@ -18,7 +18,7 @@ This release package contains all engineering, database, testing, and documentat
 | 3 | Source Codes | Four repositories: Spring Boot backend (`SmartDroneInspection-Backend`), React web portal (`SmartDroneInspection-Frontend`), Flutter Customer mobile app (`SmartDroneInspection-Mobile`), and documentation set (`SmartDroneInspection-Docs`). |
 | 4 | Database Script(s) | Forward-only Flyway migration scripts building the PostgreSQL 17 release schema (53 application tables / 55 total tables in `public`). See Report 4, Section 2 for the database design. |
 | 5 | Final Report Document | Capstone Reports 1 to 7 exported against the official university templates. |
-| 6 | Test Cases Document | `Report5_Test Report.xlsx` (version 3.28, 24 feature sheets, 80 active verified cases, 0 N/A) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional unit-test sheets and 202 traced JUnit 5 cases), backed by Report 5, Section 5. |
+| 6 | Test Cases Document | `Report5_Test Report.xlsx` (version 3.31, 24 feature sheets, 80 active verified cases, 0 N/A) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional unit-test sheets and 202 traced JUnit 5 cases), backed by Report 5, Section 5. |
 | 7 | Defects List | Defect log tracking resolved defect `DEF-01` (mobile role enum cleanup) and open tooling defect `DEF-02` (older E2E runner path). |
 | 8 | Issues List | Known operational boundaries and out-of-scope items documented in Report 3, Section 3.26. |
 | 9 | Slide | Final defence presentation deck covering architecture, live demonstration flows, and verification metrics. |
@@ -267,6 +267,10 @@ Check the documents before approving the application. After approval, the Inspec
 ### 3.4 Workflow 3: Request, Quote, Contract and Dispatch an Inspection
 
 Start with an active building in the Customer portal. Use the same request when switching between Customer and Manager.
+
+#### Admin sets the deposit rate (optional)
+
+In the Admin portal, open **Platform settings → Finance & Tax**. Set **Contract Deposit Rate (%)**, select **Save Rates**, then select **Confirm save**. A quotation locks the active rate when the Customer accepts it. Changing the rate later does not change the deposit on that accepted contract.
 
 #### Customer submits the request
 
@@ -548,7 +552,9 @@ Open the submitted report from **Reports → Report Decision** and check it agai
 
 **Step 3 — Track publication and post-payment Inspector payout.**
 
-In the live workflow, approving the report publishes it immediately to the Customer; Partner Inspector payout becomes **Eligible** once the Customer settles the remaining balance, and the Manager then selects **Pay Inspector via SePay (VietQR)** or records a manual bank transfer.
+Publish the report before collecting the final payment. If the payout warning says the Customer must pay the outstanding balance, open **Customer Settlement** to check what is still owed. The warning does not quote a fixed percentage.
+
+Once Customer payment is confirmed and the payout becomes **Eligible**, select **Pay Inspector via SePay (VietQR)** or record a manual bank transfer. The Inspector payout is separate from the amount collected from the Customer.
 
 ![Inspector payout controls](assets/manual/wf6-payout.png)
 
@@ -584,7 +590,7 @@ Confirm the deliverable reads **Published** for Customer acceptance while **Insp
 
 **Step 7 — Pay the service fee.**
 
-Open **Service Payment** after accepting the report.
+Open **Service Payment** after accepting the report. Check **Amount to pay** before opening a payment option. This amount deducts the confirmed deposit from the agreed total. For example, on an 8,000,000 VND contract with a paid 25% deposit of 2,000,000 VND, the amount to pay is 6,000,000 VND. To keep a copy before paying, select **Download payment notice (PDF)**.
 
 ❶ Choose **Pay with VietQR (Sepay)** or **Pay with VNPay** and follow the gateway instructions.
 
@@ -624,7 +630,7 @@ Inspector, Manager, and Customer Web views and the Customer Mobile app warn when
 
 ❶ Open **Customer Settlement** in the inspection workspace.
 
-❷ Compare the recorded acceptance, amount and payment status with the invoice breakdown. Use the receipt for reconciliation when needed.
+❷ Compare the recorded acceptance and payment status with the invoice breakdown. For a bank transfer, confirm the amount still owed after the paid deposit, not the full contract total. Use the payment receipt for reconciliation when needed.
 
 ![Manager view of Customer settlement and invoice details](assets/manual/wf6-07-mgr-settlement.png)
 
