@@ -18,13 +18,28 @@ class Report5Tests(unittest.TestCase):
         self.assertEqual(row[5:8], ["Passed", "2026-11-16", "Trần Tùng Bách"])
         self.assertEqual(row[8:11], ["Pending", "", ""])
         self.assertEqual(row[11:14], ["Passed", "2026-11-26", "Trần Tùng Bách"])
-        for case_id in ("TC-18-02", "TC-18-04"):
+        for case_id, round3_date in (("TC-18-02", "2026-11-30"), ("TC-18-04", "2026-11-03")):
             case_row = next(row for _, row, _ in cases["Feature 18"] if row[0] == case_id)
             self.assertEqual(case_row[5:8][0], "Passed")
             self.assertEqual(case_row[8:11], ["Pending", "", ""])
-            self.assertEqual(case_row[11:14], ["Passed", "2026-11-03", "Trần Tùng Bách"])
+            self.assertEqual(case_row[11:14], ["Passed", round3_date, "Trần Tùng Bách"])
         self.assertEqual(summaries["Feature 15"]["B2"],
                          "Field Evidence Intake & Chunked Video Processing Pipeline")
+
+    def test_mf4_evidence_keeps_current_case_ids_and_verified_amounts(self):
+        cases, _, _, _ = validate_cases(REPORTS / "report-5-test-report")
+        expected = (
+            ("Feature 8", "TC-08-01", "11,000,000 VND"),
+            ("Feature 18", "TC-18-02", "without waiting for Inspector payout"),
+            ("Feature 20", "TC-20-02", "remaining balance"),
+            ("Feature 21", "TC-21-02", "7,700,000 VND"),
+            ("Feature 22", "TC-22-02", "Customer payment is outstanding"),
+        )
+        for sheet, case_id, outcome in expected:
+            with self.subTest(case=case_id):
+                row = next(row for _, row, _ in cases[sheet] if row[0] == case_id)
+                self.assertIn(outcome, row[3])
+                self.assertEqual(row[11], "Passed")
 
     def test_workbook_has_correct_metadata_rounds_styles_and_calculation_chain(self):
         template = original(OFFICIAL, TEMPLATE_NAME)

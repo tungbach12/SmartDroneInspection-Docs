@@ -11,7 +11,7 @@ This file mirrors the active values on `Test Statistics`. In the workbook, rows
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
 | Test round | Final Release — Round 3 (All 24 modules). Inventory comprises 80 active verified cases across 24 features (`TC-01-01`–`TC-24-03`, 0 N/A). Round 1 retains 44 Passed, 0 Failed, 6 Pending, 30 N/A; Round 3 records 80 Passed, 0 Failed, 0 Pending, 0 N/A. |
-| Last updated | 2026-11-30 (Report 5 v3.27). Rationalized 92 to 80 active cases sequentially (`TC-01-01`–`TC-24-03`), transferred Checkpoints to `FE-08`, assigned `FE-06` and `FE-07` to Hiếu, and aligned all executed Tester columns to feature owners. |
+| Last updated | 2026-11-30 (Report 5 v3.28). Incorporated verified revised quotation, final payment, receipt, and Inspector payout coverage into existing case IDs. All 80 cases and round totals remain intact. |
 
 ## Module summary (`No` 1–24)
 

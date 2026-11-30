@@ -30,7 +30,7 @@ This document defines the testing scope, strategy, plan, and execution results f
 | `FE-15` Evidence Pipeline | Image Upload, Chunked Video Upload, and Signed Media Tickets | Inspector, Manager, Customer | Verify upload validation, single-use scoped media tickets, and cross-customer access denial. |
 | `FE-16` Defect Detection | YOLO11 Inference, Fallback Review, and Findings Confirmation | Inspector | Verify automated candidate detection, graceful fallback when AI is offline, manual bounding boxes, and findings baseline lock. |
 | `FE-17` Knowledge Retrieval | DroneKnowledgeAI Retrieval-Augmented Generation (RAG) and Note Drafting | Inspector, Customer | Verify semantic vector search, keyword fallback, customer isolation, and clean hiding of empty mobile reference strips. |
-| `FE-18` Report Publication | Draft Authoring, Independent Manager Review, and Two-Step Publish | Inspector, Manager | Verify separation of duties (author cannot review), payout-before-publish gate, and read-only enforcement for Administrators. |
+| `FE-18` Report Publication | Draft Authoring, Independent Manager Review, and Official Publication | Inspector, Manager | Verify separation of duties (author cannot review), independent review publishing without waiting for payout, and read-only enforcement for Administrators. |
 | `FE-19` Report Acceptance | Customer Deliverable Review, Acceptance, and Clarification | Customer, Manager | Verify Customer access gating until `PUBLISHED`, formal acceptance timestamping, and clarification request handling. |
 | `FE-20` Online Settlement | Sepay VietQR and VNPay Checkout and Webhook Verification | Customer, Manager | Verify payment initiation, signature validation, idempotent webhook ledger persistence, and amount-mismatch rejection. |
 | `FE-21` Payment Deadlines and Documents | Payment Due Date, Overdue Reminders, Notice and Receipt Portable Document Format (PDF) | Customer, Manager | Verify due-date assignment on acceptance, PDF generation states (`409` before acceptance, notice after acceptance, receipt after payment), and single overdue reminders. |
@@ -47,7 +47,7 @@ SmartDroneInspection uses a workflow-driven test model organized around the four
 - **MF1: Onboarding and readiness (`FE-01` to `FE-07`).** Accounts register and authenticate, Managers approve Partner Inspectors with signed contracts, Inspectors register compliant drones, and Customers register buildings with airspace screening and restricted-zone advisories.
 - **MF2: Commercial workflow and dispatch (`FE-08` to `FE-12`).** Customers open building inspection requests, Admin maintains category-standard checkpoints, Managers configure per-request checkpoints, prepare VND quotations, and record signed contracts, eligible crews are dispatched, and Inspectors accept, decline, or withdraw before field work.
 - **MF3: Permits, field operations, and findings (`FE-13` to `FE-17`).** Inspectors attach flight permits, complete multi-flight field sessions, upload photos or chunked video, run AI-assisted defect detection with fallback support, and confirm the findings baseline.
-- **MF4: Reporting, settlement, and re-inspection (`FE-18` to `FE-24`).** Inspectors author reports, Managers approve and settle partner payouts before publishing, Customers accept and pay via Sepay VietQR or VNPay, and post-remediation re-inspections verify prior defects with fresh evidence.
+- **MF4: Reporting, settlement, and re-inspection (`FE-18` to `FE-24`).** Inspectors author reports, independent Managers review and publish deliverables directly, Customers accept and pay remaining balances via Sepay VietQR or VNPay (unlocking Inspector payout eligibility for Manager disbursement), and post-remediation re-inspections verify prior defects with fresh evidence.
 
 ### 1.2 Test Level
 
@@ -195,7 +195,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ## 4. Test Cases
 
-The companion workbooks—`Report5_Test Report.xlsx` (version 3.27, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
+The companion workbooks—`Report5_Test Report.xlsx` (version 3.28, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
 
 ## 5. Test Reports
 
@@ -244,7 +244,7 @@ The assignment-withdrawal regression passed all 15 checks across the recovery in
 | --- | --- | --- |
 | Database schema matches the release | Schema migration inventory suite | Automated migration checks apply all release scripts cleanly and confirm all 55 expected tables, including the event outbox and migration history. |
 | Module boundaries hold | Module architecture suite | No module accesses another outside its declared module boundaries. |
-| Lifecycle is connected | End-to-end connected main-flow suite | Building and drone setup, request and quotation, dispatch, field evidence, findings, Manager review, partner payout, and publication execute in one connected run. |
+| Lifecycle is connected | End-to-end connected main-flow suite | Building and drone setup, request and quotation, dispatch, field evidence, findings, Manager review and publication, Customer settlement, and partner payout execute in one connected run. |
 | A report author cannot publish | Reviewer scope test suite | Publication requires a `MANAGER` reviewer who is not the author, while `ADMIN` remains read-only. |
 | Customer flight data requires publication | Field log access suites | The owning Customer sees progress before publication without flight logs and gains access to stored flight records only after publication. Other Customers are denied. |
 | Flight permit self-attestation holds | Flight permit policy and verification suites | Valid permit upload takes effect immediately via Inspector self-attestation without Manager approval; drone changes or out-of-window reschedules reset readiness and require Inspector re-upload. |
@@ -273,7 +273,7 @@ The Inspector uploads a self-attested flight permit, starts and completes the fi
 
 #### MF4: Independent Review, Publication, and Settlement
 
-The Manager approves the submitted report, settles the partner payout fixture, and publishes the deliverable. Browser and API checks confirm that the Customer sees progress without flight logs before publication and accesses both the Findings report and Flight operations tabs afterward. Payment suites verify Sepay VietQR and VNPay signatures, idempotency, and PDF notice/receipt states.
+The Manager reviews and publishes the submitted deliverable. Browser and API checks confirm that the Customer sees progress without flight logs before publication, downloads the official report PDF upon publication, settles the remaining balance via Sepay VietQR or VNPay after deposit deduction, and unlocks partner payout eligibility (`FE-22`). Payment suites verify Sepay VietQR and VNPay signatures, idempotency, VAT-free PDF notice and receipt totals, and localized Mobile balance display.
 
 ### 5.5 Defects and Limitations
 

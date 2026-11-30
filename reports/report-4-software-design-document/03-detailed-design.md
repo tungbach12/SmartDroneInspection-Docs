@@ -836,7 +836,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 ### 3.18 FE-18 Report Review and Publication
 
-The Inspector submits a report version based on confirmed findings. A Manager who did not author the report approves it or returns it for correction. If payout applies, the Manager can publish only after settlement. The published PDF is the official Customer deliverable.
+The Inspector submits a report version based on confirmed findings. A Manager who did not author the report approves and publishes it directly without waiting for Inspector payout. The published PDF is the official Customer deliverable.
 
 #### 3.18.1 Class Diagram
 
@@ -848,7 +848,7 @@ The Inspector submits a report version based on confirmed findings. A Manager wh
 
 | No | Class or Component | Responsibility |
 | --- | --- | --- |
-| 01 | ReportService | Manages versions and enforces review, payout, and publication rules. |
+| 01 | ReportService | Manages versions and enforces independent review and publication rules. |
 | 02 | ReportDraftClient | Drafts a summary from the supplied inspection context. |
 | 03 | PdfReportRenderer | Renders the official report artifact. |
 
@@ -872,7 +872,7 @@ The Inspector submits a report version based on confirmed findings. A Manager wh
 
 | Step | Record Used | Rule |
 | --- | --- | --- |
-| Review and payout | Report version and Inspector payout | Return a report for correction or approve it. Resolve an applicable payout before publication. |
+| Review and publish | Report version and reviewer scope | Return a submitted report for correction or approve and publish it directly without a pre-publish payout gate. |
 | Official report | Published version and ownership | The owning Customer gains access to the official report after publication. |
 | Customer settlement | Accepted version, invoice and payment order | Acceptance opens checkout. The backend verifies the gateway message and matches the reference and amount. |
 | Follow-up | Receipt, refund ledger or re-inspection | Keep the original inspection and payment history. A re-inspection links the new findings and evidence to the original record. |
@@ -883,7 +883,7 @@ The Inspector submits a report version based on confirmed findings. A Manager wh
 
 *Figure 4.74 Report Version State Model*
 
-The independent Manager returns or approves the submitted version. An applicable payout must settle before the approved document becomes the official published version.
+The independent Manager returns or approves the submitted version. In the active steady-state flow, `requiresPayoutBeforePublish` returns `false`, so approval publishes the official deliverable immediately without waiting for Inspector payout.
 
 Related design sections are FE-18 and FE-22.
 
@@ -896,7 +896,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
 | TC-18-01 | Prepare the executive summary and submit the inspection report. | Move the version into review and retain the submitted summary and findings. |
-| TC-18-02 | Independently review and publish the inspection report. | Reject self-review. In the current design approval precedes publication and any applicable payout must settle first. Customer acceptance opens payment through Sepay or VNPay. |
+| TC-18-02 | Independently review and publish the inspection report. | Reject self-review and Admin mutations. Approval publishes the report directly without waiting for Inspector payout; Customer acceptance opens balance settlement through Sepay or VNPay. |
 | TC-18-03 | Read progress and report queues with scoped access. | The Inspector reads assigned inspections and the Customer reads their own. Staff reads follow the server scope. The official report is visible to the owning Customer after publication. |
 | TC-18-04 | Download the report PDF and publish a newer report version. | Generate the PDF when requested. Keep the earlier version and its PDF in the version history. |
 
@@ -989,9 +989,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| TC-20-01 | Initiate `VNPay` v2.1.0 hosted checkout, verify Return/IPN HMAC signatures, and cancel or reset unpaid orders. | Do not settle on browser redirects; reset unpaid orders cleanly; verify IPN HMAC signature before marking invoices `Paid`. |
-| TC-20-02 | Settle an accepted invoice via `Sepay VietQR` on Web and Mobile while keeping post-approval payouts and role masking intact. | Require `APPROVED -> PAID payout -> PUBLISHED -> ACCEPTED -> Payment` separation, render rounded VND VietQR amounts cleanly, and mask internal commission/TNCN fields by role. |
-| TC-20-03 | Enforce Sepay incoming webhook API-key verification, idempotency, and amount/account checks. | Reject unauthorized callbacks, ignore duplicate replays safely, and reject underpaid amounts or mismatched bank account numbers. |
+| TC-20-01 | Initiate `VNPay` v2.1.0 hosted checkout, verify Return and IPN HMAC signatures, and enforce exact remaining balance after deposit. | Do not settle on browser redirects; reset unpaid orders cleanly; reject the gross total after a confirmed deposit; unlock payout eligibility only after verified settlement. |
+| TC-20-02 | Settle an accepted invoice remaining balance via `Sepay VietQR` on Web and Mobile with role masking. | Follow `PUBLISHED -> ACCEPTED -> Payment (remaining balance) -> Payout ELIGIBLE -> PAID`; display exact remaining balance without disturbing contract total and deposit and mask internal finance fields. |
+| TC-20-03 | Enforce Sepay incoming webhook API-key verification, idempotency, and amount and account checks. | Reject unauthorized callbacks, reject gross totals once a deposit is confirmed, ignore duplicate replays safely, and reject mismatched amounts or bank accounts. |
 
 ### 3.21 FE-21 Invoices and Payment Deadlines
 
@@ -1030,11 +1030,11 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
 | TC-21-01 | Stamp a 15-day payment deadline on acceptance, issue one overdue reminder, and clear overdue state upon payment. | Set the due date once, emit one deduplicated overdue notice without revoking report access, and clear overdue flags on verified payment. |
-| TC-21-02 | Download a Payment Notice PDF while unpaid or a Payment Receipt PDF after settlement. | Block pre-acceptance and cross-tenant downloads; show Notice while unpaid and Receipt after verified payment. |
+| TC-21-02 | Download a VAT-free Payment Notice or Receipt PDF and verify Mobile and Web balance presentation. | Block pre-acceptance and cross-tenant downloads; show Notice (remaining due) and Receipt (contract total, deposit, final payment) preserving Vietnamese text without VAT rows; keep Web order total unchanged without VAT row and show localized Mobile balance. |
 
 ### 3.22 FE-22 Inspector Payout
 
-Report approval makes the Inspector eligible for payout. The Manager can record settlement, and Sepay can reconcile a matching transfer. The system checks payout settlement before publication when it applies.
+Confirmed final Customer settlement makes the Inspector eligible for payout. The Manager can record bank transfer settlement or Sepay can reconcile a matching outgoing transfer, separated from report publication (`requiresPayoutBeforePublish = false`).
 
 #### 3.22.1 Class Diagram
 
@@ -1046,7 +1046,7 @@ Report approval makes the Inspector eligible for payout. The Manager can record 
 
 | No | Class or Component | Responsibility |
 | :---: | :--- | :--- |
-| 01 | ReportService and InspectorPayout | Make payout available after approval and check settlement before publication. |
+| 01 | ContractWorkflowService and InspectorPayout | Unlock payout eligibility after confirmed Customer payment and reject disbursement while payment is outstanding. |
 | 02 | OccurrenceFinanceResponse | Shows authorized payout amounts, deductions, refund holds, and receivable information. |
 | 03 | Payout workspace | Lets a Manager record a transfer and shows the Inspector the details of their own payout. |
 
@@ -1068,7 +1068,7 @@ Report approval makes the Inspector eligible for payout. The Manager can record 
 
 *Figure 4.87 Inspector Payout State Model*
 
-Report approval establishes eligibility. The payout hold and settlement status govern whether the applicable report publication gate can proceed. Completed payouts stay in history even if a later refund creates a receivable.
+Confirmed Customer final settlement establishes payout eligibility (`CUSTOMER_PAYMENT_REQUIRED` blocks disbursement beforehand). The payout hold and refund status govern disbursement safety; completed payouts stay in history even if a later refund creates a receivable. *(Note: Figures 4.86–4.87 depict the historical optional payout-before-publish configuration branch; live platform configuration executes payout strictly after Customer settlement.)*
 
 Related design sections are FE-22 and FE-23.
 
@@ -1080,8 +1080,8 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| TC-22-01 | Reconcile an eligible Inspector payout, replay the transfer reference, and test a held payout. | Record the bank transfer once with Manager and timestamp; block duplicate references and held payouts. |
-| TC-22-02 | Block payout prior to `APPROVED` report status and validate outgoing Sepay payout webhook fields. | Refuse premature payout creation before report approval and reject outgoing payout webhooks with wrong amounts or destination accounts. |
+| TC-22-01 | Reconcile an eligible Inspector payout, verify bank details gate, replay the transfer reference, and test a held payout. | Require complete Inspector bank details, record the transfer idempotently with Manager and timestamp, and block duplicate references or held payouts. |
+| TC-22-02 | Block payout while Customer payment is outstanding and validate outgoing Sepay payout webhook fields. | Refuse premature payout creation before confirmed Customer payment and reject outgoing payout webhooks with wrong amounts or destination accounts. |
 
 ### 3.23 FE-23 Refunds and Inspector Receivables
 

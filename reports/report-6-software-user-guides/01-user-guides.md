@@ -18,7 +18,7 @@ This release package contains all engineering, database, testing, and documentat
 | 3 | Source Codes | Four repositories: Spring Boot backend (`SmartDroneInspection-Backend`), React web portal (`SmartDroneInspection-Frontend`), Flutter Customer mobile app (`SmartDroneInspection-Mobile`), and documentation set (`SmartDroneInspection-Docs`). |
 | 4 | Database Script(s) | Forward-only Flyway migration scripts building the PostgreSQL 17 release schema (53 application tables / 55 total tables in `public`). See Report 4, Section 2 for the database design. |
 | 5 | Final Report Document | Capstone Reports 1 to 7 exported against the official university templates. |
-| 6 | Test Cases Document | `Report5_Test Report.xlsx` (version 3.27, 24 feature sheets, 80 active verified cases, 0 N/A) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional unit-test sheets and 202 traced JUnit 5 cases), backed by Report 5, Section 5. |
+| 6 | Test Cases Document | `Report5_Test Report.xlsx` (version 3.28, 24 feature sheets, 80 active verified cases, 0 N/A) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional unit-test sheets and 202 traced JUnit 5 cases), backed by Report 5, Section 5. |
 | 7 | Defects List | Defect log tracking resolved defect `DEF-01` (mobile role enum cleanup) and open tooling defect `DEF-02` (older E2E runner path). |
 | 8 | Issues List | Known operational boundaries and out-of-scope items documented in Report 3, Section 3.26. |
 | 9 | Slide | Final defence presentation deck covering architecture, live demonstration flows, and verification metrics. |
@@ -125,7 +125,7 @@ SmartDroneInspection separates operational duties across four canonical roles. E
 | Actor | Platform | Primary Responsibilities |
 | --- | --- | --- |
 | **Administrator (`ADMIN`)** | Web Portal (Administrator) | Manages platform accounts, drone document and feature catalogs, pilot licence classes, rating criteria, asset categories, and audit logs. Has read-only access to inspection reports and re-inspection verifications. |
-| **Manager (`MANAGER`)** | Web Portal (Manager) | Reviews Partner Inspector applications and drone registrations, claims service requests, prepares VND quotations, uploads signed contracts, dispatches eligible crews, reviews and approves technical reports, settles Inspector payouts, publishes reports to Customers, and manages refunds. |
+| **Manager (`MANAGER`)** | Web Portal (Manager) | Reviews Partner Inspector applications and drone registrations, claims service requests, prepares VND quotations, uploads signed contracts, dispatches eligible crews, reviews and publishes technical reports, settles Inspector payouts after confirmed Customer settlement, and manages refunds. |
 | **Inspector (`INSPECTOR`)** | Web Portal (Operations) | Registers and maintains owned drones, accepts or withdraws from scheduled assignments before field work, submits flight permits, executes field sessions, uploads evidence, reviews AI defect detections, verifies re-inspection defects with fresh evidence, and authors technical reports. |
 | **Customer (`CUSTOMER`)** | Web Portal (Customer) and Mobile App (Android) | Registers buildings with airspace screening, creates one-time, recurring, or post-remediation re-inspection requests, accepts quotations, tracks inspection progress, reviews and accepts published reports, pays service fees via Sepay VietQR or VNPay, downloads payment notices and receipts, and rates Inspectors. |
 
@@ -534,37 +534,33 @@ If the Manager returns it, address the reason, review the revised report and sub
 
 *Figure 6.30 — Inspector submission action in the report preview (workflow illustration).*
 
-#### Manager decides, settles payout and publishes
+#### Manager decides, publishes, and settles payout after payment
 
-**Step 2 — Review the submitted report.**
+**Step 2 — Review and publish the submitted report.**
 
 Open the submitted report from **Reports → Report Decision** and check it against the evidence.
 
-❶ Approve the report or return it with a reason.
+❶ Approve and publish the report directly to the Customer (without waiting for Inspector payout) or return it with a written reason.
 
 ![Manager report decision controls](assets/manual/wf6-decision.png)
 
 *Figure 6.31 — Manager report decision controls.*
 
-**Step 3 — Settle the Inspector payout.**
+**Step 3 — Track publication and post-payment Inspector payout.**
 
-For a commercial inspection, open **Inspector Payout** after approval.
+In the live workflow, approving the report publishes it immediately to the Customer; Partner Inspector payout becomes **Eligible** once the Customer settles the remaining balance, and the Manager then selects **Pay Inspector via SePay (VietQR)** or records a manual bank transfer.
 
-❶ Select **Pay Inspector via SePay (VietQR)**. Verify settlement before publishing.
+![Inspector payout controls](assets/manual/wf6-payout.png)
 
-![Inspector payout action before publication](assets/manual/wf6-payout.png)
+*Figure 6.32 — Inspector payout controls (eligible after confirmed Customer settlement).*
 
-*Figure 6.32 — Inspector payout action before publication.*
+**Step 4 — Verify published and settled workspace state.**
 
-**Step 4 — Publish the official report.**
+Confirm the deliverable reads **Published** for Customer acceptance while **Inspector Payout** records final disbursement after Customer payment.
 
-❶ Select **Continue to Publish Report** once the report is approved and any required payout is settled.
+![Report review workspace](assets/manual/wf6-03-mgr-review.png)
 
-Select **Publish to Customer** and verify that the report is **Published**.
-
-![Approved report with settled payout ready for publication](assets/manual/wf6-03-mgr-review.png)
-
-*Figure 6.33 — Approved report with settled payout ready for publication.*
+*Figure 6.33 — Manager report review workspace.*
 
 #### Customer accepts the report and pays
 
@@ -761,7 +757,7 @@ Use the Customer account from Workflow 1. A Manager or Inspector uses the web po
 
 **Step 12 — Open payment and receipt actions.**
 
-❶ Review the **Service invoice** breakdown (base amount, VAT, total) and tap **Receipt PDF** when available.
+❶ Review the **Service invoice** breakdown (contract total, confirmed deposit deduction, and localized **Amount due** balance) and tap **Notice PDF** or **Receipt PDF** when available.
 
 ❷ Confirm payment status or tap **Download official PDF** and **Edit rating** once settled.
 
