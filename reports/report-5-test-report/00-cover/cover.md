@@ -7,5 +7,5 @@
 | Creator | FA26SE112 (Trần Hoàng Trung Hiếu, Phùng Trung Quốc, Trương Thái Như, Trần Tùng Bách) |
 | Reviewer/Approver | Phạm Minh Trí |
 | Issue Date | 2026-11-29 |
-| Document Code | GFA26SE139_Test_Report_v3.25 |
-| Version | 3.25 |
+| Document Code | GFA26SE139_Test_Report_v3.26 |
+| Version | 3.26 |
