@@ -66,13 +66,12 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-001 | Register a Customer and their first building in clear airspace. | Create the Customer account and building after verifying the registration code. |
-| WF1-003 | Manage platform accounts with Admin and Manager accounts. | An Admin can manage platform accounts. A Manager's changes are refused. |
-| WF1-004 | Repeat failed sign-ins, burst requests, and replay a refresh token. | Apply the configured rate and failure limits. Reject reuse of a rotated refresh token. |
-| WF1-005 | Open a page or request a record outside the user's allowed scope. | Display the access-denied page for restricted routes. Refuse restricted API calls. |
-| WF1-022 | Edit the signed-in user's profile. | Save valid values for that user. Reject invalid values and unauthenticated requests. |
-| WF2-019 | Switch between English and Vietnamese across the web and mobile clients. | Translate system labels and messages. Preserve the user's own text. |
-| WF2-020 | Open a restricted page through a notification link. | Reject unknown or external destinations. Apply route and record access checks. |
+| TC-01-01 | Register a Customer and their first building in clear airspace. | Create the Customer account and building after verifying the registration code. |
+| TC-01-02 | Manage platform accounts with Admin and Manager accounts. | An Admin can manage platform accounts. A Manager's changes are refused. |
+| TC-01-03 | Enforce sign-in rate limits, lockout, OTP password reset, mobile Google sign-in, and refresh token rotation. | Apply the configured rate and failure limits, verify OTP password reset, and reject reuse of a rotated refresh token. |
+| TC-01-04 | Open a page or request a record outside the user's allowed scope, or click a notification deep link. | Display the access-denied page for restricted routes, refuse restricted API calls, and sanitize or reject invalid or external deep links. |
+| TC-01-05 | Edit the signed-in user's profile. | Save valid values for that user. Reject invalid values and unauthenticated requests. |
+| TC-01-06 | Switch between English and Vietnamese and toggle Dark or Light theme across Web and Mobile. | Translate system labels and messages while preserving user text and persisted theme preferences. |
 
 ### 3.2 FE-02 Inspector Application and Qualification
 
@@ -112,11 +111,10 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-006 | Check a pilot licence for dispatch eligibility. | Require a recognised class, licence number, uploaded scan, and validity on the planned date. |
-| WF1-007 | Prevent self-granted access during Inspector onboarding. | An application does not create a role. Manager approval provisions an Inspector account. Duplicate email responses disclose no account details. |
-| WF1-008 | Approve a qualified Inspector application before a drone is registered. | Create the partner account and pilot profile. Review any drone later through fleet registration. |
-| WF1-010 | End-to-end Platform-provisioned Inspector and 3-document owned-drone approval walkthrough on staging. | Inspector is active in `INSPECTOR_PARTNER` zone and owned drone transitions to `ACTIVE` with `inspector_owner_id` set in `drones`. |
-| WF1-024 | Require front and back citizen ID scans on Partner Inspector onboarding. | Store front and back CCCD object keys during application, copy them to `inspector_profiles` on approval, delete rejected scans from object storage, and enforce Manager, Admin, and self-Inspector read scope. |
+| TC-02-01 | Submit Partner Inspector onboarding with front and back CCCD scans, email OTP, and Manager approval or rejection cleanup. | Require valid front and back CCCD scans and email OTP, provision an Inspector account upon Manager approval, and delete rejected scans cleanly. |
+| TC-02-02 | Prevent self-granted access and email enumeration during Inspector onboarding. | Applications never grant elevated roles prematurely, and duplicate email responses disclose no existing account details. |
+| TC-02-03 | Enforce Class A and B pilot licences against Admin UAV Licence Classes rules. | Require a recognized active licence class (`Class A` or `Class B`), scan, and future expiry on the planned date. |
+| TC-02-04 | Activate an Inspector with partner contract, flight hours, and reliability history without requiring an initial drone. | Provision the partner account, store private contract scans, and track flight logs cleanly before owned-drone registration. |
 
 ### 3.3 FE-03 Drone Registration and Fleet
 
@@ -169,9 +167,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-014 | Register or renew an Inspector-owned drone. | A Manager approves the application. Dispatch still requires current registration, complete documentation, and known weight. |
-| WF1-015 | Register a drone with missing required files or a serial number owned by someone else. | Refuse an incomplete registration or conflicting serial number. Allow the owner to renew their own registration. |
-| WF1-016 | Change drone serviceability and try to assign the drone. | Allow valid status changes. Refuse assignment while the drone is under maintenance or retired. |
+| TC-03-01 | Register or renew an Inspector-owned drone. | A Manager approves the application. Dispatch still requires current registration, complete documentation, and known weight. |
+| TC-03-02 | Register a drone with missing required files or a serial number owned by someone else. | Refuse an incomplete registration or conflicting serial number. Allow the owner to renew their own registration. |
+| TC-03-03 | Change drone serviceability and try to assign the drone. | Allow valid status changes. Refuse assignment while the drone is under maintenance or retired. |
 
 ### 3.4 FE-04 Building Location and Airspace Screening
 
@@ -212,9 +210,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-002 | Screen the location during Customer registration. | Reject a no-fly location. For a restricted location, activate the accepted registration with the advisory and retain the permit requirement. |
-| WF2-004 | `AirspaceAdvisoryService`, Web `AirspaceNoFlyMap`, and Mobile `AirspaceAdvisoryCard` classify coordinates into No-Fly Zone, Restricted Zone, or Clear Zone with `MSG28` warnings. | Returns accurate Haversine classification (`NO_FLY_ZONE`, `RESTRICTED_ZONE`, `CLEAR_ZONE`), surfaces `MSG28` warning and `cambay.mod.gov.vn` reference, and renders interactive vector overlays. |
-| WF2-005 | Submit coordinates outside valid geographic bounds. | Reject the location before performing the airspace check. |
+| TC-04-01 | Pick coordinates and search addresses across Web and Mobile interactive airspace maps. | Render polygon overlays and zone badges (`Clear Zone`, `Restricted Zone`, `No-Fly Zone`) accurately across Web and Mobile. |
+| TC-04-02 | Screen coordinates into No-Fly Zone, Restricted Zone, or Clear Zone with `MSG28` advisories. | Return accurate Haversine classification (`NO_FLY_ZONE`, `RESTRICTED_ZONE`, `CLEAR_ZONE`), block prohibited submissions, and surface `MSG28` warnings with `cambay.mod.gov.vn` references. |
+| TC-04-03 | Submit coordinates outside valid geographic bounds. | Reject the location before performing the airspace check. |
 
 ### 3.5 FE-05 Financial History
 
@@ -254,11 +252,11 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-032 | Open financial history as a Customer, Inspector, and Manager. | Show a Customer's own invoices and payments, an Inspector's own payouts and receivables, and the Manager's authorized ledger. |
+| TC-05-01 | Open financial history as a Customer, Inspector, and Manager. | Show a Customer's own invoices and payments, an Inspector's own payouts and receivables, and the Manager's authorized ledger. |
 
 ### 3.6 FE-06 Buildings and Reference Documents
 
-Customers manage their own buildings. A building category supplies default inspection checkpoints. The Manager selects the checkpoints for the requested visit before dispatch.
+Customers manage their own buildings across the six building-only categories with structural specifications, plain-text ownership details, and reference documents. Category checkpoint templates, building default checkpoint seeding/locking, and per-request checkpoints are governed in `FE-08`.
 
 #### 3.6.1 Class Diagram
 
@@ -294,9 +292,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-011 | Create a building with checkpoints and attach an engineering document. | Save the building and checkpoints. Return the original document to an authorized user. |
-| WF1-012 | Submit a prohibited building location, duplicate code, or duplicate document. | Reject the invalid location, duplicate code within the owner's buildings, and duplicate or empty file. |
-| WF1-013 | Retire a building that has previous inspection records. | Keep the inspection and report history. Refuse edits and new inspection requests for the retired building. |
+| TC-06-01 | Admin manages six building categories and Customer creates or edits a building with plain-text ownership notes. | Persist buildings with structural metadata and plain-text ownership notes (`<= 1,000` chars) while restricting categories to buildings only. |
+| TC-06-02 | Submit a prohibited building location, duplicate code, or duplicate/unauthorized reference document. | Reject invalid coordinates, duplicate codes within the owner's buildings, duplicate checksums or empty files, and unauthorized downloads. |
+| TC-06-03 | Retire a building that has previous inspection records. | Keep the inspection and report history. Refuse edits and new inspection requests for the retired building. |
 
 ### 3.7 FE-07 Restricted Airspace Advisory
 
@@ -334,11 +332,12 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-009 | Register a Customer at a restricted location. | Activate the account and building after verification. Return the restricted-zone advisory. Prohibited locations remain blocked. |
+| TC-07-01 | Register a Customer at a restricted location. | Activate the account and building after verification. Return the restricted-zone advisory. Prohibited locations remain blocked. |
+| TC-07-02 | Evaluate perimeter intrusion against adjacent No-Fly Zones and surface restricted altitude ceilings. | Flag perimeter overlaps cleanly and carry consistent Restricted Zone ceiling metadata into buildings, requests, and permit validation. |
 
-### 3.8 FE-08 Service Requests and Quotations
+### 3.8 FE-08 Service Requests, Inspection Checkpoints and Quotations
 
-Customers request one visit or a recurring schedule. The assigned Manager records the scope, checkpoints, and price in VND. A change to the active quotation requires a new Customer decision.
+Admin maintains category-standard inspection checkpoints, new buildings seed default checkpoints (locked once inspected), and Customers request one visit or a recurring schedule. The assigned Manager configures per-request checkpoints, schedule, and VND pricing, and quote revisions require a new Customer decision.
 
 #### 3.8.1 Class Diagram
 
@@ -382,12 +381,12 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-017 | Create recurring visits from accepted terms. | Create the agreed dates without choosing an Inspector in the quotation. At dispatch, check licences and drone registration for each visit. |
-| WF1-018 | Monthly recurring `ServiceRequest` occurrences stay anchored to the Customer-requested first date without drift across short months. | Occurrences remain anchored at `2027-01-31`, `2027-02-28`, `2027-03-31`, and `2027-04-30` (`09:00:00Z`), with February clamped and no permanent drift. The same month-arithmetic helper supports 1, 3, 6, 9, 12 and custom month intervals up to 120. |
-| WF1-019 | Validate the planned recurring dates. | Enforce the minimum lead time. Keep the accepted end-date or visit-count rule when revising the quotation. |
-| WF2-022 | Propose a later first visit in the quotation. | Validate the revised schedule and require Customer acceptance before creating the resulting visits. |
-| WF2-023 | Manager request detail shows a persistent asset overview above every workflow step. | The overview renders on every step, shows the linked asset and customer-selected schedule, displays the signed-in Manager and assigned drone (or an empty value before dispatch), and toggles cleanly. Manager list queries do not perform the Customer-name lookup. |
-| WF2-026 | Set checkpoints for a service request. | Save the cleaned checkpoint list to the request and transfer it to the inspection on dispatch. Reject later changes to the dispatched list. |
+| TC-08-01 | Create recurring visits from accepted terms. | Create the agreed dates without choosing an Inspector in the quotation. At dispatch, check licences and drone registration for each visit. |
+| TC-08-02 | Monthly recurring `ServiceRequest` occurrences stay anchored to the Customer-requested first date without drift across short months. | Occurrences remain anchored at `2027-01-31`, `2027-02-28`, `2027-03-31`, and `2027-04-30` (`09:00:00Z`), with February clamped and no permanent drift. The same month-arithmetic helper supports 1, 3, 6, 9, 12 and custom month intervals up to 120. |
+| TC-08-03 | Enforce Admin-configurable lead time, occurrence bounds, and later quoted start-date revisions. | Enforce minimum lead days (`0–365`, default `20`), `2–100` recurring occurrences, end-date bounds, and explicit Customer re-acceptance whenever dates shift later. |
+| TC-08-04 | Render Manager persistent asset overview across steps and role-scoped Overview cards with `Asset` & `Checkpoints` modals. | Keep persistent header collapsible across all steps; hide internal asset specs and direct Email/Call controls for Customers while keeping modals clickable. |
+| TC-08-05 | Configure category-standard checkpoints (`ADMIN`), auto-seed building defaults on creation, and lock edits after first inspection. | Seed category defaults onto new buildings cleanly, hide checkpoint editing on Customer asset screens, lock once an inspection exists, and avoid mutating older buildings. |
+| TC-08-06 | Set per-request checkpoints (`MANAGER`), propagate snapshot to dispatched inspections and PDFs, and lock once dispatch starts. | Save the cleaned checkpoint list on the request, transfer it to inspections and PDFs on dispatch, and reject changes once dispatched or from unauthorized users. |
 
 ### 3.9 FE-09 Signed Contracts and Dispatch
 
@@ -450,15 +449,13 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF1-021 | Connect onboarding, quotation and dispatch. | Verified Inspector and drone records become eligible. Signing enables dispatch. The assigned visit links to a scheduled inspection. |
-| WF2-002 | Assign a visit with a scheduling conflict, ineligible drone, or missing agreement. | Refuse dispatch until the agreement, aircraft eligibility, and scheduling checks pass. |
-| WF2-003 | Attempt dispatch or recovery with the wrong role or request scope. | Restrict quotation, agreement, and dispatch changes to authorized Managers. |
-| WF2-024 | Open an inspection review from the Manager dispatch screen. | Open the field audit when it is incomplete. Proceed to the report decision after the required audit. |
-| WF2-016 | Follow a contracted visit from dispatch through field completion. | Complete the workflow after assignment and permit checks. Measure API latency against the Report 5 target. |
-| WF2-034 | Manager cancels a scheduled occurrence after Inspector withdrawal | The inspection becomes CANCELLED and `reassignmentRequired` is false; cancelling all remaining contracted occurrences transitions the parent `ServiceRequest` cleanly to `CANCELLED`. |
-| WF2-036 | Enforce online contract deposit before dispatch and serve PDF receipt proof | Reject occurrence dispatch before online deposit settlement; allocate deposit across occurrences upon `Sepay VietQR` or `VNPay` settlement (non-refundable on cancellation) and serve on-demand PDF deposit receipts. |
+| TC-09-01 | Upload or replace offline signed contract and block dispatch before agreement or deposit settlement. | Refuse dispatch prior to acceptance, signed agreement scan, or online deposit payment; replacement updates cleanly before dispatch. |
+| TC-09-02 | Enforce Admin-configurable online contract deposit (`Sepay VietQR` / `VNPay`) with PDF receipt proof and non-refundable allocation. | Block dispatch until deposit settlement (or `0%` waiver), allocate deposit shares across occurrences, serve `View receipt` / `Download` PDFs, and retain deposits on cancellation. |
+| TC-09-03 | Dispatch eligible Inspector and drone individually or in batch while blocking schedule conflicts and unauthorized roles. | Verify Class A/B licence, serviceable owned drone, and zero cross-customer schedule overlap; support `Apply this team to the remaining` with 4-role RBAC enforcement. |
+| TC-09-04 | Open an inspection review from the Manager dispatch screen. | Navigate directly to reviewer Step 1 (Field Audit) rather than skipping to Step 2, including when field audit is incomplete. |
+| TC-09-05 | Recover aborted sessions (`Reschedule`, `Reassign`, `Cancel`) and cancel occurrences after Inspector withdrawal. | Require rescheduling when aborted windows expired; preserve both withdrawal and cancellation reasons cleanly and transition parent requests when all remaining occurrences cancel. |
 
-### 3.10 FE-10 Order, Partner, and Inspection Chat
+### 3.10 FE-10 Three-Channel Messaging (Order, Partner, and Inspection Chat)
 
 Order chat connects the Customer and assigned Manager. Partner chat connects the Manager and Inspector for the request. Inspection chat connects the owning Customer and assigned Inspector. Attachments use the same access rules as their conversation.
 
@@ -498,8 +495,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF2-001 | Keep order chat and its files scoped to the request. | Only the owning Customer and assigned Manager can read the conversation and validated attachments. Eligible visits can receive bulk assignments. |
-| WF2-027 | Share a message and attachment in the Manager and Inspector thread. | Store the message privately and update its read state. Allow access only to the Manager and Inspector assigned to the thread. |
+| TC-10-01 | Keep Order Chat and Inspection Chat isolated with validated attachments. | Only authorized thread participants can access Order Chat or Inspection Chat messages and attachments; `ADMIN` is blocked from chat. |
+| TC-10-02 | Share a message and attachment in private per-request Manager–Inspector Partner Chat. | Store messages and attachments privately, update read state, and block `CUSTOMER`, `ADMIN`, and uninvolved accounts. |
+| TC-10-03 | Enforce cross-order access denial and payload size or file-type limits across all three chat channels. | Block unauthorized cross-order readers (`403`/`404`) and reject disallowed file types, >5 files, >10 MiB/file, or >20 MiB/message payloads. |
 
 ### 3.11 FE-11 Assignment Expiry
 
@@ -549,8 +547,8 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF2-021 | Let a pending assignment expire before the Inspector accepts it. | Make the visit available for reassignment and notify the responsible Manager. |
-| WF2-032 | Withdraw an accepted assignment before field work | Eligibility is true before withdrawal. The operation succeeds and the scheduled occurrence requires reassignment. |
+| TC-11-01 | Let a pending assignment expire before the Inspector accepts it. | Make the visit available for reassignment and notify the responsible Manager. |
+| TC-11-02 | Accept, decline, or withdraw an accepted assignment before field work, and block withdrawal after a started or aborted session. | Withdrawal is allowed prior to field start (flagging Manager reassignment) and rejected cleanly (`409`) once a session has started or aborted. |
 
 ### 3.12 FE-12 Notifications
 
@@ -590,9 +588,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF2-025 | Create a service request and replay its notification event. | Send one notice with a link to the request to each active Manager. |
-| WF1-020 | Deliver the same domain event twice and mark the resulting notice as read. | Keep one notice for the recipient. Preserve its read state and reject updates by other users. |
-| WF2-028 | Retry bilingual notifications and mark alerts as read. | Persist one alert per recipient and event. Deliver critical email where configured. Reading alerts updates only the authenticated recipient and keeps authorized links usable. |
+| TC-12-01 | Create a service request and replay its notification event. | Send one notice with a link to the request to each active Manager. |
+| TC-12-02 | Deliver the same domain event twice and mark the resulting notice as read. | Keep one notice for the recipient. Preserve its read state and reject updates by other users. |
+| TC-12-03 | Retry bilingual notifications and mark alerts as read. | Persist one alert per recipient and event. Deliver critical email where configured. Reading alerts updates only the authenticated recipient and keeps authorized links usable. |
 
 ### 3.13 FE-13 Flight Permits
 
@@ -630,12 +628,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF2-008 | Historical case for independent Manager permit approval. | This case is superseded. The current design validates the assigned Inspector's self-attestation and grants approval after a valid upload. See WF2-029. |
-| WF2-009 | Historical case for the previous permit review flow. | This case is superseded. Use the active self-attestation and replacement-permit cases in this section for the current design. |
-| WF2-029 | Submit a valid self-attested permit as the assigned Inspector. | Approve the uploaded permit immediately and unlock the pre-flight step. |
-| WF2-030 | Open an uploaded permit as a Manager or Admin. | Provide a read-only permit view. |
-| WF2-031 | Replace the drone or move the visit outside the permit dates. | Require the assigned Inspector to upload a valid replacement before field work can start. |
-| WF2-033 | Reject withdrawal after an Inspector has aborted a started session | canWithdrawAssignment is false. The decline endpoint returns HTTP 409 ASSIGNMENT_FIELD_WORK_STARTED. |
+| TC-13-01 | Submit a valid self-attested permit as the assigned Inspector. | Approve the uploaded permit immediately with ceiling validation and unlock Stage 2 without Manager review. |
+| TC-13-02 | Open an uploaded permit as a Manager or Admin. | Provide a strictly read-only permit view with audit history and no approve/reject actions; retired approval action fails closed. |
+| TC-13-03 | Replace the drone or move the visit outside the permit dates, then start field work. | Require valid replacement permit upload before field session start and lock permit edits once field work starts. |
 
 ### 3.14 FE-14 Field Sessions and Flight Data
 
@@ -704,11 +699,10 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF2-011 | Start a field session with a permit and then complete or abort the session. | Check the permit dates and aircraft before starting. Preserve the recorded session outcome and flight data source. |
-| WF2-012 | Start field work without a valid permit or checklist. | Reject a missing, invalidated, or expired permit, a blank required checklist note, or a concurrent session. No new session is created. |
-| WF2-017 | Open inspection metrics in each role's dashboard. | Show scoped metrics and count only confirmed findings in the official defect charts. |
-| WF2-018 | Open a visit from the Inspector schedule. | Show its schedule and warnings and open the relevant step in the visit. |
-| WF3-020 | Import flight data or record a manual declaration. | Label the data source. Keep unavailable fields empty and show no fabricated GPS trace for manual entries. Reject access outside the assigned inspection. |
+| TC-14-01 | Start a field session with a permit, sync telemetry, escalate via `Need help?`, complete or abort, edit post-flight data, and verify Customer scope. | Enforce permit and credentials at start, route `Need help?` to Partner Chat, allow post-flight edits/multi-day sorties cleanly, and limit Customer telemetry visibility until report publication. |
+| TC-14-02 | Start field work without a valid permit, expired credentials, blank safety note, or concurrent active session. | Reject invalid states cleanly without creating duplicate or orphaned sessions. |
+| TC-14-03 | Open 4-role Dashboards and Inspector Schedule Calendar views. | Count only confirmed findings on Dashboards; render `Month`, `Week`, and `Agenda` calendar views cleanly with abort banners and workspace navigation. |
+| TC-14-04 | Import flight data (`SRT`, `CSV`, `KML`, `GPX`) or record a manual declaration, then check `Flight operations` charts and map. | Label telemetry sources accurately without fabricating GPS tracks, exclude idle `0 m/s` samples from average speed, and render trajectory maps cleanly. |
 
 ### 3.15 FE-15 Photo and Video Evidence
 
@@ -749,11 +743,11 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-002 | Upload evidence and handle repeated filenames. | Preserve capture metadata, assign distinct filenames, and reject corrupt or unauthorized uploads. |
-| WF3-022 | Normalize an image and create its preview. | Preserve capture time, GPS and orientation. Store a thumbnail and retain the original size alongside the processed size. |
-| WF3-023 | Resume or cancel a multipart video upload. | Retrying a part or completion is safe. Cancellation aborts unfinished parts. Reject expired sessions and unauthorized requests. |
-| WF3-024 | Process a video in the background. | Keep raw data until the processed video and preview are verified and ready. A failed job retains enough data to retry. |
-| WF3-025 | Stream evidence with a scoped access ticket. | Authorize the specific evidence and variant. Support byte ranges without exposing sign-in tokens in playback links. |
+| TC-15-01 | Upload evidence and handle repeated filenames. | Preserve capture metadata, assign distinct filenames, and reject corrupt or unauthorized uploads. |
+| TC-15-02 | Normalize an image and create its preview. | Preserve capture time, GPS and orientation. Store a thumbnail and retain the original size alongside the processed size. |
+| TC-15-03 | Resume or cancel a multipart video upload. | Retrying a part or completion is safe. Cancellation aborts unfinished parts. Reject expired sessions and unauthorized requests. |
+| TC-15-04 | Process a video in the background. | Keep raw data until the processed video and preview are verified and ready. A failed job retains enough data to retry. |
+| TC-15-05 | Stream evidence with a scoped access ticket. | Authorize the specific evidence and variant. Support byte ranges without exposing sign-in tokens in playback links. |
 
 ### 3.16 FE-16 Defect Detection and Findings
 
@@ -793,13 +787,11 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-001 | Re-run detection and try to confirm a baseline with pending proposals. | Replace unreviewed suggestions and keep confirmed and manual findings. Resolve pending proposals before confirmation. |
-| WF3-003 | Detect or manually record findings. | Keep candidates linked to their evidence. Independent Inspector decisions determine which entries are confirmed for the report. |
-| WF3-004 | Try to change findings as an Inspector who is not assigned. | Restrict analysis, edits, and confirmation to the assigned Inspector. Give authorized Managers and Customers read access. |
-| WF3-007 | Analyze a photo, then retry when the primary detector is unavailable. | Measure inference against the test target. Use the available vision fallback and keep manual finding entry available. |
-| WF3-008 | Complete field evidence, review, publication and Customer payment. | Compile the report from confirmed findings, require independent Manager review, settle any applicable payout, and unlock Customer payment only after publication and acceptance. |
-| WF3-010 | Change evidence after finding confirmation. | Edits before review require renewed confirmation. A submitted report locks relevant inputs, a return reopens correction, and publication locks the official result. |
-| WF3-017 | Analyze a photo with an empty primary detection result. | Run the vision fallback when enabled and return its detections for Inspector review. |
+| TC-16-01 | Run YOLO11 detection on photos/keyframes, filter by status, edit manual bounding boxes, and confirm baseline. | Apply `70%` default auto-confirm threshold, retain linked bounding coordinates, and lock confirmed findings cleanly. |
+| TC-16-02 | Re-run detection (`?replace=true`) and try confirming baseline with unconfirmed items remaining. | Replace unconfirmed suggestions while preserving confirmed/manual findings, and block confirmation (`MSG21`) while unconfirmed items exist. |
+| TC-16-03 | Meet single-image latency target (`<= 5,000 ms`) with automatic Vision fallback and Profile opt-out. | Fallback gracefully when YOLO11 returns empty detections or is offline, unless globally disabled or opted out by the Inspector. |
+| TC-16-04 | Restrict AI detection, finding edits, and baseline confirmation strictly to the assigned Inspector. | Deny unassigned Inspectors, Managers, Customers, and Admins while keeping authorized read access intact. |
+| TC-16-05 | Enforce evidence and findings locking across the 5-state report lifecycle (`SUBMITTED`, `APPROVED`, `RETURNED`, `PUBLISHED`, `SUPERSEDED`). | Lock inputs during `SUBMITTED`/`APPROVED`, unlock & reset confirmation upon `RETURNED`, and freeze immutably on `PUBLISHED` and `SUPERSEDED`. |
 
 ### 3.17 FE-17 Finding Notes and Knowledge References
 
@@ -839,8 +831,8 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-029 | Request related cases or a suggested finding note. | Limit retrieval to authorized cases and anonymized examples. Present references and editable text without saving or confirming the finding automatically. |
-| WF3-030 | Show case and standards references with a report summary. | Display the references separately. The Inspector remains responsible for the submitted report and the Manager for its review. |
+| TC-17-01 | Request related cases or a suggested finding note. | Limit retrieval to authorized cases and anonymized examples. Present references and editable text without saving or confirming the finding automatically. |
+| TC-17-02 | Show case and standards references with a report summary. | Display the references separately. The Inspector remains responsible for the submitted report and the Manager for its review. |
 
 ### 3.18 FE-18 Report Review and Publication
 
@@ -903,10 +895,10 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-005 | Prepare the executive summary and submit the inspection report. | Move the version into review and retain the submitted summary and findings. |
-| WF3-006 | Independently review and publish the inspection report. | Reject self-review. In the current design approval precedes publication and any applicable payout must settle first. Customer acceptance opens payment through Sepay or VNPay. |
-| WF3-009 | Read progress and report queues with scoped access. | The Inspector reads assigned inspections and the Customer reads their own. Staff reads follow the server scope. The official report is visible to the owning Customer after publication. |
-| WF3-016 | Download the report PDF and publish a newer report version. | Generate the PDF when requested. Keep the earlier version and its PDF in the version history. |
+| TC-18-01 | Prepare the executive summary and submit the inspection report. | Move the version into review and retain the submitted summary and findings. |
+| TC-18-02 | Independently review and publish the inspection report. | Reject self-review. In the current design approval precedes publication and any applicable payout must settle first. Customer acceptance opens payment through Sepay or VNPay. |
+| TC-18-03 | Read progress and report queues with scoped access. | The Inspector reads assigned inspections and the Customer reads their own. Staff reads follow the server scope. The official report is visible to the owning Customer after publication. |
+| TC-18-04 | Download the report PDF and publish a newer report version. | Generate the PDF when requested. Keep the earlier version and its PDF in the version history. |
 
 ### 3.19 FE-19 Report Acceptance and Clarification
 
@@ -946,7 +938,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-012 | Accept a report, pay through Sepay or VNPay, and open the receipt. | Open payment on acceptance. Make the receipt available after verified settlement. |
+| TC-19-01 | Accept a report, pay through Sepay or VNPay, and open the receipt. | Open payment on acceptance. Make the receipt available after verified settlement. |
 
 ### 3.20 FE-20 Online Payment
 
@@ -997,8 +989,9 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-018 | Inspect the invoice, payment, and payout records for a scheduled visit. | Store the invoice amount, Customer payment state, and payout recipient in separate records. |
-| WF3-019 | Track invoice, Customer payment and partner payout separately. | Keep separate records. Use report approval to establish payout eligibility and record actual disbursement independently of Customer checkout. |
+| TC-20-01 | Initiate `VNPay` v2.1.0 hosted checkout, verify Return/IPN HMAC signatures, and cancel or reset unpaid orders. | Do not settle on browser redirects; reset unpaid orders cleanly; verify IPN HMAC signature before marking invoices `Paid`. |
+| TC-20-02 | Settle an accepted invoice via `Sepay VietQR` on Web and Mobile while keeping post-approval payouts and role masking intact. | Require `APPROVED -> PAID payout -> PUBLISHED -> ACCEPTED -> Payment` separation, render rounded VND VietQR amounts cleanly, and mask internal commission/TNCN fields by role. |
+| TC-20-03 | Enforce Sepay incoming webhook API-key verification, idempotency, and amount/account checks. | Reject unauthorized callbacks, ignore duplicate replays safely, and reject underpaid amounts or mismatched bank account numbers. |
 
 ### 3.21 FE-21 Invoices and Payment Deadlines
 
@@ -1036,8 +1029,8 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-026 | Open a payment deadline on report acceptance. | Stamp the due date once. Notify on overdue payment without changing the payment state or removing report access. |
-| WF3-027 | Download a payment notice or receipt. | Show the notice after acceptance and the receipt after verified payment. Scope the read and label both as records rather than tax invoices. |
+| TC-21-01 | Stamp a 15-day payment deadline on acceptance, issue one overdue reminder, and clear overdue state upon payment. | Set the due date once, emit one deduplicated overdue notice without revoking report access, and clear overdue flags on verified payment. |
+| TC-21-02 | Download a Payment Notice PDF while unpaid or a Payment Receipt PDF after settlement. | Block pre-acceptance and cross-tenant downloads; show Notice while unpaid and Receipt after verified payment. |
 
 ### 3.22 FE-22 Inspector Payout
 
@@ -1087,7 +1080,8 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-033 | Reconcile an Inspector payout, replay the reference, and try a held payout. | Record the transfer once with the Manager and time. Refuse payment while a refund hold is active. |
+| TC-22-01 | Reconcile an eligible Inspector payout, replay the transfer reference, and test a held payout. | Record the bank transfer once with Manager and timestamp; block duplicate references and held payouts. |
+| TC-22-02 | Block payout prior to `APPROVED` report status and validate outgoing Sepay payout webhook fields. | Refuse premature payout creation before report approval and reject outgoing payout webhooks with wrong amounts or destination accounts. |
 
 ### 3.23 FE-23 Refunds and Inspector Receivables
 
@@ -1125,7 +1119,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-021 | Protect checkout and preserve refund accounting. | Keep an unresolved order from being overwritten. Hold an unpaid payout during refund handling. Preserve an already settled payout and record its recoverable share separately. |
+| TC-23-01 | Protect checkout and preserve refund accounting. | Keep an unresolved order from being overwritten. Hold an unpaid payout during refund handling. Preserve an already settled payout and record its recoverable share separately. |
 
 ### 3.24 FE-24 Re-inspection and Defect Verification
 
@@ -1164,5 +1158,5 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| WF3-028 | Verify a resolved verdict using current evidence. | Accept fresh evidence from the completed follow-up session. Reject reused source evidence and prevent duplicate open follow-up inspections. |
-| WF3-031 | Check Customer mobile parity for related records. | Show verdict expiry warnings, payment documents, assigned-inspection chat and knowledge references where that Customer is authorized. |
+| TC-24-01 | Verify a resolved verdict using current evidence. | Accept fresh evidence from the completed follow-up session. Reject reused source evidence and prevent duplicate open follow-up inspections. |
+| TC-24-02 | Check Customer mobile parity for related records. | Show verdict expiry warnings, payment documents, assigned-inspection chat and knowledge references where that Customer is authorized. |

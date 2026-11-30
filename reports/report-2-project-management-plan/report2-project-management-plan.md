@@ -148,7 +148,7 @@ Work was sliced vertically: a feature counted as complete only when its backend 
 | D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 53-table database schema, and detailed design per feature. |
 | D3 | Working platform across four repositories | 2026-11-15 | Integrated backend service, four-portal web application, Customer mobile client, and documentation tooling. |
 | D4 | Automated test suites | 2026-11-17 | Backend, frontend, and mobile suites verified. |
-| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Twenty-four feature sheets (`Feature 1`–`Feature 24`) covering `80` listed rows (`78` active test cases + `2` superseded `FE-13` cases). |
+| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Twenty-four feature sheets (`Feature 1`–`Feature 24`) covering `80` verified active test cases (`80/80 Passed`) plus the compiled Report 5 test workbook and unit-test matrix. |
 | D6 | Release package and user guides (Report 6) | 2026-11-19 | Installation guide and illustrated role workflows mapped to `FE-01`–`FE-24`. |
 | D7 | Project introduction and management plan (Reports 1 and 2) | 2026-11-19 | Scope, comparators, weighted WBS estimation (`208` md), and process. |
 | D8 | Final project report (Report 7) | 2026-11-25 | Consolidated defence document covering all twenty-four product features across Chapters I–VI. |
@@ -165,11 +165,11 @@ Members are identified by initials: **H** — Trần Hoàng Trung Hiếu (`SE184
 | `FE-03` Inspector-Owned Drone Registration & Fleet Management | D | R | S | S | R |
 | `FE-04` Interactive Location Map & No-Fly Zone Airspace Screening | D | S | R | S | I |
 | `FE-05` Financial History & Revenue/Payment Ledger | D | S | R | S | I |
-| `FE-06` Building Asset Registry, Checkpoints & Reference Documents | S | D | R | S | R |
-| `FE-07` Restricted Airspace Advisory Warning & Immediate Onboarding | S | D | R | S | I |
-| `FE-08` Service Requests (One-Time & Recurring) & VND Quotations | R | D | S | S | R |
+| `FE-06` Building Asset Registry & Reference Documents | D | R | R | S | R |
+| `FE-07` Restricted Airspace Advisory Warning & Immediate Onboarding | D | S | R | S | I |
+| `FE-08` Service Requests, Inspection Checkpoints & VND Quotations | R | D | S | S | R |
 | `FE-09` Offline Signed Contract & Occurrence Dispatch Scheduling | R | D | S | S | R |
-| `FE-10` Messaging (Order Chat, Partner Chat & Inspection Chat) | S | D | R | S | I |
+| `FE-10` Three-Channel Messaging (Order Chat, Partner Chat & Inspection Chat) | S | D | R | S | I |
 | `FE-11` Assignment Acceptance Timeout & Escalation Handling | S | D | R | S | I |
 | `FE-12` System Notifications & Alert Center | S | D | S | R | I |
 | `FE-13` Flight Permit Upload & Self-Attestation Gate | S | R | S | D | R |

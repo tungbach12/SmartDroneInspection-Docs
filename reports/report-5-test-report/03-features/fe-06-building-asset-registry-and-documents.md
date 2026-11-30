@@ -1,0 +1,20 @@
+# FE-06: Building Asset Registry & Reference Documents
+
+Synchronized with Report 3 SRS v2.2 and Report 4 SDD v2.4; upstream of the `(FE-06)` test sheet in `Report5_Test Report.xlsx`.
+
+## Feature sheet summary
+
+Values for the `Feature 6` summary block (`A2:E8` in the workbook).
+
+| Cell | Label | Value |
+| --- | --- | --- |
+| `B2` | Feature | Building Asset Registry & Reference Documents |
+| `B3` | Test requirement | Verifies Admin maintenance of the six supported building-only categories, Customer building creation and editing with structural specifications and plain-text ownership notes, private duplicate-free reference document uploads and authorized downloads, and terminal `ACTIVE` to `RETIRED` locking preserving inspection history. |
+
+## Test case execution records
+
+| Test Case ID | Test Case Description | Test Case Procedure | Expected Results | Pre-conditions | Round 1 | Test date | Tester | Round 2 | Test date | Tester | Round 3 | Test date | Tester | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-06-01 | Admin manages six building categories and Customer creates or edits a building with plain-text ownership notes. | 1. Sign in as `ADMIN`, open Asset Catalog, verify the six supported building-only categories, and confirm non-building infrastructure types cannot be added.<br>2. Sign in as `CUSTOMER`, open Assets, create a building with structural specs (floors, height, area) and plain-text ownership details (up to 1,000 characters), then edit metadata cleanly.<br>3. Verify Manager and Admin can inspect the building record in their directories with checkpoints managed separately under `FE-08`. | Only the six building categories are available; valid buildings save with structural specs and plain-text ownership notes (`> 1,000` characters rejected cleanly); Customer owns CRUD while staff retain scoped read access. | Active `ADMIN`, `CUSTOMER`, and `MANAGER` accounts on Web and Mobile. | Passed | 2026-10-20 | Trần Hoàng Trung Hiếu | Pending |  |  | Passed | 2026-11-26 | Trần Hoàng Trung Hiếu | Verified building CRUD and ownership notes cleanly split from checkpoints. |
+| TC-06-02 | Building registry validates unique codes and coordinates and uploads duplicate-free engineering documents securely. | 1. Upload valid PDF or CAD blueprint files to an active building and verify download succeeds for the owner, assigned Manager, and Admin.<br>2. Attempt to upload an empty file, re-upload the exact same file (duplicate checksum), create a duplicate building code under the same owner, or pin a No-Fly Zone.<br>3. Attempt to read or download the building document from another Customer account. | Valid engineering documents store privately and download safely for authorized roles; empty files, duplicate checksums, duplicate owner building codes, No-Fly pins, and cross-customer document reads are blocked cleanly. | Active Customer building with storage active and a second unrelated Customer account. | Passed | 2026-10-20 | Trần Hoàng Trung Hiếu | Pending |  |  | Passed | 2026-11-26 | Trần Hoàng Trung Hiếu | Verified via asset and document security suites (Nov 2026). |
+| TC-06-03 | Retiring an active building preserves past inspections and blocks edits or new requests. | 1. Select an active building that already has historical inspection records and click Retire (`ACTIVE -> RETIRED`).<br>2. Open past inspection records and published reports for that building.<br>3. Attempt to edit the retired building or select it when creating a new Service Request on Web or Mobile. | Building transitions cleanly to `RETIRED`; historical inspections and reports stay readable; edits and new service requests targeting the retired building are refused cleanly. | Active Customer building with at least one linked inspection record. | Passed | 2026-10-20 | Trần Hoàng Trung Hiếu | Pending |  |  | Passed | 2026-11-26 | Trần Hoàng Trung Hiếu | Verified via automated backend & Web regression suite (Nov 2026). |
