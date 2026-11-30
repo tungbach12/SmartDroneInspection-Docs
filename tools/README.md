@@ -115,7 +115,7 @@ reported separately from package/style preservation.
 - Passed/Failed rounds require date/tester; Pending rounds cannot pretend to
   have execution metadata. Recorded statistics must reconcile with case rows.
 - FE grouping bars keep their original style. In **output copies only**, case
-  totals count real WFx IDs instead of grouping bars; Round 2/3 count `I`/`L`
+  totals count real `TC-XX-YY` IDs instead of grouping bars; Round 2/3 count `I`/`L`
   instead of incorrectly reusing `F`. Zero-case coverage has a denominator
   guard. Formula caches are generated from source statuses, then checked by
   Excel automation when requested.

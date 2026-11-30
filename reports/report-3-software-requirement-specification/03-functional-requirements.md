@@ -43,7 +43,7 @@ The screens below are the implemented application surfaces. Screenshots were cap
 | 6 | FE-01 | Admin dashboard | Platform-wide counts of accounts, applications, buildings, and inspections, with recent activity. |
 | 7 | FE-02, FE-03 | Onboarding reviews | Queue of partner Inspector applications and drone registration applications (`MANAGER` decides approve/reject; `ADMIN` read-only oversight view). |
 | 8 | FE-01 | Platform accounts | Administrator-managed account list with activation, deactivation, and forced-password-change actions. |
-| 9 | FE-06 | Building asset catalogue | Maintains the six building categories available to Customers. |
+| 9 | FE-06, FE-08 | Building asset catalogue | Maintains the six building categories (`FE-06`) and default inspection checkpoints per category (`FE-08`). |
 | 10 | FE-02 | UAV licence classes | Maintains the pilot-licence classes used for assignment qualification. |
 | 11 | FE-03 | Required drone documents | Maintains the set of registration, ownership, and technical-inspection documents an Inspector must supply. |
 | 12 | FE-20, FE-21 | Finance settings | Maintains the platform commission, VAT, TNCN, and payment-due window settings used in settlement. |
@@ -70,7 +70,7 @@ The screens below are the implemented application surfaces. Screenshots were cap
 | 33 | FE-01, FE-14 | Customer dashboard | Summary of the Customer's buildings, active requests, upcoming inspections, and outstanding payment. |
 | 34 | FE-08, FE-09 | Customer service requests | Create a one-time or recurring request and follow it through quotation, acceptance, agreement, and occurrence dispatch. |
 | 35 | FE-10 | Customer messages | Unified messages inbox toggling between Manager order-chat threads and assigned-Inspector per-inspection threads. |
-| 36 | FE-04, FE-06 | Customer buildings | Building inventory with interactive airspace map, plain-text ownership details, inspection checkpoints, and uploaded reference documents. |
+| 36 | FE-04, FE-06 | Customer buildings | Building inventory with interactive airspace map, plain-text ownership details, and uploaded reference documents. |
 | 37 | FE-14, FE-24 | Customer inspections | Occurrences for the Customer with progress, re-inspection creation, and verdict-expiry alerts. |
 | 38 | FE-18, FE-19, FE-20, FE-21 | Customer reports | Published reports available for review, acceptance/clarification, notice/receipt PDF download, and Sepay/VNPay payment. |
 | 39 | FE-01, FE-14 | Inspector dashboard | The Inspector's assigned workload, upcoming occurrences, and credential-expiry warnings. |
@@ -284,7 +284,7 @@ These capabilities have no dedicated screen of their own; they run inside a user
 | 2 | FE-01 | Session issuance and refresh rotation | Issues access and refresh credentials, rotates the refresh token, and records the prior hash so a replayed token can be detected. |
 | 3 | FE-02 | Pilot-licence expiry sweep | A scheduled job that flags Inspectors whose licence has lapsed and notifies them and the platform. |
 | 4 | FE-04 | Airspace position screening | Compares a building's coordinates with the configured airspace zones and returns a prohibited, review-required, or clear outcome. |
-| 5 | FE-06 | Building-inspection item seeding | Generates the default inspection checkpoints for a building from its category on registration and stores plain-text building ownership details. |
+| 5 | FE-08 | Building-inspection item seeding | Generates the default inspection checkpoints for a building from its category on registration and locks edits once an inspection exists. |
 | 6 | FE-09 | Occurrence materialization | Creates the individual inspection occurrences covered by an accepted recurring agreement with month-end anchoring. |
 | 7 | FE-09 | Schedule-conflict detection | Detects overlapping Inspector or drone commitments across all Customer accounts before assignment. |
 | 8 | FE-08, FE-09 | Quotation validity evaluation | Revalidates pilot licence and drone registration against every scheduled occurrence before a quote is saved or accepted. |
@@ -514,20 +514,20 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 ---
 
-### 3.7 `MF2` — `FE-06` Building Asset Registry, Checkpoints & Reference Documents
+### 3.7 `MF2` — `FE-06` Building Asset Registry & Reference Documents
 
 - **Function trigger**: `ADMIN` maintains the six building categories. `CUSTOMER` creates, updates, uploads reference documents for, or retires a building. `MANAGER` or `ADMIN` views authorized building records.
 - **Actors**: `CUSTOMER`, `ADMIN`, `MANAGER`.
-- **Function description**: Maintain the building-only asset inventory, category-seeded inspection checkpoints, plain-text ownership metadata, and duplicate-free engineering reference documents under the airspace gate.
+- **Function description**: Maintain the building-only asset inventory, structural specifications, plain-text ownership metadata, and duplicate-free engineering reference documents under the airspace gate.
 - **Screen layout (mock-up)**: Customer `Assets` register and detail view, New/Edit Building modal, Admin `Asset Catalog` and category dialog, and Admin/Manager building directories. See Figure 3.8.
 - **Requirements**:
-  - Supported asset categories are restricted exclusively to the six platform-managed **building categories**. Non-building infrastructure categories cannot be registered (`BR-07`, `MSG23`). Updating a category does not retroactively mutate existing buildings' checkpoints.
+  - Supported asset categories are restricted exclusively to the six platform-managed **building categories**. Non-building infrastructure categories cannot be registered (`BR-07`, `MSG23`). Updating a category does not mutate existing building records retroactively.
   - Building ownership details are stored as dedicated plain text (up to `1,000` characters) alongside structural specifications so users can enter readable ownership notes directly without special formatting.
-  - Asset creation validates a unique building code for the owning Customer, enforces the No-Fly Zone gate (`FE-04`), and seeds default inspection checkpoints from the chosen category. Customer building screens on web and mobile omit checkpoints, while authorized staff can view the checkpoint list in web building detail. The owning Customer may update building checkpoints only before the first inspection exists; once an inspection exists, checkpoint edits are rejected.
+  - Asset creation validates a unique building code for the owning Customer and enforces the No-Fly Zone gate (`FE-04`). Inspection checkpoint templates and per-building checkpoint rules are governed separately under `FE-08`.
   - Reference documents compute cryptographic file checksums, reject empty or duplicate-checksum files for the same building, store files in private storage, and allow download exclusively after ownership and role authorization checks.
   - Retiring an active building preserves all historical inspections while blocking new service requests.
-- **Normal cases**: Customer creates an active building with plain-text ownership details, uploads unique PDF/PNG CAD blueprints, and later retires it. The system seeds checkpoints from the selected category, and authorized staff can review them in the web building detail.
-- **Abnormal cases**: Duplicate building code, duplicate file checksum, empty file, prohibited coordinates, post-inspection checkpoint mutation, another Customer's document read, or service request on a retired building is rejected.
+- **Normal cases**: Customer creates an active building with plain-text ownership details, uploads unique PDF/PNG CAD blueprints, views category and building details in Web/Mobile, and later retires the building.
+- **Abnormal cases**: Duplicate building code, duplicate file checksum, empty file, prohibited coordinates, another Customer's document read, or service request on a retired building is rejected.
 
 ---
 
@@ -546,13 +546,15 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 ---
 
-### 3.9 `MF2` — `FE-08` Service Requests (One-Time & Recurring) & VND Quotations
+### 3.9 `MF2` — `FE-08` Service Requests, Inspection Checkpoints & VND Quotations
 
-- **Function trigger**: A `CUSTOMER` creates a one-time or recurring request for an active building; an active `MANAGER` claims it (or `ADMIN` assigns/reassigns Manager ownership); and the `MANAGER` issues and updates a VND quotation.
-- **Actors**: `CUSTOMER`, `MANAGER`, `ADMIN` (assignment oversight only).
-- **Function description**: Capture one-time and monthly recurring inspection demand with deterministic scheduling bounds, single-Manager request ownership, and active VND quotation negotiation.
-- **Screen layout (mock-up)**: Compact 4-column desktop request list (`Request & Asset`, `Schedule`, `Stage`, `Action`) with service-type chip, compact time range (`08:00 – 17:00`), occurrence count summary, clickable outer/inner role-scoped Overview (`Asset` detail modal and compact numbered `Checkpoints` modal), immediate detail opening after Manager claim, quote summary card, and streamlined Manager `Request review` / quote workspace embedding a compact single-row **Inspection Checkpoints** summary + popup configurator. See Figure 3.7.
+- **Function trigger**: `ADMIN` configures default inspection checkpoints for building categories. `CUSTOMER` creates a one-time or recurring request for an active building; an active `MANAGER` claims it (or `ADMIN` assigns/reassigns Manager ownership); and the `MANAGER` configures per-request checkpoints and issues/updates a VND quotation.
+- **Actors**: `CUSTOMER`, `MANAGER`, `ADMIN` (category checkpoint catalog & assignment oversight only).
+- **Function description**: Govern category-seeded and per-request inspection checkpoints alongside one-time and monthly recurring inspection demand with deterministic scheduling bounds, single-Manager request ownership, and active VND quotation negotiation.
+- **Screen layout (mock-up)**: Admin `Asset Catalog` category-checkpoint editor, compact 4-column desktop request list (`Request & Asset`, `Schedule`, `Stage`, `Action`) with service-type chip, compact time range (`08:00 – 17:00`), occurrence count summary, clickable outer/inner role-scoped Overview (`Asset` detail modal and compact numbered `Checkpoints` modal), immediate detail opening after Manager claim, quote summary card, and streamlined Manager `Request review` / quote workspace embedding a compact single-row **Inspection Checkpoints** summary + popup configurator. See Figure 3.7.
 - **Requirements**:
+  - `ADMIN` configures standard inspection checkpoint templates per building category in the Asset Catalog; updating a category template applies to future buildings without retroactively mutating existing buildings' seeded checkpoints.
+  - When a new building is created (`FE-06`), the system seeds default inspection checkpoints from its chosen category. Customer building screens on web and mobile omit checkpoint management, while authorized staff inspect building checkpoints in web detail. Before any inspection exists, building-level default checkpoints may be updated safely; once an inspection exists, building-level default checkpoint edits are locked.
   - One-time requests specify a single date; recurring requests specify `1–120` month intervals and either `2–100` occurrences or an end date yielding `2–100` occurrences (`BR-17`). Auto-generated titles use concise readable patterns (such as `<Building> · Monthly inspection`).
   - First requested inspection date must meet the `ADMIN`-configured minimum scheduling lead time (`0–365` calendar days, default `20`) in Vietnam business time (`Asia/Ho_Chi_Minh`, `BR-18`). `ADMIN` configures this value under Platform Settings (*Operations & Dispatch*); Web and Mobile clients read the active lead-time setting automatically before request submission.
   - Managers claim unassigned open requests safely without race conditions; claiming opens the commercial detail workspace immediately. Only the assigned `MANAGER` may view negotiation details or quote/dispatch; `ADMIN` sees an assignment oversight registry to assign, reassign, or unassign Managers with audit logging and never quotes or negotiates (`BR-03`, `BR-05`).

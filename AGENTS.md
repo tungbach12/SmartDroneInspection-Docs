@@ -45,7 +45,7 @@ When updating **Reports 1, 2, 3, 5, or 6** from source code, PRs, or commits, tr
 
 - **Language:** Write **Reports 1–7**, **Project Tracking**, **Weekly Reports**, and **Review 2** in clean, consistent **English**; write `final-self-evaluation/`, `development/`, and `README.md` guides in Vietnamese.
 - **No slash-chaining (`A/B/C`) in prose:** Write *"PDF, PNG, JPG, or WEBP"*, *"upload or replace"*, *"Customer or Manager"* instead of `PDF/PNG/JPG/WEBP`, `upload/replace`, or `Customer/Manager`. Only use `/` for genuine paired concepts (`pass/fail`, `read-only`, HTTP paths inside `Report 4`).
-- **No arbitrary `[TAG]` markers in prose or step text:** Do not add `[NOTE]`, `[WARN]`, `[UI]`, `[API]`, or `[SUPERSEDED]` prefixes in prose or steps (write *"Retired:"* or *"Note:"* cleanly). Keep `[WFx-xxx]` only where the `Test Cases` index sheet template expects it.
+- **No arbitrary `[TAG]` markers in prose or step text:** Do not add `[NOTE]`, `[WARN]`, `[UI]`, `[API]`, or `[SUPERSEDED]` prefixes in prose or steps (write *"Retired:"* or *"Note:"* cleanly). Keep `[TC-XX-YY]` only where the `Test Cases` index sheet template expects it.
 - **Avoid nested parentheses `(outer (inner))` and stacked punctuation:** Keep sentences short and readable; exported `.docx`/`.xlsx` files strip Markdown backticks into plain text, so reserve backticks only for short codes/states/UI labels where clarity helps.
 - **Markdown exporter rules:** Keep identical column counts across every row of a Markdown table, escape literal pipes (`\|`), place Figure captions **below** figures and Table titles **above** tables, and ensure every embedded image points to an existing `.png` file.
 
@@ -54,7 +54,7 @@ When updating **Reports 1, 2, 3, 5, or 6** from source code, PRs, or commits, tr
 - Write every `Test Case Procedure` in `03-features/fe-*.md` as **clear, sequential on-screen actions** (*Sign in -> Navigate -> Trigger action -> Observe outcome*) executable by a tester without reading backend code.
 - Start `Test Case Procedure` with `1. ` and separate subsequent steps strictly with `<br>2. `, `<br>3. `, etc. Never place `<space><digits>. ` inside a step body (enforced by `test_report5.py`).
 - Keep `Note` (`<= 140` characters), status values (`Passed`, `Failed`, `Pending`, `N/A`), and `YYYY-MM-DD` test dates valid and honest—never mark unexecuted cases `Passed`.
-- Keep `WF*` IDs stable and keep feature sheet `B2` values synchronized with `02-test-statistics/test-statistics.md` and `report-5-test-report/README.md`.
+- Keep `TC-XX-YY` IDs sequential within each `FE-XX` file, align `Tester` cells to feature owners, and keep feature sheet `B2` values synchronized with `02-test-statistics/test-statistics.md` and `report-5-test-report/README.md`.
 
 ## 6. Verification Before Committing
 

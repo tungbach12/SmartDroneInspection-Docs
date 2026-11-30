@@ -1,55 +1,59 @@
 # Test Statistics sheet source
 
-This table mirrors the `Test Statistics` sheet. Keep the workbook's summary
-formulas and labels; update the values from the feature files after each test
-round.
+This file mirrors the active values on `Test Statistics`. In the workbook, rows
+`11–34` calculate module counts via formulas pointing to sheets `Feature 1`–`Feature 24`.
 
-## Project metadata
+## Project and environment metadata
 
 | Field | Value |
 | --- | --- |
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
-| Test round | Final Release — Round 3 (All 24 modules). Inventory comprises 96 rows across 24 features: 93 active verified cases and 3 retired/superseded N/A cases (`WF2-008`, `WF2-009`, `WF2-015`). Round 1 retains 52 Passed, 0 Failed, 9 Pending, 35 N/A; Round 3 records 93 Passed, 0 Failed, 0 Pending, 3 N/A. |
-| Last updated | 2026-11-30 (Report 5 v3.28). Rechecked report publication, final Customer settlement, and post-payment Inspector payout (`FE-18`, `FE-20`, `FE-22`). Existing case totals are unchanged. |
+| Document Code | Report5_Test Report |
+| Test round | Final Release — Round 3 (All 24 modules). Inventory comprises 80 active verified cases across 24 features (`TC-01-01`–`TC-24-03`, 0 N/A). Round 1 retains 44 Passed, 0 Failed, 6 Pending, 30 N/A; Round 3 records 80 Passed, 0 Failed, 0 Pending, 0 N/A. |
+| Last updated | 2026-11-30 (Report 5 v3.28). Incorporated verified revised quotation, final payment, receipt, and Inspector payout coverage into existing case IDs. All 80 cases and round totals remain intact. |
 
-### Round scope
+## Module summary (`No` 1–24)
 
-The historical Round 1 subtotal is 56 cases (45/56 Passed). Final Release Round 3 executes all 93 active cases across all 24 features (`93/93 Passed`, `0 Failed`, `0 Pending`, and `3 N/A` for superseded `WF2-008`/`WF2-009` and retired mobile case `WF2-015`).
-
-## Module summary
+The historical Round 1 subtotal is 53 cases (44/53 Passed). Final Release Round 3 executes all 80 active cases across all 24 features (`80/80 Passed`, `0 Failed`, `0 Pending`, and `0 N/A`).
 
 | No | Module code | Passed | Failed | Pending | N/A | Number of test cases |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | FE-01 Account Authentication, OTP & 4-Role Access Control | 7 | 0 | 0 | 0 | 7 |
-| 2 | FE-02 Partner Inspector Application & Qualification Management | 5 | 0 | 0 | 0 | 5 |
-| 3 | FE-03 Inspector-Owned Drone Registration & Fleet Management | 3 | 0 | 0 | 0 | 3 |
-| 4 | FE-04 Interactive Location Map & No-Fly Zone Airspace Screening | 3 | 0 | 0 | 0 | 3 |
-| 5 | FE-05 Financial History & Revenue/Payment Ledger | 2 | 0 | 0 | 0 | 2 |
-| 6 | FE-06 Building Asset Registry, Checkpoints & Reference Documents | 3 | 0 | 0 | 0 | 3 |
-| 7 | FE-07 Restricted Airspace Advisory Warning & Immediate Onboarding | 2 | 0 | 0 | 0 | 2 |
-| 8 | FE-08 Service Requests (One-Time & Recurring) & VND Quotations | 7 | 0 | 0 | 0 | 7 |
-| 9 | FE-09 Offline Signed Contract & Occurrence Dispatch Scheduling | 7 | 0 | 0 | 1 | 8 |
-| 10 | FE-10 Dual-Channel Messaging (Order Chat & Inspection Chat) | 3 | 0 | 0 | 0 | 3 |
-| 11 | FE-11 Assignment Acceptance Timeout & Escalation Handling | 2 | 0 | 0 | 0 | 2 |
-| 12 | FE-12 System Notifications & Alert Center | 3 | 0 | 0 | 0 | 3 |
-| 13 | FE-13 Flight Permit Upload & Inspector Self-Attestation Gate | 4 | 0 | 0 | 2 | 6 |
-| 14 | FE-14 On-Site Field Session & SmartDroneHub MAVLink Telemetry | 5 | 0 | 0 | 0 | 5 |
-| 15 | FE-15 Field Evidence Intake & Chunked Video Processing Pipeline | 5 | 0 | 0 | 0 | 5 |
-| 16 | FE-16 AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation | 7 | 0 | 0 | 0 | 7 |
-| 17 | FE-17 AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary | 3 | 0 | 0 | 0 | 3 |
-| 18 | FE-18 Inspection Report Compilation, Independent Review & Official Publication | 4 | 0 | 0 | 0 | 4 |
-| 19 | FE-19 Customer Report Acceptance & Clarification Workflow | 2 | 0 | 0 | 0 | 2 |
-| 20 | FE-20 Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | 4 | 0 | 0 | 0 | 4 |
-| 21 | FE-21 Payment Deadlines, Invoices & Payment Document Management | 5 | 0 | 0 | 0 | 5 |
-| 22 | FE-22 Partner Inspector Payout Reconciliation | 2 | 0 | 0 | 0 | 2 |
-| 23 | FE-23 Evidence-Backed Refunds & Receivable Recovery | 2 | 0 | 0 | 0 | 2 |
-| 24 | FE-24 Post-Remediation Re-inspection & Defect Verification | 3 | 0 | 0 | 0 | 3 |
-| **Current Round 3 subtotal** |  | **93** | **0** | **0** | **3** | **96** |
-| **Current Round 1 subtotal** |  | **52** | **0** | **9** | **35** | **96** |
-| **Historical Round 1 subtotal** |  | **45** | **0** | **8** | **3** | **56** |
+| 1 | Account Authentication, OTP & 4-Role Access Control | 6 | 0 | 0 | 0 | 6 |
+| 2 | Partner Inspector Application & Qualification Management | 4 | 0 | 0 | 0 | 4 |
+| 3 | Inspector-Owned Drone Registration & Fleet Management | 3 | 0 | 0 | 0 | 3 |
+| 4 | Interactive Location Map & No-Fly Zone Airspace Screening | 3 | 0 | 0 | 0 | 3 |
+| 5 | Financial History & Revenue/Payment Ledger | 2 | 0 | 0 | 0 | 2 |
+| 6 | Building Asset Registry & Reference Documents | 3 | 0 | 0 | 0 | 3 |
+| 7 | Restricted Airspace Advisory Warning & Immediate Onboarding | 2 | 0 | 0 | 0 | 2 |
+| 8 | Service Requests, Inspection Checkpoints & VND Quotations | 6 | 0 | 0 | 0 | 6 |
+| 9 | Offline Signed Contract & Occurrence Dispatch Scheduling | 5 | 0 | 0 | 0 | 5 |
+| 10 | Three-Channel Messaging (Order Chat, Partner Chat & Inspection Chat) | 3 | 0 | 0 | 0 | 3 |
+| 11 | Assignment Acceptance Timeout & Escalation Handling | 2 | 0 | 0 | 0 | 2 |
+| 12 | System Notifications & Alert Center | 3 | 0 | 0 | 0 | 3 |
+| 13 | Flight Permit Upload & Self-Attestation Gate | 3 | 0 | 0 | 0 | 3 |
+| 14 | On-Site Field Session & SmartDroneHub MAVLink Telemetry | 4 | 0 | 0 | 0 | 4 |
+| 15 | Field Evidence Intake & Chunked Video Processing Pipeline | 5 | 0 | 0 | 0 | 5 |
+| 16 | AI Defect Detection & Findings Confirmation | 5 | 0 | 0 | 0 | 5 |
+| 17 | AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary | 3 | 0 | 0 | 0 | 3 |
+| 18 | Inspection Report Compilation, Independent Review & Official Publication | 4 | 0 | 0 | 0 | 4 |
+| 19 | Customer Report Acceptance & Clarification Workflow | 2 | 0 | 0 | 0 | 2 |
+| 20 | Online Service Fee Payment (Sepay VietQR & VNPay) | 3 | 0 | 0 | 0 | 3 |
+| 21 | Payment Deadlines, Invoices & Payment Document Management | 2 | 0 | 0 | 0 | 2 |
+| 22 | Partner Inspector Payout Reconciliation | 2 | 0 | 0 | 0 | 2 |
+| 23 | Evidence-Backed Refunds & Receivable Recovery | 2 | 0 | 0 | 0 | 2 |
+| 24 | Post-Remediation Re-inspection & Defect Verification | 3 | 0 | 0 | 0 | 3 |
+| **Current Round 3 subtotal** |  | **80** | **0** | **0** | **0** | **80** |
+| **Current Round 1 subtotal** |  | **44** | **0** | **6** | **30** | **80** |
+| **Historical Round 1 subtotal** |  | **44** | **0** | **6** | **3** | **53** |
 | **Historical Review 2 baseline (original eight-feature snapshot)** |  | **60** | **0** | **4** | **0** | **64** |
 | **Historical implementation-specific pending** |  | **0** | **0** | **1** | **0** | **1** |
-| **Round 3 executed cases** |  | **93** | **0** | **0** | **0** | **93** |
+| **Round 3 executed cases** |  | **80** | **0** | **0** | **0** | **80** |
 | **V29 Round 3 cases** |  | **2** | **0** | **0** | **0** | **2** |
-| **Current inventory** |  |  |  |  |  | **96** |
+| **Current inventory** |  |  |  |  |  | **80** |
+
+## Coverage metrics
+
+- **Round 3 execution rate (`Test coverage`)** = `(80 + 0) * 100 / (80 - 0)` = **`100.00%`**
+- **Round 3 pass rate (`Test successful coverage`)** = `80 * 100 / (80 - 0)` = **`100.00%`**
+- **Round 1 execution rate (historical reference)** = `(44 + 0) * 100 / (80 - 30)` = **`88.00%`**

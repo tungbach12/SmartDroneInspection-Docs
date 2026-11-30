@@ -24,46 +24,33 @@ CASE_HEADER = ["Test Case ID", "Test Case Description", "Test Case Procedure",
 # Row 15 is the template's own empty spacer between the Sub total and the
 # coverage rows; cloning it keeps the original vertical spacing.
 BLANK_SPACER_ROW = 15
-V29_ROUND3_CASE_IDS = {"WF3-018", "WF3-019"}
+V29_ROUND3_CASE_IDS = {"TC-20-01", "TC-20-02"}
 POST_ROUND1_CASE_IDS = V29_ROUND3_CASE_IDS | {
-    "WF1-023",
-    "WF1-024",
-    "WF2-021",
-    "WF2-022",
-    "WF2-023",
-    "WF2-024",
-    "WF2-025",
-    "WF2-026",
-    "WF2-027",
-    "WF2-028",
-    "WF2-029",
-    "WF2-030",
-    "WF2-031",
-    "WF2-032",
-    "WF2-033",
-    "WF2-034",
-    "WF2-035",
-    "WF2-036",
-    "WF2-037",
-    "WF3-020",
-    "WF3-021",
-    "WF3-022",
-    "WF3-023",
-    "WF3-024",
-    "WF3-025",
-    "WF3-032",
-    "WF3-033",
-    "WF3-034",
-    "WF3-035",
-    "WF3-036",
-    "WF3-037",
-    "WF3-038",
-    "WF3-039",
-    "WF3-040",
-    "WF3-041",
-    "WF3-042",
-    "WF3-043",
-    "WF3-044",
+    "TC-02-01",
+    "TC-05-02",
+    "TC-07-02",
+    "TC-08-05",
+    "TC-09-02",
+    "TC-09-05",
+    "TC-10-03",
+    "TC-11-02",
+    "TC-13-01",
+    "TC-13-02",
+    "TC-13-03",
+    "TC-14-04",
+    "TC-15-02",
+    "TC-15-03",
+    "TC-15-04",
+    "TC-15-05",
+    "TC-17-01",
+    "TC-17-02",
+    "TC-17-03",
+    "TC-19-02",
+    "TC-20-03",
+    "TC-22-02",
+    "TC-23-02",
+    "TC-24-02",
+    "TC-24-03",
 }
 
 
@@ -134,7 +121,7 @@ def validate_cases(report_dir):
         raise ValueError("Report 5 case index columns do not match the official template")
     routes = {}
     for row in index[1:]:
-        case = re.search(r"WF\d-\d{3}", row[1])
+        case = re.search(r"TC-\d{2}-\d{2}", row[1])
         feature = re.search(r"FE-\d{2}", row[1])
         if not case or not feature or plain(row[2]) not in FEATURE_SHEETS:
             raise ValueError(f"Invalid Report 5 index row: {row}")

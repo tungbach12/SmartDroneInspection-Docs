@@ -81,13 +81,13 @@ coverage below them:
 - `Test coverage` = `(Passed + Failed) * 100 / (Number of TCs - N/A)`
 - `Test successful coverage` = `Passed * 100 / (Number of TCs - N/A)`
 
-With the active 73-case inventory (`64` historical cases + `3` unexecuted standalone cases `WF3-032`, `WF2-021`, `WF3-033` + `6` executed MF2 manager-flow cases `WF2-022`–`WF2-027`), Round 1 has `51 Passed`, `0 Failed`, `9 Pending`, and `13 N/A` (`51 / 60 = 85.00%`). Retired maintenance cases are excluded from active counts. Keep workbook formulas and change underlying statuses in the feature Markdown files.
+With the active 73-case inventory (`64` historical cases + `3` unexecuted standalone cases `TC-05-01`, `TC-11-01`, `TC-22-01` + `6` executed MF2 manager-flow cases `TC-08-04`–`TC-10-02`), Round 1 has `51 Passed`, `0 Failed`, `9 Pending`, and `13 N/A` (`51 / 60 = 85.00%`). Retired maintenance cases are excluded from active counts. Keep workbook formulas and change underlying statuses in the feature Markdown files.
 
 The generated statistics sheet places twenty-four module rows at `11–34`, current Round 1
 subtotal at row `35`, historical active-scope Round 1 at row `36` (`45 Passed, 0 Failed, 8 Pending, 3 N/A, 56 Total`), Round 3 executed
 cases at row `37` (`13 of 13`), the V29 Round 3 subset at row `38` (`2 of 2`), spacer at row `39`, and coverage
 at rows `40–41` (`83.33%`). Round 3 executed totals include only Passed and Failed cases
-(`13` cases: `WF3-005`, `WF3-006`, `WF3-009`, `WF3-016`, `WF3-018`, `WF3-019`, `WF3-021`, `WF3-026`–`WF3-031`). The V29 subset covers `WF3-018` and `WF3-019`, both Round 3 `Passed`.
+(`13` cases: `TC-18-01`, `TC-18-02`, `TC-18-03`, `TC-18-04`, `TC-20-01`, `TC-20-02`, `TC-23-01`, `TC-21-01`–`TC-24-02`). The V29 subset covers `TC-20-01` and `TC-20-02`, both Round 3 `Passed`.
 
 ## Feature sheets (supplied template and generated workbook)
 
@@ -140,30 +140,30 @@ the `Feature sheet summary` table in each matching `fe-0N-…md` file. Populate
 
 | FE source | Workbook destination | Stable case IDs |
 | --- | --- | --- |
-| `FE-01` Account Authentication, OTP & 4-Role Access Control (`§3.2`) | `Feature 1` | `WF1-001`, `WF1-003`–`005`, `WF1-022`, `WF2-019`, `WF2-020` (7 cases) |
-| `FE-02` Partner Inspector Application & Qualification Management (`§3.3`) | `Feature 2` | `WF1-006`–`008`, `WF1-010` (4 cases) |
-| `FE-03` Inspector-Owned Drone Registration & Fleet Management (`§3.4`) | `Feature 3` | `WF1-014`–`016` (3 cases) |
-| `FE-04` Interactive Location Map & No-Fly Zone Airspace Screening (`§3.5`) | `Feature 4` | `WF1-002`, `WF2-004`, `WF2-005` (3 cases) |
-| `FE-05` Financial History & Revenue/Payment Ledger (`§3.6`) | `Feature 5` | `WF3-032` (1 case; `N/A / Pending / Pending`) |
-| `FE-06` Building Asset Registry, Checkpoints & Reference Documents (`§3.7`) | `Feature 6` | `WF1-011`–`013` (3 cases) |
-| `FE-07` Restricted Airspace Review & Clearance Decision (`§3.8`) | `Feature 7` | `WF1-009` (1 case) |
-| `FE-08` Service Requests (One-Time & Recurring) & VND Quotations (`§3.9`) | `Feature 8` | `WF1-017`–`019`, `WF2-022`, `WF2-023`, `WF2-026`, `WF2-037` (7 cases) |
-| `FE-09` Offline Signed Contract & Occurrence Dispatch Scheduling (`§3.10`) | `Feature 9` | `WF1-021`, `WF2-002`, `WF2-003`, `WF2-015`, `WF2-016` (5 cases) |
-| `FE-10` Dual-Channel Messaging (Order Chat & Inspection Chat) (`§3.11`) | `Feature 10` | `WF2-001` (1 case) |
-| `FE-11` Assignment Acceptance Timeout & Escalation Handling (`§3.12`) | `Feature 11` | `WF2-021` (1 case; `N/A / Pending / Pending`) |
-| `FE-12` System Notifications & Alert Center (`§3.13`) | `Feature 12` | `WF1-020` (1 case) |
-| `FE-13` Flight Permit Upload & Independent Verification Gate (`§3.14`) | `Feature 13` | `WF2-008`, `WF2-009` (2 cases) |
-| `FE-14` On-Site Field Session & SmartDroneHub MAVLink Telemetry (`§3.15`) | `Feature 14` | `WF2-011`, `WF2-012`, `WF2-017`, `WF2-018`, `WF3-020` (5 cases) |
-| `FE-15` Field Evidence Intake & Chunked Video Processing Pipeline (`§3.16`) | `Feature 15` | `WF3-002`, `WF3-022`–`025` (5 cases) |
-| `FE-16` AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation (`§3.17`) | `Feature 16` | `WF3-001`, `WF3-003`, `WF3-004`, `WF3-007`, `WF3-008`, `WF3-010`, `WF3-017` (7 cases) |
-| `FE-17` AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary (`§3.18`) | `Feature 17` | `WF3-029`, `WF3-030` (2 cases) |
-| `FE-18` Inspection Report Compilation, Independent Review & Official Publication (`§3.19`) | `Feature 18` | `WF3-005`, `WF3-006`, `WF3-009`, `WF3-016` (4 cases) |
-| `FE-19` Customer Report Acceptance & Clarification Workflow (`§3.20`) | `Feature 19` | `WF3-012` (1 case) |
-| `FE-20` Online Service Fee Payment (`Sepay` VietQR & `VNPay`) (`§3.21`) | `Feature 20` | `WF3-018`, `WF3-019`, `WF3-039`, `WF3-043` (4 cases) |
-| `FE-21` Payment Deadlines, Invoices & Payment Document Management (`§3.22`) | `Feature 21` | `WF3-026`, `WF3-027`, `WF3-040`, `WF3-042`, `WF3-044` (5 cases) |
-| `FE-22` Partner Inspector Payout Reconciliation (`§3.23`) | `Feature 22` | `WF3-033` (1 case; `N/A / Pending / Pending`) |
-| `FE-23` Evidence-Backed Refunds & Receivable Recovery (`§3.24`) | `Feature 23` | `WF3-021` (1 case) |
-| `FE-24` Post-Remediation Re-inspection & Defect Verification (`§3.25`) | `Feature 24` | `WF3-028`, `WF3-031` (2 cases) |
+| `FE-01` Account Authentication, OTP & 4-Role Access Control (`§3.2`) | `Feature 1` | `TC-01-01`, `TC-01-02`–`005`, `TC-01-05`, `TC-01-06`, `TC-01-07` (7 cases) |
+| `FE-02` Partner Inspector Application & Qualification Management (`§3.3`) | `Feature 2` | `TC-02-01`–`008`, `TC-02-04` (4 cases) |
+| `FE-03` Inspector-Owned Drone Registration & Fleet Management (`§3.4`) | `Feature 3` | `TC-03-01`–`016` (3 cases) |
+| `FE-04` Interactive Location Map & No-Fly Zone Airspace Screening (`§3.5`) | `Feature 4` | `TC-04-01`, `TC-04-02`, `TC-04-03` (3 cases) |
+| `FE-05` Financial History & Revenue/Payment Ledger (`§3.6`) | `Feature 5` | `TC-05-01` (1 case; `N/A / Pending / Pending`) |
+| `FE-06` Building Asset Registry, Checkpoints & Reference Documents (`§3.7`) | `Feature 6` | `TC-06-01`–`013` (3 cases) |
+| `FE-07` Restricted Airspace Review & Clearance Decision (`§3.8`) | `Feature 7` | `TC-07-01` (1 case) |
+| `FE-08` Service Requests (One-Time & Recurring) & VND Quotations (`§3.9`) | `Feature 8` | `TC-08-01`–`019` (3 cases) |
+| `FE-09` Offline Signed Contract & Occurrence Dispatch Scheduling (`§3.10`) | `Feature 9` | `TC-09-01`, `TC-09-02`, `TC-09-03`, `TC-09-04`, `TC-09-06` (5 cases) |
+| `FE-10` Dual-Channel Messaging (Order Chat & Inspection Chat) (`§3.11`) | `Feature 10` | `TC-10-01` (1 case) |
+| `FE-11` Assignment Acceptance Timeout & Escalation Handling (`§3.12`) | `Feature 11` | `TC-11-01` (1 case; `N/A / Pending / Pending`) |
+| `FE-12` System Notifications & Alert Center (`§3.13`) | `Feature 12` | `TC-12-02` (1 case) |
+| `FE-13` Flight Permit Upload & Independent Verification Gate (`§3.14`) | `Feature 13` | `TC-13-01`, `TC-13-02` (2 cases) |
+| `FE-14` On-Site Field Session & SmartDroneHub MAVLink Telemetry (`§3.15`) | `Feature 14` | `TC-14-01`, `TC-14-02`, `TC-14-03`, `TC-14-04`, `TC-14-05` (5 cases) |
+| `FE-15` Field Evidence Intake & Chunked Video Processing Pipeline (`§3.16`) | `Feature 15` | `TC-15-01`, `TC-15-02`–`025` (5 cases) |
+| `FE-16` AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation (`§3.17`) | `Feature 16` | `TC-16-01`, `TC-16-02`, `TC-16-03`, `TC-16-04`, `TC-16-05`, `TC-16-06`, `TC-16-07` (7 cases) |
+| `FE-17` AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary (`§3.18`) | `Feature 17` | `TC-17-01`, `TC-17-02` (2 cases) |
+| `FE-18` Inspection Report Compilation, Independent Review & Official Publication (`§3.19`) | `Feature 18` | `TC-18-01`, `TC-18-02`, `TC-18-03`, `TC-18-04` (4 cases) |
+| `FE-19` Customer Report Acceptance & Clarification Workflow (`§3.20`) | `Feature 19` | `TC-19-01` (1 case) |
+| `FE-20` Online Service Fee Payment (`Sepay` VietQR & `VNPay`) (`§3.21`) | `Feature 20` | `TC-20-01`, `TC-20-02` (2 cases) |
+| `FE-21` Payment Deadlines, Invoices & Payment Document Management (`§3.22`) | `Feature 21` | `TC-21-01`, `TC-21-02` (2 cases) |
+| `FE-22` Partner Inspector Payout Reconciliation (`§3.23`) | `Feature 22` | `TC-22-01` (1 case; `N/A / Pending / Pending`) |
+| `FE-23` Evidence-Backed Refunds & Receivable Recovery (`§3.24`) | `Feature 23` | `TC-23-01` (1 case) |
+| `FE-24` Post-Remediation Re-inspection & Defect Verification (`§3.25`) | `Feature 24` | `TC-24-01`, `TC-24-02` (2 cases) |
 
 ## Visual and status rules
 
@@ -214,7 +214,7 @@ uses this original workbook as a read-only format source. It clones the
 original case, function, and history row styles, preserving sheet names, column
 order, widths, legend, comments, printer settings and theme/style parts.
 
-In output copies only, case totals use `COUNTIF` over stable WFx IDs so
+In output copies only, case totals use `COUNTIF` over stable `TC-XX-YY` IDs so
 function bars are not counted as cases; Round 2/3 use the `I`/`L` status
 columns, and zero-case coverage is guarded. The template calculation chain
 contains references to metadata formulas replaced by source values; it is

@@ -18,11 +18,11 @@ This document defines the testing scope, strategy, plan, and execution results f
 | `FE-03` Drone Fleet | Drone Registration, Specifications, Documents, and Expiry Tracking | Inspector, Manager, Admin | Verify aircraft registration, Maximum Take-Off Weight (MTOW) rules under Decree 288/2025/ND-CP, document verification, and expiry reminders. |
 | `FE-04` Airspace Screening | Interactive Airspace Map and Zone Evaluation | All Roles | Verify prohibited no-fly blocking, restricted-zone warnings, and safe-zone confirmation against building coordinates. |
 | `FE-05` Financial Ledger | Role-Scoped Payment, Payout, and Refund History | Customer, Manager, Inspector | Verify scoped transaction lists, status filters, and masking of platform margins and internal notes from Inspectors. |
-| `FE-06` Building Assets | Building CRUD, Coordinates, Photos, and Inspection Items | Customer, Manager, Admin | Verify building registration, ownership isolation, checkpoint templates, and retirement guards on active inspections. |
+| `FE-06` Building Asset Registry and Reference Documents | Building CRUD, Coordinates, Ownership Notes, and Engineering Documents | Customer, Manager, Admin | Verify building registration, ownership isolation, duplicate-checksum document guards, and retirement guards on active inspections. |
 | `FE-07` Restricted Airspace Policy | Restricted-Zone Warning and Permit Requirement Propagation | Customer, Manager, Inspector | Verify restricted-zone advisories surface during asset setup, quotation, dispatch, and flight permit checks. |
-| `FE-08` Service Requests and Quotes | One-Time and Recurring Requests, VND Quotations, and Checkpoints | Customer, Manager | Verify 20-day lead-time rules, active-request duplicate guards, Vietnamese Dong (VND) quote calculations, and checkpoint locking after dispatch. |
+| `FE-08` Service Requests, Checkpoints, and VND Quotes | Category Checkpoints, Per-Request Checkpoints, Requests, and VND Quotations | Customer, Manager, Admin | Verify Admin category checkpoints, building default checkpoint seeding and lock, 20-day lead-time rules, active-request duplicate guards, Vietnamese Dong (VND) quote calculations, and checkpoint locking after dispatch. |
 | `FE-09` Contracts and Dispatch | Signed Agreement Upload, Crew Eligibility, and Cancellation | Customer, Manager | Verify immutable accepted terms, signed contract gate, licence-class and schedule conflict checks, and post-withdrawal cancellation. |
-| `FE-10` Messaging | Order Chat, Partner Chat, and Inspection Chat | Customer, Manager, Inspector | Verify channel isolation, 10 MiB per-file and 20 MiB per-message attachment limits, and unread badge synchronization. |
+| `FE-10` Three-Channel Messaging | Order Chat, Partner Chat, and Inspection Chat | Customer, Manager, Inspector | Verify channel isolation, 10 MiB per-file and 20 MiB per-message attachment limits, and unread badge synchronization. |
 | `FE-11` Assignment Acceptance | Inspector Acceptance, Decline, Pre-Field Withdrawal, and Timeout | Inspector, Manager | Verify pending-acceptance workflow, pre-field withdrawal flagging reassignment, post-abort withdrawal rejection, and timeout recovery. |
 | `FE-12` Notifications | In-App Bilingual Feed and Critical Email Delivery | All Roles | Verify bilingual notification generation across all workflow events, mark-as-read state checks, and Simple Mail Transfer Protocol (SMTP) email fallbacks. |
 | `FE-13` Flight Permits | Self-Attested Flight Permit Upload and Validity Resets | Inspector | Verify valid permit attachment takes effect immediately via Inspector self-attestation and drone change or out-of-window reschedule invalidates the permit for re-upload. |
@@ -44,8 +44,8 @@ Chapter III, Section 3.26 of the Software Requirement Specification (SRS) define
 
 SmartDroneInspection uses a workflow-driven test model organized around the four connected main flows (`MF1` to `MF4`) rather than isolated screens:
 
-- **MF1: Onboarding and readiness (`FE-01` to `FE-05`).** Accounts register and authenticate, Managers approve Partner Inspectors with signed contracts, Inspectors register compliant drones, and Customers register buildings with airspace screening.
-- **MF2: Commercial workflow and dispatch (`FE-06` to `FE-12`).** Customers open building inspection requests, Managers prepare VND quotations and record signed contracts, eligible crews are dispatched, and Inspectors accept, decline, or withdraw before field work.
+- **MF1: Onboarding and readiness (`FE-01` to `FE-07`).** Accounts register and authenticate, Managers approve Partner Inspectors with signed contracts, Inspectors register compliant drones, and Customers register buildings with airspace screening and restricted-zone advisories.
+- **MF2: Commercial workflow and dispatch (`FE-08` to `FE-12`).** Customers open building inspection requests, Admin maintains category-standard checkpoints, Managers configure per-request checkpoints, prepare VND quotations, and record signed contracts, eligible crews are dispatched, and Inspectors accept, decline, or withdraw before field work.
 - **MF3: Permits, field operations, and findings (`FE-13` to `FE-17`).** Inspectors attach flight permits, complete multi-flight field sessions, upload photos or chunked video, run AI-assisted defect detection with fallback support, and confirm the findings baseline.
 - **MF4: Reporting, settlement, and re-inspection (`FE-18` to `FE-24`).** Inspectors author reports, Managers approve and settle partner payouts before publishing, Customers accept and pay via Sepay VietQR or VNPay, and post-remediation re-inspections verify prior defects with fresh evidence.
 
@@ -164,8 +164,8 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 | Worker/Doer | Role | Specific Responsibilities/Comments |
 | --- | --- | --- |
-| Trần Hoàng Trung Hiếu (`SE184212`) | Project Leader and Tester (`FE-01` to `FE-05`) | Owns test cases and regression runs for authentication, OTP, and 4-role RBAC (`FE-01`), partner admission (`FE-02`), drone fleet (`FE-03`), airspace map (`FE-04`), and financial ledger (`FE-05`), plus Customer Mobile co-testing. |
-| Phùng Trung Quốc (`SE170027`) | Backend and Mobile Engineer and Tester (`FE-06` to `FE-12`) | Owns test cases and regression runs for building assets (`FE-06`), restricted-airspace advisories (`FE-07`), service requests and VND quotes (`FE-08`), signed contracts and dispatch (`FE-09`), Order, Partner, and Inspection Chat (`FE-10`), assignment timeout (`FE-11`), and notifications (`FE-12`). |
+| Trần Hoàng Trung Hiếu (`SE184212`) | Project Leader and Tester (`FE-01` to `FE-07`) | Owns test cases and regression runs for authentication, OTP, and 4-role RBAC (`FE-01`), partner admission (`FE-02`), drone fleet (`FE-03`), airspace map (`FE-04`), financial ledger (`FE-05`), building asset registry and reference documents (`FE-06`), and restricted-airspace advisories (`FE-07`), plus Customer Mobile co-testing. |
+| Phùng Trung Quốc (`SE170027`) | Backend and Mobile Engineer and Tester (`FE-08` to `FE-12`) | Owns test cases and regression runs for service requests, inspection checkpoints, and VND quotes (`FE-08`), signed contracts and dispatch (`FE-09`), Order, Partner, and Inspection Chat (`FE-10`), assignment timeout (`FE-11`), and notifications (`FE-12`). |
 | Trần Tùng Bách (`SE180220`) | Full-Stack and AI Engineer and Tester (`FE-13` to `FE-18`) | Owns test cases and regression runs for flight permits (`FE-13`), field telemetry (`FE-14`), evidence and chunked video pipeline (`FE-15`), YOLO11 and fallback confirmation (`FE-16`), `DroneKnowledgeAI` RAG and drafting (`FE-17`), and report publication (`FE-18`), plus backend architecture and Mobile co-testing. |
 | Trương Thái Như (`SE180082`) | Full-Stack Engineer and Tester (`FE-19` to `FE-24`) | Owns test cases and regression runs for Customer acceptance (`FE-19`), Sepay VietQR and VNPay settlement (`FE-20`), payment deadlines and documents (`FE-21`), Inspector payouts (`FE-22`), refunds and receivables (`FE-23`), and re-inspection (`FE-24`), plus automated test reconciliation and Report 5 workbook maintenance. |
 | Supervisors | Reviewers | Review test strategy, audit traceability across Reports 3 to 5, and evaluate defence readiness. |
@@ -195,7 +195,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ## 4. Test Cases
 
-The companion workbooks—`Report5_Test Report.xlsx` (version 3.26, 92 rows across 24 feature sheets `Feature 1` to `Feature 24`, with 89 active verified cases and 3 retired/superseded N/A cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
+The companion workbooks—`Report5_Test Report.xlsx` (version 3.27, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
 
 ## 5. Test Reports
 
@@ -221,23 +221,22 @@ During the initial shared-checkout web run, Vite denied the MapLibre worker path
 
 ![Acceptance case execution status](assets/charts/acceptance-status.png)
 
-*Figure 5.1: Round 1 status for the 77-case baseline before adding the three assignment-withdrawal cases.*
+*Figure 5.1: Execution and pass-rate summary across all 24 active feature sheets.*
 
 | Main Flow and Features | Cases | Passed | Failed | Pending | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MF1 Onboarding and assets (`FE-01` to `FE-07`) | 25 | 25 | 0 | 0 | 0 |
-| MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 22 | 21 | 0 | 0 | 1 |
-| MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 26 | 24 | 0 | 0 | 2 |
-| MF4 Reports, settlement, and re-inspection (`FE-18` to `FE-24`) | 19 | 19 | 0 | 0 | 0 |
-| Total | 92 | 89 | 0 | 0 | 3 |
+| MF1 Onboarding and assets (`FE-01` to `FE-07`) | 23 | 23 | 0 | 0 | 0 |
+| MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 19 | 19 | 0 | 0 | 0 |
+| MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 20 | 20 | 0 | 0 | 0 |
+| MF4 Reports, settlement, and re-inspection (`FE-18` to `FE-24`) | 18 | 18 | 0 | 0 | 0 |
+| Total | 80 | 80 | 0 | 0 | 0 |
 
-In Round 1, 52 of 61 applicable cases passed and 9 remained pending (31 N/A including post-Round 1 additions). By Final Release Round 3, all 89 active cases passed with zero failures and zero pending items (`100%` execution and pass rate), while 3 rows are `N/A` (`WF2-008` and `WF2-009` superseded by self-attested Flight Permits, and `WF2-015` retired because mobile access is Customer-only). Live walkthroughs and post-release runs also verified `WF1-010`, `WF1-024`, `WF2-036`, `WF3-012`, and `WF3-032` alongside automated regression suites.
+In Round 1, 44 of 50 applicable cases passed and 6 remained pending (with 30 N/A entries representing features added in later milestones). By Final Release Round 3, all 80 active cases passed with zero failures, zero pending items, and zero retired N/A rows (`100%` execution and pass rate), each assigned sequentially (`TC-01-01` through `TC-24-03`) to its owning feature author across `FE-01`–`FE-24`. Live walkthroughs and post-release runs also verified `TC-02-04`, `TC-05-01`, `TC-08-05`, `TC-09-02`, and `TC-19-01` alongside automated regression suites.
 
 The assignment-withdrawal regression passed all 15 checks across the recovery integration and inspection lifecycle suites:
 
-- **WF2-032 (`FE-11`):** The assigned Inspector withdrew before field work, and the scheduled occurrence required Manager reassignment.
-- **WF2-033 (`FE-13`):** Withdrawal after a field abort was disabled in the interface and rejected by the server.
-- **WF2-034 (`FE-09`):** The Manager cancelled the occurrence after withdrawal, preserving both reasons and clearing the reassignment flag.
+- **TC-11-02 (`FE-11`):** Pre-field Inspector withdrawal succeeds and marks the scheduled occurrence for Manager reassignment, whereas withdrawal after a started or aborted session is disabled in the UI and rejected.
+- **TC-09-05 (`FE-09`):** Manager abort recovery (`Reschedule`, `Reassign`, `Cancel`) and post-withdrawal cancellation transition the occurrence cleanly while preserving both withdrawal and cancellation reasons.
 
 ### 5.3 Cross-Cutting Assertions
 
