@@ -10,12 +10,12 @@ from report_ooxml import Spreadsheet, descendants, find_table, plain
 
 SHEET_COUNT = 24
 EXPECTED_CASE_COUNTS = {
-    "Feature 1": 7, "Feature 2": 5, "Feature 3": 3, "Feature 4": 3,
+    "Feature 1": 6, "Feature 2": 4, "Feature 3": 3, "Feature 4": 3,
     "Feature 5": 2, "Feature 6": 3, "Feature 7": 2, "Feature 8": 6,
-    "Feature 9": 8, "Feature 10": 3, "Feature 11": 2, "Feature 12": 3,
-    "Feature 13": 6, "Feature 14": 5, "Feature 15": 5, "Feature 16": 7,
+    "Feature 9": 5, "Feature 10": 3, "Feature 11": 2, "Feature 12": 3,
+    "Feature 13": 3, "Feature 14": 4, "Feature 15": 5, "Feature 16": 5,
     "Feature 17": 3, "Feature 18": 4, "Feature 19": 2, "Feature 20": 3,
-    "Feature 21": 3, "Feature 22": 2, "Feature 23": 2, "Feature 24": 3,
+    "Feature 21": 2, "Feature 22": 2, "Feature 23": 2, "Feature 24": 3,
 }
 
 
@@ -78,46 +78,48 @@ class FeatureSheetTests(unittest.TestCase):
                         ref = cell.getAttribute("r")
                         if re.fullmatch(r"A\d+", ref):
                             value = book.value(sheet, ref)
-                            if re.fullmatch(r"WF\d-\d{3}", value or ""):
+                            if re.fullmatch(r"TC-\d{2}-\d{2}", value or ""):
                                 ids.append(value)
                 counts[sheet] = ids
                 self.assertEqual(len(ids), EXPECTED_CASE_COUNTS[sheet], sheet)
-            self.assertIn("WF1-001", counts["Feature 1"])
-            self.assertIn("WF1-006", counts["Feature 2"])
-            self.assertIn("WF1-024", counts["Feature 2"])
-            self.assertIn("WF1-015", counts["Feature 3"])
-            self.assertIn("WF1-002", counts["Feature 4"])
-            self.assertIn("WF2-004", counts["Feature 4"])
-            self.assertIn("WF3-032", counts["Feature 5"])
-            self.assertIn("WF1-011", counts["Feature 6"])
-            self.assertIn("WF1-009", counts["Feature 7"])
-            self.assertIn("WF1-017", counts["Feature 8"])
-            self.assertIn("WF1-021", counts["Feature 9"])
-            self.assertIn("WF2-036", counts["Feature 9"])
-            self.assertIn("WF2-001", counts["Feature 10"])
-            self.assertIn("WF2-021", counts["Feature 11"])
-            self.assertIn("WF1-020", counts["Feature 12"])
-            self.assertIn("WF2-008", counts["Feature 13"])
-            self.assertIn("WF2-011", counts["Feature 14"])
-            self.assertIn("WF3-020", counts["Feature 14"])
-            for case_id in ("WF3-002", "WF3-022", "WF3-023", "WF3-024", "WF3-025"):
+            self.assertIn("TC-01-01", counts["Feature 1"])
+            self.assertIn("TC-02-01", counts["Feature 2"])
+            self.assertIn("TC-02-04", counts["Feature 2"])
+            self.assertIn("TC-03-02", counts["Feature 3"])
+            self.assertIn("TC-04-01", counts["Feature 4"])
+            self.assertIn("TC-04-02", counts["Feature 4"])
+            self.assertIn("TC-05-01", counts["Feature 5"])
+            self.assertIn("TC-06-01", counts["Feature 6"])
+            self.assertIn("TC-07-01", counts["Feature 7"])
+            self.assertIn("TC-08-01", counts["Feature 8"])
+            self.assertIn("TC-08-05", counts["Feature 8"])
+            self.assertIn("TC-08-06", counts["Feature 8"])
+            self.assertIn("TC-09-01", counts["Feature 9"])
+            self.assertIn("TC-09-05", counts["Feature 9"])
+            self.assertIn("TC-10-01", counts["Feature 10"])
+            self.assertIn("TC-11-01", counts["Feature 11"])
+            self.assertIn("TC-12-02", counts["Feature 12"])
+            self.assertIn("TC-13-01", counts["Feature 13"])
+            self.assertIn("TC-14-01", counts["Feature 14"])
+            self.assertIn("TC-14-04", counts["Feature 14"])
+            for case_id in ("TC-15-01", "TC-15-02", "TC-15-03", "TC-15-04", "TC-15-05"):
                 self.assertIn(case_id, counts["Feature 15"])
-            for case_id in ("WF3-001", "WF3-003", "WF3-008", "WF3-010", "WF3-017"):
+            for case_id in ("TC-16-01", "TC-16-02", "TC-16-03", "TC-16-04", "TC-16-05"):
                 self.assertIn(case_id, counts["Feature 16"])
-            for case_id in ("WF3-029", "WF3-030"):
+            for case_id in ("TC-17-01", "TC-17-02"):
                 self.assertIn(case_id, counts["Feature 17"])
-            for case_id in ("WF3-005", "WF3-006", "WF3-009", "WF3-016"):
+            for case_id in ("TC-18-01", "TC-18-02", "TC-18-03", "TC-18-04"):
                 self.assertIn(case_id, counts["Feature 18"])
-            self.assertIn("WF3-012", counts["Feature 19"])
-            for case_id in ("WF3-018", "WF3-019"):
+            self.assertIn("TC-19-01", counts["Feature 19"])
+            for case_id in ("TC-20-01", "TC-20-02", "TC-20-03"):
                 self.assertIn(case_id, counts["Feature 20"])
-            for case_id in ("WF3-026", "WF3-027"):
+            for case_id in ("TC-21-01", "TC-21-02"):
                 self.assertIn(case_id, counts["Feature 21"])
-            self.assertIn("WF3-033", counts["Feature 22"])
-            self.assertIn("WF3-021", counts["Feature 23"])
-            for case_id in ("WF3-028", "WF3-031"):
+            self.assertIn("TC-22-01", counts["Feature 22"])
+            self.assertIn("TC-23-01", counts["Feature 23"])
+            for case_id in ("TC-24-01", "TC-24-02"):
                 self.assertIn(case_id, counts["Feature 24"])
-            self.assertEqual(sum(len(v) for v in counts.values()), 92)
+            self.assertEqual(sum(len(v) for v in counts.values()), 80)
 
     def test_statistics_lists_all_twenty_four_modules_with_a_correct_subtotal(self):
         book, temp = generated_workbook()
@@ -127,20 +129,20 @@ class FeatureSheetTests(unittest.TestCase):
                 row = 10 + number
                 self.assertEqual(book.value(stats, f"C{row}"), book.value(sheet, "B2"))
                 self.assertEqual(book.value(stats, f"B{row}"), str(number))
-            self.assertEqual(book.value(stats, "H35"), "92")
-            self.assertEqual(book.value(stats, "D35"), "89")
+            self.assertEqual(book.value(stats, "H35"), "80")
+            self.assertEqual(book.value(stats, "D35"), "80")
             self.assertEqual(book.value(stats, "E35"), "0")
             self.assertEqual(book.value(stats, "F35"), "0")
-            self.assertEqual(book.value(stats, "G35"), "3")
+            self.assertEqual(book.value(stats, "G35"), "0")
             self.assertEqual(book.value(stats, "C35"), "Sub total")
             self.assertEqual(book.value(stats, "C36"), "Historical Round 1")
-            self.assertEqual(book.value(stats, "D36"), "45")
-            self.assertEqual(book.value(stats, "F36"), "8")
+            self.assertEqual(book.value(stats, "D36"), "44")
+            self.assertEqual(book.value(stats, "F36"), "6")
             self.assertEqual(book.value(stats, "G36"), "3")
-            self.assertEqual(book.value(stats, "H36"), "56")
+            self.assertEqual(book.value(stats, "H36"), "53")
             self.assertEqual(book.value(stats, "C37"), "Round 3 executed")
-            self.assertEqual(book.value(stats, "D37"), "89")
-            self.assertEqual(book.value(stats, "H37"), "89")
+            self.assertEqual(book.value(stats, "D37"), "80")
+            self.assertEqual(book.value(stats, "H37"), "80")
             self.assertEqual(book.value(stats, "C38"), "V29 Round 3")
             self.assertEqual(book.value(stats, "D38"), "2")
             self.assertEqual(book.value(stats, "F38"), "0")

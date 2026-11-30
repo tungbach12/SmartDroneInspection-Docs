@@ -52,7 +52,7 @@ Agents commonly read code diffs or migration files and leak raw implementation a
    - Document main entity/table responsibilities, keys, Class/Sequence views, primary endpoints/roles, and architectural invariants—not line-by-line boilerplate DTO fields or internal storage path formatting.
 3. **Clean punctuation & prose hygiene across all reports:**
    - **Ban slash-chaining (`A/B/C`)** in sentences and procedures. Write *"PDF, PNG, JPG, or WEBP"* or *"Customer or Manager"* rather than `PDF/PNG/JPG/WEBP` or `Customer/Manager`. Keep `/` only for established compounds (*read-only*, *pass/fail*, HTTP paths inside Report 4 specs).
-   - **Ban synthetic `[TAG]` markers** such as `[NOTE]`, `[WARN]`, `[UI]`, or `[SUPERSEDED]` in prose and step text; write *"Note:"* or *"Retired:"* in plain prose. Retain `[WFx-xxx]` only in the `Test Cases` index sheet where the template expects it.
+   - **Ban synthetic `[TAG]` markers** such as `[NOTE]`, `[WARN]`, `[UI]`, or `[SUPERSEDED]` in prose and step text; write *"Note:"* or *"Retired:"* in plain prose. Retain `[TC-XX-YY]` only in the `Test Cases` index sheet where the template expects it.
    - **Avoid nested parentheses** `(... (...))` and excessive backticks around common English nouns; exported Word/Excel files render inline code formatting as plain text.
    - **Consistent domain names:** Always use the 4 human login roles (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`), `SYSTEM`, 4 workflows (`MF1`–`MF4`), 24 features (`FE-01`–`FE-24`), and verified integration names (`SmartDroneHub`, `DroneKnowledgeAI`, `YOLO11`, `Sepay VietQR`, `VNPay`, `MinIO`, `PostgreSQL 17`).
 

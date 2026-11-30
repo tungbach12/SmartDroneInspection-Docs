@@ -6,7 +6,7 @@ weight: 10
 
 # Report 3 - Software Requirement Specification
 
-This folder is the maintained source of Report 3. It documents 24 features across the four main flows and four login roles. Customer building screens omit checkpoint editing, and Customer access to flight data follows official report publication.
+This folder is the maintained source of Report 3. It documents 24 features across the four main flows and four login roles. Building-category standard checkpoints and per-request inspection checkpoints are governed under `FE-08`, and Customer access to flight data follows official report publication.
 
 ## Sections
 

@@ -11,14 +11,14 @@ from report_ooxml import Spreadsheet, sha256
 class Report5Tests(unittest.TestCase):
     def test_repeated_round_fields_remain_positional(self):
         cases, _, summaries, historical_round1_counts = validate_cases(REPORTS / "report-5-test-report")
-        self.assertEqual(dict(historical_round1_counts), {"Passed": 45, "Pending": 8, "N/A": 3})
-        # WF3-002 is FE-15, so it lands on the sheet for feature 15.
-        row = next(row for _, row, _ in cases["Feature 15"] if row[0] == "WF3-002")
+        self.assertEqual(dict(historical_round1_counts), {"Passed": 44, "Pending": 6, "N/A": 3})
+        # TC-15-01 is FE-15, so it lands on the sheet for feature 15.
+        row = next(row for _, row, _ in cases["Feature 15"] if row[0] == "TC-15-01")
         self.assertEqual(len(row), 15)
         self.assertEqual(row[5:8], ["Passed", "2026-11-16", "Trần Tùng Bách"])
         self.assertEqual(row[8:11], ["Pending", "", ""])
         self.assertEqual(row[11:14], ["Passed", "2026-11-26", "Trần Tùng Bách"])
-        for case_id in ("WF3-006", "WF3-016"):
+        for case_id in ("TC-18-02", "TC-18-04"):
             case_row = next(row for _, row, _ in cases["Feature 18"] if row[0] == case_id)
             self.assertEqual(case_row[5:8][0], "Passed")
             self.assertEqual(case_row[8:11], ["Pending", "", ""])
@@ -32,7 +32,7 @@ class Report5Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / TEMPLATE_NAME
             result = export(template, REPORTS, output)
-            self.assertEqual(result["cases"], 92)
+            self.assertEqual(result["cases"], 80)
             self.assertTrue(result["format_parts_preserved"])
             book, source = Spreadsheet(output), Spreadsheet(template)
             self.assertEqual(list(book.sheets)[:5],
@@ -44,52 +44,50 @@ class Report5Tests(unittest.TestCase):
                                     "B4": "5", "B6": "1", "B7": "0", "B8": "5", "D7": "5", "D8": "0"}.items():
                 self.assertEqual(book.value("Feature 15", coord), expected, coord)
             self.assertTrue(book.value("Feature 15", "A11").startswith("FE-15"))
-            self.assertEqual(book.value("Feature 15", "A12"), "WF3-002")
-            self.assertEqual(book.value("Feature 15", "A13"), "WF3-022")
+            self.assertEqual(book.value("Feature 15", "A12"), "TC-15-01")
+            self.assertEqual(book.value("Feature 15", "A13"), "TC-15-02")
             self.assertEqual(book.value("Feature 15", "F13"), "N/A")
-            self.assertEqual(book.value("Feature 16", "A16"), "WF3-008")
-            self.assertEqual(book.value("Feature 16", "A18"), "WF3-017")
-            self.assertEqual(book.value("Feature 16", "F18"), "Pending")
-            self.assertEqual(book.value("Feature 16", "I18"), "Pending")
-            self.assertEqual(book.value("Feature 16", "L18"), "Passed")
-            self.assertEqual(book.value("Feature 18", "A13"), "WF3-006")
+            self.assertEqual(book.value("Feature 16", "A16"), "TC-16-05")
+            self.assertEqual(book.value("Feature 16", "F16"), "Passed")
+            self.assertEqual(book.value("Feature 16", "I16"), "Pending")
+            self.assertEqual(book.value("Feature 16", "L16"), "Passed")
+            self.assertEqual(book.value("Feature 18", "A13"), "TC-18-02")
             self.assertEqual(book.value("Feature 18", "L13"), "Passed")
-            self.assertEqual(book.value("Feature 18", "A14"), "WF3-009")
-            self.assertEqual(book.value("Feature 19", "A12"), "WF3-012")
+            self.assertEqual(book.value("Feature 18", "A14"), "TC-18-03")
+            self.assertEqual(book.value("Feature 19", "A12"), "TC-19-01")
             self.assertEqual(book.value("Feature 19", "F12"), "Pending")
             self.assertEqual(book.value("Feature 19", "L12"), "Passed")
-            self.assertEqual(book.value("Feature 20", "A13"), "WF3-019")
+            self.assertEqual(book.value("Feature 20", "A13"), "TC-20-02")
             self.assertEqual(book.value("Feature 20", "F13"), "N/A")
             self.assertEqual(book.value("Feature 20", "I13"), "N/A")
             self.assertEqual(book.value("Feature 20", "L13"), "Passed")
-            self.assertEqual(book.value("Feature 5", "A12"), "WF3-032")
+            self.assertEqual(book.value("Feature 5", "A12"), "TC-05-01")
             self.assertEqual(book.value("Feature 5", "F12"), "N/A")
             self.assertEqual(book.value("Feature 5", "I12"), "Pending")
             self.assertEqual(book.value("Feature 5", "L12"), "Passed")
-            self.assertEqual(book.value("Feature 13", "L12"), "N/A")
-            self.assertEqual(book.value("Feature 9", "L15"), "N/A")
-            self.assertEqual(book.value("Feature 11", "A12"), "WF2-021")
+            self.assertEqual(book.value("Feature 13", "L12"), "Passed")
+            self.assertEqual(book.value("Feature 11", "A12"), "TC-11-01")
             for sheet, row, case_id in (
-                ("Feature 2", 16, "WF1-024"),
-                ("Feature 11", 13, "WF2-032"),
-                ("Feature 13", 17, "WF2-033"),
-                ("Feature 9", 18, "WF2-034"),
-                ("Feature 9", 19, "WF2-036"),
+                ("Feature 2", 12, "TC-02-01"),
+                ("Feature 8", 16, "TC-08-05"),
+                ("Feature 9", 13, "TC-09-02"),
+                ("Feature 9", 16, "TC-09-05"),
+                ("Feature 11", 13, "TC-11-02"),
             ):
                 self.assertEqual(book.value(sheet, f"A{row}"), case_id)
                 self.assertEqual(book.value(sheet, f"F{row}"), "N/A")
                 self.assertEqual(book.value(sheet, f"L{row}"), "Passed")
-            self.assertEqual(book.value("Feature 22", "A12"), "WF3-033")
+            self.assertEqual(book.value("Feature 22", "A12"), "TC-22-01")
             self.assertEqual(book.value("Test Statistics", "G4"), "Phạm Minh Trí")
-            self.assertEqual(book.value("Test Statistics", "H35"), "92")
-            self.assertEqual(book.value("Test Statistics", "D35"), "89")
+            self.assertEqual(book.value("Test Statistics", "H35"), "80")
+            self.assertEqual(book.value("Test Statistics", "D35"), "80")
             self.assertEqual(book.value("Test Statistics", "F35"), "0")
-            self.assertEqual(book.value("Test Statistics", "G35"), "3")
-            self.assertEqual(book.value("Test Statistics", "H36"), "56")
-            self.assertEqual(book.value("Test Statistics", "D36"), "45")
-            self.assertEqual(book.value("Test Statistics", "F36"), "8")
-            self.assertEqual(book.value("Test Statistics", "H37"), "89")
-            self.assertEqual(book.value("Test Statistics", "D37"), "89")
+            self.assertEqual(book.value("Test Statistics", "G35"), "0")
+            self.assertEqual(book.value("Test Statistics", "H36"), "53")
+            self.assertEqual(book.value("Test Statistics", "D36"), "44")
+            self.assertEqual(book.value("Test Statistics", "F36"), "6")
+            self.assertEqual(book.value("Test Statistics", "H37"), "80")
+            self.assertEqual(book.value("Test Statistics", "D37"), "80")
             self.assertEqual(book.value("Test Statistics", "C36"), "Historical Round 1")
             self.assertEqual(book.value("Test Statistics", "C37"), "Round 3 executed")
             self.assertEqual(book.value("Test Statistics", "C38"), "V29 Round 3")
