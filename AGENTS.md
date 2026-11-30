@@ -1,0 +1,62 @@
+# AGENTS.md
+
+Repository rules for authoring and maintaining `SmartDroneInspection-docs`.
+Read this alongside [README.md](README.md) before editing any report or tool.
+
+## 1. Branch & Repository Hygiene
+
+- Never commit directly to `main`. Create or switch to a dedicated branch (`docs/<scope>-<short-description>` or `fix/<scope>`).
+- Never modify original template binaries (`tools/templates/`, `reports/report-5-test-report/template/Report5_Test Report.xlsx`) or hand-edit exported files under `reports/generated/`.
+- When updating any report, check whether `00-record-of-changes.md` (or `record-of-changes.md`) for that report needs a corresponding entry.
+- Scope edits strictly to the requested report or feature owner slice (`FE-01`–`FE-24`); do not alter or renumber another owner's feature sections or test rows without coordination.
+
+## 2. Technical Depth & Target Audience by Report
+
+Keep each deliverable at the exact abstraction level its readers expect (aligned with [README.md §5](README.md#5-c%C3%A1ch-vi%E1%BA%BFt-target-reader--gi%E1%BB%8Dng-v%C4%83n-cho-t%E1%BB%ABng-report)):
+
+| Deliverable | Target Reader | Technical Depth | Tone & Focus |
+| --- | --- | --- | --- |
+| **Report 1** (`report-1-project-introduction/`) | Review council, supervisor, non-technical stakeholders | **Low** | Persuasive, business-problem and product-value focused; clear scope exclusions (`LI-1`–`LI-9`). |
+| **Report 2** (`report-2-project-management-plan/`) | Supervisor, PM/QA evaluators, team members | **Low–Medium** | Quantitative, commitment-oriented PM prose (WBS, effort, risk register, quality gates, RACI). |
+| **Report 3 — SRS** (`report-3-software-requirement-specification/`) | Developers, QA testers, business reviewers | **Implementation-neutral** | Unambiguous, testable behavior per role (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`, `SYSTEM`), screen flows, `NFR-*`, `BR-*`, `MSG*`. |
+| **Report 4 — SDD** (`report-4-software-design-document/`) | Software engineers, maintainers, technical council | **Deep (`as-built`)** | Exact module/package architecture, PostgreSQL tables/columns, Flyway `V*`, MinIO keys, classes, sequences, endpoints, DTOs, error codes. |
+| **Report 5 — Test Docs & Workbooks** (`report-5-*`) | QA lead, testers, evaluation council | **Medium** | Reproducible UI steps, truthful coverage and pass/fail evidence; no internal code walkthroughs. |
+| **Report 6** (`report-6-software-user-guides/`) | End users (4 roles) & system installer | **Low** | Actionable how-to imperative steps grounded in UI labels and annotated screenshots. |
+| **Report 7** (`report-7-final-project-report/`) | Thesis defense council | **Layered synthesis** | Formal academic synthesis combining Reports 1–6 (`export_report7.py`); Chapters I–III & V–VI stay accessible while Chapter IV holds SDD depth. |
+| **Tracking / Weekly / Review 2** | Supervisor, coordinators, Review 2 panel | **Medium (Scannable)** | Concise log/table format with verifiable commit/test references and clear decisions. |
+| **Final Self-Evaluation** (`final-self-evaluation/`) | Supervisor & thesis council | **Low–Medium** | Formal Vietnamese, objective self-assessment and honest gaps. |
+
+## 3. Do Not Leak Code Internals into Non-Code Reports (`Reports 1, 2, 3, 5, 6`)
+
+When updating **Reports 1, 2, 3, 5, or 6** from source code, PRs, or commits, translate implementation details into **user-visible behavior and screen actions**:
+
+- **Forbidden in prose & test procedures of `Reports 1, 2, 3, 5, 6`:**
+  - Java/TypeScript/Dart class, service, controller, repository, hook, or component names (for example `ReportService`, `FlightPermitPolicy`, `VideoProcessingWorker`, `useQuery`).
+  - Database table names, column names, Flyway migration IDs (`V64`, `V80`), or storage object-key internals (`raw_object_key`).
+  - Raw REST paths (`/api/v1/inspections/{id}/...`), HTTP error-enum identifiers (`409 FLIGHT_PERMIT_REQUIRED`), or internal unit-test method names.
+- **Put those strictly in `Report 4 (SDD)` and `project-reference/`.**
+- **Allowed identifiers across Reports 1–7:** official product terms (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`, `SYSTEM`), requirement/trace IDs (`MF1`–`MF4`, `FE-01`–`FE-24`, `BR-*`, `MSG*`, `NFR-*`, `WF*`), real product names (`SmartDroneHub`, `DroneKnowledgeAI`, `YOLO11`, `Sepay VietQR`, `VNPay`, `MinIO`, `PostgreSQL 17`), and exact on-screen UI labels (`Confirm findings baseline`, `Flight operations`).
+
+## 4. Language & Punctuation Hygiene
+
+- **Language:** Write **Reports 1–7**, **Project Tracking**, **Weekly Reports**, and **Review 2** in clean, consistent **English**; write `final-self-evaluation/`, `development/`, and `README.md` guides in Vietnamese.
+- **No slash-chaining (`A/B/C`) in prose:** Write *"PDF, PNG, JPG, or WEBP"*, *"upload or replace"*, *"Customer or Manager"* instead of `PDF/PNG/JPG/WEBP`, `upload/replace`, or `Customer/Manager`. Only use `/` for genuine paired concepts (`pass/fail`, `read-only`, HTTP paths inside `Report 4`).
+- **No arbitrary `[TAG]` markers in prose or step text:** Do not add `[NOTE]`, `[WARN]`, `[UI]`, `[API]`, or `[SUPERSEDED]` prefixes in prose or steps (write *"Retired:"* or *"Note:"* cleanly). Keep `[WFx-xxx]` only where the `Test Cases` index sheet template expects it.
+- **Avoid nested parentheses `(outer (inner))` and stacked punctuation:** Keep sentences short and readable; exported `.docx`/`.xlsx` files strip Markdown backticks into plain text, so reserve backticks only for short codes/states/UI labels where clarity helps.
+- **Markdown exporter rules:** Keep identical column counts across every row of a Markdown table, escape literal pipes (`\|`), place Figure captions **below** figures and Table titles **above** tables, and ensure every embedded image points to an existing `.png` file.
+
+## 5. Report 5 Test Case & Numbering Rules
+
+- Write every `Test Case Procedure` in `03-features/fe-*.md` as **clear, sequential on-screen actions** (*Sign in -> Navigate -> Trigger action -> Observe outcome*) executable by a tester without reading backend code.
+- Start `Test Case Procedure` with `1. ` and separate subsequent steps strictly with `<br>2. `, `<br>3. `, etc. Never place `<space><digits>. ` inside a step body (enforced by `test_report5.py`).
+- Keep `Note` (`<= 140` characters), status values (`Passed`, `Failed`, `Pending`, `N/A`), and `YYYY-MM-DD` test dates valid and honest—never mark unexecuted cases `Passed`.
+- Keep `WF*` IDs stable and keep feature sheet `B2` values synchronized with `02-test-statistics/test-statistics.md` and `report-5-test-report/README.md`.
+
+## 6. Verification Before Committing
+
+Run both checks from the repository root after documentation changes:
+
+```powershell
+git diff --check
+python -I -m unittest discover -s tools/tests -p "test_*.py" -v
+```
