@@ -18,11 +18,15 @@ class Report5Tests(unittest.TestCase):
         self.assertEqual(row[5:8], ["Passed", "2026-11-16", "Trần Tùng Bách"])
         self.assertEqual(row[8:11], ["Pending", "", ""])
         self.assertEqual(row[11:14], ["Passed", "2026-11-26", "Trần Tùng Bách"])
-        for case_id in ("WF3-006", "WF3-016"):
+        round3_evidence = {
+            "WF3-006": ["Passed", "2026-11-30", "Automated (JUnit)"],
+            "WF3-016": ["Passed", "2026-11-03", "Trần Tùng Bách"],
+        }
+        for case_id, expected in round3_evidence.items():
             case_row = next(row for _, row, _ in cases["Feature 18"] if row[0] == case_id)
             self.assertEqual(case_row[5:8][0], "Passed")
             self.assertEqual(case_row[8:11], ["Pending", "", ""])
-            self.assertEqual(case_row[11:14], ["Passed", "2026-11-03", "Trần Tùng Bách"])
+            self.assertEqual(case_row[11:14], expected)
         self.assertEqual(summaries["Feature 15"]["B2"],
                          "Field Evidence Intake & Chunked Video Processing Pipeline")
 

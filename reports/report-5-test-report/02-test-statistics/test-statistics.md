@@ -11,7 +11,7 @@ round.
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Test round | Final Release — Round 3 (All 24 modules). Inventory comprises 96 rows across 24 features: 93 active verified cases and 3 retired/superseded N/A cases (`WF2-008`, `WF2-009`, `WF2-015`). Round 1 retains 52 Passed, 0 Failed, 9 Pending, 35 N/A; Round 3 records 93 Passed, 0 Failed, 0 Pending, 3 N/A. |
-| Last updated | 2026-11-30 (Report 5 v3.27). Verified revised quotation pricing, exact final settlement and VAT-free payment presentation (`FE-08`, `FE-20`, `FE-21`). |
+| Last updated | 2026-11-30 (Report 5 v3.28). Rechecked report publication, final Customer settlement, and post-payment Inspector payout (`FE-18`, `FE-20`, `FE-22`). Existing case totals are unchanged. |
 
 ### Round scope
 

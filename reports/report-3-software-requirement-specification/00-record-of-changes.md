@@ -18,7 +18,7 @@ source: "report3-software-requirement-specification.docx"
 | 29 Nov 2026 | M | Project Team | Clarified that the Manager/Admin Web settlement card omits the VAT row without changing stored invoice rates, the order total, or payment PDFs (`FE-21`). |
 | 30 Nov 2026 | M | Project Team | Clarified final payment validation against the exact remaining balance after a confirmed deposit (`FE-20`). |
 | 30 Nov 2026 | M | Project Team | Updated payment PDFs to show stored totals and confirmed deposit breakdown without VAT rows, with Vietnamese text preserved (`FE-21`). |
-|  |  |  |  |
+| 30 Nov 2026 | M | Project Team | Aligned `FE-18`, `FE-20` to `FE-22`, `UC-17` to `UC-19`, and `BR-46` with the operating flow: publish first, settle the Customer balance, then disburse Inspector payout. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
