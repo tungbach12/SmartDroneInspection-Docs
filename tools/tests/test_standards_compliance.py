@@ -1,0 +1,156 @@
+import re
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from support import OFFICIAL, REPORTS
+import export_report1
+import export_report3
+import export_report4
+from export_common import original
+from report_ooxml import Package, descendants
+
+
+GROUP_A_REPORTS = (
+    "report-1-project-introduction",
+    "report-2-project-management-plan",
+    "report-3-software-requirement-specification",
+    "report-5-test-documentation",
+    "report-6-software-user-guides",
+)
+
+GROUP_A_SKIP_FILES = {"README.md", "_index.md", "00-record-of-changes.md"}
+ALLOWED_PROSE_SLASHES = re.compile(r"^(?:\d+/\d+|N/A|I/O|UI/UX|CI/CD|Wi-Fi)$")
+INLINE_LINK_RE = re.compile(r"\[[^\]]*\]\([^)]+\)")
+URL_RE = re.compile(r"https?://\S+")
+INLINE_CODE_RE = re.compile(r"`[^`]+`")
+PROSE_SLASH_RE = re.compile(r"(?<![:/\w])[A-Za-z0-9-]+/[A-Za-z0-9-]+(?!/|\w)")
+SNAKE_ENUM_RE = re.compile(r"\b[A-Z]{2,}_[A-Z0-9_]+\b")
+
+
+def parse_roc_rows(path: Path) -> tuple[int, int]:
+    """Return (content_rows, blank_rows) from the first markdown table in a Record of Changes file."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    table_lines: list[str] = []
+    in_table = False
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|"):
+            in_table = True
+            table_lines.append(stripped)
+        elif in_table:
+            break
+    if len(table_lines) < 3:
+        raise AssertionError(f"Expected markdown table in {path}")
+    content_rows = 0
+    blank_rows = 0
+    for row in table_lines[2:]:
+        cells = [cell.strip() for cell in row.strip("|").split("|")]
+        if any(cells):
+            content_rows += 1
+        else:
+            blank_rows += 1
+    return content_rows, blank_rows
+
+
+def iter_group_a_prose_lines(report_dir: Path):
+    """Yield (path, line_number, raw_line, cleaned_line) outside code blocks and inline code."""
+    for md_path in sorted(report_dir.rglob("*.md")):
+        if md_path.name in GROUP_A_SKIP_FILES:
+            continue
+        in_code = False
+        for line_no, raw in enumerate(md_path.read_text(encoding="utf-8").splitlines(), 1):
+            if raw.strip().startswith("```"):
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
+            cleaned = INLINE_LINK_RE.sub("", raw)
+            cleaned = URL_RE.sub("", cleaned)
+            cleaned = INLINE_CODE_RE.sub("", cleaned)
+            yield md_path, line_no, raw, cleaned
+
+
+class StandardsComplianceTests(unittest.TestCase):
+    def test_std07_record_of_changes_row_limits(self):
+        reports_1_to_5 = [
+            REPORTS / "report-1-project-introduction" / "report1-project-introduction.md",
+            REPORTS / "report-2-project-management-plan" / "report2-project-management-plan.md",
+            REPORTS / "report-3-software-requirement-specification" / "00-record-of-changes.md",
+            REPORTS / "report-4-software-design-document" / "00-record-of-changes.md",
+            REPORTS / "report-5-test-documentation" / "00-record-of-changes.md",
+            REPORTS / "report-5-test-report" / "00-cover" / "record-of-changes.md",
+        ]
+        for roc_path in reports_1_to_5:
+            content_rows, blank_rows = parse_roc_rows(roc_path)
+            self.assertGreaterEqual(content_rows, 1, f"{roc_path} must retain at least 1 RoC row")
+            self.assertLessEqual(content_rows, 3, f"{roc_path} exceeds 3 consolidated RoC rows ({content_rows})")
+            self.assertGreaterEqual(blank_rows, 3, f"{roc_path} must retain blank RoC template rows")
+
+        reports_6_to_7 = [
+            REPORTS / "report-6-software-user-guides" / "00-record-of-changes.md",
+            REPORTS / "report-7-final-project-report" / "00-record-of-changes.md",
+        ]
+        for roc_path in reports_6_to_7:
+            content_rows, blank_rows = parse_roc_rows(roc_path)
+            self.assertEqual(content_rows, 1, f"{roc_path} must have exactly 1 RoC content row ({content_rows})")
+            self.assertGreaterEqual(blank_rows, 3, f"{roc_path} must retain blank RoC template rows")
+
+    def test_std08_submission_index_version_and_word_toc_flags(self):
+        readme_text = (REPORTS / "report-5-test-report" / "README.md").read_text(encoding="utf-8")
+        version_match = re.search(r"Version[:\s]+`?v?([0-9]+\.[0-9]+)`?", readme_text)
+        self.assertIsNotNone(version_match, "Expected Version entry in report-5-test-report/README.md")
+        expected_version = f"v{version_match.group(1)}"
+
+        index_text = (REPORTS / "report-7-final-project-report" / "07-submission-index.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            expected_version,
+            index_text,
+            f"Report 7 submission index must match Report 5 workbook version ({expected_version})",
+        )
+
+        with TemporaryDirectory() as temp:
+            for exporter in (export_report1, export_report3, export_report4):
+                template = original(OFFICIAL, exporter.TEMPLATE_NAME)
+                output = Path(temp) / exporter.TEMPLATE_NAME
+                exporter.export(template, REPORTS, output)
+                settings = Package(output).xml("word/settings.xml")
+                update_vals = [n.getAttribute("w:val") for n in descendants(settings, "updateFields")]
+                self.assertIn("true", update_vals, f"{exporter.TEMPLATE_NAME} missing w:updateFields=true")
+
+    def test_std04_group_a_business_prose_clarity(self):
+        violations: list[str] = []
+        for report_name in GROUP_A_REPORTS:
+            report_dir = REPORTS / report_name
+            for md_path, line_no, raw, cleaned in iter_group_a_prose_lines(report_dir):
+                rel = md_path.relative_to(REPORTS)
+                if "->" in cleaned:
+                    violations.append(f"ASCII arrow in {rel}:{line_no}: {raw.strip()}")
+                snakes = SNAKE_ENUM_RE.findall(cleaned)
+                if snakes:
+                    violations.append(f"Internal enum {snakes} in {rel}:{line_no}: {raw.strip()}")
+                slashes = [s for s in PROSE_SLASH_RE.findall(cleaned) if not ALLOWED_PROSE_SLASHES.match(s)]
+                if slashes:
+                    violations.append(f"Slash chaining {slashes} in {rel}:{line_no}: {raw.strip()}")
+
+        r3_fe = (REPORTS / "report-3-software-requirement-specification" / "03-functional-requirements.md").read_text(
+            encoding="utf-8"
+        )
+        for line_no, line in enumerate(r3_fe.splitlines(), 1):
+            if re.match(r"^###\s+3\.\d+.*MF[1-4]", line):
+                violations.append(f"Repeated MF tag in Report 3 §3 heading line {line_no}: {line}")
+
+        r1_text = (REPORTS / "report-1-project-introduction" / "report1-project-introduction.md").read_text(
+            encoding="utf-8"
+        )
+        for line_no, line in enumerate(r1_text.splitlines(), 1):
+            if re.match(r"^- \*\*MF[1-4]\b", line):
+                violations.append(f"Repeated MF prefix in Report 1 §6.1 bullet line {line_no}: {line}")
+
+        self.assertEqual(violations, [], "\n".join(violations))
+
+
+if __name__ == "__main__":
+    unittest.main()

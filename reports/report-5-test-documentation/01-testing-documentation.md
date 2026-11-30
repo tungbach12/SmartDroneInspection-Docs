@@ -105,7 +105,7 @@ UAT executes role-scoped walkthroughs across the four web portals (`ADMIN`, `MAN
 | `notifications` | All Roles | Bilingual in-app notifications, read-all guard, critical email alerts | Notification workflow integration and Web notification feed suites |
 | `dashboard` | All Roles | Role-scoped analytics, queues, revenue charts | Dashboard analytics service and Web dashboard suites |
 | `shared` and `database` | System | Module boundaries, forward schema migrations, 55-table inventory | Module architecture, schema migration, and persistence inventory suites |
-| `mobile` | Customer | Customer-only sign-in, building list, requests, chat, report view, payment PDFs, verdict expiry chips | Mobile unit/widget suite (`64` tests, `0` analyzer issues) |
+| `mobile` | Customer | Customer-only sign-in, building list, requests, chat, report view, payment PDFs, verdict expiry chips | Mobile unit and widget suite (`64` tests, `0` analyzer issues) |
 
 ### 1.5 Non-Screen System Functions
 
@@ -146,13 +146,13 @@ Integration and system tests verify evidence pipelines, AI fallback behavior, pa
 
 ### 2.3 Supporting Tools
 
-| Purpose | Tool | Vendor/In-house | Version |
+| Purpose | Tool | Source | Version |
 | --- | --- | --- | --- |
-| Backend unit and integration testing | JUnit Jupiter, Spring Boot Test, MockMvc | Open Source / Broadcom | `JUnit 6.x` / `4.1.0` |
+| Backend unit and integration testing | JUnit Jupiter, Spring Boot Test, MockMvc | Open Source and Broadcom | `JUnit 6.x` and `4.1.0` |
 | Containerized database and storage harness | Testcontainers (PostgreSQL 17 and S3Mock) | AtomicJar and Docker | `1.20.x` (`PostgreSQL 17`) |
 | Architectural boundary verification | Spring Modulith Test | Broadcom | `2.1.1` |
 | Backend coverage measurement | JaCoCo Maven Plugin | EclEmma | `0.8.13` |
-| Frontend component and unit testing | Vitest, React Testing Library, JSDOM | Open Source | `5.0.1` / `16.3.3` |
+| Frontend component and unit testing | Vitest, React Testing Library, JSDOM | Open Source | `5.0.1` and `16.3.3` |
 | Mobile widget and repository testing | Flutter Test, Dart Analyzer | Google | `Flutter 3.x` |
 | Report workbook generation and verification | Custom Python Office Open XML (OOXML) exporter and unittest suite | In-house | `Python 3.12+` |
 
@@ -162,7 +162,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ### 3.1 Human Resources
 
-| Worker/Doer | Role | Specific Responsibilities/Comments |
+| Team Member | Role | Assigned Scope & Responsibilities |
 | --- | --- | --- |
 | Trần Hoàng Trung Hiếu (`SE184212`) | Project Leader and Tester (`FE-01` to `FE-07`) | Owns test cases and regression runs for authentication, OTP, and 4-role RBAC (`FE-01`), partner admission (`FE-02`), drone fleet (`FE-03`), airspace map (`FE-04`), financial ledger (`FE-05`), building asset registry and reference documents (`FE-06`), and restricted-airspace advisories (`FE-07`), plus Customer Mobile co-testing. |
 | Phùng Trung Quốc (`SE170027`) | Backend and Mobile Engineer and Tester (`FE-08` to `FE-12`) | Owns test cases and regression runs for service requests, inspection checkpoints, and VND quotes (`FE-08`), signed contracts and dispatch (`FE-09`), Order, Partner, and Inspection Chat (`FE-10`), assignment timeout (`FE-11`), and notifications (`FE-12`). |
@@ -174,12 +174,12 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 | Purpose | Tool | Provider | Version |
 | --- | --- | --- | --- |
-| Application runtime | Java 21 with Spring Boot Modulith | Eclipse Temurin / Broadcom | `Java 21` / `4.1.0` |
-| Relational database | PostgreSQL (`53` application tables / `55` total in `public`, forward Flyway release baseline) | PostgreSQL Global Development Group | `17` |
+| Application runtime | Java 21 with Spring Boot Modulith | Eclipse Temurin and Broadcom | `Java 21` (`4.1.0`) |
+| Relational database | PostgreSQL (`53` application tables, `55` total in `public`, forward Flyway release baseline) | PostgreSQL Global Development Group | `17` |
 | Object storage | MinIO (`inspection-evidence` bucket) | MinIO Inc. | `RELEASE.2025` |
 | Test containers | Testcontainers with PostgreSQL 17 and S3Mock | AtomicJar and Docker | `PostgreSQL 17` |
-| Computer vision service | FastAPI with Ultralytics YOLO11s | Python / Ultralytics | `YOLO11s` |
-| Web client under test | Chrome and Edge (desktop) | Google / Microsoft | Evergreen |
+| Computer vision service | FastAPI with Ultralytics YOLO11s | Python and Ultralytics | `YOLO11s` |
+| Web client under test | Chrome and Edge (desktop) | Google and Microsoft | Evergreen |
 | Mobile client under test | Flutter test runner and Android client | Google | `Flutter 3.x` |
 | Local execution platform | Windows 11 with PowerShell and Git Bash | Microsoft | `10.0.26200` |
 
@@ -208,9 +208,9 @@ This section summarizes automated suite executions, acceptance test round outcom
 | Backend full suite | `.\mvnw.cmd verify` | Domain, service, controller, repository, migration, storage, architecture, and knowledge retrieval tests | Full rerun on 26 Nov 2026: 1,060 passed, 0 failures, 0 errors. JaCoCo coverage checks passed. |
 | Backend focused reruns | `.\mvnw.cmd spotless:apply test` | Flight-data ownership, publication, and assignment withdrawal | 26 Nov 2026: 86/86 contract and creation lifecycle checks passed. The 14 flight-log checks and 31 report API checks passed. |
 | Backend connected rerun | `.\mvnw.cmd -o surefire:test` | End-to-end onboarding through publication and migrated schema inventory | All 4 connected and schema inventory checks passed. |
-| Backend FE-24 and settlement follow-up | `.\mvnw.cmd -B verify` | Re-inspection creation in both orders, concurrent creation, cancellation, fresh evidence, and Sepay settlement | 27 Nov 2026, revision `aa7e5f2`: 1,066 passed and the JaCoCo gate passed. Re-inspection workflow integration checks passed 5/5 and Sepay payment integration checks passed 3/3. [Backend PR #178](https://github.com/tungbach12/SmartDroneInspection-Backend/pull/178) |
+| Backend FE-24 and settlement follow-up | `.\mvnw.cmd -B verify` | Re-inspection creation in both orders, concurrent creation, cancellation, fresh evidence, and Sepay settlement | 27 Nov 2026, revision `aa7e5f2`: 1,066 passed and the JaCoCo gate passed. Re-inspection workflow integration checks passed 5/5 and Sepay payment integration checks passed 3/3 ([Backend PR #178](https://github.com/tungbach12/SmartDroneInspection-Backend/pull/178)). |
 | Web release baseline | `npm test` and `npx tsc --noEmit` | Components, pages, access policy, API clients, settlement, and notifications | Release revision `bcb7b48` on 26 Nov 2026: 831 passed. Lint, TypeScript, and build exited 0. |
-| Web report follow-up | `npm run lint`, `npm run build`, and `npm test -- --run` | Shared expiry banner, Manager and Customer page rendering, missing defect labels, and Sepay QR dialog | 27 Nov 2026: 846 passed and 4 skipped in the full suite. The final focused rerun passed 39/39 and the build exited 0 at `7dba2b3`. [Frontend PR #158](https://github.com/tungbach12/SmartDroneInspection-Frontend/pull/158) |
+| Web report follow-up | `npm run lint`, `npm run build`, and `npm test -- --run` | Shared expiry banner, Manager and Customer page rendering, missing defect labels, and Sepay QR dialog | 27 Nov 2026: 846 passed and 4 skipped in the full suite. The final focused rerun passed 39/39 and the build exited 0 at `7dba2b3` ([Frontend PR #158](https://github.com/tungbach12/SmartDroneInspection-Frontend/pull/158)). |
 | Mobile | `flutter test --reporter expanded` and `flutter analyze` | Customer-only access, localization, verdict expiry chips, payment PDFs, chat, knowledge references, and Customer screens | 27 Nov 2026, revision `ba5dc62`: 58 passed and analysis reported 0 issues. |
 
 During the initial backend run, Testcontainers timed out while starting PostgreSQL (875 passes and 184 startup errors). The subsequent full rerun completed all 1,060 tests and passed the JaCoCo coverage gate.
@@ -269,7 +269,7 @@ The Customer opens an inspection request, the Manager prepares the VND quotation
 
 #### MF3: Permits, Field Session, and Findings
 
-The Inspector uploads a self-attested flight permit, starts and completes the field session (`IN_PROGRESS` to `FIELD_COMPLETED`), uploads evidence, confirms findings, and submits the drafted report. Dedicated `FE-13` to `FE-17` suites cover permit rejection, field exceptions, chunked video, and AI fallback behavior.
+The Inspector uploads a self-attested flight permit, starts and completes the field session (`In Progress` to `Field Completed`), uploads evidence, confirms findings, and submits the drafted report. Dedicated `FE-13` to `FE-17` suites cover permit rejection, field exceptions, chunked video, and AI fallback behavior.
 
 #### MF4: Independent Review, Publication, and Settlement
 
@@ -279,7 +279,7 @@ The Manager reviews and publishes the submitted deliverable. Browser and API che
 
 | ID | Severity | Status | Description | Impact |
 | --- | --- | --- | --- | --- |
-| `DEF-01` | Low | Resolved | The mobile `UserRole` enum previously included the retired `MAINTENANCE_ENGINEER` value. It now matches the four canonical platform roles. | `flutter analyze` and all 58 mobile tests pass, restricting mobile sign-in to Customers. |
+| `DEF-01` | Low | Resolved | The mobile sign-in role selector previously exposed a retired maintenance role. It now exposes only the four active platform roles, restricting mobile access strictly to Customers. | `flutter analyze` and all 58 mobile tests at revision `ba5dc62` pass, restricting mobile sign-in to Customers. |
 | `DEF-02` | Low | Open | The older backend E2E runner script resolves its frontend root to a directory that does not exist in the current multi-repo workspace. | The connected end-to-end integration suite and Playwright web checks provide the active end-to-end verification path. |
 
 The companion workbook preserves all historical acceptance round results, including pending cases. Automated Surefire and Vitest suites verify the underlying service, controller, and UI assertions, while full manual walkthroughs remain tracked in the workbook.

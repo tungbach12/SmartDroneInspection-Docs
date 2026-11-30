@@ -9,7 +9,7 @@ source: "Report7_Final Project Report.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| 30 Nov 2026 | A | Project Team | Consolidated Final Capstone Project Report synthesizing standalone Reports 1–6 (project plan, SRS v3.28-aligned scope, steady-state SDD, verified test results, and user guides). |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
