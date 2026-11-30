@@ -191,6 +191,27 @@ class DiagramTests(unittest.TestCase):
         self.assertGreater(figure_count, 0)
         self.assertEqual(len(manual_steps), figure_count)
 
+    def test_report6_steps_flow_without_forced_page_breaks_or_oversized_images(self):
+        from export_common import original
+
+        document = WordDocument(original(OFFICIAL, export_report6.TEMPLATE_NAME))
+        document.fill_cover("SmartDroneInspection", "")
+        document.append(export_report6.blocks(REPORTS))
+        body = children(document.body)
+        step_breaks = [
+            prose for node, prose in paragraphs(body)
+            if re.match(r"^Step \d+ — ", prose) and descendants(node, "pageBreakBefore")
+        ]
+        self.assertEqual(step_breaks, [])
+        oversized = [
+            int(extent.getAttribute("cy"))
+            for node in body
+            if node.localName == "p" and descendants(node, "drawing")
+            for extent in descendants(node, "extent")
+            if extent.hasAttribute("cy") and int(extent.getAttribute("cy")) > 5_400_000
+        ]
+        self.assertEqual(oversized, [])
+
     def test_report7_uses_all_six_standalone_report_bodies(self):
         assembled = export_report7.blocks(REPORTS)
         for title, exporter in export_report7.CHAPTERS:
