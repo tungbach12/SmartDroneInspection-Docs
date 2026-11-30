@@ -18,7 +18,7 @@ Keep each deliverable at the exact abstraction level its readers expect (aligned
 | --- | --- | --- | --- |
 | **Report 1** (`report-1-project-introduction/`) | Review council, supervisor, non-technical stakeholders | **Low** | Persuasive, business-problem and product-value focused; clear scope exclusions (`LI-1`–`LI-9`). |
 | **Report 2** (`report-2-project-management-plan/`) | Supervisor, PM/QA evaluators, team members | **Low–Medium** | Quantitative, commitment-oriented PM prose (WBS, effort, risk register, quality gates, RACI). |
-| **Report 3 — SRS** (`report-3-software-requirement-specification/`) | Developers, QA testers, business reviewers | **Implementation-neutral** | Unambiguous, testable behavior per role (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`, `SYSTEM`), screen flows, `NFR-*`, `BR-*`, `MSG*`. |
+| **Report 3 — SRS** (`report-3-software-requirement-specification/`) | Customers, business reviewers, QA testers, developers | **Low (Business-level, non-technical)** | Clear, Customer-readable business behavior per role (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`, `SYSTEM`), screen flows, `NFR-*`, `BR-*`, `MSG*` without technical jargon. |
 | **Report 4 — SDD** (`report-4-software-design-document/`) | Software engineers, maintainers, technical council | **Architectural (`as-built`, not changelog)** | Module/package boundaries, current normalized database tables & key relationships, Class & Sequence diagrams, core API contracts, and design invariants. |
 | **Report 5 — Test Docs & Workbooks** (`report-5-*`) | QA lead, testers, evaluation council | **Medium** | Reproducible UI steps, truthful coverage and pass/fail evidence; no internal code walkthroughs. |
 | **Report 6** (`report-6-software-user-guides/`) | End users (4 roles) & system installer | **Low** | Actionable how-to imperative steps grounded in UI labels and annotated screenshots. |
@@ -32,8 +32,8 @@ When updating **Reports 1, 2, 3, 5, or 6** from source code, PRs, or commits, tr
 
 - **Forbidden in prose & test procedures of `Reports 1, 2, 3, 5, 6`:**
   - Java/TypeScript/Dart class, service, controller, repository, hook, or component names (for example `ReportService`, `FlightPermitPolicy`, `VideoProcessingWorker`, `useQuery`).
-  - Database table names, column names, Flyway migration IDs (`V64`, `V80`), or storage object-key internals (`raw_object_key`).
-  - Raw REST paths (`/api/v1/inspections/{id}/...`), HTTP error-enum identifiers (`409 FLIGHT_PERMIT_REQUIRED`), or internal unit-test method names.
+  - Database table names, column names, `JSONB`/index terms, Flyway migration IDs (`V64`, `V80`), or storage object-key internals (`raw_object_key`).
+  - Raw REST paths (`/api/v1/inspections/{id}/...`), HTTP error-enum identifiers (`409 FLIGHT_PERMIT_REQUIRED`), low-level protocol/infrastructure jargon (such as webhook signature internals or query scopes in **Report 3** so Customers and non-technical reviewers can read every requirement directly), or unit-test method names.
 - **Put those implementation internals in `Report 4 (SDD)` ONLY at the architectural/contract level (`project-reference/` holds deep developer notes):**
   - Keep `Report 4` focused on **current steady-state design** (module responsibilities, main tables/PK/FK/unique constraints, Class/Sequence views, primary API routes & roles, and business invariants).
   - **Avoid turning Report 4 into a migration changelog or code dump:** do **not** litter prose with historical Flyway numbers (`V60`, `V61`, `V62`...), line-by-line DTO fields, boilerplate getters/setters, internal MinIO path assembly, or exhaustive raw error enums.
