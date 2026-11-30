@@ -52,8 +52,8 @@ The physical diagram covers the 53 application tables and the event outbox.
 | No | Table | Description |
 | :---: | :--- | :--- |
 | 01 | `users` | Stores user accounts, sign-in information, and assigned roles. Customer accounts own their buildings and requests.<br>Primary key: `id`<br>Foreign keys: None |
-| 02 | `inspector_profiles` | Stores approved Inspector qualifications, front/back citizen ID image keys (`V84`), partner agreement details, and payout information.<br>Primary key: `user_id`<br>Foreign keys: `user_id`, `approved_by_user_id` to `users.id` |
-| 03 | `inspector_applications` | Stores prospective Inspectors' applications, required front/back citizen ID image keys (`V84`), and the Manager's review decision.<br>Primary key: `id`<br>Foreign keys: `reviewed_by_user_id`, `approved_user_id` to `users.id` |
+| 02 | `inspector_profiles` | Stores approved Inspector qualifications, front and back citizen ID image references, partner agreement details, and payout information.<br>Primary key: `user_id`<br>Foreign keys: `user_id`, `approved_by_user_id` to `users.id` |
+| 03 | `inspector_applications` | Stores prospective Inspectors' applications, required front and back citizen ID image references, and the Manager's review decision.<br>Primary key: `id`<br>Foreign keys: `reviewed_by_user_id`, `approved_user_id` to `users.id` |
 | 04 | `otp_challenges` | Records one-time codes and their expiry for sign-in, registration, and password reset.<br>Primary key: `id`<br>Foreign keys: `user_id` to `users.id` |
 | 05 | `auth_sessions` | Tracks sign-in sessions, token renewal, and revocation.<br>Primary key: `id`<br>Foreign keys: `user_id` to `users.id` |
 | 06 | `inspector_flight_logs` | Records previous flights declared or recorded for an Inspector.<br>Primary key: `id`<br>Foreign keys: `inspector_user_id`, `recorded_by_user_id` to `users.id` |
