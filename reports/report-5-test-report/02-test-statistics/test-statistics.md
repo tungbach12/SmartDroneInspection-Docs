@@ -33,7 +33,7 @@ The historical Round 1 subtotal is 56 cases (45/56 Passed). Final Release Round 
 | 10 | FE-10 Dual-Channel Messaging (Order Chat & Inspection Chat) | 3 | 0 | 0 | 0 | 3 |
 | 11 | FE-11 Assignment Acceptance Timeout & Escalation Handling | 2 | 0 | 0 | 0 | 2 |
 | 12 | FE-12 System Notifications & Alert Center | 3 | 0 | 0 | 0 | 3 |
-| 13 | FE-13 Flight Permit Upload & Independent Verification Gate | 4 | 0 | 0 | 2 | 6 |
+| 13 | FE-13 Flight Permit Upload & Inspector Self-Attestation Gate | 4 | 0 | 0 | 2 | 6 |
 | 14 | FE-14 On-Site Field Session & SmartDroneHub MAVLink Telemetry | 5 | 0 | 0 | 0 | 5 |
 | 15 | FE-15 Field Evidence Intake & Chunked Video Processing Pipeline | 5 | 0 | 0 | 0 | 5 |
 | 16 | FE-16 AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation | 7 | 0 | 0 | 0 | 7 |

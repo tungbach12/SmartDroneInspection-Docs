@@ -63,11 +63,11 @@ The `FE-01`–`FE-24` codes and their Report 3 sections are:
 | `FE-10` | `3.11` | Dual-Channel Messaging (Order Chat & Inspection Chat) | Phùng Trung Quốc (`SE170027`) | 2 |
 | `FE-11` | `3.12` | Assignment Acceptance Timeout & Escalation Handling | Phùng Trung Quốc (`SE170027`) | 1 |
 | `FE-12` | `3.13` | System Notifications & Alert Center | Phùng Trung Quốc (`SE170027`) | 3 |
-| `FE-13` | `3.14` | Flight Permit Upload & Independent Verification Gate | Trần Tùng Bách (`SE180220`) | 2 |
+| `FE-13` | `3.14` | Flight Permit Upload & Inspector Self-Attestation Gate | Trần Tùng Bách (`SE180220`) | 6 |
 | `FE-14` | `3.15` | On-Site Field Session & SmartDroneHub MAVLink Telemetry | Trần Tùng Bách (`SE180220`) | 5 |
 | `FE-15` | `3.16` | Field Evidence Intake & Chunked Video Processing Pipeline | Trần Tùng Bách (`SE180220`) | 5 |
 | `FE-16` | `3.17` | AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation | Trần Tùng Bách (`SE180220`) | 7 |
-| `FE-17` | `3.18` | AI Case/Standard Retrieval (`pgvector` RAG), Note Drafting & Report Summary | Trần Tùng Bách (`SE180220`) | 2 |
+| `FE-17` | `3.18` | AI Case/Standard Retrieval (`pgvector` RAG), Note Drafting & Report Summary | Trần Tùng Bách (`SE180220`) | 3 |
 | `FE-18` | `3.19` | Inspection Report Compilation, Independent Review & Official Publication | Trần Tùng Bách (`SE180220`) | 4 |
 | `FE-19` | `3.20` | Customer Report Acceptance & Clarification Workflow | Trương Thái Như (`SE180082`) | 1 |
 | `FE-20` | `3.21` | Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | Trương Thái Như (`SE180082`) | 2 |
