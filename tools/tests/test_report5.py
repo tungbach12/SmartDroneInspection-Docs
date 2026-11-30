@@ -32,7 +32,7 @@ class Report5Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / TEMPLATE_NAME
             result = export(template, REPORTS, output)
-            self.assertEqual(result["cases"], 92)
+            self.assertEqual(result["cases"], 96)
             self.assertTrue(result["format_parts_preserved"])
             book, source = Spreadsheet(output), Spreadsheet(template)
             self.assertEqual(list(book.sheets)[:5],
@@ -81,15 +81,15 @@ class Report5Tests(unittest.TestCase):
                 self.assertEqual(book.value(sheet, f"L{row}"), "Passed")
             self.assertEqual(book.value("Feature 22", "A12"), "WF3-033")
             self.assertEqual(book.value("Test Statistics", "G4"), "Phạm Minh Trí")
-            self.assertEqual(book.value("Test Statistics", "H35"), "92")
-            self.assertEqual(book.value("Test Statistics", "D35"), "89")
+            self.assertEqual(book.value("Test Statistics", "H35"), "96")
+            self.assertEqual(book.value("Test Statistics", "D35"), "93")
             self.assertEqual(book.value("Test Statistics", "F35"), "0")
             self.assertEqual(book.value("Test Statistics", "G35"), "3")
             self.assertEqual(book.value("Test Statistics", "H36"), "56")
             self.assertEqual(book.value("Test Statistics", "D36"), "45")
             self.assertEqual(book.value("Test Statistics", "F36"), "8")
-            self.assertEqual(book.value("Test Statistics", "H37"), "89")
-            self.assertEqual(book.value("Test Statistics", "D37"), "89")
+            self.assertEqual(book.value("Test Statistics", "H37"), "93")
+            self.assertEqual(book.value("Test Statistics", "D37"), "93")
             self.assertEqual(book.value("Test Statistics", "C36"), "Historical Round 1")
             self.assertEqual(book.value("Test Statistics", "C37"), "Round 3 executed")
             self.assertEqual(book.value("Test Statistics", "C38"), "V29 Round 3")

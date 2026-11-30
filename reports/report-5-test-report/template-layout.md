@@ -147,7 +147,7 @@ the `Feature sheet summary` table in each matching `fe-0N-…md` file. Populate
 | `FE-05` Financial History & Revenue/Payment Ledger (`§3.6`) | `Feature 5` | `WF3-032` (1 case; `N/A / Pending / Pending`) |
 | `FE-06` Building Asset Registry, Checkpoints & Reference Documents (`§3.7`) | `Feature 6` | `WF1-011`–`013` (3 cases) |
 | `FE-07` Restricted Airspace Review & Clearance Decision (`§3.8`) | `Feature 7` | `WF1-009` (1 case) |
-| `FE-08` Service Requests (One-Time & Recurring) & VND Quotations (`§3.9`) | `Feature 8` | `WF1-017`–`019` (3 cases) |
+| `FE-08` Service Requests (One-Time & Recurring) & VND Quotations (`§3.9`) | `Feature 8` | `WF1-017`–`019`, `WF2-022`, `WF2-023`, `WF2-026`, `WF2-037` (7 cases) |
 | `FE-09` Offline Signed Contract & Occurrence Dispatch Scheduling (`§3.10`) | `Feature 9` | `WF1-021`, `WF2-002`, `WF2-003`, `WF2-015`, `WF2-016` (5 cases) |
 | `FE-10` Dual-Channel Messaging (Order Chat & Inspection Chat) (`§3.11`) | `Feature 10` | `WF2-001` (1 case) |
 | `FE-11` Assignment Acceptance Timeout & Escalation Handling (`§3.12`) | `Feature 11` | `WF2-021` (1 case; `N/A / Pending / Pending`) |
@@ -159,8 +159,8 @@ the `Feature sheet summary` table in each matching `fe-0N-…md` file. Populate
 | `FE-17` AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary (`§3.18`) | `Feature 17` | `WF3-029`, `WF3-030` (2 cases) |
 | `FE-18` Inspection Report Compilation, Independent Review & Official Publication (`§3.19`) | `Feature 18` | `WF3-005`, `WF3-006`, `WF3-009`, `WF3-016` (4 cases) |
 | `FE-19` Customer Report Acceptance & Clarification Workflow (`§3.20`) | `Feature 19` | `WF3-012` (1 case) |
-| `FE-20` Online Service Fee Payment (`Sepay` VietQR & `VNPay`) (`§3.21`) | `Feature 20` | `WF3-018`, `WF3-019` (2 cases) |
-| `FE-21` Payment Deadlines, Invoices & Payment Document Management (`§3.22`) | `Feature 21` | `WF3-026`, `WF3-027` (2 cases) |
+| `FE-20` Online Service Fee Payment (`Sepay` VietQR & `VNPay`) (`§3.21`) | `Feature 20` | `WF3-018`, `WF3-019`, `WF3-039`, `WF3-043` (4 cases) |
+| `FE-21` Payment Deadlines, Invoices & Payment Document Management (`§3.22`) | `Feature 21` | `WF3-026`, `WF3-027`, `WF3-040`, `WF3-042`, `WF3-044` (5 cases) |
 | `FE-22` Partner Inspector Payout Reconciliation (`§3.23`) | `Feature 22` | `WF3-033` (1 case; `N/A / Pending / Pending`) |
 | `FE-23` Evidence-Backed Refunds & Receivable Recovery (`§3.24`) | `Feature 23` | `WF3-021` (1 case) |
 | `FE-24` Post-Remediation Re-inspection & Defect Verification (`§3.25`) | `Feature 24` | `WF3-028`, `WF3-031` (2 cases) |

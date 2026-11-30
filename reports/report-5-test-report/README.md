@@ -4,7 +4,7 @@ This folder separates the contents of the supplied `Report5_Test Report.xlsx`
 template so the team can update test cases without repeatedly rebuilding the
 whole workbook.
 
-Version 3.26 lists 92 cases across 24 features, with 89 active verified cases and 3 retired or superseded N/A cases (`WF2-008`, `WF2-009`, `WF2-015`). Round 1 records 52 Passed, 0 Failed, 9 Pending, and 31 N/A. Final Release Round 3 records 89 Passed, 0 Failed, 0 Pending, and 3 N/A (`100%` active pass rate). See the [26 November regression evidence](regression-evidence-2026-11-26.md) and [Test Documentation, Section 5](../report-5-test-documentation/01-testing-documentation.md#5-test-reports) for suite results.
+Version 3.27 lists 96 cases across 24 features, with 93 active verified cases and 3 retired or superseded N/A cases (`WF2-008`, `WF2-009`, `WF2-015`). Round 1 records 52 Passed, 0 Failed, 9 Pending, and 35 N/A. Final Release Round 3 records 93 Passed, 0 Failed, 0 Pending, and 3 N/A (`100%` active pass rate). See the [26 November regression evidence](regression-evidence-2026-11-26.md) and [Test Documentation, Section 5](../report-5-test-documentation/01-testing-documentation.md#5-test-reports) for suite results.
 
 The original workbook template remains unchanged; generated copies contain twenty-four active feature sheets (`Feature 1`–`Feature 24`). Maintenance feature sheets and cases are retired historical material, not current coverage.
 
@@ -38,7 +38,7 @@ current Report 3 feature (`FE-01`–`FE-24`). Sheet `Feature N` contains SRS fea
 | Folder/file | Workbook area | Purpose |
 | --- | --- | --- |
 | `00-cover/` | `Cover` | Project metadata and record of changes. |
-| `01-test-cases/` | `Test Cases` | Complete index of all 92 listed test cases (89 active) across `Feature 1`–`Feature 24`. |
+| `01-test-cases/` | `Test Cases` | Complete index of all 96 listed test cases (93 active) across `Feature 1`–`Feature 24`. |
 | `02-test-statistics/` | `Test Statistics` | Module totals, coverage, and execution summary across active `Feature 1`–`Feature 24`. |
 | `03-features/fe-01-*.md` – `fe-05-*.md` | `Feature 1`–`5` sheets | Owner: Trần Hoàng Trung Hiếu (`FE-01`–`FE-05`, 20 cases). |
 | `03-features/fe-06-*.md` – `fe-12-*.md` | `Feature 6`–`12` sheets | Owner: Phùng Trung Quốc (`FE-06`–`FE-12`, 27 cases). |
@@ -58,7 +58,7 @@ The `FE-01`–`FE-24` codes and their Report 3 sections are:
 | `FE-05` | `3.6` | Financial History & Revenue/Payment Ledger | Trần Hoàng Trung Hiếu (`SE184212`) | 2 |
 | `FE-06` | `3.7` | Building Asset Registry, Checkpoints & Reference Documents | Phùng Trung Quốc (`SE170027`) | 3 |
 | `FE-07` | `3.8` | Restricted Airspace Advisory Warning & Immediate Onboarding | Phùng Trung Quốc (`SE170027`) | 2 |
-| `FE-08` | `3.9` | Service Requests (One-Time & Recurring) & VND Quotations | Phùng Trung Quốc (`SE170027`) | 6 |
+| `FE-08` | `3.9` | Service Requests (One-Time & Recurring) & VND Quotations | Phùng Trung Quốc (`SE170027`) | 7 |
 | `FE-09` | `3.10` | Offline Signed Contract & Occurrence Dispatch Scheduling | Phùng Trung Quốc (`SE170027`) | 8 |
 | `FE-10` | `3.11` | Dual-Channel Messaging (Order Chat & Inspection Chat) | Phùng Trung Quốc (`SE170027`) | 3 |
 | `FE-11` | `3.12` | Assignment Acceptance Timeout & Escalation Handling | Phùng Trung Quốc (`SE170027`) | 2 |
@@ -70,8 +70,8 @@ The `FE-01`–`FE-24` codes and their Report 3 sections are:
 | `FE-17` | `3.18` | AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary | Trần Tùng Bách (`SE180220`) | 3 |
 | `FE-18` | `3.19` | Inspection Report Compilation, Independent Review & Official Publication | Trần Tùng Bách (`SE180220`) | 4 |
 | `FE-19` | `3.20` | Customer Report Acceptance & Clarification Workflow | Trương Thái Như (`SE180082`) | 2 |
-| `FE-20` | `3.21` | Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | Trương Thái Như (`SE180082`) | 3 |
-| `FE-21` | `3.22` | Payment Deadlines, Invoices & Payment Document Management | Trương Thái Như (`SE180082`) | 3 |
+| `FE-20` | `3.21` | Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | Trương Thái Như (`SE180082`) | 4 |
+| `FE-21` | `3.22` | Payment Deadlines, Invoices & Payment Document Management | Trương Thái Như (`SE180082`) | 5 |
 | `FE-22` | `3.23` | Partner Inspector Payout Reconciliation | Trương Thái Như (`SE180082`) | 2 |
 | `FE-23` | `3.24` | Evidence-Backed Refunds & Receivable Recovery | Trương Thái Như (`SE180082`) | 2 |
 | `FE-24` | `3.25` | Post-Remediation Re-inspection & Defect Verification | Trương Thái Như (`SE180082`) | 3 |

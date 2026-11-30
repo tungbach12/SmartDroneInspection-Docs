@@ -44,6 +44,7 @@ POST_ROUND1_CASE_IDS = V29_ROUND3_CASE_IDS | {
     "WF2-034",
     "WF2-035",
     "WF2-036",
+    "WF2-037",
     "WF3-020",
     "WF3-021",
     "WF3-022",
@@ -60,6 +61,9 @@ POST_ROUND1_CASE_IDS = V29_ROUND3_CASE_IDS | {
     "WF3-039",
     "WF3-040",
     "WF3-041",
+    "WF3-042",
+    "WF3-043",
+    "WF3-044",
 }
 
 
