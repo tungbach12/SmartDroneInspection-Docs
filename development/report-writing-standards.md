@@ -1,0 +1,66 @@
+---
+title: "Report Writing Standards and Mandatory Agent Gate"
+weight: 10
+---
+
+# Report Writing Standards and Mandatory Agent Gate
+
+**Mandatory gate:** No human contributor or coding agent may create or edit any file under `reports/` until they have read this document and the matching standard guide under [standards/](standards/).
+
+Every deliverable in `SmartDroneInspection-docs` maps to a specific Capstone (`SEP490`) milestone and international software engineering standard. Mixing abstraction levels—such as leaking backend code into customer-readable requirements or writing database migration diaries inside architecture documents—causes review failures and makes reports hard to read.
+
+---
+
+## 1. Mandatory Pre-Write Gate
+
+- **STD-01 MUST** read [SmartDroneInspection-docs/AGENTS.md](../AGENTS.md) and this file before drafting or editing any file in `reports/`.
+- **STD-02 MUST** open the matching standard reference in [standards/](standards/) for the report being modified:
+  - **Report 3 (SRS):** [ISO/IEC/IEEE 29148 and ISO/IEC 25010](standards/srs-iso-ieee-29148-and-iso-25010.md)
+  - **Report 4 (SDD):** [IEEE Std 1016 Software Design Descriptions](standards/sdd-ieee-1016.md)
+  - **Report 5 (Test Docs & Workbooks):** [ISO/IEC/IEEE 29119 Software Testing](standards/testing-iso-ieee-29119.md)
+  - **Reports 1, 2, 6, 7 (Intro, PM Plan, User Guides, Final Synthesis):** [ISO/IEC/IEEE 26514 and PMI PMBOK](standards/user-guides-iso-ieee-26514.md)
+- **STD-03 MUST** identify the exact **target reader** and **technical depth** in Section 2 before writing a single sentence.
+- **STD-04 MUST** verify every behavioral claim, UI screen/button name, role rule, and metric against live code or real execution evidence before writing.
+- **STD-05 MUST** scope edits strictly to the requested report or feature ownership slice (`FE-01`–`FE-24`); never alter or renumber another owner's sections without authorization.
+- **STD-06 MUST** update the report's `Record of Changes` and pass `git diff --check` plus `python -I -m unittest discover -s tools/tests -p "test_*.py" -v` before committing.
+
+---
+
+## 2. Audience, Standard, and Abstraction Level Matrix
+
+| Report | Primary Audience | Governing Standard(s) | Technical Depth | Required Focus |
+| --- | --- | --- | --- | --- |
+| **Report 1** — Project Introduction | Review council, supervisor, non-technical stakeholders | SEP490 Business Case | **Low** | Problem statement, competitor comparison, product vision, value proposition, explicit exclusions (`LI-1`–`LI-9`). |
+| **Report 2** — Project Management Plan | Supervisor, PM/QA reviewers, team members | **PMI PMBOK** | **Low–Medium** | WBS (`FE-01`–`FE-24` + cross-cutting), schedule, effort budget, Risk Register, RACI, quality gates, communications. |
+| **Report 3** — Software Requirement Specification (SRS) | **Customers**, business reviewers, QA testers, developers | **ISO/IEC/IEEE 29148**, **ISO/IEC 25010** | **Low (Business behavior, implementation-neutral)** | Plain-language *what* the system does for each role (`CUSTOMER`, `INSPECTOR`, `MANAGER`, `ADMIN`, `SYSTEM`), screen flows, verifiable NFR thresholds, `BR-*`, `MSG*`. |
+| **Report 4** — Software Design Document (SDD) | Software engineers, maintainers, technical evaluators | **IEEE Std 1016** | **Architectural (Steady-state as-built)** | Viewpoint-driven architecture: package/module boundaries, normalized entity/table relationships, Class & Sequence views, core API contracts, design invariants. |
+| **Report 5** — Test Documentation & Workbooks | QA lead, testers, evaluation council | **ISO/IEC/IEEE 29119-2 / -3 / -4** | **Medium (Executable UI steps & evidence)** | Test strategy/levels/techniques (`Report5` Doc); reproducible UI-action test procedures, expected screen results, truthful round statuses (`.xlsx` workbooks). |
+| **Report 6** — Software User Guides | End users (4 roles) & system installer | **ISO/IEC/IEEE 26514:2022** | **Low** | Task-oriented step-by-step instructions matching visible UI labels and **visually verified** screenshot callouts (`❶ ❷ ❸`). |
+| **Report 7** — Final Project Report | Thesis defense council | SEP490 Capstone Synthesis | **Layered** | Consolidated book assembling Reports 1–6 cleanly (`export_report7.py`), keeping chapters accessible except Chapter IV SDD depth. |
+
+---
+
+## 3. Anti-Leak & Plain-Language Rules (Preventing Developer/AI Clutter)
+
+Agents commonly read code diffs or migration files and leak raw implementation artifacts directly into business or test documents. Apply these hard boundaries:
+
+1. **Zero code/DB/protocol leaks in Reports 1, 2, 3, 5, 6:**
+   - Never mention Java/TypeScript/Dart class names, React hooks, SQL table/column names, `JSONB`/index internals, Flyway migration IDs (`V*`), MinIO object keys, raw REST routes (`/api/v1/...`), or internal HTTP error enums in prose or test procedures.
+   - Express rules from the user and business observer's perspective: *"Uploading over 25 MB is rejected with an error message"* instead of *"Throws HTTP 413 PAYLOAD_TOO_LARGE from FlightPermitPolicy"*.
+2. **Zero migration diaries or verbose code dumps in Report 4 (SDD):**
+   - Document the **current steady-state design**, never historical change logs (*"added in V60, altered in V61, backfilled in V64"*).
+   - Document main entity/table responsibilities, keys, Class/Sequence views, primary endpoints/roles, and architectural invariants—not line-by-line boilerplate DTO fields or internal storage path formatting.
+3. **Clean punctuation & prose hygiene across all reports:**
+   - **Ban slash-chaining (`A/B/C`)** in sentences and procedures. Write *"PDF, PNG, JPG, or WEBP"* or *"Customer or Manager"* rather than `PDF/PNG/JPG/WEBP` or `Customer/Manager`. Keep `/` only for established compounds (*read-only*, *pass/fail*, HTTP paths inside Report 4 specs).
+   - **Ban synthetic `[TAG]` markers** such as `[NOTE]`, `[WARN]`, `[UI]`, or `[SUPERSEDED]` in prose and step text; write *"Note:"* or *"Retired:"* in plain prose. Retain `[WFx-xxx]` only in the `Test Cases` index sheet where the template expects it.
+   - **Avoid nested parentheses** `(... (...))` and excessive backticks around common English nouns; exported Word/Excel files render inline code formatting as plain text.
+   - **Consistent domain names:** Always use the 4 human login roles (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`), `SYSTEM`, 4 workflows (`MF1`–`MF4`), 24 features (`FE-01`–`FE-24`), and verified integration names (`SmartDroneHub`, `DroneKnowledgeAI`, `YOLO11`, `Sepay VietQR`, `VNPay`, `MinIO`, `PostgreSQL 17`).
+
+---
+
+## 4. Standard Guides Directory
+
+- [srs-iso-ieee-29148-and-iso-25010.md](standards/srs-iso-ieee-29148-and-iso-25010.md) — **Report 3 (SRS)** normative requirements & quality-model rules.
+- [sdd-ieee-1016.md](standards/sdd-ieee-1016.md) — **Report 4 (SDD)** viewpoint-driven software design rules.
+- [testing-iso-ieee-29119.md](standards/testing-iso-ieee-29119.md) — **Report 5** testing process, template, and reproducible UI step rules.
+- [user-guides-iso-ieee-26514.md](standards/user-guides-iso-ieee-26514.md) — **Reports 1, 2, 6, 7** user assistance, project management, and thesis synthesis rules.

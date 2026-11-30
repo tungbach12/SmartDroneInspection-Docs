@@ -33,7 +33,7 @@ SmartDroneInspection documentation defines the building infrastructure inspectio
   - [Report 5 — Test Documentation](reports/report-5-test-documentation/) & [Report 5 — Software Test Report](reports/report-5-test-report/) & [Unit Tests](reports/report-5-unit-test/)
   - [Report 6 — Software User Guides](reports/report-6-software-user-guides/)
   - [Report 7 — Final Project Report (Assembled wrapper)](reports/report-7-final-project-report/)
-- [Development guide](development/): Git/PR rules and conventions.
+- [Development guide](development/): Git/PR rules, [Report writing standards](development/report-writing-standards.md), and authoring conventions.
 - [Export & verification tools](tools/): Python OOXML exporters and verification suites.
 
 Repository-specific setup commands are maintained in the `README.md` and `AGENTS.md` files of the backend, frontend, and mobile repositories.

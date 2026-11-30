@@ -3,6 +3,8 @@
 Repository rules for authoring and maintaining `SmartDroneInspection-docs`.
 Read this alongside [README.md](README.md) before editing any report or tool.
 
+> **MANDATORY REPORT AUTHORING GATE:** Before creating or editing **any** file under `reports/`, you **MUST** read [development/report-writing-standards.md](development/report-writing-standards.md) AND the matching governing standard guide under [development/standards/](development/standards/) (`srs-iso-ieee-29148-and-iso-25010.md`, `sdd-ieee-1016.md`, `testing-iso-ieee-29119.md`, or `user-guides-iso-ieee-26514.md`). Do not write prose until you confirm the report's target audience and abstraction level.
+
 ## 1. Branch & Repository Hygiene
 
 - Never commit directly to `main`. Create or switch to a dedicated branch (`docs/<scope>-<short-description>` or `fix/<scope>`).
