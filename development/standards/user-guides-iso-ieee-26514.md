@@ -22,6 +22,7 @@ Applies to **Report 1 (`report-1-project-introduction/`)**, **Report 2 (`report-
 - **USG-03 MUST NOT** include developer jargon (API routes, database schemas, service class names, internal error enums) anywhere in end-user sections. Keep Part 2 installation steps limited to standard environment configuration and verification commands.
 - **USG-04 MUST** keep screenshot callouts (`Step N — ...`, `Figure 6.*`, numbered markers `❶ ❷ ❸`) synchronized with real `.png` files under `assets/` so every screenshot visually confirms the documented step (`test_readability.py`).
 - **USG-05 MUST** **visually inspect** every annotated screenshot after drawing or updating red highlight boxes and numbered markers (`❶ ❷ ❸`) to confirm that each box wraps the exact target button/field cleanly without offset, drift, clipping, or overlapping adjacent UI labels.
+- **USG-06 MUST** phrase all instructions cleanly in the **present state (`STD-10`)**: remove discontinued UI workflows and obsolete screenshots completely rather than leaving footnotes or before-after negatives (*"without quoting..."*, *"without waiting for..."*, *"previously..."*), and describe active screen actions directly.
 
 ---
 
