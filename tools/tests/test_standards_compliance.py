@@ -149,6 +149,35 @@ class StandardsComplianceTests(unittest.TestCase):
             if re.match(r"^- \*\*MF[1-4]\b", line):
                 violations.append(f"Repeated MF prefix in Report 1 §6.1 bullet line {line_no}: {line}")
 
+        r4_dir = REPORTS / "report-4-software-design-document"
+        for md_path, line_no, raw, cleaned in iter_group_a_prose_lines(r4_dir):
+            if cleaned.strip().startswith("|") or md_path.name == "00-record-of-changes.md":
+                continue
+            slashes = [
+                s
+                for s in PROSE_SLASH_RE.findall(cleaned)
+                if not re.match(r"^(?:\d+/\d+|N/A|I/O|UI/UX|pass/fail|read-only|CI/CD|Wi-Fi|HTTP/HTTPS|TLS/HTTPS|GET/POST|PK/FK|v1)$", s)
+            ]
+            if slashes:
+                violations.append(f"Report 4 prose slash {slashes} in {md_path.name}:{line_no}: {raw.strip()}")
+
+        r5_features = REPORTS / "report-5-test-report" / "03-features"
+        for fe_path in sorted(r5_features.glob("fe-*.md")):
+            for line_no, raw in enumerate(fe_path.read_text(encoding="utf-8").splitlines(), 1):
+                if raw.startswith("| TC-"):
+                    cells = [c.strip() for c in raw.strip("|").split("|")]
+                    for col_name, cell_val in zip(("Desc", "Pre", "Proc", "Expected"), cells[1:5]):
+                        cleaned = INLINE_CODE_RE.sub("", cell_val)
+                        slashes = [
+                            s
+                            for s in PROSE_SLASH_RE.findall(cleaned)
+                            if not ALLOWED_PROSE_SLASHES.match(s) and s not in {"pass/fail", "read-only"}
+                        ]
+                        if slashes:
+                            violations.append(
+                                f"Report 5 {fe_path.name}:{line_no} {cells[0]}[{col_name}] slash chaining {slashes}"
+                            )
+
         self.assertEqual(violations, [], "\n".join(violations))
 
 

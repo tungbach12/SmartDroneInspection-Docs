@@ -256,7 +256,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 ### 3.6 FE-06 Buildings and Reference Documents
 
-Customers manage their own buildings across the six building-only categories with structural specifications, plain-text ownership details, and reference documents. Category checkpoint templates, building default checkpoint seeding/locking, and per-request checkpoints are governed in `FE-08`.
+Customers manage their own buildings across the six building-only categories with structural specifications, plain-text ownership details, and reference documents. Category checkpoint templates, building default checkpoint seeding and locking, and per-request checkpoints are governed in `FE-08`.
 
 #### 3.6.1 Class Diagram
 

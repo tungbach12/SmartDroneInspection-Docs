@@ -9,7 +9,7 @@ source: "Report6_Software User Guides.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 30 Nov 2026 | M | Project Team | Updated release package summary to `Report5_Test Report.xlsx` v3.28 (`80/80 Passed`), aligned Manager publication before Customer balance settlement and post-payment Inspector payout, and updated Customer Mobile Step 12 invoice presentation (localized remaining balance without a separate VAT row). |
+| 01 Dec 2026 | M | Project Team | Updated release package summary to `Report5_Test Report.xlsx` v3.29 (`80/80 Passed`), added Admin deposit-rate configuration and a 25% balance example, clarified publication before Customer settlement and Inspector payout, and documented the localized Customer balance without a separate VAT row. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

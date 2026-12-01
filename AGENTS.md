@@ -19,7 +19,7 @@ Keep each deliverable at the exact abstraction level its readers expect (aligned
 
 | Deliverable | Target Reader | Technical Depth | Tone & Focus |
 | --- | --- | --- | --- |
-| **Report 1** (`report-1-project-introduction/`) | Review council, supervisor, non-technical stakeholders | **Low** | Persuasive, business-problem and product-value focused; clear scope exclusions (`LI-1`–`LI-9`). |
+| **Report 1** (`report-1-project-introduction/`) | Review council, supervisor, non-technical stakeholders | **Low** | Persuasive, business-problem and product-value focused; clear scope exclusions (`LI-1`–`LI-8`). |
 | **Report 2** (`report-2-project-management-plan/`) | Supervisor, PM/QA evaluators, team members | **Low–Medium** | Quantitative, commitment-oriented PM prose (WBS, effort, risk register, quality gates, RACI). |
 | **Report 3 — SRS** (`report-3-software-requirement-specification/`) | Customers, business reviewers, QA testers, developers | **Low (Business-level, non-technical)** | Clear, Customer-readable business behavior per role (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`, `SYSTEM`), screen flows, `NFR-*`, `BR-*`, `MSG*` without technical jargon. |
 | **Report 4 — SDD** (`report-4-software-design-document/`) | Software engineers, maintainers, technical council | **Architectural (`as-built`, not changelog)** | Module/package boundaries, current normalized database tables & key relationships, Class & Sequence diagrams, core API contracts, and design invariants. |
