@@ -55,6 +55,7 @@ When updating **Reports 1, 2, 3, 5, or 6** from source code, PRs, or commits, tr
 
 - Write every `Test Case Procedure` in `03-features/fe-*.md` as **clear, sequential on-screen actions** (*Sign in -> Navigate -> Trigger action -> Observe outcome*) executable by a tester without reading backend code.
 - Start `Test Case Procedure` with `1. ` and separate subsequent steps strictly with `<br>2. `, `<br>3. `, etc. Never place `<space><digits>. ` inside a step body (enforced by `test_report5.py`).
+- **Green-field black-box authoring (`TST-07`):** Write each test case cleanly from current requirements in **`<= 4` numbered steps (`1.`–`4.`)**; never phrase steps or expected results around retired features or PR-diff fixes (*"retired approval action"*, *"without hardcoded 70%"*, *"omit VAT rows"*, *"zero maintenance UI"*), and refactor scenarios rather than appending `Step 5+` patches.
 - Keep `Note` (`<= 140` characters), status values (`Passed`, `Failed`, `Pending`, `N/A`), and `YYYY-MM-DD` test dates valid and honest—never mark unexecuted cases `Passed`.
 - Keep `TC-XX-YY` IDs sequential within each `FE-XX` file, align `Tester` cells to feature owners, and keep feature sheet `B2` values synchronized with `02-test-statistics/test-statistics.md` and `report-5-test-report/README.md`.
 

@@ -629,7 +629,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
 | TC-13-01 | Submit a valid self-attested permit as the assigned Inspector. | Approve the uploaded permit immediately with ceiling validation and unlock Stage 2 without Manager review. |
-| TC-13-02 | Open an uploaded permit as a Manager or Admin. | Provide a strictly read-only permit view with audit history and no approve/reject actions; retired approval action fails closed. |
+| TC-13-02 | Open an uploaded permit as a Manager or Admin. | Provide a strictly read-only permit view with document preview, download, validity metadata, and audit history. |
 | TC-13-03 | Replace the drone or move the visit outside the permit dates, then start field work. | Require valid replacement permit upload before field session start and lock permit edits once field work starts. |
 
 ### 3.14 FE-14 Field Sessions and Flight Data
@@ -1030,7 +1030,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
 | TC-21-01 | Stamp a 15-day payment deadline on acceptance, issue one overdue reminder, and clear overdue state upon payment. | Set the due date once, emit one deduplicated overdue notice without revoking report access, and clear overdue flags on verified payment. |
-| TC-21-02 | Download a VAT-free Payment Notice or Receipt PDF and verify Mobile and Web balance presentation. | Block pre-acceptance and cross-tenant downloads; show Notice (remaining due) and Receipt (contract total, deposit, final payment) preserving Vietnamese text without VAT rows; keep Web order total unchanged without VAT row and show localized Mobile balance. |
+| TC-21-02 | Download Payment Notice or Receipt PDFs and verify deposit-adjusted balance totals across Web and Mobile. | Block pre-acceptance and cross-tenant downloads; show Notice (remaining due) and Receipt (contract total, confirmed deposit, final payment) preserving Vietnamese text and localized Web and Mobile balances. |
 
 ### 3.22 FE-22 Inspector Payout
 

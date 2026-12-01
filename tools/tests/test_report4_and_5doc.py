@@ -41,7 +41,7 @@ class Report4And5DocTests(unittest.TestCase):
         ]
         self.assertEqual(mid_body_breaks, [])
         tables = [node for node in body if node.localName == "tbl"]
-        self.assertEqual(len(tables), 59)
+        self.assertEqual(len(tables), 60)
         for table in tables:
             header, *data = children(table, "tr")
             fills = [cell.getAttribute("w:fill") for cell in descendants(header, "shd")]
