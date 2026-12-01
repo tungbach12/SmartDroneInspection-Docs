@@ -11,4 +11,4 @@ working source for current test cases, execution rounds, and statistics across f
 
 See [README.md](README.md) for the editing workflow.
 
-Current scope revision: **3.28** (2026-11-30). Report 5 lists 80 active verified cases sequentially (`TC-01-01`–`TC-24-03`, zero N/A rows) across 24 feature sheets, each tested by its owning author (`FE-01`–`FE-07` Hiếu, `FE-08`–`FE-12` Quốc, `FE-13`–`FE-18` Bách, `FE-19`–`FE-24` Như). Round 1 records 44 Passed, 0 Failed, 6 Pending, and 30 N/A. Final Release Round 3 records 80 Passed (`100.00%` execution and pass rate). See the [test statistics](02-test-statistics/test-statistics.md) for round totals.
+Current scope revision: **3.29** (2026-12-01). Report 5 lists 80 active verified cases sequentially (`TC-01-01`–`TC-24-03`, zero N/A rows) across 24 feature sheets, each tested by its owning author (`FE-01`–`FE-07` Hiếu, `FE-08`–`FE-12` Quốc, `FE-13`–`FE-18` Bách, `FE-19`–`FE-24` Như). Round 1 records 44 Passed, 0 Failed, 6 Pending, and 30 N/A. Final Release Round 3 records 80 Passed (`100.00%` execution and pass rate). See the [test statistics](02-test-statistics/test-statistics.md) for round totals.

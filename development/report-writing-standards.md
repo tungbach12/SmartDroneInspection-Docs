@@ -33,7 +33,7 @@ Every deliverable in `SmartDroneInspection-docs` maps to a specific Capstone (`S
 
 | Report | Primary Audience | Governing Standard(s) | Technical Depth | Required Focus |
 | --- | --- | --- | --- | --- |
-| **Report 1** — Project Introduction | Review council, supervisor, non-technical stakeholders | SEP490 Business Case | **Low** | Problem statement, competitor comparison, product vision, value proposition, explicit exclusions (`LI-1`–`LI-9`). |
+| **Report 1** — Project Introduction | Review council, supervisor, non-technical stakeholders | SEP490 Business Case | **Low** | Problem statement, competitor comparison, product vision, value proposition, explicit exclusions (`LI-1`–`LI-8`). |
 | **Report 2** — Project Management Plan | Supervisor, PM/QA reviewers, team members | **PMI PMBOK** | **Low–Medium** | WBS (`FE-01`–`FE-24` + cross-cutting), schedule, effort budget, Risk Register, RACI, quality gates, communications. |
 | **Report 3** — Software Requirement Specification (SRS) | **Customers**, business reviewers, QA testers, developers | **ISO/IEC/IEEE 29148**, **ISO/IEC 25010** | **Low (Business behavior, implementation-neutral)** | Plain-language *what* the system does for each role (`CUSTOMER`, `INSPECTOR`, `MANAGER`, `ADMIN`, `SYSTEM`), screen flows, verifiable NFR thresholds, `BR-*`, `MSG*`. |
 | **Report 4** — Software Design Document (SDD) | Software engineers, maintainers, technical evaluators | **IEEE Std 1016** | **Architectural (Steady-state as-built)** | Viewpoint-driven architecture: package/module boundaries, normalized entity/table relationships, Class & Sequence views, core API contracts, design invariants. |

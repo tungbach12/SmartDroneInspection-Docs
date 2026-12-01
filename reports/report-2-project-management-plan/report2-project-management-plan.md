@@ -52,7 +52,7 @@ The overall objective was to deliver a working, defensible platform covering the
 - All twenty-four atomic product features (`FE-01`–`FE-24`) accepted against their Report 3 acceptance criteria.
 - `0` unauthorized or cross-scope data disclosures, verified by role, ownership, and assignment probing across all four portals.
 - `0` architectural module-boundary violations across backend domain modules, enforced by automated architecture checks.
-- A verified database schema baseline of 53 application tables enforced by automated migration and persistence checks.
+- A verified database schema baseline of 53 application tables (55 tables in `public` including Flyway migration history and the event outbox) enforced by automated migration and persistence checks.
 - `0` open Critical or High severity defects at handover, with all identified scope defects resolved and regression-verified.
 
 **Quality**
@@ -60,7 +60,7 @@ The overall objective was to deliver a working, defensible platform covering the
 | # | Testing Stage | Test Coverage | No. of Defects | % of Defect | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Reviewing | Requirement, design, and code review of every feature before merge | 6 | 25.0% | Defects caught in review before the code reached a test environment. |
-| 2 | Unit Test | Domain rules, services, components, and widgets | 8 | 33.3% | Backend `1,066` tests passed (`0` failures, module-boundary and migration gates met); frontend `846` passed (`4` pre-existing skipped); mobile `58` tests passed (`0` failures). |
+| 2 | Unit Test | Domain rules, services, components, and widgets | 8 | 33.3% | Backend `1,066` handover suite passed (`0` failures, module-boundary and migration gates met); frontend `913` passed (`4` pre-existing skipped, `0` failures); mobile `74` tests passed (`0` failures). |
 | 3 | Integration Test | Controllers, repositories, migrations, storage, and outbox | 7 | 29.2% | Schema, authorization, and object-storage defects. |
 | 4 | System Test | Connected end-to-end lifecycle across roles and clients | 3 | 12.5% | Cross-module sequencing and recovery-path defects. |
 | 5 | Acceptance Test | Business rules and acceptance criteria per feature | 0 | 0.0% | No accepted-scope defect remained at handover. |
@@ -108,7 +108,7 @@ To ensure project quality throughout development, the team continuously applied 
 
 - **Requirement Reviewing:** Every feature slice was reviewed against Report 3 functional requirements, role boundaries, and acceptance criteria before coding and during pull-request review.
 - **Code Review:** Every change required peer review by a non-author across the backend, web frontend, mobile, and documentation repositories before merge.
-- **Unit and Integration Testing:** Automated unit, architecture-boundary, schema-migration, and integration suites ran on every pull request — reaching `1,066` backend tests (`0` failures), `846` passed (`4` skipped) frontend tests, and `58` mobile tests (`0` failures) at handover.
+- **Unit and Integration Testing:** Automated unit, architecture-boundary, schema-migration, and integration suites ran on every pull request — reaching `1,066` handover backend tests (`0` failures), `913` passed (`4` skipped) frontend tests, and `74` mobile tests (`0` failures) at release.
 - **Daily Stand-ups:** Short daily syncs tracked sprint progress, coordinated cross-repository merge order, and kept automated vs. manual verification records strictly accurate.
 
 ### 2.3 Training Plan
@@ -145,7 +145,7 @@ Work was sliced vertically: a feature counted as complete only when its backend 
 | # | Deliverable | Due Date | Notes |
 | --- | --- | --- | --- |
 | D1 | Requirement specification (Report 3) | 2026-10-03 | Four roles, twenty-four atomic features (`FE-01`–`FE-24`), `BR-01`–`BR-55`, `MSG01`–`MSG50`. |
-| D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 53-table database schema, and detailed design per feature. |
+| D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 53-table application schema (55 `public` tables including history and outbox), and detailed design per feature. |
 | D3 | Working platform across four repositories | 2026-11-15 | Integrated backend service, four-portal web application, Customer mobile client, and documentation tooling. |
 | D4 | Automated test suites | 2026-11-17 | Backend, frontend, and mobile suites verified. |
 | D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Twenty-four feature sheets (`Feature 1`–`Feature 24`) covering `80` verified active test cases (`80/80 Passed`) plus the compiled Report 5 test workbook and unit-test matrix. |

@@ -41,5 +41,5 @@ Applies to **Report 1 (`report-1-project-introduction/`)**, **Report 2 (`report-
 
 ## 3. Report 1 (Project Introduction) & Report 7 (Final Project Report)
 
-- **Report 1 (Business Case):** Write persuasively for non-technical council evaluators and stakeholders—frame the real-world inspection pain points, objective comparison against benchmark tools (*Description, Actors, Features, Pros, Cons*), product vision, business value of `MF1`–`MF4`, and explicit non-goals (`LI-1`–`LI-9`).
+- **Report 1 (Business Case):** Write persuasively for non-technical council evaluators and stakeholders—frame the real-world inspection pain points, objective comparison against benchmark tools (*Description, Actors, Features, Pros, Cons*), product vision, business value of `MF1`–`MF4`, and explicit non-goals (`LI-1`–`LI-8`).
 - **Report 7 (Final Capstone Synthesis):** Assembled automatically by `tools/export_report7.py` directly from standalone Reports 1–6 plus `00-record-of-changes.md` and `07-submission-index.md`. Never create divergent prose in Report 7 that contradicts Reports 1–6; fix the authoritative source report first and keep cross-report figures (`24 FE`, table counts, test totals) identical.

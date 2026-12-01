@@ -195,7 +195,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ## 4. Test Cases
 
-The companion workbooks—`Report5_Test Report.xlsx` (version 3.28, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
+The companion workbooks—`Report5_Test Report.xlsx` (version 3.29, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
 
 ## 5. Test Reports
 
@@ -208,10 +208,10 @@ This section summarizes automated suite executions, acceptance test round outcom
 | Backend full suite | `.\mvnw.cmd verify` | Domain, service, controller, repository, migration, storage, architecture, and knowledge retrieval tests | Full rerun on 26 Nov 2026: 1,060 passed, 0 failures, 0 errors. JaCoCo coverage checks passed. |
 | Backend focused reruns | `.\mvnw.cmd spotless:apply test` | Flight-data ownership, publication, and assignment withdrawal | 26 Nov 2026: 86/86 contract and creation lifecycle checks passed. The 14 flight-log checks and 31 report API checks passed. |
 | Backend connected rerun | `.\mvnw.cmd -o surefire:test` | End-to-end onboarding through publication and migrated schema inventory | All 4 connected and schema inventory checks passed. |
-| Backend FE-24 and settlement follow-up | `.\mvnw.cmd -B verify` | Re-inspection creation in both orders, concurrent creation, cancellation, fresh evidence, and Sepay settlement | 27 Nov 2026, revision `aa7e5f2`: 1,066 passed and the JaCoCo gate passed. Re-inspection workflow integration checks passed 5/5 and Sepay payment integration checks passed 3/3 ([Backend PR #178](https://github.com/tungbach12/SmartDroneInspection-Backend/pull/178)). |
+| Backend FE-24 and settlement follow-up | `.\mvnw.cmd -B verify` and targeted contract suites | Re-inspection creation, configurable deposits, exact balance settlement, and payout wording | 27 Nov 2026 (`aa7e5f2`, PR #178): 1,066 passed (`verify`); 01 Dec 2026 (`e76c013`, PR #193 on `main`): targeted contract and Sepay suites passed `96/96` (`0` failures) alongside green full `.\mvnw.cmd test` on `main`. |
 | Web release baseline | `npm test` and `npx tsc --noEmit` | Components, pages, access policy, API clients, settlement, and notifications | Release revision `bcb7b48` on 26 Nov 2026: 831 passed. Lint, TypeScript, and build exited 0. |
-| Web report follow-up | `npm run lint`, `npm run build`, and `npm test -- --run` | Shared expiry banner, Manager and Customer page rendering, missing defect labels, and Sepay QR dialog | 27 Nov 2026: 846 passed and 4 skipped in the full suite. The final focused rerun passed 39/39 and the build exited 0 at `7dba2b3` ([Frontend PR #158](https://github.com/tungbach12/SmartDroneInspection-Frontend/pull/158)). |
-| Mobile | `flutter test --reporter expanded` and `flutter analyze` | Customer-only access, localization, verdict expiry chips, payment PDFs, chat, knowledge references, and Customer screens | 27 Nov 2026, revision `ba5dc62`: 58 passed and analysis reported 0 issues. |
+| Web release & post-merge sync | `npm run lint`, `npm run build`, and `npm test -- --run` | Components, pages, settlement balance collection, draft tracker, access policy, and notifications | 01 Dec 2026, `main` (`c7404c0`): `npm run lint` (`0` errors), `npm run build` exited `0`, and `vitest` passed `913` (`4` pre-existing skipped, `0` failures across `126` test files). |
+| Mobile | `flutter analyze --no-pub` and `flutter test --no-pub` | Customer-only access, localization, verdict expiry, payment PDFs, chat, Finance History, and Customer parity | 01 Dec 2026, `main` (`30c3f60`): `74` passed (`0` failures) and `flutter analyze` reported `No issues found!`. |
 
 During the initial backend run, Testcontainers timed out while starting PostgreSQL (875 passes and 184 startup errors). The subsequent full rerun completed all 1,060 tests and passed the JaCoCo coverage gate.
 
@@ -242,7 +242,7 @@ The assignment-withdrawal regression passed all 15 checks across the recovery in
 
 | Assertion | Test | What It Verifies |
 | --- | --- | --- |
-| Database schema matches the release | Schema migration inventory suite | Automated migration checks apply all release scripts cleanly and confirm all 55 expected tables, including the event outbox and migration history. |
+| Database schema matches the release | Schema migration inventory suite | Automated migration checks apply all release scripts cleanly and confirm all 53 application tables (55 tables in `public` including the event outbox and migration history). |
 | Module boundaries hold | Module architecture suite | No module accesses another outside its declared module boundaries. |
 | Lifecycle is connected | End-to-end connected main-flow suite | Building and drone setup, request and quotation, dispatch, field evidence, findings, Manager review and publication, Customer settlement, and partner payout execute in one connected run. |
 | A report author cannot publish | Reviewer scope test suite | Publication requires a `MANAGER` reviewer who is not the author, while `ADMIN` remains read-only. |
@@ -261,7 +261,7 @@ The connected end-to-end integration suite runs one complete inspection across `
 
 #### MF1: Onboarding and Readiness
 
-The connected test provisions distinct Customer, Manager, and Inspector accounts, registers the Inspector's drone, and creates the Customer's building with inspection items. Schema checks separately verify all 55 tables after applying forward migrations.
+The connected test provisions distinct Customer, Manager, and Inspector accounts, registers the Inspector's drone, and creates the Customer's building with inspection items. Schema checks separately verify all 53 application tables (55 tables in `public` including Flyway migration history and event outbox) after applying forward migrations.
 
 #### MF2: Quotation and Dispatch
 
