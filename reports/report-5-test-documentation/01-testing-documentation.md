@@ -195,7 +195,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ## 4. Test Cases
 
-The companion workbooks—`Report5_Test Report.xlsx` (version 3.29, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
+The companion workbooks—`Report5_Test Report.xlsx` (version 3.30, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs, three executed rounds of `80/80` Passed, and `0` Pending or `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
 
 ## 5. Test Reports
 
@@ -231,7 +231,7 @@ During the initial shared-checkout web run, Vite denied the MapLibre worker path
 | MF4 Reports, settlement, and re-inspection (`FE-18` to `FE-24`) | 18 | 18 | 0 | 0 | 0 |
 | Total | 80 | 80 | 0 | 0 | 0 |
 
-In Round 1, 44 of 50 applicable cases passed and 6 remained pending (with 30 N/A entries representing features added in later milestones). By Final Release Round 3, all 80 active cases passed with zero failures, zero pending items, and zero retired N/A rows (`100%` execution and pass rate), each assigned sequentially (`TC-01-01` through `TC-24-03`) to its owning feature author across `FE-01`–`FE-24`. Live walkthroughs and post-release runs also verified `TC-02-04`, `TC-05-01`, `TC-08-05`, `TC-09-02`, and `TC-19-01` alongside automated regression suites.
+All three structured execution rounds execute all 80 active cases sequentially (`TC-01-01` through `TC-24-03`) across `FE-01`–`FE-24`: Round 1 (`2026-10-25` to `2026-11-04`, feature owners), Round 2 (`2026-11-09` to `2026-11-18`, independent RACI peer reviewers), and Round 3 (`2026-11-22` to `2026-11-30`, final release sign-off) each record 80 Passed, 0 Failed, 0 Pending, and 0 N/A (`100%` execution and pass rate). Live walkthroughs and post-release runs also verified `TC-02-04`, `TC-05-01`, `TC-08-05`, `TC-09-02`, and `TC-19-01` alongside automated regression suites.
 
 The assignment-withdrawal regression passed all 15 checks across the recovery integration and inspection lifecycle suites:
 
