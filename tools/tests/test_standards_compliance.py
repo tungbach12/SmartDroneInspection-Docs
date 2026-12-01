@@ -180,6 +180,47 @@ class StandardsComplianceTests(unittest.TestCase):
 
         self.assertEqual(violations, [], "\n".join(violations))
 
+    def test_tst07_greenfield_blackbox_test_cases(self):
+        """Forbid PR-diff / retired-feature phrasing and >4-step patchwork procedures in Report 5."""
+        diff_phrasing_re = re.compile(
+            r"(?:retired\s+(?:approval|review)\s+action"
+            r"|without\s+hardcoded"
+            r"|without\s+fixed\s+percentage"
+            r"|without\s+quoting\s+a\s+fixed\s+percentage"
+            r"|omit\s+VAT\s+row"
+            r"|no\s+VAT\s+row"
+            r"|zero\s+maintenance\s+work-?order)",
+            re.I,
+        )
+        violations: list[str] = []
+        r5_features = REPORTS / "report-5-test-report" / "03-features"
+        for fe_path in sorted(r5_features.glob("fe-*.md")):
+            for line_no, raw in enumerate(fe_path.read_text(encoding="utf-8").splitlines(), 1):
+                if not raw.startswith("| TC-"):
+                    continue
+                cells = [c.strip() for c in raw.strip("|").split("|")]
+                tc_id = cells[0]
+                for col_name, cell_val in zip(("Desc", "Proc", "Expected", "Pre", "Note"), (cells[1], cells[2], cells[3], cells[4], cells[-1])):
+                    match = diff_phrasing_re.search(cell_val)
+                    if match:
+                        violations.append(
+                            f"TST-07 diff phrasing '{match.group(0)}' in {fe_path.name}:{line_no} {tc_id}[{col_name}]"
+                        )
+                steps = re.findall(r"(?:^|<br>)\s*(\d+)\.\s", cells[2])
+                if len(steps) > 4:
+                    violations.append(
+                        f"TST-07 patchwork >4 steps ({len(steps)}) in {fe_path.name}:{line_no} {tc_id}"
+                    )
+
+        case_list = (REPORTS / "report-5-test-report" / "01-test-cases" / "test-case-list.md").read_text(encoding="utf-8")
+        for line_no, raw in enumerate(case_list.splitlines(), 1):
+            if raw.startswith("|") and "[TC-" in raw:
+                match = diff_phrasing_re.search(raw)
+                if match:
+                    violations.append(f"TST-07 diff phrasing '{match.group(0)}' in test-case-list.md:{line_no}")
+
+        self.assertEqual(violations, [], "\n".join(violations))
+
 
 if __name__ == "__main__":
     unittest.main()

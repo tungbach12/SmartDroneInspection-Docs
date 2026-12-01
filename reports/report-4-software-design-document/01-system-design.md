@@ -98,3 +98,27 @@ The web portal and mobile app reach the inspection backend through Nginx. The sy
 | 08 | `features/contracts` | Lets Customers submit service requests, view details, and send order messages. |
 | 09 | `features/inspections` | Shows inspection progress, chat, findings, and published reports. |
 | 10 | `shared` and `l10n` | Provide reusable interface components and English and Vietnamese translations. |
+
+### 1.3 REST API Endpoints Summary
+
+All web and Customer mobile clients access backend modules behind Nginx over `/api/v1` JSON endpoints using role, ownership, and assignment guards (with pre-authenticated webhook routes verified cryptographically).
+
+| Endpoint Prefix | Owning Module | Short Description |
+| :--- | :--- | :--- |
+| `/api/v1/auth`, `/api/v1/auth/oauth2` | `users` | Browser sign-in, OTP verification, password reset, token refresh, and Google OAuth2 callback. |
+| `/api/v1/mobile/auth` | `users` | Customer-only mobile sign-in, registration, OTP verification, Google Sign-In, and session refresh. |
+| `/api/v1/users/me`, `/api/v1/platform/users`, `/api/v1/admin/audit-logs` | `users` | Self-service profile updates, Admin account management, and read-only audit log queries. |
+| `/api/v1/inspector-applications`, `/api/v1/platform/inspectors`, `/api/v1/pilot-license-classes` | `users` | Partner Inspector onboarding with citizen ID scans, qualification and agreement management, and licence class catalogue. |
+| `/api/v1/assets`, `/api/v1/assets/{assetId}/documents`, `/api/v1/asset-categories`, `/api/v1/airspace` | `assets` | Building registry, reference documents, category checkpoint templates, and Vietnam airspace screening. |
+| `/api/v1/drones`, `/api/v1/drone-registration-applications`, `/api/v1/drone-document-configs`, `/api/v1/drone-feature-configs` | `assets` | Inspector drone applications, specification extraction, fleet serviceability, and Admin compliance rules. |
+| `/api/v1/contracts/requests` | `contracts` | Service requests, VND quotations, signed contracts, online deposits, crew dispatch, settlements, payouts, and refunds. |
+| `/api/v1/contracts/partners`, `/api/v1/contracts/partner-messages` | `contracts` | Partner dispatch candidate matching and private Manager–Inspector coordination chat. |
+| `/api/v1/contracts/admin/finance-settings`, `/api/v1/platform/operations-settings` | `contracts` | Admin configuration of commission, tax, deposit rate, payment due window, and assignment timeout. |
+| `/api/v1/webhooks/sepay`, `/api/v1/webhooks/vnpay` | `contracts` | Verified payment-gateway webhooks and Return or IPN callbacks for Customer settlement and Sepay payouts. |
+| `/api/v1/inspections`, `/api/v1/inspections/{inspectionId}` | `inspections` | Inspection queues, re-inspections, flight permits, evidence uploads, AI findings confirmation, and report lifecycle. |
+| `/api/v1/inspections/{inspectionId}/field-sessions`, `/api/v1/inspections/{inspectionId}/flights` | `inspections` | Pre- and post-flight checklists, field session lifecycle, live telemetry, and flight log imports. |
+| `/api/v1/inspections/{inspectionId}/messages`, `/api/v1/inspections/messages/threads` | `inspections` | Per-inspection Customer–Inspector coordination chat and attachment retrieval. |
+| `/api/v1/inspections/{inspectionId}/inspector-rating`, `/api/v1/ratings/criteria`, `/api/v1/admin/rating-criteria` | `inspections` | Customer and Manager post-completion Inspector ratings and Admin rating-criteria configuration. |
+| `/api/v1/inspections/ai-settings` | `inspections` | Admin settings for AI defect auto-confirm thresholds and secondary Vision fallback controls. |
+| `/api/v1/notifications` | `notifications` | Role-scoped in-app alerts, unread counters, mark-read updates, and mark-all-read synchronization. |
+| `/api/v1/dashboard` | `dashboard` | Role-scoped operational KPIs, pending action queues, and dashboard metrics for all four portals. |

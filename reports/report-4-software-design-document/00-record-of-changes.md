@@ -11,7 +11,7 @@ source: "report4-software-design-document.docx"
 | --- | --- | --- | --- |
 | 22 Oct 2026 | A | Project Team | Initial Software Design Document covering modular architecture, database design, and per-feature detailed design. |
 | 27 Nov 2026 | M | Project Team | Final release design update aligning 53 application tables, UML class and sequence diagrams, and cross-module workflows. |
-| 30 Nov 2026 | M | Project Team | Synchronized steady-state design views for Partner CCCD uploads (`FE-02`), online contract deposits with PDF receipts (`FE-09`), `FE-18`–`FE-22` publication-before-payout settlement, `FIELD_COMPLETED` abort recovery, and natural DOCX pagination. |
+| 01 Dec 2026 | M | Project Team | Synchronized steady-state design views for Partner CCCD uploads (`FE-02`), online contract deposits with PDF receipts (`FE-09`), `FE-18`–`FE-22` settlement flow, `FIELD_COMPLETED` abort recovery, `§1.3` REST API endpoint summary, and natural DOCX pagination. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
