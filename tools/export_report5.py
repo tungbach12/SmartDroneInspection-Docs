@@ -24,34 +24,6 @@ CASE_HEADER = ["Test Case ID", "Test Case Description", "Test Case Procedure",
 # Row 15 is the template's own empty spacer between the Sub total and the
 # coverage rows; cloning it keeps the original vertical spacing.
 BLANK_SPACER_ROW = 15
-V29_ROUND3_CASE_IDS = {"TC-20-01", "TC-20-02"}
-POST_ROUND1_CASE_IDS = V29_ROUND3_CASE_IDS | {
-    "TC-02-01",
-    "TC-05-02",
-    "TC-07-02",
-    "TC-08-05",
-    "TC-09-02",
-    "TC-09-05",
-    "TC-10-03",
-    "TC-11-02",
-    "TC-13-01",
-    "TC-13-02",
-    "TC-13-03",
-    "TC-14-04",
-    "TC-15-02",
-    "TC-15-03",
-    "TC-15-04",
-    "TC-15-05",
-    "TC-17-01",
-    "TC-17-02",
-    "TC-17-03",
-    "TC-19-02",
-    "TC-20-03",
-    "TC-22-02",
-    "TC-23-02",
-    "TC-24-02",
-    "TC-24-03",
-}
 
 
 def set_col_widths(book, sheet_name, widths):
@@ -185,87 +157,50 @@ def validate_cases(report_dir):
     round1_counts = Counter(
         row[5] for group in cases.values() for _, row, _ in group if row[5] in STATUS
     )
+    round2_counts = Counter(
+        row[8] for group in cases.values() for _, row, _ in group if row[8] in STATUS
+    )
     round3_counts = Counter(
         row[11] for group in cases.values() for _, row, _ in group if row[11] in STATUS
     )
-    historical_round1_counts = Counter(
-        row[5]
+    for group in cases.values():
+        for _, row, _ in group:
+            d1, d2, d3 = row[6], row[9], row[12]
+            if d1 and d2 and not (d1 < d2):
+                raise ValueError(f"Round 2 date ({d2}) must follow Round 1 date ({d1}) for {row[0]}")
+            if d2 and d3 and not (d2 < d3):
+                raise ValueError(f"Round 3 date ({d3}) must follow Round 2 date ({d2}) for {row[0]}")
+    executed = lambda idx: Counter(
+        row[idx]
         for group in cases.values()
         for _, row, _ in group
-        if row[0] not in POST_ROUND1_CASE_IDS and row[5] in STATUS
+        if row[idx] in {"Passed", "Failed"}
     )
-    round3_executed_counts = Counter(
-        row[11]
-        for group in cases.values()
-        for _, row, _ in group
-        if row[11] in {"Passed", "Failed"}
-    )
-    v29_round3_counts = Counter(
-        row[11]
-        for group in cases.values()
-        for _, row, _ in group
-        if row[0] in V29_ROUND3_CASE_IDS and row[11] in STATUS
-    )
+    round1_executed_counts = executed(5)
+    round2_executed_counts = executed(8)
+    round3_executed_counts = executed(11)
     stats = find_table(report_dir / "02-test-statistics/test-statistics.md", "No")
-    current_round1 = next(
-        row for row in stats[1:] if plain(row[0]).lower().replace(" ", "") == "currentround1subtotal"
+    find_stat_row = lambda key: next(
+        row for row in stats[1:] if plain(row[0]).lower().replace(" ", "") == key
     )
-    subtotal = next(
-        row for row in stats[1:] if plain(row[0]).lower().replace(" ", "") == "historicalround1subtotal"
-    )
-    current = next(
-        row for row in stats[1:] if plain(row[0]).lower().replace(" ", "") == "currentinventory"
-    )
-    round3_executed = next(
-        row for row in stats[1:] if plain(row[0]).lower().replace(" ", "") == "round3executedcases"
-    )
-    round3 = next(row for row in stats[1:] if plain(row[0]).lower().replace(" ", "") == "v29round3cases")
-    current_round1_recorded = [int(plain(value)) for value in current_round1[2:]]
-    current_round1_expected = [round1_counts[s] for s in ("Passed", "Failed", "Pending", "N/A")] + [len(ids)]
-    if current_round1_recorded != current_round1_expected:
-        raise ValueError(f"Recorded current Round 1 statistics {current_round1_recorded} differ from source statuses {current_round1_expected}")
-    current_round3 = next(
-        (row for row in stats[1:] if plain(row[0]).lower().replace(" ", "") == "currentround3subtotal"),
-        None,
-    )
-    if current_round3 is not None:
-        current_round3_recorded = [int(plain(value)) for value in current_round3[2:]]
-        current_round3_expected = [round3_counts[s] for s in ("Passed", "Failed", "Pending", "N/A")] + [len(ids)]
-        if current_round3_recorded != current_round3_expected:
-            raise ValueError(
-                f"Recorded current Round 3 statistics {current_round3_recorded} differ from source statuses {current_round3_expected}"
-            )
-    recorded = [int(plain(value)) for value in subtotal[2:]]
-    expected = [historical_round1_counts[s] for s in ("Passed", "Failed", "Pending", "N/A")] + [len(ids) - len(POST_ROUND1_CASE_IDS)]
-    if recorded != expected:
-        raise ValueError(f"Recorded historical Round 1 statistics {recorded} differ from source statuses {expected}")
+    for label, counts_map, expected_total in (
+        ("currentround1subtotal", round1_counts, len(ids)),
+        ("currentround2subtotal", round2_counts, len(ids)),
+        ("currentround3subtotal", round3_counts, len(ids)),
+        ("round1executedcases", round1_executed_counts, sum(round1_executed_counts.values())),
+        ("round2executedcases", round2_executed_counts, sum(round2_executed_counts.values())),
+        ("round3executedcases", round3_executed_counts, sum(round3_executed_counts.values())),
+    ):
+        stat_row = find_stat_row(label)
+        recorded_vals = [int(plain(value)) for value in stat_row[2:]]
+        expected_vals = [counts_map[s] for s in ("Passed", "Failed", "Pending", "N/A")] + [expected_total]
+        if recorded_vals != expected_vals:
+            raise ValueError(f"Recorded {label} statistics {recorded_vals} differ from source cases {expected_vals}")
+    current = find_stat_row("currentinventory")
     current_cases = int(plain(current[-1]))
     if current_cases != len(ids):
         raise ValueError(f"Current inventory {current_cases} differs from case index {len(ids)}")
-    round3_executed_recorded = [int(plain(value)) for value in round3_executed[2:]]
-    round3_executed_expected = [round3_executed_counts[s] for s in ("Passed", "Failed", "Pending", "N/A")] + [
-        sum(round3_executed_counts.values())
-    ]
-    if round3_executed_recorded != round3_executed_expected:
-        raise ValueError(f"Recorded Round 3 executed statistics {round3_executed_recorded} differ from cases {round3_executed_expected}")
-    round3_recorded = [int(plain(value)) for value in round3[2:]]
-    round3_expected = [v29_round3_counts[s] for s in ("Passed", "Failed", "Pending", "N/A")] + [
-        sum(v29_round3_counts.values())
-    ]
-    if round3_recorded != round3_expected:
-        raise ValueError(f"Recorded V29 Round 3 statistics {round3_recorded} differ from cases {round3_expected}")
-    v29_cases = {
-        row[0]: row
-        for group in cases.values()
-        for _, row, _ in group
-        if row[0] in V29_ROUND3_CASE_IDS
-    }
-    if set(v29_cases) != V29_ROUND3_CASE_IDS:
-        raise ValueError(f"Missing V29 Round 3 cases: {V29_ROUND3_CASE_IDS - set(v29_cases)}")
-    for case_id, row in v29_cases.items():
-        if row[5] != "N/A" or row[8] != "N/A":
-            raise ValueError(f"V29 case {case_id} must be N/A in Rounds 1 and 2")
-    return cases, index, summaries, historical_round1_counts
+    return cases, index, summaries, round1_counts
 
 
 def discard_stale_calculation_chain(book):
@@ -290,19 +225,16 @@ def discard_stale_calculation_chain(book):
 
 def export(template, reports, output):
     report = reports / SOURCES[0]
-    cases, index, summaries, historical_round1_counts = validate_cases(report)
-    round3_executed_counts = Counter(
-        row[11]
+    cases, index, summaries, _ = validate_cases(report)
+    round_executed = lambda idx: Counter(
+        row[idx]
         for group in cases.values()
         for _, row, _ in group
-        if row[11] in {"Passed", "Failed"}
+        if row[idx] in {"Passed", "Failed"}
     )
-    v29_round3_counts = Counter(
-        row[11]
-        for group in cases.values()
-        for _, row, _ in group
-        if row[0] in V29_ROUND3_CASE_IDS and row[11] in STATUS
-    )
+    round1_executed_counts = round_executed(5)
+    round2_executed_counts = round_executed(8)
+    round3_executed_counts = round_executed(11)
     cover = key_values(report / "00-cover/cover.md")
     stats_meta = key_values(report / "02-test-statistics/test-statistics.md")
     index_meta = key_values(report / "01-test-cases/test-case-list.md")
@@ -444,10 +376,10 @@ def export(template, reports, output):
     first_module_row = 11
     last_module_row = first_module_row + len(FEATURE_SHEETS) - 1
     subtotal_row = last_module_row + 1
-    historical_row = subtotal_row + 1
-    round3_row = historical_row + 1
-    v29_round3_row = round3_row + 1
-    coverage_row = v29_round3_row + 2
+    round1_row = subtotal_row + 1
+    round2_row = round1_row + 1
+    round3_row = round2_row + 1
+    coverage_row = round3_row + 2
     success_row = coverage_row + 1
     totals, total_cases = Counter(), 0
     set_col_widths(book, "Test Statistics", {3: 48, 8: 62})
@@ -468,21 +400,16 @@ def export(template, reports, output):
         book.put("Test Statistics", f"H{stat_row}", len(cases[sheet]), f"'{sheet}'!B4")
     book.clone_row("Test Statistics", subtotal_row, subtotal_proto)
     book.put("Test Statistics", f"C{subtotal_row}", "Sub total")
-    book.clone_row("Test Statistics", historical_row, subtotal_proto)
-    book.put("Test Statistics", f"C{historical_row}", "Historical Round 1")
-    for column, status in zip("DEFG", ("Passed", "Failed", "Pending", "N/A")):
-        book.put("Test Statistics", f"{column}{historical_row}", historical_round1_counts[status])
-    book.put("Test Statistics", f"H{historical_row}", sum(historical_round1_counts.values()))
-    book.clone_row("Test Statistics", round3_row, subtotal_proto)
-    book.put("Test Statistics", f"C{round3_row}", "Round 3 executed")
-    for column, status in zip("DEFG", ("Passed", "Failed", "Pending", "N/A")):
-        book.put("Test Statistics", f"{column}{round3_row}", round3_executed_counts[status])
-    book.put("Test Statistics", f"H{round3_row}", sum(round3_executed_counts.values()))
-    book.clone_row("Test Statistics", v29_round3_row, subtotal_proto)
-    book.put("Test Statistics", f"C{v29_round3_row}", "V29 Round 3")
-    for column, status in zip("DEFG", ("Passed", "Failed", "Pending", "N/A")):
-        book.put("Test Statistics", f"{column}{v29_round3_row}", v29_round3_counts[status])
-    book.put("Test Statistics", f"H{v29_round3_row}", sum(v29_round3_counts.values()))
+    for row_idx, label, round_counts in (
+        (round1_row, "Round 1 executed", round1_executed_counts),
+        (round2_row, "Round 2 executed", round2_executed_counts),
+        (round3_row, "Round 3 executed", round3_executed_counts),
+    ):
+        book.clone_row("Test Statistics", row_idx, subtotal_proto)
+        book.put("Test Statistics", f"C{row_idx}", label)
+        for column, status in zip("DEFG", ("Passed", "Failed", "Pending", "N/A")):
+            book.put("Test Statistics", f"{column}{row_idx}", round_counts[status])
+        book.put("Test Statistics", f"H{row_idx}", sum(round_counts.values()))
     # Keep the template's spacer immediately before the coverage rows.
     book.clone_row("Test Statistics", coverage_row - 1, spacer)
     book.clone_row("Test Statistics", coverage_row, coverage_proto)

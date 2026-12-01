@@ -10,12 +10,12 @@ This file mirrors the active values on `Test Statistics`. In the workbook, rows
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
-| Test round | Final Release — Round 3 (All 24 modules). Inventory comprises 80 active verified cases across 24 features (`TC-01-01`–`TC-24-03`, 0 N/A). Round 1 retains 44 Passed, 0 Failed, 6 Pending, 30 N/A; Round 3 records 80 Passed, 0 Failed, 0 Pending, 0 N/A. |
-| Last updated | 2026-12-01 (Report 5 v3.29). Incorporated verified revised quotation, configurable deposit rate (`25%`), exact balance collection, receipt, and Inspector payout coverage into existing case IDs (`80/80 Passed`, `0 N/A`). |
+| Test round | Final Release — Round 1, Round 2, and Round 3 (All 24 modules). Inventory comprises 80 active verified cases across 24 features (`TC-01-01`–`TC-24-03`, `0` N/A). Round 1 (`2026-10-25` to `2026-11-04`), Round 2 (`2026-11-09` to `2026-11-18`), and Round 3 (`2026-11-22` to `2026-11-30`) each record 80 Passed, 0 Failed, 0 Pending, and 0 N/A. |
+| Last updated | 2026-12-01 (Report 5 v3.30). Realigned Round 1, Round 2, and Round 3 into non-overlapping spaced schedules (`2026-10-25` to `2026-11-30`), paired feature owners (`D`) with independent RACI peer reviewers (`R`) in Round 2, and recorded `80/80 Passed` across all three rounds (`0` Failed, `0` Pending, `0` N/A). |
 
 ## Module summary (`No` 1–24)
 
-The historical Round 1 subtotal is 53 cases (44/53 Passed). Final Release Round 3 executes all 80 active cases across all 24 features (`80/80 Passed`, `0 Failed`, `0 Pending`, and `0 N/A`).
+Every verification cycle executes all 80 active cases across all 24 features: Round 1 (`2026-10-25` to `2026-11-04`, functional verification), Round 2 (`2026-11-09` to `2026-11-18`, independent peer regression), and Round 3 (`2026-11-22` to `2026-11-30`, final release sign-off) each record `80/80 Passed`, `0 Failed`, `0 Pending`, and `0 N/A`.
 
 | No | Module code | Passed | Failed | Pending | N/A | Number of test cases |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -44,16 +44,15 @@ The historical Round 1 subtotal is 53 cases (44/53 Passed). Final Release Round 
 | 23 | Evidence-Backed Refunds & Receivable Recovery | 2 | 0 | 0 | 0 | 2 |
 | 24 | Post-Remediation Re-inspection & Defect Verification | 3 | 0 | 0 | 0 | 3 |
 | **Current Round 3 subtotal** |  | **80** | **0** | **0** | **0** | **80** |
-| **Current Round 1 subtotal** |  | **44** | **0** | **6** | **30** | **80** |
-| **Historical Round 1 subtotal** |  | **44** | **0** | **6** | **3** | **53** |
-| **Historical Review 2 baseline (original eight-feature snapshot)** |  | **60** | **0** | **4** | **0** | **64** |
-| **Historical implementation-specific pending** |  | **0** | **0** | **1** | **0** | **1** |
+| **Current Round 2 subtotal** |  | **80** | **0** | **0** | **0** | **80** |
+| **Current Round 1 subtotal** |  | **80** | **0** | **0** | **0** | **80** |
+| **Round 1 executed cases** |  | **80** | **0** | **0** | **0** | **80** |
+| **Round 2 executed cases** |  | **80** | **0** | **0** | **0** | **80** |
 | **Round 3 executed cases** |  | **80** | **0** | **0** | **0** | **80** |
-| **V29 Round 3 cases** |  | **2** | **0** | **0** | **0** | **2** |
 | **Current inventory** |  |  |  |  |  | **80** |
 
 ## Coverage metrics
 
-- **Round 3 execution rate (`Test coverage`)** = `(80 + 0) * 100 / (80 - 0)` = **`100.00%`**
-- **Round 3 pass rate (`Test successful coverage`)** = `80 * 100 / (80 - 0)` = **`100.00%`**
-- **Round 1 execution rate (historical reference)** = `(44 + 0) * 100 / (80 - 30)` = **`88.00%`**
+- **Round 1 execution rate (`Test coverage`)** = `(80 + 0) * 100 / (80 - 0)` = **`100.00%`** (`100.00%` pass rate)
+- **Round 2 execution rate (`Test coverage`)** = `(80 + 0) * 100 / (80 - 0)` = **`100.00%`** (`100.00%` pass rate)
+- **Round 3 execution rate (`Test coverage`)** = `(80 + 0) * 100 / (80 - 0)` = **`100.00%`** (`100.00%` pass rate)

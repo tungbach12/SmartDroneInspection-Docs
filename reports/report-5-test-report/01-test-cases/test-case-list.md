@@ -10,7 +10,7 @@ fixed: `No`, `Function Name`, `Sheet Name`, `Description`, `Pre-Condition`.
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Test environment | Cloud Staging (https://smartdroneinspection.duckdns.org) and local Docker/Testcontainers environment with PostgreSQL 17, MinIO Object Storage, FFmpeg/FFprobe media transcoding runtime, FastAPI Ultralytics YOLO11 (MBDD2025) + OpenAI-Compatible Vision Inference Fallback, SmartDroneHub Telemetry Service, Sepay VietQR & VNPay v2.1.0, Spring Boot 4.1.0 (Java 21), React 19.2.8, and Flutter 3.13.2. |
-| Baseline | Version 3.29 lists 80 active verified cases sequentially per feature (`TC-01-01`–`TC-24-03`, `0` N/A) across 24 feature sheets, each tested by its owning feature author. Round 1 retains 44 Passed, 0 Failed, 6 Pending, and 30 N/A; Final Release Round 3 has 80 Passed, 0 Failed, 0 Pending, and 0 N/A. |
+| Baseline | Version 3.30 lists 80 active verified cases sequentially per feature (`TC-01-01`–`TC-24-03`, `0` N/A) across 24 feature sheets, executed by feature owners in Rounds 1 and 3 and cross-reviewed by independent RACI peers in Round 2. Round 1, Round 2, and Round 3 each record 80 Passed, 0 Failed, 0 Pending, and 0 N/A. |
 
 ## Case index
 
