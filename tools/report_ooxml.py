@@ -761,14 +761,24 @@ class WordDocument:
                                         ' TOC \\o "1-3" \\h \\z \\u ')
             self.toc_content = content
 
+    @staticmethod
+    def _image_lines(image_paragraph):
+        extents = descendants(image_paragraph, "extent")
+        if extents and extents[0].getAttribute("cy").isdigit():
+            return max(6, round(int(extents[0].getAttribute("cy")) / 235_000))
+        return 15
+
     def append(self, blocks):
         toc_entries = []
         current_page = 3
         page_lines = 0
 
         for block in blocks:
+            if block.page_break_before and page_lines > 0:
+                current_page += 1
+                page_lines = 0
             if block.kind == "heading":
-                if block.level == 1 and current_page > 3:
+                if block.level == 1 and current_page > 3 and not block.page_break_before:
                     current_page += 1
                     page_lines = 0
                 hp = self.paragraph(block.text, block.level)
@@ -794,8 +804,9 @@ class WordDocument:
                 self.body.appendChild(self.plain_paragraph(block.text, centered=True))
                 page_lines += 1
             elif block.kind == "image":
-                self.body.appendChild(self.image(block.source.parent / block.text, block.language))
-                page_lines += 15
+                img_p = self.image(block.source.parent / block.text, block.language)
+                self.body.appendChild(img_p)
+                page_lines += self._image_lines(img_p)
             elif block.kind == "code":
                 if block.language == "mermaid":
                     title = "System Diagram"
@@ -824,9 +835,10 @@ class WordDocument:
                     png_path = (block.source.parent / "assets" / "mermaid" / f"{digest}.png") if block.source else None
                     if png_path is not None and png_path.is_file():
                         self.warnings.append(f"Mermaid diagram embedded ({png_path.name}): {block.source.name}")
-                        self.body.appendChild(self.image(png_path, title))
+                        img_p = self.image(png_path, title)
+                        self.body.appendChild(img_p)
                         self.body.appendChild(self.paragraph(f"**Figure: {title}**"))
-                        page_lines += 16
+                        page_lines += self._image_lines(img_p) + 1
                     else:
                         self.warnings.append(f"Mermaid diagram placeholder rendered: {block.source.name}")
                         placeholder_content = (

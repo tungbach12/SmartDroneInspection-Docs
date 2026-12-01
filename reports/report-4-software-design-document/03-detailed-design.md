@@ -437,7 +437,7 @@ The accepted quotation sets the schedule and snapshots the configured non-refund
 
 *Figure 4.42 Scheduled Occurrence State Model*
 
-Each occurrence keeps its own assignment status and planned window. A Manager can recover or cancel an eligible occurrence while retaining the accepted terms and other visits.
+Each occurrence keeps its own assignment status and planned window. A Manager can reschedule, reassign, or cancel an eligible occurrence from `SCHEDULED` or pre-submission `FIELD_COMPLETED` (preserving prior completed flight history after a later abort) while retaining the accepted terms and other visits.
 
 Related design sections are FE-09 and FE-11.
 

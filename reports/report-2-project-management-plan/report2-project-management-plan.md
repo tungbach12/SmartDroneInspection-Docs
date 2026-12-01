@@ -35,9 +35,9 @@ The estimate covers 24 features across `MF1`–`MF4` and totals 208 man-days. Si
 
 | # | WBS Item | Complexity | Est. Effort (man-days) |
 | --- | --- | --- | --- |
-| 1 | Onboarding, Airspace Map & Financial Ledger (`FE-01`–`FE-05`) | Complex | 43 |
+| 1 | Onboarding, Airspace Map & Financial Ledger (`MF1`, `FE-01`–`FE-05`) | Complex | 43 |
 | 2 | Buildings, Commercial Service, Chat & Notifications (`MF2`, `FE-06`–`FE-12`) | Complex | 45 |
-| 3 | Field Execution, AI Inference, RAG & Report Publication (`MF3` + `FE-18`, `FE-13`–`FE-18`) | Complex | 48 |
+| 3 | Field Execution, AI Inference, RAG & Report Publication (`MF3`, `FE-13`–`FE-18`) | Complex | 48 |
 | 4 | Acceptance, Payment Settlement, Payouts & Re-inspection (`MF4`, `FE-19`–`FE-24`) | Complex | 42 |
 | 5 | Cross-cutting foundation | Complex | 18 |
 | 6 | Verification, coordination & documentation | Medium | 12 |
@@ -164,7 +164,7 @@ Members are identified by initials: **H** — Trần Hoàng Trung Hiếu (`SE184
 | `FE-02` Partner Inspector Application & Qualification Management | D | S | R | S | I |
 | `FE-03` Inspector-Owned Drone Registration & Fleet Management | D | R | S | S | R |
 | `FE-04` Interactive Location Map & No-Fly Zone Airspace Screening | D | S | R | S | I |
-| `FE-05` Financial History & Revenue/Payment Ledger | D | S | R | S | I |
+| `FE-05` Financial History & Revenue and Payment Ledger | D | S | R | S | I |
 | `FE-06` Building Asset Registry & Reference Documents | D | R | R | S | R |
 | `FE-07` Restricted Airspace Advisory Warning & Immediate Onboarding | D | S | R | S | I |
 | `FE-08` Service Requests, Inspection Checkpoints & VND Quotations | R | D | S | S | R |
@@ -185,7 +185,7 @@ Members are identified by initials: **H** — Trần Hoàng Trung Hiếu (`SE184
 | `FE-23` Evidence-Backed Refunds & Receivable Recovery | S | S | D | R | R |
 | `FE-24` Post-Remediation Re-inspection & Defect Verification | R | S | D | R | R |
 | `CC-01` Project coordination & supervisor liaison | D | S | S | S | R |
-| `CC-02` Backend Spring Modulith & PostgreSQL/Flyway architecture | R | S | S | D | R |
+| `CC-02` Backend Spring Modulith & PostgreSQL and Flyway architecture | R | S | S | D | R |
 | `CC-03` Customer Mobile App (Flutter) co-development & i18n | D | S | R | D | I |
 | `CC-04` Automated test reconciliation, Report 5 workbook & docs standardization | R | S | D | R | R |
 
@@ -217,7 +217,7 @@ The backend, web, mobile, and documentation repositories have independent versio
 | --- | --- |
 | Technology | Java 21, Spring Boot 4.1, Spring Modulith 2.1.1, React 19 with strict TypeScript, Flutter with Riverpod, Python FastAPI with Ultralytics YOLO11s |
 | Database | PostgreSQL 17 with Flyway migrations; MinIO for S3-compatible object storage |
-| IDEs/Editors | IntelliJ IDEA, Visual Studio Code, Android Studio |
+| Development Tools | IntelliJ IDEA, Visual Studio Code, Android Studio |
 | Diagramming | Draw.io and dbdiagram |
 | Documentation | Versioned Markdown sources and official Word templates |
 | Version Control | Git with four independent repositories and pull-request review |

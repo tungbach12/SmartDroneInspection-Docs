@@ -13,7 +13,7 @@ This release package contains all engineering, database, testing, and documentat
 
 | No. | Deliverable Item | Description |
 | --- | --- | --- |
-| 1 | Project Schedule/Tracking | Task schedule, milestone dates, and effort tracking against the weighted plan in Report 2 (`208` man-days). |
+| 1 | Project Schedule and Tracking | Task schedule, milestone dates, and effort tracking against the weighted plan in Report 2 (`208` man-days). |
 | 2 | Project Backlog | Twenty-four atomic features (`FE-01` to `FE-24`) organized across four connected main flows (`MF1` to `MF4`). |
 | 3 | Source Codes | Four repositories: Spring Boot backend (`SmartDroneInspection-Backend`), React web portal (`SmartDroneInspection-Frontend`), Flutter Customer mobile app (`SmartDroneInspection-Mobile`), and documentation set (`SmartDroneInspection-Docs`). |
 | 4 | Database Script(s) | Forward-only Flyway migration scripts building the PostgreSQL 17 release schema (53 application tables / 55 total tables in `public`). See Report 4, Section 2 for the database design. |
@@ -871,7 +871,7 @@ Use these screens to recover a workflow or find records after the main handoff. 
 
 **Step 9 — Review audit activity.**
 
-❶ Filter logs by actor/target query, **Action**, **Outcome**, or **Time range**.
+❶ Filter logs by actor or target query, **Action**, **Outcome**, or **Time range**.
 
 ❷ Scan the chronological audit table to verify who performed an action and whether it succeeded.
 
