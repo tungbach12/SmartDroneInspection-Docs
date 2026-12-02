@@ -9,7 +9,7 @@ source: "Report6_Software User Guides.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 02 Dec 2026 | M | Project Team | Refreshed Report 6 screenshots against clean seeded portals, aligned Stage 1 Flight Permit and **Need help?** Manager escalation workflows, enforced end-to-end chronological ordering across Workflows 6 and 7, aligned numbered callouts (`1:1`) to live UI controls, removed redundant lookup steps, and re-verified all deliverables (`Report5_Test Report.xlsx` v3.30, 80/80 Passed). |
+| 02 Dec 2026 | M | Project Team | Organized the user manual around four operational flows and a platform administration reference. Updated installation instructions, Customer deposit and refund procedures, and the reference to the Report 5 v3.31 workbook. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

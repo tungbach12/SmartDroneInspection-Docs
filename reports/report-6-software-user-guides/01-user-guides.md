@@ -14,18 +14,18 @@ This release package contains all engineering, database, testing, and documentat
 | No. | Deliverable Item | Description |
 | --- | --- | --- |
 | 1 | Project Schedule and Tracking | Task schedule, milestone dates, and effort tracking against the weighted plan in Report 2 (`208` man-days). |
-| 2 | Project Backlog | Twenty-four atomic features (`FE-01` to `FE-24`) organized across four connected main flows (`MF1` to `MF4`). |
-| 3 | Source Codes | Four repositories: Spring Boot backend (`SmartDroneInspection-Backend`), React web portal (`SmartDroneInspection-Frontend`), Flutter Customer mobile app (`SmartDroneInspection-Mobile`), and documentation set (`SmartDroneInspection-Docs`). |
+| 2 | Project Backlog | Twenty-four features (FE-01 to FE-24) covering the four operational flows and the platform administration tasks described in Section 3. |
+| 3 | Source Codes | Four component repositories: Spring Boot backend (SmartDroneInspection-Backend: https://github.com/tungbach12/SmartDroneInspection-Backend), React web portal (SmartDroneInspection-Frontend: https://github.com/tungbach12/SmartDroneInspection-Frontend), Flutter Customer mobile app (SmartDroneInspection-Mobile: https://github.com/tungbach12/SmartDroneInspection-Mobile), and documentation set (SmartDroneInspection-Docs: https://github.com/tungbach12/SmartDroneInspection-Docs). |
 | 4 | Database Script(s) | Forward-only Flyway migration scripts building the PostgreSQL 17 release schema. See Report 4, Section 2 for the database architecture and physical schema. |
 | 5 | Final Report Document | Capstone Reports 1 to 7 exported against the official university templates. |
-| 6 | Test Cases Document | `Report5_Test Report.xlsx` (version 3.30, 24 feature sheets, 80 active verified cases, 0 N/A) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional unit-test sheets and 202 traced JUnit 5 cases), backed by Report 5, Section 5. |
+| 6 | Test Cases Document | `Report5_Test Report.xlsx` (version 3.31, 24 feature sheets, 83 active verified cases with 100.00% Round 3 pass rate, 0 N/A) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional unit-test sheets and 202 traced JUnit 5 cases), backed by Report 5, Section 5. |
 | 7 | Defects List | Defect log tracking resolved defect `DEF-01` (mobile role enum cleanup) and open tooling defect `DEF-02` (older E2E runner path). |
 | 8 | Issues List | Known operational boundaries and out-of-scope items documented in Report 3, Section 3.26. |
 | 9 | Slide | Final defence presentation deck covering architecture, live demonstration flows, and verification metrics. |
 
 ## 2. Installation Guides
 
-Follow the hardware, software, and component setup instructions below to run the complete SmartDroneInspection stack locally.
+Follow the hardware, software, and component setup instructions below to clone, configure, and run the complete SmartDroneInspection stack locally.
 
 ### 2.1 System Requirements
 
@@ -43,6 +43,7 @@ Follow the hardware, software, and component setup instructions below to run the
 | Software | Name / Version | Description |
 | --- | --- | --- |
 | Operating System | Windows 11, macOS 14+, or Ubuntu 22.04+ | Host platform supporting Docker Engine and local client toolchains. |
+| Version Control | Git | Clones the four sibling component repositories before local container and client setup. |
 | Container Runtime | Docker Engine 27+ with Docker Compose v2 | Runs PostgreSQL 17, MinIO, FastAPI YOLO11s, SmartDroneHub, and the backend API service. |
 | Java Development Kit | Eclipse Temurin Java 21 (LTS) | Required to build and run the backend service and verification suite. |
 | Relational Database | PostgreSQL 17 with vector search support | Stores platform operational data and knowledge-retrieval embeddings. |
@@ -54,12 +55,23 @@ Follow the hardware, software, and component setup instructions below to run the
 
 ### 2.2 Installation Instruction
 
-Clone the four sibling repositories (`SmartDroneInspection-Backend`, `SmartDroneInspection-Frontend`, `SmartDroneInspection-Mobile`, and `SmartDroneInspection-Docs`) into the same workspace folder before running the component steps below.
+Clone the four sibling repositories into one parent workspace folder before running the component setup steps below:
+
+```bash
+git clone https://github.com/tungbach12/SmartDroneInspection-Backend.git
+git clone https://github.com/tungbach12/SmartDroneInspection-Frontend.git
+git clone https://github.com/tungbach12/SmartDroneInspection-Mobile.git
+git clone https://github.com/tungbach12/SmartDroneInspection-Docs.git
+```
 
 #### 2.2.1 Backend and Infrastructure (Docker Compose & Spring Boot)
 
-1. Open a terminal in `SmartDroneInspection-Backend`.
-2. Copy `.env.example` to `.env` and set PostgreSQL credentials, MinIO keys, JWT signing secrets, web origin (`http://localhost:3000`), and the bootstrap Administrator email and password. Configure SMTP variables if you want live registration emails.
+1. Open a terminal inside `SmartDroneInspection-Backend`.
+2. Copy `.env.example` to `.env` (`cp .env.example .env` on Linux or macOS; `Copy-Item .env.example .env` in Windows PowerShell) and configure the required runtime variables:
+   - **Database and storage:** review `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_PORT` (`5433` on host by default to avoid native port conflicts), and `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD`, `MINIO_BUCKET`.
+   - **JWT and session keys:** generate 256-bit Base64 secrets (`openssl rand -base64 32`) for `AUTH_JWT_SECRET` and `AUTH_REFRESH_TOKEN_PEPPER`, and verify `AUTH_ALLOWED_ORIGINS` includes http://localhost:3000.
+   - **Initial Administrator bootstrap:** set `AUTH_BOOTSTRAP_ENABLED=true` together with `AUTH_BOOTSTRAP_EMAIL` and `AUTH_BOOTSTRAP_PASSWORD` on first launch so the initial Administrator account is created automatically.
+   - **Optional sandboxes and AI fallback:** add `SEPAY_*`, `VNPAY_*`, or `COMPATIBLE_VISION_*` credentials only when testing live payment webhooks or remote Vision fallback.
 3. Start the full backend stack:
 
 ```bash
@@ -70,11 +82,7 @@ docker compose up -d --build
 
 #### 2.2.2 Database Setup & Verification
 
-PostgreSQL 17 with vector search starts automatically inside Docker Compose. During backend startup, the platform applies release database setup and seeds baseline reference data automatically. To verify database setup locally, start Docker Engine and run the backend verification suite from the backend directory:
-
-```bash
-.\mvnw.cmd test
-```
+PostgreSQL 17 with vector search starts automatically inside Docker Compose. During backend startup, the platform applies release database setup and seeds baseline reference data automatically. To verify database setup locally, start Docker Engine and run the backend verification suite from the backend directory. Run `./mvnw test` on Linux or macOS, or `.\mvnw.cmd test` in Windows PowerShell.
 
 #### 2.2.3 Web Portal (React & Vite)
 
@@ -82,7 +90,7 @@ PostgreSQL 17 with vector search starts automatically inside Docker Compose. Dur
 2. Install packages and launch the development server:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -108,15 +116,15 @@ On a physical Android device, replace `10.0.2.2` with your host machine's local 
 
 #### 2.2.5 First Sign-In Verification and Troubleshooting
 
-Sign in to `http://localhost:3000` using the bootstrap Administrator credentials configured in `.env`. Change the initial password immediately and confirm that **Platform accounts** opens.
+Sign in to http://localhost:3000 using the `AUTH_BOOTSTRAP_EMAIL` and `AUTH_BOOTSTRAP_PASSWORD` credentials configured in `.env`. Change the initial password immediately and confirm that **Platform accounts** opens.
 
 | Symptom | Likely Cause | Recommended Resolution |
 | --- | --- | --- |
 | Backend fails to start | Failing dependency health check or missing environment variable | Run `docker compose logs backend` to verify database connectivity, mail configuration, and required secrets. |
 | JWT signing error on sign-in | Secret length in `.env` is shorter than the required key bit length | Regenerate the signing key in `.env` to match `.env.example` and restart the backend service. |
-| File upload or preview fails | Object storage container is unhealthy or bucket has not been initialized | Confirm that the MinIO service is healthy and the inspection evidence bucket is present. |
+| File upload or preview fails | Object storage container is unhealthy or bucket has not been initialized | Confirm that the MinIO service is healthy and the `inspection-evidence` bucket is present. |
 | Mobile app cannot connect | Emulator or phone points at `localhost` instead of the host machine | Set `API_BASE_URL` to `http://10.0.2.2:8080/api/v1` on Android emulators or your host LAN IP on physical phones. |
-| AI Vision returns no detections | Vision service or external fallback key is unreachable | Confirm that the AI Vision container is running cleanly before triggering batch detection again. |
+| AI Vision returns no detections | Vision service or external fallback key is unreachable | Confirm that the `ai-inference` container is running cleanly before triggering batch detection again. |
 
 ## 3. User Manual
 
@@ -128,30 +136,25 @@ SmartDroneInspection separates operational duties across four canonical roles. E
 
 | Actor | Platform | Primary Responsibilities |
 | --- | --- | --- |
-| **Administrator (`ADMIN`)** | Web Portal (Administrator) | Manages platform accounts, drone document and feature catalogs, pilot licence classes, rating criteria, asset categories, and audit logs. Has read-only access to inspection reports and re-inspection verifications. |
-| **Manager (`MANAGER`)** | Web Portal (Manager) | Reviews Partner Inspector applications and drone registrations, claims service requests, prepares VND quotations, uploads signed contracts, dispatches eligible crews, reviews and publishes technical reports, settles Inspector payouts after confirmed Customer settlement, and manages refunds. |
-| **Inspector (`INSPECTOR`)** | Web Portal (Operations) | Registers and maintains owned drones, accepts or declines pending assignments and contacts Managers via **Need help?** when schedule changes arise, submits flight permits, executes field sessions, uploads evidence, reviews AI defect detections, verifies re-inspection defects with fresh evidence, and authors technical reports. |
-| **Customer (`CUSTOMER`)** | Web Portal (Customer) and Mobile App (Android) | Registers buildings with airspace screening, creates one-time, recurring, or post-remediation re-inspection requests, accepts quotations, tracks inspection progress, reviews and accepts published reports, pays service fees via Sepay VietQR or VNPay, downloads payment notices and receipts, and rates Inspectors. |
+| **Administrator (`ADMIN`)** | Web Portal (Administrator) | Manages platform accounts, global commission and deposit rates, operational lead times, AI auto-confirm thresholds, asset categories, drone document catalogs, pilot licence classes, rating criteria, and audit logs. |
+| **Manager (`MANAGER`)** | Web Portal (Manager) | Reviews Partner Inspector applications and drone registrations, claims service requests, prepares VND quotations, uploads signed contracts, dispatches eligible crews, audits field records, approves and publishes reports, verifies Customer settlements, disburses Inspector payouts, and handles refunds. |
+| **Inspector (`INSPECTOR`)** | Web Portal (Operations) | Registers and maintains owned drones, accepts or declines assigned missions, contacts Managers via **Need help?** when schedule or permit blockers arise, submits flight permits, executes field sessions, uploads evidence, reviews AI defect detections, and submits technical reports. |
+| **Customer (`CUSTOMER`)** | Web Portal (Customer) and Mobile App (Android) | Registers buildings with airspace screening, creates one-time, recurring, or post-remediation re-inspection requests, accepts quotations, tracks progress, reviews and accepts published reports, pays service fees via Sepay VietQR or VNPay, downloads notices and receipts, and rates Inspectors. |
 
-Use the quick-start guide below to jump directly to the workflow for your task. Red numbered callouts (`❶`, `❷`, …) in each screenshot correspond directly to the numbered actions in that step.
+Follow the four operational flows from onboarding to settlement. Administrators can go to Section 3.6 for platform settings and audit tasks. The red numbers in each figure match the numbered actions in its step.
 
-| If you want to | Start with | Finish when |
+| Flow | Domain Scope & Actors | Finish Condition |
 | --- | --- | --- |
-| Create a Customer account and add a building | Workflow 1 · Customer | The building appears as **Active** in **Assets**. |
-| Onboard a Partner Inspector and register a drone | Workflow 2 · Applicant, Manager, Inspector | The Inspector account is approved and the drone appears in the active fleet. |
-| Request, contract, deposit, and schedule an inspection | Workflow 3 · Customer, Manager | The signed contract and upfront deposit are verified and an eligible Inspector and drone are assigned. (Administrators configure the default deposit percentage in Workflow 9.) |
-| Prepare and complete a field session | Workflow 4 · Inspector | The session is complete and **Field Evidence** is available. |
-| Upload evidence and confirm findings | Workflow 5 · Inspector | The findings are confirmed and **Review & Submit** opens. |
-| Submit, publish, and settle a report | Workflow 6 · Inspector, Manager, Customer | The report is published and Customer payment is confirmed and reconciled. |
-| Disburse Inspector payouts and process refunds | Workflow 7 · Manager | Post-payment Inspector payout settlement or three-bucket refund allocation is recorded. |
-| Schedule re-inspections, rate pilots, and track flight readiness | Workflow 8 · Customer, Inspector | Linked follow-up orders, pilot ratings, or upcoming flight schedules are updated. |
-| Administer platform accounts, policies, and AI settings | Workflow 9 · Administrator | Commission rates, dispatch limits, AI auto-confirm thresholds, rating criteria, and user accounts are updated. |
+| **Flow 1: Building Asset and Inspector Drone Onboarding** | **MF1** · Customer, Inspector applicant, Inspector, Manager | The Customer can request an inspection for an **Active** building. An approved Inspector can view an approved drone in **Active Fleet**. |
+| **Flow 2: Service Request, Quotation, Signed Contract and Crew Dispatch** | **MF2** · Customer (Web & Mobile), Manager | Quotation is accepted, signed agreement and upfront deposit are recorded, and an eligible Inspector and drone pair is assigned to the scheduled inspection. |
+| **Flow 3: Mission Acceptance, Flight Permit, Field Work and AI Findings** | **MF3** · Inspector, Manager | Mission is accepted, flight permit and field checklists are completed and audited, captures are uploaded, AI findings are verified, and findings baseline is confirmed. |
+| **Flow 4: Report Publication, Customer Settlement, Payout, Refunds and Re-Inspection** | **MF4** · Inspector, Manager, Customer | The Manager publishes the report, the Customer accepts it and pays the balance, and the Manager settles the Inspector payout when eligible. Follow the relevant steps for refunds, re-inspection, or ratings. |
 
-### 3.2 Workflow 1: Set Up a Customer Account and Building
+### 3.2 Flow 1: Building Asset and Inspector Drone Onboarding
 
-Use a mailbox you can access for verification. Have the building address, category and map location ready.
+Customers register a building. On the partner side, the applicant completes Inspector onboarding and the approved Inspector registers an owned drone for Manager review. These tasks prepare both sides for dispatch.
 
-#### Customer registration and building setup
+#### Web Portal: Customer registration, building asset and notifications
 
 **Step 1 — Create your Customer account.**
 
@@ -167,7 +170,7 @@ Enter the six-digit code, then sign in when the portal returns you to the login 
 
 *Figure 6.1 — Customer registration form.*
 
-**Step 2 — Add the building.**
+**Step 2 — Add the building and run airspace screening.**
 
 In **Assets**, select **New asset** and enter the name and category. Pin the building with **Pick on Google Maps**.
 
@@ -175,13 +178,13 @@ In **Assets**, select **New asset** and enter the name and category. Pin the bui
 
 ❷ Select **Xác nhận vị trí này** (Confirm this location), then save the building.
 
-No-fly zones block confirmation. Restricted locations can be saved and require a permit for inspection flights.
+If the app blocks confirmation for a no-fly zone, review the pin. The **Restricted airspace** result allows you to save the location. Verify applicable flight permissions separately before field work.
 
 ![Building location and airspace result](assets/manual/wf1-03-airspace-map.png)
 
 *Figure 6.2 — Building location and airspace result.*
 
-**Step 3 — Verify the saved building.**
+**Step 3 — Verify the saved Active building.**
 
 In **Assets**, select **Detail** on the building you added.
 
@@ -191,9 +194,7 @@ In **Assets**, select **Detail** on the building you added.
 
 *Figure 6.3 — Saved Customer building details.*
 
-#### Find an update from a notification (optional)
-
-**Step 4 — Open the linked request or inspection.**
+**Step 4 — Open linked updates from Notifications.**
 
 ❶ In the Customer portal, open **Notifications**.
 
@@ -203,31 +204,89 @@ In **Assets**, select **Detail** on the building you added.
 
 *Figure 6.4 — Customer notification linking to a work item.*
 
-### 3.3 Workflow 2: Approve a Partner Inspector and Register a Drone
+#### Customer Mobile App: Sign in, browse buildings and manage preferences
 
-The applicant needs an email address, identity information and a pilot licence scan. The Manager needs a signed partner contract before approval. The Inspector can prepare the aircraft documents after account approval.
+**Step 5 — Sign in on the Customer Mobile app.**
 
-#### Applicant submits the application
+Open the SmartDroneInspection Android application using the Customer account created above.
 
-**Step 1 — Apply as a Partner Inspector.**
+❶ Enter your Customer email and password, then review the sign-in fields.
 
-On the Inspector sign-in page, select **Register as Inspector**.
+❷ Select **Sign in** to open the Customer home screen, or use **Forgot password?** if needed.
+
+![Sign in on mobile](assets/manual/mob-login.png)
+
+*Figure 6.5 — Customer sign-in on the mobile app.*
+
+**Step 6 — Review KPI cards on the Mobile home dashboard.**
+
+❶ Review the KPI cards on the home dashboard to see active assets, in-progress work, and settled fees.
+
+❷ Open a record under **Recent inspections & fees** or tap **Payment & Finance History** above it to audit receipts.
+
+![Find work that needs attention on mobile](assets/manual/mob-home.png)
+
+*Figure 6.6 — Customer mobile home dashboard and work queue.*
+
+**Step 7 — Open and filter the building list on Mobile.**
+
+❶ Use the search box and status chips (**All**, **Active**, **Pending review**, **Inactive**) to filter buildings.
+
+❷ Select a building card from the list (or tap **+ Register asset** in the bottom-right corner to add a new building).
+
+![Open the building list on mobile](assets/manual/mob-assets.png)
+
+*Figure 6.7 — Customer mobile building list and registration action.*
+
+**Step 8 — Check building details and documents on Mobile.**
+
+❶ Review the building summary and use **Edit asset** or **Retire asset** when changes are allowed.
+
+❷ Inspect **Asset documents** or tap **Upload document** to manage attached files.
+
+![Check a building record on mobile](assets/manual/mob-asset-detail.png)
+
+*Figure 6.8 — Customer mobile building detail and document controls.*
+
+**Step 9 — Review system alerts on Mobile.**
+
+❶ Toggle **Unread only** to focus on unacknowledged system alerts.
+
+❷ Tap a notification card to jump directly to the referenced request or inspection.
+
+![Open a notification on mobile](assets/manual/mob-notifications.png)
+
+*Figure 6.9 — Customer mobile notifications center.*
+
+**Step 10 — Manage Language, Appearance, and Security settings on Mobile.**
+
+❶ Update **Language** and **Appearance** preferences under **Preferences**.
+
+❷ Use **Security** options to change your password, sign out all devices, or tap **Sign out**.
+
+![Manage mobile account settings](assets/manual/mob-profile.png)
+
+*Figure 6.10 — Customer mobile account preferences and security settings.*
+
+#### Partner Inspector application and contract approval
+
+**Step 11 — Apply as a Partner Inspector.**
+
+Have your email address, clear photos of the front and back of your citizen ID card (CCCD), and a scan of your UAV pilot licence ready. On the Inspector sign-in page, select **Register as Inspector**.
 
 ❶ Enter your account details.
 
 ❷ Select **Tiếp tục** (Continue).
 
-Complete the next two stages in the wizard to provide identity and licence information, upload the requested scan and finish email verification to submit the application.
+Upload both citizen ID photos, check the identity details, and enter the UAV licence number and class. Upload the licence scan, then enter the six-digit email code and submit the application.
 
 ![Partner Inspector application stages](assets/manual/wf2-01-inspector-apply.png)
 
-*Figure 6.5 — Partner Inspector application stages.*
+*Figure 6.11 — Partner Inspector application stages.*
 
-#### Manager reviews the application
+**Step 12 — Record the signed partner contract and approve the applicant.**
 
-**Step 2 — Record the signed contract and approve the applicant.**
-
-Open **Inspector applications**, locate the applicant and select **Review application**. Verify the licence details and scan.
+In the Manager portal, open **Inspector applications**, locate the applicant, and select **Review application**. Verify the licence details and scan.
 
 ❶ Select **Upload signed contract** to attach the signed partner agreement.
 
@@ -235,53 +294,67 @@ Open **Inspector applications**, locate the applicant and select **Review applic
 
 ![Signed partner contract upload in the Inspector application](assets/manual/wf2-inspector-contract.png)
 
-*Figure 6.6 — Signed partner contract upload in the Inspector application.*
+*Figure 6.12 — Signed partner contract upload in the Inspector application.*
 
-#### Inspector submits the drone registration
+**Step 13 — Verify the approved partner in Partner inspectors.**
 
-**Step 3 — Open the registration form.**
+Open **Partner inspectors** in the Manager Governance section.
 
-Sign in as the approved Inspector and open **My drones**.
+❶ Filter partner Inspectors by search text, **License class**, **License status**, or **Onboarding** status.
+
+❷ Check flight experience and license validity in the roster table or open **Pilot profile**.
+
+![Manager Partner inspectors directory](assets/manual/mgr-partner-inspectors.png)
+
+*Figure 6.13 — Manager Partner inspectors directory and qualification filters.*
+
+#### Inspector drone registration, fleet lifecycle and Manager approval
+
+**Step 14 — Manage owned drones and open the Register New Drone form.**
+
+Sign in as the approved Inspector and open **My drones** (open **Settings → Pilot Profile & Contract** at any time to check your active partner agreement or renew licence scans). Review the **Active Fleet** and **Submitted Applications** tabs to check MTOW tier and licence badges (`Class A` or `Requires Class B`), monitor registration expiry dates, or use **Update**, **Retire**, **Set Active**, and **Resubmit Application** on existing entries.
 
 ❶ Select **Register New Drone**.
 
 ![Opening the Register New Drone form](assets/manual/wf2-04-my-drones.png)
 
-*Figure 6.7 — Opening the Register New Drone form.*
+*Figure 6.14 — Opening the Register New Drone form from My Drones.*
 
-**Step 4 — Submit the aircraft and supporting documents.**
+**Step 15 — Submit the aircraft specs, photos and supporting documents.**
 
-❶ Enter the aircraft details, select its capabilities and attach the requested photos and documents. Check the requirements shown for registration, proof of ownership and technical inspection.
+At the top of **Drone Registration Application**, you can select **Scan Photo / PDF** to extract aircraft specs from official certificates before filling any remaining fields.
 
-❷ Select **Submit Application** and check that the application is awaiting review.
+❶ Enter the aircraft details, select its capabilities and attach the requested photos and documents. Attach at least one photo, the drone registration certificate, and proof of ownership. Include any other documents marked **Required** on the form.
+
+❷ Select **Submit Application** and check that the application moves to **Submitted Applications** awaiting review.
 
 ![Drone registration form and submit action](assets/manual/wf2-05-drone-register-form.png)
 
-*Figure 6.8 — Drone registration form and submit action.*
+*Figure 6.15 — Drone registration form and submit action.*
 
-#### Manager reviews the drone registration
+**Step 16 — Review, approve or reject the drone application as Manager.**
 
-**Step 5 — Approve the drone application.**
+Open **Drone registrations** as Manager. Select **Review application** on a pending entry to verify uploaded drone photos, mandatory supporting files, and MTOW category compatibility against the Inspector pilot licence class, then enter a note and choose **Approve** (adding the aircraft to **Active Fleet**) or **Reject** with a required reason so the Inspector can revise and click **Resubmit Application**.
 
 ❶ Open **Drone registrations** as Manager.
 
 ❷ Find the pending aircraft and open **Review application**.
 
-Check the documents before approving the application. After approval, the Inspector can verify the aircraft in **My drones → Active Fleet**.
+After approval, the Inspector verifies the **ACTIVE** aircraft card under **Active Fleet** in **My drones**.
 
 ![Manager drone registration queue](assets/manual/wf2-02-review-queue.png)
 
-*Figure 6.9 — Manager drone registration queue.*
+*Figure 6.16 — Manager drone registration queue.*
 
-### 3.4 Workflow 3: Request, Quote, Contract and Dispatch an Inspection
+### 3.3 Flow 2: Service Request, Quotation, Signed Contract and Crew Dispatch
 
-Start with an active building in the Customer portal. Use the same request when switching between Customer and Manager. (Platform Administrators configure default deposit and commission percentages once in Workflow 9; an accepted quotation locks those terms for its contract.)
+Request an inspection for an **Active** building. Follow the Web instructions in Step 1 or the Mobile instructions in Steps 2 and 3. Continue with Step 4 after submitting one request. The Manager records the signed agreement, the Customer pays the deposit, and the Manager assigns an eligible Inspector and drone.
 
-#### Customer submits the request
+#### Customer submits a service request (Web and Mobile)
 
-**Step 1 — Create a service request.**
+**Step 1 — Create a service request on Web.**
 
-Open **Service requests → New service request**.
+Start with an **Active** building from Flow 1 and open **Service requests → New service request**.
 
 ❶ Select the building and inspection frequency. Set the first date at least 20 days ahead and complete the recurring schedule fields if shown.
 
@@ -289,21 +362,41 @@ Open **Service requests → New service request**.
 
 ![Building, schedule and submit controls for a service request](assets/manual/wf3-02-cus-new-request.png)
 
-*Figure 6.10 — Building, schedule and submit controls for a service request.*
+*Figure 6.17 — Building, schedule and submit controls for a service request.*
 
-#### Manager claims the request and prepares the quotation
+**Step 2 — Review open and submitted requests on Mobile.**
 
-**Step 2 — Claim the new request.**
+❶ Use the search field and stage chips to filter commercial requests by status.
 
-Open **Service requests** as Manager.
+❷ Select a request card to check progress (or tap **+ New service request** at the bottom right to create a request).
+
+![Review service requests on mobile](assets/manual/mob-requests.png)
+
+*Figure 6.18 — Customer mobile service requests list.*
+
+**Step 3 — Prepare and submit a new service request on Mobile.**
+
+❶ Choose the active building, schedule type (**One-time** or **Recurring**), preferred date, hours, and scope.
+
+❷ Tap **Confirm** to submit the request so the Manager can prepare a quotation.
+
+![Prepare a new service request on mobile](assets/manual/mob-new-request.png)
+
+*Figure 6.19 — Customer mobile service request submission form.*
+
+#### Manager claims the request, negotiates scope and issues quotation
+
+**Step 4 — Claim the new service request.**
+
+Open **Service requests** in the Manager portal.
 
 ❶ Select **Claim request** on the new request.
 
 ![Claim action for an open service request](assets/manual/wf3-claim.png)
 
-*Figure 6.11 — Claim action for an open service request.*
+*Figure 6.20 — Claim action for an open service request.*
 
-**Step 3 — Clarify the scope if needed.**
+**Step 5 — Clarify the scope via Manager Order Chat if needed.**
 
 ❶ In **Messages**, select the **Customer** tab and open the request thread.
 
@@ -311,11 +404,31 @@ Open **Service requests** as Manager.
 
 ![Order Chat for a Customer request](assets/manual/wf3-04-mgr-messages.png)
 
-*Figure 6.12 — Order Chat for a Customer request.*
+*Figure 6.21 — Order Chat for a Customer request.*
 
-**Step 4 — Issue the quotation.**
+**Step 6 — Follow up on scope questions and attachments in Customer Messages (Web).**
 
-Open the claimed request. Enter the scope, dates and price.
+❶ Switch between **Manager** and **Inspector** tabs and choose the relevant conversation thread.
+
+❷ Review past updates and send follow-up details or attachments in the message panel.
+
+![Customer Messages panel with Manager and Inspector tabs](assets/manual/cus-messages.png)
+
+*Figure 6.22 — Customer Messages workspace across Manager and Inspector threads.*
+
+**Step 7 — Send a commercial message from Customer Mobile Order Chat.**
+
+❶ Read recent messages in the **Order Chat** thread.
+
+❷ Enter your question at the bottom composer and tap the send button.
+
+![Send a request message on mobile](assets/manual/mob-request-chat.png)
+
+*Figure 6.23 — Customer mobile Order Chat thread.*
+
+**Step 8 — Configure checkpoints and issue the VND quotation.**
+
+Open the claimed request. Enter the scope, dates, and price. The quote uses the platform rates in effect when the Manager issues it.
 
 ❶ Select **Configure checkpoints** if the inspection scope needs changes.
 
@@ -323,77 +436,115 @@ Open the claimed request. Enter the scope, dates and price.
 
 ![Manager quotation form and save action](assets/manual/wf3-prepare.png)
 
-*Figure 6.13 — Manager quotation form and save action.*
+*Figure 6.24 — Manager quotation form and save action.*
 
-#### Customer accepts the quoted terms
+#### Customer reviews and accepts the quotation (Mobile and Web)
 
-**Step 5 — Accept the current quotation.**
+**Step 9 — Review the quotation summary on Mobile.**
 
-Open **Review quote** on the same request. Check the scope, date and price.
+❶ Review the current **Quotation** window and per-inspection fee summary.
+
+❷ Open **Order Chat** to ask commercial questions or confirm changes with the Manager.
+
+![Review the quotation on mobile](assets/manual/mob-request-detail.png)
+
+*Figure 6.25 — Customer mobile quotation review and Order Chat trigger.*
+
+**Step 10 — Accept the current quotation on Web.**
+
+Open **Review quote** on the same request. Check the scope, date, and price.
 
 ❶ Select **Accept quote** and confirm.
 
 ![Customer quotation acceptance](assets/manual/wf3-accept-quote.png)
 
-*Figure 6.14 — Customer quotation acceptance.*
+*Figure 6.26 — Customer quotation acceptance.*
 
-#### Manager records the contract and dispatches the team
+#### Manager records the signed contract, verifies deposit and dispatches the crew
 
-**Step 6 — Record the signed contract.**
+**Step 11 — Record the signed contract and confirm the deposit summary.**
 
-After both parties sign, open **Record contract** in the request workspace.
+After both parties sign, open **Record contract** in the Manager request workspace.
 
 ❶ Confirm **Signed scan recorded** and **Download signed contract** once the executed agreement PDF is attached (on pending contracts, use **Choose signed contract scan** and **Upload signed scan** or **Replace signed scan**).
 
-❷ Confirm the **Contract deposit** percentage and upfront amount summary shown below the signed contract panel before moving to partner dispatch.
+❷ As Manager, check the **Contract deposit** rate and amount below the signed contract panel.
+
+As Customer, open **Sign contract** for the same request. In **Contract deposit**, choose the Sepay VietQR or VNPay deposit option and complete payment. Wait for payment confirmation before the Manager continues to **Assign team**.
 
 ![Manager uploads the signed agreement](assets/manual/wf3-contract.png)
 
-*Figure 6.15 — Manager records the signed agreement and upfront contract deposit summary.*
+*Figure 6.27 — Manager records the signed agreement and upfront contract deposit summary.*
 
-**Step 7 — Filter eligible partner crews and assign the Inspector and drone.**
+**Step 12 — Filter eligible partner crews and assign the Inspector and drone.**
 
-Open **Assign team** after the contract and upfront deposit are recorded. Review the planned flight window under **Scheduled flight & assignment** and match qualified airframes and pilots:
+Open **Assign team** after the contract and upfront deposit are recorded. Review the planned flight window under **Scheduled flight & assignment** and match qualified airframes and pilots.
 
 ❶ Open **Filters** to narrow available pairs by qualification match, aircraft altitude ceiling, drone capabilities, or Inspector rating.
 
-❷ Choose **Select** beside an eligible Inspector and drone pair, then confirm assignment for the scheduled occurrence. Check the assigned team and flight window before continuing to **Accept mission** in Workflow 4.
+❷ Choose **Select** beside an eligible Inspector and drone pair, then confirm assignment for the scheduled occurrence. Check the assigned team and flight window before the Inspector responds in Flow 3.
 
 ![Selecting an eligible partner Inspector and drone](assets/manual/wf3-partners-match.png)
 
-*Figure 6.16 — Filtered partner Inspector and drone selection showing eligible matches.*
+*Figure 6.28 — Filtered partner Inspector and drone selection showing eligible matches.*
 
-#### View the scheduled inspection as a Customer (optional)
+#### Schedule and deposit verification (Customer and Manager)
 
-**Step 8 — Verify the upfront deposit and open the scheduled inspection.**
+**Step 13 — Verify the upfront deposit and open the scheduled inspection as Customer.**
 
-❶ In the same Customer request, confirm that the status banner shows **Contract deposit verified** (with direct **Messages** access to coordinate with the Manager).
+❶ Open **Scheduled** in the same Customer request and review the crew assignment status.
 
-❷ Review the **Deposit 30% paid** badge on the **Scheduled inspection** table, then open the scheduled occurrence once dispatched.
+In **Scheduled inspection**, check the **Assigned** status and the paid deposit badge.
+
+❷ Select **Open inspection**.
 
 ![Scheduled request and verified contract deposit](assets/manual/wf3-07-cus-quote-review.png)
 
-*Figure 6.17 — Scheduled request showing verified contract deposit status and scheduled occurrence.*
+*Figure 6.29 — Scheduled request showing verified contract deposit status and scheduled occurrence.*
 
-### 3.5 Workflow 4: Accept a Mission and Complete Field Work
+**Step 14 — Track scheduled and reassignment-required occurrences in Manager Inspections.**
 
-Use the assigned Inspector account. Have the flight permit ready and confirm that it covers the assigned aircraft and planned flight window.
+Open **Inspections** in the Manager portal to monitor dispatch status across all active and settled orders.
 
-#### Inspector accepts and prepares the mission
+❶ Use the search box, status dropdown, and sort control to filter inspection occurrences.
+
+❷ Inspect the **STAGE** progress, **PLATFORM FEE**, and **ACTION** menu to open deliverables, handle declining crews flagged **Reassignment required**, or check settlement.
+
+![Manager Inspections register showing stage and action controls](assets/manual/mgr-inspections.png)
+
+*Figure 6.30 — Manager Inspections list tracking pending, scheduled, reassignment-required, and settled orders.*
+
+### 3.4 Flow 3: Mission Acceptance, Flight Permit, Field Work and AI Findings
+
+Use this flow (`MF3`) with the dispatched Inspector account from Flow 2. The Inspector accepts the assignment, coordinates site access, submits a valid flight permit (or escalates blockers via **Need help?**), completes pre-flight, flight, and post-flight checklists for Manager audit, uploads evidence, and confirms the AI-assisted findings baseline.
+
+#### Inspector mission acceptance, calendar and site access
 
 **Step 1 — Open and accept the assigned mission.**
 
-In **Inspections**, open the assigned building and date.
+Sign in with the assigned Inspector account. In **Inspections**, open the assigned building and date.
 
 ❶ Select **Accept mission** when a response is pending.
 
-If you cannot take the assignment, select **Decline mission** and give a reason.
+If you cannot take the assignment, select **Decline mission** and give a reason so the Manager can reassign from **Inspections**.
 
 ![Inspector accepts a pending assignment](assets/manual/wf4-accept-mission.png)
 
-*Figure 6.18 — Inspector accepts a pending assignment.*
+*Figure 6.31 — Inspector accepts a pending assignment.*
 
-**Step 2 — Confirm site access if needed.**
+**Step 2 — Monitor upcoming missions on the Inspection Schedule calendar.**
+
+Open **Inspection Schedule** from the Inspector portal sidebar to review scheduled flight windows.
+
+❶ Switch between **Month**, **Week**, **Day**, and **Year** calendar views or select **+ Today** to return to the current date.
+
+❷ Click any scheduled inspection block on the calendar grid to inspect flight windows or open the inspection workspace directly.
+
+![Inspector Monthly schedule calendar](assets/manual/wf8-03-ins-schedule-calendar.png)
+
+*Figure 6.32 — Inspector schedule calendar showing upcoming field missions.*
+
+**Step 3 — Confirm site access if needed.**
 
 Open **Messages** from the Inspector portal sidebar or the inspection workspace header.
 
@@ -405,27 +556,39 @@ Open **Messages** from the Inspector portal sidebar or the inspection workspace 
 
 ![Inspector message composer for the selected inspection](assets/manual/wf4-site-access.png)
 
-*Figure 6.19 — Inspector Messages workspace for site access coordination.*
+*Figure 6.33 — Inspector Messages workspace for site access coordination.*
 
-**Step 3 — Upload and save the flight permit.**
+#### Flight Permit and escalation handling
 
-Open **Flight Permit** while the inspection is scheduled.
+**Step 4 — Upload and save the self-attested Flight Permit.**
+
+Have the valid permit file ready and confirm that it matches the assigned aircraft serial and planned window. Open **Flight Permit** while the inspection is scheduled.
 
 ❶ Enter the **Permit number**, **Issuing authority**, and validity window (**Valid from** and **Valid to**).
 
 ❷ Select **Choose permit file** (PDF, PNG, JPG, or WEBP, up to 25 MB). To update an existing permit later, open **Replace permit** on the saved permit card and select **Choose replacement permit file**.
 
-❸ Select **Save flight permit**. If a drone change or reschedule resets the permit, upload and save a replacement.
-
-*Alternative:* If you cannot secure a valid permit or need to reschedule before field work, select **Need help?** in the workspace header to notify the assigned Manager in **Partner Chat** (see Figure 6.71).
+❸ Select **Save flight permit**. If the assigned drone changes or the flight is rescheduled outside the permit window, check the permit status and save a replacement before field work.
 
 ![Flight Permit form with metadata inputs, file upload, and save button](assets/manual/wf4-permit-form.png)
 
-*Figure 6.20 — Flight Permit metadata, file upload, and save controls.*
+*Figure 6.34 — Flight Permit metadata, file upload, and save controls.*
 
-#### Inspector completes the field session
+**Step 5 — Verify saved Flight Permit details or escalate using Need help?**
 
-**Step 4 — Complete pre-flight checks.**
+Review the saved permit summary on the **Flight Permit** card before proceeding to pre-flight.
+
+❶ Check the **Flight permit** details (**Permit Number**, **Issuing Authority**, **Permitted Drone Serial**, **Validity Window**, and **Uploaded File**), or use **View permit document** and **Replace permit** to inspect or update the file.
+
+❷ If a valid permit cannot be obtained for the scheduled window or the assignment needs reassignment, select **Need help?** in the workspace header, choose an urgency level and reason, and send the message to open **Partner Chat** with the assigned Manager.
+
+![Inspection workspace Flight Permit panel and Need help button](assets/manual/ins-ws-permit.png)
+
+*Figure 6.35 — Flight Permit summary panel and Need help escalation action.*
+
+#### Field session checklists, telemetry execution and Manager audit
+
+**Step 6 — Complete pre-flight checks.**
 
 ❶ Select **Pre-flight Check** in the progress bar.
 
@@ -435,9 +598,9 @@ Open **Flight Permit** while the inspection is scheduled.
 
 ![Required pre-flight checks and checklist controls](assets/manual/wf4-05-ins-preflight.png)
 
-*Figure 6.21 — Required pre-flight checks and checklist controls.*
+*Figure 6.36 — Required pre-flight checks and checklist controls.*
 
-**Step 5 — Start the field session.**
+**Step 7 — Start the field session.**
 
 Record any site observations under **Pre-flight note**.
 
@@ -445,9 +608,9 @@ Record any site observations under **Pre-flight note**.
 
 ![Start action at the end of pre-flight checks](assets/manual/wf4-start-session.png)
 
-*Figure 6.22 — Start action at the end of pre-flight checks.*
+*Figure 6.37 — Start action at the end of pre-flight checks.*
 
-**Step 6 — Record and finish a flight.**
+**Step 8 — Record flight telemetry or import a flight log and finish sorties.**
 
 In **Flight Operation**, record telemetry with **SmartDroneHub** if connected. With telemetry active, select **Complete flight** after each sortie. Continue to **Post-flight & Items** after the final sortie.
 
@@ -455,9 +618,9 @@ In **Flight Operation**, record telemetry with **SmartDroneHub** if connected. W
 
 ![Flight log import after the session closes](assets/manual/wf4-06-ins-flightsession.png)
 
-*Figure 6.23 — Flight log import after the session closes.*
+*Figure 6.38 — Flight log import after the session closes.*
 
-**Step 7 — Complete post-flight checks and close the session.**
+**Step 9 — Complete post-flight checks and close the field session.**
 
 ❶ Verify that **Post-flight & Items** is the active workspace step.
 
@@ -467,27 +630,25 @@ Select **Complete session & Continue to Evidence** (or **Save changes & Continue
 
 ![Post-flight stage and building inspection items](assets/manual/wf4-07-ins-postflight.png)
 
-*Figure 6.24 — Post-flight stage and building inspection items.*
+*Figure 6.39 — Post-flight stage and building inspection items.*
 
-#### Manager checks the recorded field work
-
-**Step 8 — Audit the permit and flight record.**
+**Step 10 — Audit the permit and flight record as Manager.**
 
 ❶ Open **Field & Evidence Audit** in the Manager inspection workspace.
 
-❷ Check the recorded **Flight Permit** and expand **Flight report** to review the flight details.
+Check the permit details under **Flight Permit**.
+
+❷ Select **Show flight report** to review the recorded flight.
 
 ![Manager audit of the permit and flight record](assets/manual/wf4-08-mgr-audit.png)
 
-*Figure 6.25 — Manager audit of the permit and flight record.*
+*Figure 6.40 — Manager audit of the permit and flight record.*
 
-### 3.6 Workflow 5: Upload Evidence and Confirm Findings
+#### Field evidence upload, AI defect detection and findings confirmation
 
-Use the assigned Inspector account and the same inspection as in Workflow 4. Have the photos or MP4 files available. Complete field work before confirming findings.
+**Step 11 — Upload inspection photo and video captures.**
 
-#### Inspector records evidence and findings
-
-**Step 1 — Upload the inspection captures.**
+After completing the field session, open **Field Evidence** with the inspection captures ready.
 
 ❶ In **Field Evidence**, select **Choose files** and then **Upload**. Photos may be up to 10 MB and MP4 videos up to 2 GB.
 
@@ -495,19 +656,19 @@ Use the assigned Inspector account and the same inspection as in Workflow 4. Hav
 
 ![Evidence upload and registered captures](assets/manual/wf5-01-ins-evidence.png)
 
-*Figure 6.26 — Evidence upload and registered captures.*
+*Figure 6.41 — Evidence upload and registered captures.*
 
-**Step 2 — Run detection on the uploaded images.**
+**Step 12 — Run batch AI defect detection on uploaded images.**
 
 ❶ In **Defect Findings**, select **Analyze all images** to run detection on eligible photos.
 
-*Optional:* When findings are present, select **Draft all notes** if you want suggested notes for them. Review the evidence yourself before accepting a detection or an AI-drafted note.
+*Optional:* When findings are present, select **Draft all notes** if you want suggested technical notes for them. Review the evidence yourself before accepting a detection or an AI-drafted note.
 
 ![Batch detection and note drafting controls](assets/manual/wf5-02-ins-findings-toolbar.png)
 
-*Figure 6.27 — Batch detection and note drafting controls.*
+*Figure 6.42 — Batch detection and note drafting controls.*
 
-**Step 3 — Decide each suggested finding.**
+**Step 13 — Compare detected regions and decide each suggested finding.**
 
 ❶ Turn on **Show detected regions** to compare the marked region with the evidence photo.
 
@@ -517,63 +678,91 @@ Use the assigned Inspector account and the same inspection as in Workflow 4. Hav
 
 ![Evidence, suggested note and finding decision](assets/manual/wf5-03-ins-findings-card.png)
 
-*Figure 6.28 — Evidence, suggested note and finding decision.*
+*Figure 6.43 — Evidence, suggested note and finding decision.*
 
-**Step 4 — Confirm the findings baseline.**
+**Step 14 — Confirm the findings baseline and proceed to report.**
 
-❶ Review confirmed findings marked **Included in report** under **Inspector findings** (use **Edit** or **Remove** if adjustments are needed while unsubmitted). If any **Unconfirmed** suggestions remain, resolve or remove them first, or acknowledge if no findings were observed.
+❶ Review confirmed findings marked **Included in report** under **Inspector findings** (use **Edit** or **Remove** if adjustments are needed while unsubmitted). Resolve or remove any **Unconfirmed** suggestions before continuing.
 
-❷ Once field work is complete and at least one evidence item is active, select **Continue to Report** to open **Review & Submit**.
+❷ Once field work is complete and evidence is available, select **Continue to Report** to confirm the findings and open **Review & Submit**. If there are no findings, review the confirmation and select **Confirm and continue**.
 
 ![Confirmed findings baseline and navigation to Review & Submit](assets/manual/wf5-04-ins-findings-confirm.png)
 
-*Figure 6.29 — Confirmed findings baseline and navigation to Review & Submit.*
+*Figure 6.44 — Confirmed findings baseline and navigation to Review & Submit.*
 
-### 3.7 Workflow 6: Submit, Publish and Pay for the Report
+### 3.5 Flow 4: Report Publication, Customer Settlement, Payout, Refunds and Re-Inspection
 
-Before submitting the report, confirm the findings for the inspection.
+Start when the Inspector has confirmed the findings in Flow 3. The Inspector submits the report for Manager review. After publication, the Customer reviews and accepts the report and pays the balance. The Manager verifies Customer settlement before paying the Inspector. Use the refund, re-inspection, and rating steps when they apply.
 
-#### Inspector submits the report
+#### Inspector submits report and Manager publishes deliverable
 
-**Step 1 — Review and submit the report.**
+**Step 1 — Review the report summary and submit for review.**
 
-In **Review & Submit**, check the findings and flight operations previews. Review the AI summary against the evidence.
+In **Review & Submit**, check the findings and flight operations previews, and verify the AI executive summary against the uploaded evidence.
 
 ❶ Select **Submit for review**, then **Confirm and Submit**. Verify that the report is **Submitted**.
 
-If the Manager returns it, address the reason, review the revised report and submit it again.
+If the Manager returns the deliverable with feedback, address the return reason, revise the report, and submit again.
 
 ![Inspector submission action in the report preview](assets/manual/wf6-submit-report.png)
 
-*Figure 6.30 — Inspector submission action in the report preview.*
+*Figure 6.45 — Inspector submission action in the report preview.*
 
-#### Manager reviews and publishes the report
+**Step 2 — Review and publish the submitted report as Manager.**
 
-**Step 2 — Review and publish the submitted report.**
-
-Open the submitted report from **Inspections → Report Decision** and check it against the evidence.
+Open the submitted report from **Inspections → Report Decision** (`Step 2` in **Inspection review**) and audit the deliverable against the evidence.
 
 ❶ Approve and publish the report directly to the Customer with **Approve report**, or return it with **Return with reason**.
 
 ![Manager report decision controls](assets/manual/wf6-decision.png)
 
-*Figure 6.31 — Manager report decision controls.*
+*Figure 6.46 — Manager report decision controls.*
 
-#### Customer accepts the report and pays
+#### Customer reviews report, accepts deliverable and completes payment (Web and Mobile)
 
-**Step 3 — Open the published report.**
+**Step 3 — Open the published report on Customer Web.**
 
-In the Customer portal, open **Inspections**.
+In the Customer web portal, open **Inspections**.
 
 ❶ Use the search box, status filter dropdown, and sort controls to locate inspections ready for acceptance or payment.
 
 ❷ Select an inspection row marked **Published** and open its **Inspection Report** tab to review the deliverable.
 
-![Customer inspections list with the published report](assets/manual/wf6-04-cus-inspections.png)
+![Customer inspections list with published reports](assets/manual/wf6-04-cus-inspections.png)
 
-*Figure 6.32 — Customer inspections list with published reports.*
+*Figure 6.47 — Customer inspections list with published reports.*
 
-**Step 4 — Accept the published report.**
+**Step 4 — Find the scheduled or published inspection on Mobile.**
+
+❶ Use the search bar and stage filters (**All**, **In progress**, **Report ready**) to locate an occurrence.
+
+❷ Select the matching inspection card to view field progress or its published report.
+
+![Find the scheduled inspection on mobile](assets/manual/mob-inspections.png)
+
+*Figure 6.48 — Customer mobile inspections list.*
+
+**Step 5 — Follow inspection milestones, field sessions, and evidence on Mobile.**
+
+❶ Check **Inspection lifecycle** milestones from dispatch through Manager review and publication.
+
+❷ Review **Field sessions** notes once completed (and scroll to **Captured evidence** below).
+
+![Follow inspection progress on mobile](assets/manual/mob-inspection-detail.png)
+
+*Figure 6.49 — Customer mobile inspection detail milestones and evidence.*
+
+**Step 6 — Read the AI Executive Summary and download official PDF report on Mobile.**
+
+❶ Check the published report version and tap **Download official PDF** for the signed deliverable.
+
+❷ Review the **AI Executive Summary** before accepting the report or requesting clarification.
+
+![Open the published report on mobile](assets/manual/mob-inspection-report.png)
+
+*Figure 6.50 — Customer mobile published report preview and PDF download.*
+
+**Step 7 — Accept the published report on Customer Web.**
 
 ❶ Select **File a dispute / Request clarification** if a published finding needs revision before acceptance.
 
@@ -581,19 +770,19 @@ In the Customer portal, open **Inspections**.
 
 ![Customer accepts the published report](assets/manual/wf6-accept-report.png)
 
-*Figure 6.33 — Customer accepts the published report.*
+*Figure 6.51 — Customer accepts the published report.*
 
-**Step 5 — Pay the service fee.**
+**Step 8 — Pay the remaining service fee via Sepay VietQR or VNPay.**
 
-Open **Service Payment** after accepting the report. Check **Amount to pay** before selecting a payment option; this amount deducts the confirmed deposit from the agreed contract total (for example, on an `8,000,000 VND` contract with a paid `25%` deposit of `2,000,000 VND`, the remaining amount to pay is `6,000,000 VND`). Select **Download payment notice (PDF)** if you need a copy beforehand.
+Open **Service Payment** after accepting the report. Check **Amount to pay**, which is the agreed contract total less the confirmed deposit. Select **Download payment notice (PDF)** if you need a copy before paying.
 
 ❶ Choose **Pay with VietQR (Sepay)** or **Pay with VNPay** and follow the gateway instructions.
 
 ![Payment options after report acceptance](assets/manual/wf6-pay-options.png)
 
-*Figure 6.34 — Payment options after report acceptance.*
+*Figure 6.52 — Payment options after report acceptance.*
 
-**Step 6 — Verify payment.**
+**Step 9 — Verify payment confirmation and download the receipt on Web.**
 
 ❶ Check **Payment confirmed** and verify the recorded gateway method and order reference.
 
@@ -601,13 +790,11 @@ Open **Service Payment** after accepting the report. Check **Amount to pay** bef
 
 ![Confirmed Customer payment and receipt download](assets/manual/wf6-05-cus-report-pay.png)
 
-*Figure 6.35 — Confirmed Customer payment and receipt download.*
+*Figure 6.53 — Confirmed Customer payment and receipt download.*
 
-#### Look up a past payment as a Customer (optional)
+**Step 10 — Audit Customer payment and deposit records in Payment history.**
 
-**Step 7 — Find the payment record.**
-
-Open **Payment history** in the Customer portal to audit deposits and settlements.
+Open **Payment history** in the Customer web portal to review deposits and final settlements.
 
 ❶ Review the **Contract deposits (upfront)** register for deposit method, confirmed timestamp, and gateway reference (scroll down for **Flight settlements**).
 
@@ -615,77 +802,99 @@ Open **Payment history** in the Customer portal to audit deposits and settlement
 
 ![Customer payment history and deposit receipt actions](assets/manual/wf6-06-cus-finance.png)
 
-*Figure 6.36 — Customer payment history and deposit receipt actions.*
+*Figure 6.54 — Customer payment history and deposit receipt actions.*
 
-#### Reconcile an inspection payment as a Manager (optional)
+**Step 11 — Check invoice settlement status and receipts on Mobile.**
 
-**Step 8 — Check payment against the inspection invoice.**
+❶ Review the **Service invoice** breakdown (`Contract total`, `Deposit paid (30%)`, **Total paid**) and tap **Receipt PDF** once paid.
+
+❷ Confirm **Payment confirmed!** status, then tap **Download official PDF** or **Request Re-inspection** when needed (and rate the Inspector below when active).
+
+![Open payment and receipt actions on mobile](assets/manual/mob-inspection-settlement.png)
+
+*Figure 6.55 — Customer mobile settlement status and receipt download.*
+
+**Step 12 — Download deposit and settlement receipts in Mobile Payment & Finance History.**
+
+❶ Review a **Contract deposits** card showing the upfront 30% **Sepay (VietQR)** payment reference and confirmed timestamp.
+
+❷ Tap **Download deposit receipt** or **Open contract** directly (scroll down for **Flight settlements**).
+
+![Customer mobile Payment & Finance History](assets/manual/mob-finance-history.png)
+
+*Figure 6.56 — Customer mobile Payment & Finance History and deposit receipt actions.*
+
+#### Manager settlement reconciliation, Inspector payout and three-bucket refunds
+
+**Step 13 — Verify Customer Settlement against the inspection invoice.**
+
+After Customer payment completes, open **Customer Settlement** (`Step 3` in **Inspection review**).
 
 ❶ Open **Customer Settlement** in the Manager inspection workspace.
 
-❷ Compare the recorded acceptance and **Customer paid** summary against **Service invoice** and use **Download receipt (PDF)** when reconciling bank or gateway records.
+Compare the recorded acceptance and **Customer paid** summary with the **Service invoice**.
+
+❷ Select **Download receipt (PDF)** when you need the receipt for reconciliation.
 
 ![Manager view of Customer settlement and invoice details](assets/manual/wf6-07-mgr-settlement.png)
 
-*Figure 6.37 — Manager view of Customer settlement and invoice details.*
+*Figure 6.57 — Manager view of Customer settlement and invoice details.*
 
-**Step 9 — Reconcile the same payment in the ledger.**
+**Step 14 — Reconcile deposits, remaining settlements, and commission in Revenue & payments.**
 
 Open **Revenue & payments** in the Manager portal.
 
 ❶ Use the **Type** filter across `All types`, `Contract deposits (30%)`, and `Remaining settlements`, alongside status or method dropdowns, to isolate specific cash inflows.
 
-❷ Inspect **Collected** cash, **Platform commission** (`15%` calculated on remaining settlements), and row action icons to view receipts or open linked transaction details.
+❷ Inspect **Collected** cash, **Platform commission**, and row action icons to view receipts or open linked transaction details.
 
 ![Manager revenue ledger and per-inspection transactions](assets/manual/wf6-08-mgr-finance-history.png)
 
-*Figure 6.38 — Manager revenue ledger with Type filter and transaction breakdown.*
+*Figure 6.58 — Manager revenue ledger with Type filter and transaction breakdown.*
 
-### 3.8 Workflow 7: Settle Inspector Payouts, Process Refunds and Reconcile Revenue
+**Step 15 — Disburse the Inspector payout via SePay VietQR.**
 
-Use these Manager operations after Customer settlement confirms payment, or when an inspection must be cancelled with a partial or full refund. All payouts, three-bucket refunds, and receivable recoveries remain strictly commission-based on contract values. Open **Inspector payouts** in the Manager portal to review eligible totals, filter payout batches, and click **Details** on any row to verify transfer status.
+After **Customer Settlement** shows **Customer paid**, select **Continue to Inspector Payout** to open Step 4 in **Inspection review**. Open **Inspector payouts** in the sidebar at any time to filter payout batches or click **Details** to verify transfer status.
 
-**Step 1 — Disburse an eligible Inspector payout via SePay VietQR.**
+Check the contract value and commission in **Payout breakdown**, then verify the **Recipient bank account** details.
 
-Open **Inspector Payout** (Step 3 in **Inspection review**) once Customer payment is verified. Customer settlement must be **PAID** before payout disbursement unlocks.
+❶ Confirm the **Inspector net payout** amount.
 
-❶ Verify **Payout breakdown** (`Contract value`, `Platform commission (15%)`, **Inspector net payout**) and confirm **Recipient bank account** details.
-
-❷ Select **Pay Inspector via SePay (VietQR)** when ready to disburse the partner Inspector net share (or use **Continue to Customer Settlement** to review Customer payment details).
+❷ Select **Pay Inspector via SePay (VietQR)** when ready to disburse the partner Inspector net share.
 
 ![Manager Inspector payout breakdown and VietQR disbursement button](assets/manual/wf6-payout.png)
 
-*Figure 6.39 — Manager Inspector payout breakdown and VietQR disbursement control.*
+*Figure 6.59 — Manager Inspector payout breakdown and VietQR disbursement control.*
 
-**Step 2 — Verify the settled Inspector payout reference.**
+**Step 16 — Verify the settled Inspector payout reference.**
 
-After disbursement completes, confirm the settled payout record on the same workspace step.
+After disbursement completes, confirm the settled payout record on **Inspector Payout** (`Step 4`).
 
 ❶ Confirm step progress shows **Inspector Payout** completed.
 
-❷ Confirm **Contract value**, **Platform commission (15%)**, **Inspector net payout**, bank account fields, and the recorded payout reference (`Ref: ...`) under **Inspector payout settled**.
+❷ Check the recorded reference in the **Inspector payout settled** banner. Match the bank details and the **Inspector net payout** to your transfer record.
 
 ![Manager workspace Inspector Payout breakdown and bank transfer confirmation](assets/manual/wf7-03-mgr-payout-ws.png)
 
-*Figure 6.40 — Workspace Inspector Payout breakdown and bank transfer reference.*
+*Figure 6.60 — Workspace Inspector Payout breakdown and bank transfer reference.*
 
-**Step 3 — Process a three-bucket cancellation refund or recover a receivable.**
+**Step 17 — Process a refund when a refund is due.**
 
 When a settled or deposit-backed mission must be cancelled or refunded from **Customer Settlement**, select **Refunds & adjustments** to open the refund workflow.
 
 ❶ Review the **Customer paid** amount, payment method, and **Total paid** summary banner at the top of the modal.
 
-❷ Enter **Refund amount (per contract)**, select **Reason code** and **Service stage**, record **Inspector receivable plan** and **Platform absorbed plan** allocations where applicable, and select **Initiate refund**.
+❷ Enter **Refund amount (per contract)**, select **Reason code** and **Service stage**, enter any applicable **Inspector receivable plan** and **Platform absorbed plan** allocations, and select **Initiate refund**.
+
+Initiation places a hold on the Inspector payout. Transfer the refund externally, then return to **Refunds & adjustments**. Enter the **External transfer reference** and the accounting allocation, attach the transfer evidence, and select **Record completed transfer**.
 
 ![Manager three-bucket refund allocation modal](assets/manual/wf7-02-mgr-refund-3bucket.png)
 
-*Figure 6.41 — Three-bucket cancellation refund and receivable allocation modal.*
+*Figure 6.61 — Three-bucket cancellation refund and receivable allocation modal.*
 
-### 3.9 Workflow 8: Schedule Re-Inspections, Rate Inspectors and Manage Flight Readiness
+#### Optional Customer tasks after settlement
 
-After settling an inspection or preparing upcoming partner assignments, Customers and Inspectors use these post-settlement and scheduling tools to maintain audit continuity and fleet readiness. When registering a new airframe from **My drones**, Inspectors can also select **Scan Photo or PDF** to auto-fill drone specs from official certificates, or open **Settings → Pilot Profile & Contract** to check their active partner agreement and renew licence scans.
-
-**Step 1 — Schedule a post-remediation re-inspection after Customer settlement.**
+**Step 18 — Schedule a post-remediation re-inspection after Customer settlement.**
 
 After completing site repairs, open **Service Payment** on a settled inspection with confirmed defects and select **Schedule Re-inspection** in the **Post-Remediation Re-inspection** card. Web and Mobile interfaces warn when a **Resolved** verdict expires within 14 days so another follow-up can be scheduled cleanly if needed.
 
@@ -695,9 +904,9 @@ After completing site repairs, open **Service Payment** on a settled inspection 
 
 ![Customer post-remediation re-inspection request modal](assets/manual/wf8-01-schedule-reinspection.png)
 
-*Figure 6.42 — Post-remediation re-inspection request linked to a settled inspection.*
+*Figure 6.62 — Post-remediation re-inspection request linked to a settled inspection.*
 
-**Step 2 — Rate Inspector performance across platform criteria.**
+**Step 19 — Rate Inspector performance across platform criteria.**
 
 On the same settled inspection workspace, select **Rate Inspector** (or **Edit rating** within the 7-day edit window) to submit a Customer quality evaluation.
 
@@ -707,69 +916,27 @@ On the same settled inspection workspace, select **Rate Inspector** (or **Edit r
 
 ![Customer Inspector rating modal with dynamic criteria](assets/manual/wf8-02-rate-inspector.png)
 
-*Figure 6.43 — Customer Inspector rating dialog displaying Admin-configured criteria.*
+*Figure 6.63 — Customer Inspector rating dialog displaying Admin-configured criteria.*
 
-**Step 3 — Monitor upcoming partner flights on the Inspection Schedule calendar.**
+### 3.6 Platform Administration
 
-Open **Inspection Schedule** from the Inspector portal sidebar to review scheduled missions across time horizons.
+Sign in as an Administrator and go to the task you need. Settings in this section apply across the platform.
 
-❶ Switch between **Month**, **Week**, **Day**, and **Year** calendar views or select **+ Today** to return to the current date.
-
-❷ Click any scheduled inspection block on the calendar grid to inspect flight windows or open the inspection workspace directly.
-
-![Inspector Monthly schedule calendar](assets/manual/wf8-03-ins-schedule-calendar.png)
-
-*Figure 6.44 — Inspector schedule calendar showing upcoming field missions.*
-
-### 3.10 Workflow 9: Administer Platform Accounts, Policies, AI Thresholds and Ratings
-
-Platform Administrators govern user access, global financial rates, operational lead-time limits, AI Vision auto-confirm rules, and rating criteria from the Admin portal.
-
-| Admin Screen or Tab | Configurable Controls | Default or Constraint |
-| --- | --- | --- |
-| **Platform accounts** | Provision new operators (**+ New account**), search directory, toggle role and access status | Strict 4-role separation across **ADMIN**, **MANAGER**, **CUSTOMER**, and **INSPECTOR** |
-| **Finance & Commission** | **Contract Deposit Rate (%)** and **Commission Rate (%)** with live **Sample Settlement Breakdown** | Default `30%` deposit and `15%` commission; locked per accepted quotation |
-| **Operations & Dispatch** | Assignment acceptance timeout (hours), scheduling minimum lead time (days), API timeout | Defaults: `24` hours acceptance window, `20` days min lead time, `120` seconds API timeout |
-| **AI & Model Performance** | **AI Auto-Confirm Threshold** slider and toggle; confidence distribution telemetry | `50%` to `100%` range (default `70%`); monitors per-model acceptance metrics |
-| **Inspector Ratings** | Rater-scoped sub-criteria for **Customer** and **Manager** evaluations | Toggle active state, reorder display, or keep at least one active criterion per role |
+#### Platform telemetry dashboard and user account management
 
 **Step 1 — Monitor platform metrics and live service status telemetry.**
 
-Open **Dashboard** in the Admin portal to review global operational health.
+Open **Dashboard** in the Administrator portal to verify platform KPIs and service health.
 
 ❶ Track **Active users**, **Pending MF1 reviews**, **AI detections this month**, and cumulative **Platform volume**.
 
-❷ Check live service status indicators for backend services, AI Vision inference, object storage, and flight telemetry readiness before approving policy changes.
+❷ Check live service status indicators for backend services, AI Vision inference, object storage, and flight telemetry readiness to check which services are available.
 
 ![Admin Platform overview KPIs and Service Status telemetry](assets/manual/wf9-01-adm-dashboard.png)
 
-*Figure 6.45 — Administrator Dashboard showing platform KPIs and Service Status cards.*
+*Figure 6.64 — Administrator Dashboard showing platform KPIs and Service Status cards.*
 
-**Step 2 — Configure deposit rate and platform commission.**
-
-Open **Platform settings → Finance & Commission**.
-
-❶ Review or adjust **Contract Deposit Rate (%)** and **Commission Rate (%)**.
-
-❷ Verify the live **Sample Settlement Breakdown** preview for a reference order, then select **Save Rates** to apply changes prospectively to newly issued quotations.
-
-![Admin Finance & Commission policy settings](assets/manual/wf9-02-adm-finance-settings.png)
-
-*Figure 6.46 — Finance & Commission tab with deposit rate, commission rate, and live settlement breakdown.*
-
-**Step 3 — Tune AI auto-confirm threshold and inspect model confidence metrics.**
-
-Open **Platform settings → AI & Model Performance** (after reviewing **Operations & Dispatch** and **Inspector Ratings** tabs as needed).
-
-❶ Enable **AI Auto-Confirm Threshold**, move the slider (`50%` to `100%`, default `70%`), and select **Save threshold**.
-
-❷ Review **AI Model Performance & Confidence** acceptance rates across confidence bands and defect classes to decide whether auto-confirm sensitivity should be raised or lowered.
-
-![Admin AI & Model Performance threshold and telemetry dashboard](assets/manual/wf9-04-adm-ai-settings.png)
-
-*Figure 6.47 — AI & Model Performance threshold configuration and detection breakdown.*
-
-**Step 4 — Provision and manage user accounts across platform roles.**
+**Step 2 — Provision and manage user accounts across platform roles.**
 
 Open **Platform accounts** in the Governance section.
 
@@ -779,242 +946,80 @@ Open **Platform accounts** in the Governance section.
 
 ![Admin Platform accounts directory and provisioning controls](assets/manual/wf9-06-adm-platform-accounts.png)
 
-*Figure 6.48 — Platform accounts directory showing role filters and provisioning controls.*
+*Figure 6.65 — Platform accounts directory showing role filters and provisioning controls.*
 
-### 3.11 Customer Mobile App
+#### Global financial rates and AI threshold settings
 
-Use the Customer account from Workflow 1. A Manager or Inspector uses the web portal for assigned duties. The mobile actions below follow the same inspection record as the web portal.
+**Step 3 — Configure contract deposit rate and platform commission.**
 
-**Step 1 — Sign in on mobile.**
+Open **Platform settings → Finance & Commission**.
 
-❶ Enter your Customer email and password, then review the sign-in fields.
+❶ Review or adjust **Contract Deposit Rate (%)** and **Commission Rate (%)**.
 
-❷ Select **Sign in** to open the Customer home screen, or use **Forgot password?** if needed.
+❷ Verify the live **Sample Settlement Breakdown** preview for a reference order, then select **Save Rates** to apply changes prospectively to newly issued quotations.
 
-![Sign in on mobile](assets/manual/mob-login.png)
+![Admin Finance & Commission policy settings](assets/manual/wf9-02-adm-finance-settings.png)
 
-*Figure 6.49 — Customer sign-in on the mobile app.*
+*Figure 6.66 — Finance & Commission tab with deposit rate, commission rate, and live settlement breakdown.*
 
-**Step 2 — Find work that needs attention.**
+**Step 4 — Tune AI auto-confirm threshold and inspect model confidence metrics.**
 
-❶ Review the KPI cards on the home dashboard to see active assets, in-progress work, and settled fees.
+Open **Platform settings → AI & Model Performance** (after reviewing **Operations & Dispatch** and **Inspector Ratings** tabs as needed).
 
-❷ Open a record under **Recent inspections & fees** or tap **Payment & Finance History** above it to audit receipts.
+❶ Enable **AI Auto-Confirm Threshold**, move the slider (`50%` to `100%`, default `70%`), and select **Save threshold**.
 
-![Find work that needs attention](assets/manual/mob-home.png)
+❷ Review **AI Model Performance & Confidence** acceptance rates across confidence bands and defect classes to decide whether auto-confirm sensitivity should be raised or lowered.
 
-*Figure 6.50 — Find work that needs attention.*
+![Admin AI & Model Performance threshold and telemetry dashboard](assets/manual/wf9-04-adm-ai-settings.png)
 
-**Step 3 — Open the building list.**
+*Figure 6.67 — AI & Model Performance threshold configuration and detection breakdown.*
 
-❶ Use the search box and status chips (**All**, **Active**, **Pending review**, **Inactive**) to filter buildings.
+#### Aviation document, licence class and asset catalogs
 
-❷ Select a building card from the list (or tap **+ Register asset** in the bottom-right corner to add a new building).
+**Step 5 — Maintain the aircraft documentation catalog.**
 
-![Open the building list](assets/manual/mob-assets.png)
-
-*Figure 6.51 — Open the building list.*
-
-**Step 4 — Check a building record.**
-
-❶ Review the building summary and use **Edit asset** or **Retire asset** when changes are allowed.
-
-❷ Inspect **Asset documents** or tap **Upload document** to manage attached files.
-
-![Check a building record](assets/manual/mob-asset-detail.png)
-
-*Figure 6.52 — Check a building record.*
-
-**Step 5 — Review service requests.**
-
-❶ Use the search field and stage chips to filter commercial requests by status.
-
-❷ Select a request card to check progress (or tap **+ New service request** at the bottom right to create a request).
-
-![Review service requests](assets/manual/mob-requests.png)
-
-*Figure 6.53 — Review service requests.*
-
-**Step 6 — Prepare a new service request.**
-
-❶ Choose the active building, schedule type (**One-time** or **Recurring**), preferred date, hours, and scope.
-
-❷ Tap **Confirm** to submit the request so the Manager can prepare a quotation.
-
-![Prepare a new service request](assets/manual/mob-new-request.png)
-
-*Figure 6.54 — Prepare a new service request.*
-
-**Step 7 — Review the quotation.**
-
-❶ Review the current **Quotation** window and per-inspection fee summary.
-
-❷ Open **Order Chat** to ask commercial questions or confirm changes with the Manager.
-
-![Review the quotation](assets/manual/mob-request-detail.png)
-
-*Figure 6.55 — Review the quotation.*
-
-**Step 8 — Send a request message.**
-
-❶ Read recent messages in the **Order Chat** thread.
-
-❷ Enter your question at the bottom composer and tap the send button.
-
-![Send a request message](assets/manual/mob-request-chat.png)
-
-*Figure 6.56 — Send a request message.*
-
-**Step 9 — Find the scheduled inspection.**
-
-❶ Use the search bar and stage filters (**All**, **In progress**, **Report ready**) to locate an occurrence.
-
-❷ Select the matching inspection card to view field progress or its published report.
-
-![Find the scheduled inspection](assets/manual/mob-inspections.png)
-
-*Figure 6.57 — Find the scheduled inspection.*
-
-**Step 10 — Follow inspection progress.**
-
-❶ Check **Inspection lifecycle** milestones from dispatch through Manager review and publication.
-
-❷ Review **Field sessions** notes once completed (and scroll to **Captured evidence** below).
-
-![Follow inspection progress](assets/manual/mob-inspection-detail.png)
-
-*Figure 6.58 — Follow inspection progress.*
-
-**Step 11 — Open the published report.**
-
-❶ Check the published report version and tap **Download official PDF** for the signed deliverable.
-
-❷ Review the **AI Executive Summary** before accepting the report or requesting clarification.
-
-![Open the published report](assets/manual/mob-inspection-report.png)
-
-*Figure 6.59 — Open the published report.*
-
-**Step 12 — Open payment and receipt actions.**
-
-❶ Review the **Service invoice** breakdown (`Contract total`, `Deposit paid (30%)`, **Total paid**) and tap **Receipt PDF** once paid.
-
-❷ Confirm **Payment confirmed!** status, then tap **Download official PDF** or **Request Re-inspection** when needed (and rate the Inspector below when active).
-
-![Open payment and receipt actions](assets/manual/mob-inspection-settlement.png)
-
-*Figure 6.60 — Open payment and receipt actions.*
-
-**Step 13 — Open Payment & Finance History and download deposit receipts.**
-
-❶ Review a **Contract deposits** card showing the upfront 30% **Sepay (VietQR)** payment reference and confirmed timestamp.
-
-❷ Tap **Download deposit receipt** or **Open contract** directly (scroll down for **Flight settlements**).
-
-![Customer mobile Payment & Finance History](assets/manual/mob-finance-history.png)
-
-*Figure 6.61 — Customer mobile Payment & Finance History and deposit receipt actions.*
-
-**Step 14 — Open a notification.**
-
-❶ Toggle **Unread only** to focus on unacknowledged system alerts.
-
-❷ Tap a notification card to jump directly to the referenced request or inspection.
-
-![Open a notification](assets/manual/mob-notifications.png)
-
-*Figure 6.62 — Open a notification.*
-
-**Step 15 — Manage your account settings.**
-
-❶ Update **Language** and **Appearance** preferences under **Preferences**.
-
-❷ Use **Security** options to change your password, sign out all devices, or tap **Sign out**.
-
-![Manage your account settings](assets/manual/mob-profile.png)
-
-*Figure 6.63 — Manage your account settings.*
-
-### 3.12 Web Lookup and Recovery
-
-Use these screens to recover a workflow or find records after the main handoff. Match the record and role before taking any action (use Workflow 1 Step 3 to inspect building details and Workflow 6 Step 7 to look up Customer deposit and settlement receipts).
-
-**Step 1 — Resolve a question about the requested scope.**
-
-❶ Switch between **Manager** and **Inspector** tabs and choose the relevant conversation thread.
-
-❷ Review past updates and send follow-up details or attachments in the message panel.
-
-![Resolve a question about the requested scope](assets/manual/cus-messages.png)
-
-*Figure 6.64 — Resolve a question about the requested scope.*
-
-**Step 2 — Find the partner record.**
-
-❶ Filter partner Inspectors by search text, **License class**, **License status**, or **Onboarding** status.
-
-❷ Check flight experience and license validity in the roster table or open **Pilot profile**.
-
-![Find the partner record](assets/manual/mgr-partner-inspectors.png)
-
-*Figure 6.65 — Find the partner record.*
-
-**Step 3 — Check a scheduled or settled inspection.**
-
-❶ Use the search box, status dropdown, and sort control to filter inspection occurrences.
-
-❷ Inspect the **STAGE** progress, **PLATFORM FEE** commission summary (`15%`), and **ACTION** menu to review deliverables, settlement, or dispatch actions.
-
-![Check a scheduled or settled inspection](assets/manual/mgr-inspections.png)
-
-*Figure 6.66 — Check a scheduled or settled inspection.*
-
-**Step 4 — Review the aircraft documentation catalog.**
+Use this catalog to set which supporting documents Inspectors must provide when registering drones.
 
 ❶ Open the **Drone Documents** tab under **Drone & Flight config** (use **+ Add Document** to define new types).
 
 ❷ Review each document code, **REQUIREMENT** (`Required` or `Optional`), and **STATUS** (`Active` or `Inactive`).
 
-![Review the aircraft documentation catalog](assets/manual/adm-flight-config-documents.png)
+![Aircraft documentation catalog](assets/manual/adm-flight-config-documents.png)
 
-*Figure 6.67 — Review the aircraft documentation catalog.*
+*Figure 6.68 — Administrator Drone Documents catalog defining required and optional onboarding files.*
 
-**Step 5 — Inspect the configured licence classes.**
+**Step 6 — Inspect and maintain configured UAV pilot licence classes.**
 
 ❶ Open the **UAV License Classes** tab (use **+ Add license class** to configure a new class).
 
-❷ Check class names, regulatory descriptions, and active status before partner onboarding or dispatch checks.
+❷ Check class names, regulatory descriptions, and active status used by onboarding and dispatch checks.
 
-![Inspect the configured licence classes](assets/manual/adm-license-classes.png)
+![Configured UAV licence classes](assets/manual/adm-license-classes.png)
 
-*Figure 6.68 — Inspect the configured licence classes.*
+*Figure 6.69 — Administrator UAV License Classes table governing pilot qualifications.*
 
-**Step 6 — Find authorized asset categories.**
+**Step 7 — Manage authorized asset categories and default checkpoints.**
+
+Open **Asset catalog** in the Administrator portal.
 
 ❶ Filter asset categories by search text, checkpoint status, or sort order.
 
 ❷ Review category codes and default checkpoint counts, or click **Manage** to inspect category rules.
 
-![Find authorized asset categories](assets/manual/adm-asset-catalog.png)
+![Authorized asset categories catalog](assets/manual/adm-asset-catalog.png)
 
-*Figure 6.69 — Find authorized asset categories.*
+*Figure 6.70 — Administrator asset catalog with default inspection checkpoint counts.*
 
-**Step 7 — Review audit activity.**
+#### System audit verification
+
+**Step 8 — Review administrative and operational Audit Logs.**
+
+Open **Audit logs** in the Administrator portal to verify account provisioning, policy changes, and partner approvals.
 
 ❶ Filter logs by actor or target query, **Action**, **Outcome**, or **Time range**.
 
 ❷ Scan the chronological audit table to verify who performed an action and whether it succeeded.
 
-![Review audit activity](assets/manual/adm-audit-logs.png)
+![Administrator audit logs table](assets/manual/adm-audit-logs.png)
 
-*Figure 6.70 — Review audit activity.*
-
-**Step 8 — Request Manager support when a flight permit needs attention.**
-
-❶ Check the **Flight permit** details (**Permit Number**, **Issuing Authority**, **Permitted Drone Serial**, **Validity Window**, and **Uploaded File**), or use **View permit document** and **Replace permit** to inspect or update the file.
-
-❷ If a valid permit cannot be obtained for the scheduled window or the assignment needs reassignment, select **Need help?** in the workspace header, choose an urgency level and reason, and send the message to open **Partner Chat** with the assigned Manager.
-
-![Inspection workspace Flight Permit panel and Need help button](assets/manual/ins-ws-permit.png)
-
-*Figure 6.71 — Flight Permit summary panel and Need help escalation action.*
+*Figure 6.71 — Administrator audit logs showing actor filters and chronological event history.*
