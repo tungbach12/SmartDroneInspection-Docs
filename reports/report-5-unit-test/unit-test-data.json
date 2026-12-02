@@ -261,7 +261,7 @@
       "executed_by": "Phùng Trung Quốc",
       "loc": 314,
       "executed_date": "2026-11-26",
-      "source_tests": ["FlightPermitPolicyTest"],
+      "source_tests": ["FlightPermitPolicyTest", "FlightPermitVerificationIntegrationTest"],
       "cases": [
         {"method": "validatesPdfSignatureAndComputesDigest", "input": "%PDF-1.4 bytes", "expected": "Accepted + SHA-256 digest", "type": "N", "result": "P"},
         {"method": "validatesPngJpegAndWebpSignatures", "input": "PNG/JPEG/WEBP magic bytes", "expected": "Accepted", "type": "N", "result": "P"},
@@ -270,7 +270,7 @@
         {"method": "validatesPermitMetadataAndScheduleWindow", "input": "Valid permit window covering flight", "expected": "Approved gate passed", "type": "N", "result": "P"},
         {"method": "validatesDroneSerialMatch", "input": "Permit serial != assigned drone", "expected": "Serial mismatch rejected", "type": "A", "result": "P"},
         {"method": "requiresAnApprovedCurrentPermitBeforeFlight", "input": "Missing/superseded permit", "expected": "Pre-flight check fails", "type": "A", "result": "P"},
-        {"method": "rejectsPermitAltitudeExceedingRestrictedAirspaceCeiling", "input": "Permit maxAlt > zone ceiling", "expected": "Altitude ceiling violation", "type": "B", "result": "P"}
+        {"method": "reassignmentWithDifferentDroneRequiresPermitReupload", "input": "Reassign scheduled visit to replacement drone", "expected": "Permit reset; Stage 2 blocked until reupload", "type": "B", "result": "P"}
       ]
     },
     {
@@ -432,7 +432,7 @@
       "requirement_name": "FE-20 / FE-22 Finance Split, Sepay VietQR & Webhooks",
       "class_name": "InspectionFinanceCalculator / SepayGateway / SepayWebhookController",
       "function_name": "calculateFinanceSplitAndProcessSepayWebhook",
-      "description": "Verify VAT-inclusive split, commission & 10% TNCN calculation, VietQR link build, and idempotent incoming/payout webhook handling.",
+      "description": "Verify commission-only split, VietQR link build, and idempotent incoming/payout webhook handling.",
       "precondition": "Finance calculator, Sepay properties, and mock webhook HTTP requests configured.",
       "created_by": "Trương Thái Như",
       "executed_by": "Trương Thái Như",
@@ -440,10 +440,10 @@
       "executed_date": "2026-11-26",
       "source_tests": ["InspectionFinanceCalculatorTest", "SepayGatewayTest", "SepayWebhookControllerTest"],
       "cases": [
-        {"method": "calculatesVatInclusiveSplitAndCommissionAndTncnWithholding", "input": "Total=11M, VAT=10%, Comm=15%, TNCN=10%", "expected": "Net=7,650,000; sum balances cleanly", "type": "N", "result": "P"},
+        {"method": "calculatesCommissionAndInspectorPayoutWithoutVatOrTncn", "input": "Total=11,000,000 VND, Comm=15%", "expected": "Comm=1,650,000; Net=9,350,000; sum balances", "type": "N", "result": "P"},
         {"method": "handlesDecimalRoundingSafely", "input": "Repeating decimal total/rates", "expected": "Zero cent/dong rounding drift", "type": "B", "result": "P"},
         {"method": "rejectsInvalidTotalPrice", "input": "Zero or negative price", "expected": "IllegalArgumentException", "type": "A", "result": "P"},
-        {"method": "rejectsMissingRates", "input": "Null VAT/commission rate", "expected": "IllegalArgumentException", "type": "A", "result": "P"},
+        {"method": "rejectsMissingCommissionRate", "input": "Null commission rate", "expected": "IllegalArgumentException", "type": "A", "result": "P"},
         {"method": "createPaymentLinkBuildsVietQrUrl", "input": "Valid order, amount, merchant config", "expected": "img.sepay.vn VietQR URL built", "type": "N", "result": "P"},
         {"method": "createPaymentLinkUsesConfiguredAccountWhenArgsMissing", "input": "Blank account/bank args", "expected": "Falls back to SepayProperties", "type": "B", "result": "P"},
         {"method": "createPaymentLinkFailsWhenMerchantAccountMissing", "input": "Blank account in both args & props", "expected": "IllegalStateException", "type": "A", "result": "P"},

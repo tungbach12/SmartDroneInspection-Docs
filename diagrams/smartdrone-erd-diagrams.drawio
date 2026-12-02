@@ -4112,7 +4112,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c2_inspection_finance_settings" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspection_finance_settings" vertex="1">
-          <mxGeometry height="196" width="316" x="1294" y="92" as="geometry" />
+          <mxGeometry height="133" width="316" x="1294" y="92" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c2_inspection_finance_settings_r0" parent="sdi-log-c2_inspection_finance_settings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
           <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
@@ -4153,34 +4153,8 @@
             <mxRectangle height="21" width="264" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r3" parent="sdi-log-c2_inspection_finance_settings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="91" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r3_k" parent="sdi-log-c2_inspection_finance_settings_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r3_a" parent="sdi-log-c2_inspection_finance_settings_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="vat_rate" vertex="1">
-          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="264" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r4" parent="sdi-log-c2_inspection_finance_settings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="112" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r4_k" parent="sdi-log-c2_inspection_finance_settings_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r4_a" parent="sdi-log-c2_inspection_finance_settings_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="tncn_rate" vertex="1">
-          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="264" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="sdi-log-c2_inspection_finance_settings_r5" parent="sdi-log-c2_inspection_finance_settings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="133" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="91" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c2_inspection_finance_settings_r5_k" parent="sdi-log-c2_inspection_finance_settings_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -4192,21 +4166,8 @@
             <mxRectangle height="21" width="264" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r6" parent="sdi-log-c2_inspection_finance_settings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="154" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r6_k" parent="sdi-log-c2_inspection_finance_settings_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c2_inspection_finance_settings_r6_a" parent="sdi-log-c2_inspection_finance_settings_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="tncn_threshold_amount" vertex="1">
-          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="264" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="sdi-log-c2_inspection_finance_settings_r7" parent="sdi-log-c2_inspection_finance_settings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="175" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="112" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c2_inspection_finance_settings_r7_k" parent="sdi-log-c2_inspection_finance_settings_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -11378,7 +11339,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_invoices" vertex="1">
-          <mxGeometry height="217" width="254" x="499" y="92" as="geometry" />
+          <mxGeometry height="154" width="254" x="499" y="92" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r0" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
           <mxGeometry height="21" width="254" x="0" y="28" as="geometry" />
@@ -11406,21 +11367,8 @@
             <mxRectangle height="21" width="202" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r2" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="254" x="0" y="70" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r2_k" parent="sdi-log-c5_service_invoices_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r2_a" parent="sdi-log-c5_service_invoices_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="vat_rate" vertex="1">
-          <mxGeometry height="21" width="202" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="202" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r3" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="254" x="0" y="91" as="geometry" />
+          <mxGeometry height="21" width="254" x="0" y="70" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r3_k" parent="sdi-log-c5_service_invoices_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -11432,21 +11380,8 @@
             <mxRectangle height="21" width="202" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r4" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="254" x="0" y="112" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r4_k" parent="sdi-log-c5_service_invoices_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r4_a" parent="sdi-log-c5_service_invoices_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="tncn_rate" vertex="1">
-          <mxGeometry height="21" width="202" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="202" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r5" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="254" x="0" y="133" as="geometry" />
+          <mxGeometry height="21" width="254" x="0" y="91" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r5_k" parent="sdi-log-c5_service_invoices_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -11459,7 +11394,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r6" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="254" x="0" y="154" as="geometry" />
+          <mxGeometry height="21" width="254" x="0" y="112" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r6_k" parent="sdi-log-c5_service_invoices_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -11472,7 +11407,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r7" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="254" x="0" y="175" as="geometry" />
+          <mxGeometry height="21" width="254" x="0" y="133" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r7_k" parent="sdi-log-c5_service_invoices_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -11480,19 +11415,6 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_invoices_r7_a" parent="sdi-log-c5_service_invoices_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="updated_at" vertex="1">
-          <mxGeometry height="21" width="202" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="202" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r8" parent="sdi-log-c5_service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="254" x="0" y="196" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r8_k" parent="sdi-log-c5_service_invoices_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_invoices_r8_a" parent="sdi-log-c5_service_invoices_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="tncn_threshold_amount" vertex="1">
           <mxGeometry height="21" width="202" x="52" y="0" as="geometry">
             <mxRectangle height="21" width="202" as="alternateBounds" />
           </mxGeometry>
@@ -11920,7 +11842,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_refunds" vertex="1">
-          <mxGeometry height="553" width="316" x="889" y="595" as="geometry" />
+          <mxGeometry height="511" width="316" x="889" y="595" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r0" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
           <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
@@ -12065,34 +11987,8 @@
             <mxRectangle height="21" width="264" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_service_refunds_r11" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="259" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_refunds_r11_k" parent="sdi-log-c5_service_refunds_r11" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_refunds_r11_a" parent="sdi-log-c5_service_refunds_r11" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="vat_adjustment" vertex="1">
-          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="264" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_refunds_r12" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="280" as="geometry" />
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_refunds_r12_k" parent="sdi-log-c5_service_refunds_r12" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
-          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
-            <mxRectangle height="21" width="52" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="sdi-log-c5_service_refunds_r12_a" parent="sdi-log-c5_service_refunds_r12" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="tncn_adjustment" vertex="1">
-          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
-            <mxRectangle height="21" width="264" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r13" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="301" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="259" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r13_k" parent="sdi-log-c5_service_refunds_r13" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12105,7 +12001,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r14" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="322" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="280" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r14_k" parent="sdi-log-c5_service_refunds_r14" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12118,7 +12014,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r15" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="343" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="301" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r15_k" parent="sdi-log-c5_service_refunds_r15" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12131,7 +12027,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r16" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="364" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="322" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r16_k" parent="sdi-log-c5_service_refunds_r16" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12144,7 +12040,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r17" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="385" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="343" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r17_k" parent="sdi-log-c5_service_refunds_r17" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12157,7 +12053,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r18" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="406" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="364" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r18_k" parent="sdi-log-c5_service_refunds_r18" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12170,7 +12066,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r19" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="427" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="385" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r19_k" parent="sdi-log-c5_service_refunds_r19" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12183,7 +12079,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r20" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="448" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="406" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r20_k" parent="sdi-log-c5_service_refunds_r20" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12196,7 +12092,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r21" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="469" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="427" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r21_k" parent="sdi-log-c5_service_refunds_r21" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12209,7 +12105,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r22" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="490" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="448" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r22_k" parent="sdi-log-c5_service_refunds_r22" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12222,7 +12118,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r23" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="511" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="469" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r23_k" parent="sdi-log-c5_service_refunds_r23" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12235,7 +12131,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r24" parent="sdi-log-c5_service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
-          <mxGeometry height="21" width="316" x="0" y="532" as="geometry" />
+          <mxGeometry height="21" width="316" x="0" y="490" as="geometry" />
         </mxCell>
         <mxCell id="sdi-log-c5_service_refunds_r24_k" parent="sdi-log-c5_service_refunds_r24" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
           <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
@@ -12461,7 +12357,7 @@
             <mxRectangle height="21" width="236" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_e0" edge="1" parent="1" source="sdi-log-c5_service_request_occurrences" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.1395;entryX=0;entryY=0.2143;" target="sdi-log-c5_service_invoices" value="">
+        <mxCell id="sdi-log-c5_e0" edge="1" parent="1" source="sdi-log-c5_service_request_occurrences" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.1395;entryX=0;entryY=0.2500;" target="sdi-log-c5_service_invoices" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="417" y="134" />
@@ -12469,7 +12365,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_e1" edge="1" parent="1" source="sdi-log-c5_service_invoices" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.2806;entryX=1;entryY=0.1622;" target="sdi-log-c5_inspector_payouts" value="">
+        <mxCell id="sdi-log-c5_e1" edge="1" parent="1" source="sdi-log-c5_service_invoices" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.3571;entryX=1;entryY=0.1622;" target="sdi-log-c5_inspector_payouts" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="769" y="147" />
@@ -12485,7 +12381,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_e3" edge="1" parent="1" source="sdi-log-c5_service_invoices" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.1786;entryX=0;entryY=0.1395;" target="sdi-log-c5_service_payments" value="">
+        <mxCell id="sdi-log-c5_e3" edge="1" parent="1" source="sdi-log-c5_service_invoices" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.2500;entryX=0;entryY=0.1395;" target="sdi-log-c5_service_payments" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="837" y="127" />
@@ -12493,7 +12389,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_e4" edge="1" parent="1" source="sdi-log-c5_service_payments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.1395;entryX=1;entryY=0.0995;" target="sdi-log-c5_service_refunds" value="">
+        <mxCell id="sdi-log-c5_e4" edge="1" parent="1" source="sdi-log-c5_service_payments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.1395;entryX=1;entryY=0.1076;" target="sdi-log-c5_service_refunds" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1221" y="134" />
@@ -12501,7 +12397,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sdi-log-c5_e5" edge="1" parent="1" source="sdi-log-c5_service_refunds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.0633;entryX=0;entryY=0.2535;" target="sdi-log-c5_inspector_receivables" value="">
+        <mxCell id="sdi-log-c5_e5" edge="1" parent="1" source="sdi-log-c5_service_refunds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.0685;entryX=0;entryY=0.2535;" target="sdi-log-c5_inspector_receivables" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1289" y="462" />

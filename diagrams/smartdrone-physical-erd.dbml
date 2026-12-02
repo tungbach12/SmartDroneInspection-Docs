@@ -725,14 +725,11 @@ Table historical_finding_cases {
 Table service_invoices {
   occurrence_id uuid [pk]
   total_price "numeric(15,2)"
-  vat_rate "numeric(5,2)"
   commission_rate "numeric(5,2)"
-  tncn_rate "numeric(5,2)"
   report_accepted_at timestamptz
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
   row_version bigint [not null]
-  tncn_threshold_amount "numeric(15,2)"
 }
 
 Table service_payments {
@@ -782,8 +779,6 @@ Table service_refunds {
   reason varchar(2000) [not null]
   inspector_payout_reduction "numeric(15,2)"
   platform_commission_adjustment "numeric(15,2)"
-  vat_adjustment "numeric(15,2)"
-  tncn_adjustment "numeric(15,2)"
   platform_absorbed_amount "numeric(15,2)"
   allocation_reconciled_by_user_id uuid
   allocation_reconciliation_reference varchar(255)
@@ -875,11 +870,8 @@ Table rating_criterion_configs {
 Table inspection_finance_settings {
   id uuid [pk]
   commission_rate "numeric(5,2)"
-  vat_rate "numeric(5,2)"
-  tncn_rate "numeric(5,2)"
   updated_by_user_id uuid
   updated_at timestamptz [not null]
-  tncn_threshold_amount "numeric(15,2)" [not null]
   deposit_rate "numeric(5,2)" [not null]
 }
 
