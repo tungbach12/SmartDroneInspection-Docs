@@ -13,7 +13,7 @@ class Report4And5DocTests(unittest.TestCase):
     def test_report4_sdd_exports_with_embedded_diagrams_and_tables(self):
         result = assert_word_export(self, export_report4)
         self.assertGreaterEqual(result["tables"], 10)
-        self.assertEqual(result["source_images"], 92)
+        self.assertEqual(result["source_images"], 124)
         self.assertFalse(any("Mermaid" in w for w in result["warnings"]))
 
     def test_report4_tables_follow_architecture_figures_and_use_school_format(self):
@@ -41,7 +41,7 @@ class Report4And5DocTests(unittest.TestCase):
         ]
         self.assertEqual(mid_body_breaks, [])
         tables = [node for node in body if node.localName == "tbl"]
-        self.assertEqual(len(tables), 60)
+        self.assertEqual(len(tables), 98)
         for table in tables:
             header, *data = children(table, "tr")
             fills = [cell.getAttribute("w:fill") for cell in descendants(header, "shd")]
@@ -57,7 +57,7 @@ class Report4And5DocTests(unittest.TestCase):
         captions = [(i, node) for i, node in enumerate(body) if node.localName == "p"
                     and WordDocument.text(node).startswith("Figure 4.")
                     and descendants(body[i - 1], "drawing")]
-        self.assertEqual(len(captions), 92)
+        self.assertEqual(len(captions), 124)
         for i, caption in captions:
             self.assertFalse(WordDocument.text(caption).endswith("*"))
             self.assertEqual(descendants(caption, "jc")[0].getAttribute("w:val"), "center")

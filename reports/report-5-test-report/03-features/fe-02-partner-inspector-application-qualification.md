@@ -9,7 +9,7 @@ Values for the `Feature 2` summary block (`A2:E8` in the workbook).
 | Cell | Label | Value |
 | --- | --- | --- |
 | `B2` | Feature | Partner Inspector Application & Qualification Management |
-| `B3` | Test requirement | Verifies Partner Inspector public application submission with mandatory front and back citizen ID (CCCD) scans, email-only OTP verification, Manager approval and rejection cleanup, non-disclosing duplicate guards, Class A and B licence rules with Admin UAV Licence Classes configuration, and optional partner contract and flight-hour profiles without requiring drone ownership at signup. |
+| `B3` | Test requirement | Verifies Partner Inspector public application submission with mandatory front and back citizen ID (CCCD) scans, email-only OTP verification, Manager approval and rejection cleanup, non-disclosing duplicate guards, Class A and B licence rules with Admin UAV Licence Classes configuration, and optional partner contract and flight-hour profiles with optional initial drone registration. |
 
 ## Test case execution records
 

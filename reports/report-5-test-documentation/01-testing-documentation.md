@@ -23,19 +23,19 @@ This document defines the testing scope, strategy, plan, and execution results f
 | `FE-08` Service Requests, Checkpoints, and VND Quotes | Category Checkpoints, Per-Request Checkpoints, Requests, and VND Quotations | Customer, Manager, Admin | Verify Admin category checkpoints, building default checkpoint seeding and lock, 20-day lead-time rules, active-request duplicate guards, Vietnamese Dong (VND) quote calculations, and checkpoint locking after dispatch. |
 | `FE-09` Contracts and Dispatch | Signed Agreement Upload, Crew Eligibility, and Cancellation | Customer, Manager | Verify immutable accepted terms, signed contract gate, licence-class and schedule conflict checks, and post-withdrawal cancellation. |
 | `FE-10` Three-Channel Messaging | Order Chat, Partner Chat, and Inspection Chat | Customer, Manager, Inspector | Verify channel isolation, 10 MiB per-file and 20 MiB per-message attachment limits, and unread badge synchronization. |
-| `FE-11` Assignment Acceptance | Inspector Acceptance, Decline, Pre-Field Withdrawal, and Timeout | Inspector, Manager | Verify pending-acceptance workflow, pre-field withdrawal flagging reassignment, post-abort withdrawal rejection, and timeout recovery. |
+| `FE-11` Assignment Acceptance | Inspector Acceptance, Decline, Need Help Escalation, and Timeout | Inspector, Manager | Verify pending-acceptance workflow, header **Need help?** Partner Chat escalation after acceptance, backend pre-field decline flagging reassignment, post-abort decline rejection, and timeout recovery. |
 | `FE-12` Notifications | In-App Bilingual Feed and Critical Email Delivery | All Roles | Verify bilingual notification generation across all workflow events, mark-as-read state checks, and Simple Mail Transfer Protocol (SMTP) email fallbacks. |
 | `FE-13` Flight Permits | Self-Attested Flight Permit Upload and Validity Resets | Inspector | Verify valid permit attachment takes effect immediately via Inspector self-attestation and drone change or out-of-window reschedule invalidates the permit for re-upload. |
 | `FE-14` Field Sessions and Telemetry | Multi-Flight Sessions, MAVLink Logs, and Abort Recovery | Inspector, Manager, Customer | Verify session start, telemetry ingestion, completion, and Customer visibility of stored flight logs only after report publication. |
 | `FE-15` Evidence Pipeline | Image Upload, Chunked Video Upload, and Signed Media Tickets | Inspector, Manager, Customer | Verify upload validation, single-use scoped media tickets, and cross-customer access denial. |
 | `FE-16` Defect Detection | YOLO11 Inference, Fallback Review, and Findings Confirmation | Inspector | Verify automated candidate detection, graceful fallback when AI is offline, manual bounding boxes, and findings baseline lock. |
 | `FE-17` Knowledge Retrieval | DroneKnowledgeAI Retrieval-Augmented Generation (RAG) and Note Drafting | Inspector, Customer | Verify semantic vector search, keyword fallback, customer isolation, and clean hiding of empty mobile reference strips. |
-| `FE-18` Report Publication | Draft Authoring, Independent Manager Review, and Official Publication | Inspector, Manager | Verify separation of duties (author cannot review), independent review publishing without waiting for payout, and read-only enforcement for Administrators. |
+| `FE-18` Report Publication | Draft Authoring, Independent Manager Review, and Official Publication | Inspector, Manager | Verify separation of duties (author cannot review), direct publication upon independent Manager review, and read-only enforcement for Administrators. |
 | `FE-19` Report Acceptance | Customer Deliverable Review, Acceptance, and Clarification | Customer, Manager | Verify Customer access gating until `PUBLISHED`, formal acceptance timestamping, and clarification request handling. |
 | `FE-20` Online Settlement | Sepay VietQR and VNPay Checkout and Webhook Verification | Customer, Manager | Verify payment initiation, signature validation, idempotent webhook ledger persistence, and amount-mismatch rejection. |
-| `FE-21` Payment Deadlines and Documents | Payment Due Date, Overdue Reminders, Notice and Receipt Portable Document Format (PDF) | Customer, Manager | Verify due-date assignment on acceptance, PDF generation states (`409` before acceptance, notice after acceptance, receipt after payment), and single overdue reminders. |
+| `FE-21` Payment Deadlines and Documents | Payment Due Date, Overdue Reminders, Notice and Receipt Portable Document Format (PDF) | Customer, Manager | Verify due-date assignment on acceptance, PDF availability states (blocked prior to acceptance, payment notice while due, official receipt once settled), and single overdue reminders. |
 | `FE-22` Inspector Payouts | Partner Bank Details, Sepay Payout QR, and Settlement Confirmation | Manager, Inspector | Verify bank-account prerequisite checks, payout calculation, hold enforcement during refunds, and settlement confirmation. |
-| `FE-23` Refunds and Receivables | Offline Refund Allocation and Post-Payout Inspector Receivables | Manager, Inspector | Verify five-way refund allocation balance, immutable paid payouts, receivable recovery tracking, and masked Inspector projections. |
+| `FE-23` Refunds and Receivables | Offline Refund Allocation and Post-Payout Inspector Receivables | Manager, Inspector | Verify three-bucket commission-only refund allocation balance, immutable paid payouts, receivable recovery tracking, and masked Inspector projections. |
 | `FE-24` Post-Remediation Re-inspection | Linked Re-inspection Creation, Three-Way Verification, and Verdict Expiry | Customer, Manager, Inspector, Admin | Verify role guards, duplicate open re-inspection blocking, fresh in-session evidence checks, report locks, and 14-day verdict expiry warnings. |
 
 Chapter III, Section 3.26 of the Software Requirement Specification (SRS) defines out-of-scope boundaries, including corrective maintenance execution, live aircraft piloting, and 3D reconstruction. Payment tests run against sandbox credentials and simulated gateway callbacks.
@@ -45,7 +45,7 @@ Chapter III, Section 3.26 of the Software Requirement Specification (SRS) define
 SmartDroneInspection uses a workflow-driven test model organized around the four connected main flows (`MF1` to `MF4`) rather than isolated screens:
 
 - **MF1: Onboarding and readiness (`FE-01` to `FE-07`).** Accounts register and authenticate, Managers approve Partner Inspectors with signed contracts, Inspectors register compliant drones, and Customers register buildings with airspace screening and restricted-zone advisories.
-- **MF2: Commercial workflow and dispatch (`FE-08` to `FE-12`).** Customers open building inspection requests, Admin maintains category-standard checkpoints, Managers configure per-request checkpoints, prepare VND quotations, and record signed contracts, eligible crews are dispatched, and Inspectors accept, decline, or withdraw before field work.
+- **MF2: Commercial workflow and dispatch (`FE-08` to `FE-12`).** Customers open building inspection requests, Admin maintains category-standard checkpoints, Managers configure per-request checkpoints, prepare VND quotations, and record signed contracts, eligible crews are dispatched, and Inspectors accept or decline offers and coordinate post-acceptance changes through **Need help?** Partner Chat.
 - **MF3: Permits, field operations, and findings (`FE-13` to `FE-17`).** Inspectors attach flight permits, complete multi-flight field sessions, upload photos or chunked video, run AI-assisted defect detection with fallback support, and confirm the findings baseline.
 - **MF4: Reporting, settlement, and re-inspection (`FE-18` to `FE-24`).** Inspectors author reports, independent Managers review and publish deliverables directly, Customers accept and pay remaining balances via Sepay VietQR or VNPay (unlocking Inspector payout eligibility for Manager disbursement), and post-remediation re-inspections verify prior defects with fresh evidence.
 
@@ -105,7 +105,7 @@ UAT executes role-scoped walkthroughs across the four web portals (`ADMIN`, `MAN
 | `notifications` | All Roles | Bilingual in-app notifications, read-all guard, critical email alerts | Notification workflow integration and Web notification feed suites |
 | `dashboard` | All Roles | Role-scoped analytics, queues, revenue charts | Dashboard analytics service and Web dashboard suites |
 | `shared` and `database` | System | Module boundaries, forward schema migrations, 55-table inventory | Module architecture, schema migration, and persistence inventory suites |
-| `mobile` | Customer | Customer-only sign-in, building list, requests, chat, report view, payment PDFs, verdict expiry chips | Mobile unit and widget suite (`64` tests, `0` analyzer issues) |
+| `mobile` | Customer | Customer-only sign-in, building list, requests, chat, report view, payment PDFs, verdict expiry chips | Mobile unit and widget suite (`74` tests, `0` analyzer issues) |
 
 ### 1.5 Non-Screen System Functions
 
@@ -189,7 +189,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 | --- | --- | --- |
 | Milestone 1: Unit and migration foundation gate | `2026-09-15` | `2026-10-08` |
 | Milestone 2: Core inspection, storage, detection, and report integration testing | `2026-10-09` | `2026-10-22` |
-| Milestone 3: Review baseline and scope retirement verification | `2026-10-23` | `2026-10-27` |
+| Milestone 3: Review baseline and core building-inspection scope alignment | `2026-10-23` | `2026-10-27` |
 | Milestone 4: Four-role, multi-flow consolidation across `MF1` to `MF4` with contracts and payment | `2026-10-28` | `2026-11-04` |
 | Milestone 5: Final regression, 24-feature decomposition (`FE-01` to `FE-24`), staging walkthrough, and defence rehearsal | `2026-11-05` | `2026-12-02` |
 
@@ -245,7 +245,7 @@ All three structured execution rounds cover `FE-01`–`FE-24` sequentially (`TC-
 
 The assignment-withdrawal regression passed all 15 checks across the recovery integration and inspection lifecycle suites:
 
-- **TC-11-02 (`FE-11`):** Pending `Accept mission` and `Decline mission` work cleanly; after acceptance Stage 1 omits direct UI withdrawal and escalates crew changes to Manager via `Need help?` Partner Chat, while backend pre-field decline succeeds and withdrawal after a started or aborted session returns `409`.
+- **TC-11-02 (`FE-11`):** Pending `Accept mission` and `Decline mission` work cleanly; after acceptance Stage 1 manages permits and escalates crew changes to the Manager via **Need help?** Partner Chat, while backend pre-field `decline` succeeds and calls after a started or aborted session return `409`.
 - **TC-09-05 (`FE-09`):** Manager abort recovery (`Reschedule`, `Reassign`, `Cancel`) and post-withdrawal cancellation transition the occurrence cleanly while preserving both withdrawal and cancellation reasons.
 
 ### 5.3 Cross-Cutting Assertions
@@ -283,13 +283,13 @@ The Inspector uploads a self-attested flight permit, starts and completes the fi
 
 #### MF4: Independent Review, Publication, and Settlement
 
-The Manager reviews and publishes the submitted deliverable. Browser and API checks confirm that the Customer sees progress without flight logs before publication, downloads the official report PDF upon publication, settles the remaining balance via Sepay VietQR or VNPay after deposit deduction, and unlocks partner payout eligibility (`FE-22`). Payment suites verify Sepay VietQR and VNPay signatures, idempotency, VAT-free PDF notice and receipt totals, and localized Mobile balance display.
+The Manager reviews and publishes the submitted deliverable. Browser and API checks confirm that the Customer sees progress without flight logs before publication, downloads the official report PDF upon publication, settles the remaining balance via Sepay VietQR or VNPay after deposit deduction, and unlocks partner payout eligibility (`FE-22`). Payment suites verify Sepay VietQR and VNPay signatures, idempotency, commission-only PDF notice and receipt totals, and localized Mobile balance display.
 
 ### 5.5 Defects and Limitations
 
 | ID | Severity | Status | Description | Impact |
 | --- | --- | --- | --- | --- |
-| `DEF-01` | Low | Resolved | The mobile sign-in role selector previously exposed a retired maintenance role. It now exposes only the four active platform roles, restricting mobile access strictly to Customers. | `flutter analyze` and all 58 mobile tests at revision `ba5dc62` pass, restricting mobile sign-in to Customers. |
+| `DEF-01` | Low | Resolved | The mobile sign-in entry exposed an unintended fifth role option outside the four active human roles (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`). Restricted the selector cleanly to the four active roles so mobile sign-in remains strictly Customer-only (`LI-7`). | `flutter analyze` and all 74 mobile tests at revision `e44172c` pass, restricting mobile sign-in strictly to Customers. |
 | `DEF-02` | Low | Open | The older backend E2E runner script resolves its frontend root to a directory that does not exist in the current multi-repo workspace. | The connected end-to-end integration suite and Playwright web checks provide the active end-to-end verification path. |
 
-The companion workbook preserves all historical acceptance round results, including pending cases. Automated Surefire and Vitest suites verify the underlying service, controller, and UI assertions, while full manual walkthroughs remain tracked in the workbook.
+The companion workbook consolidates complete Round 1, Round 2, and Round 3 acceptance results across all active test scenarios. Automated Surefire and Vitest suites verify the underlying service, controller, and UI assertions, while full manual walkthroughs remain tracked in the workbook.

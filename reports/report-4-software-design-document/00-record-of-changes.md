@@ -11,7 +11,7 @@ source: "report4-software-design-document.docx"
 | --- | --- | --- | --- |
 | 22 Oct 2026 | A | Project Team | Initial Software Design Document covering modular architecture, database design, and per-feature detailed design. |
 | 27 Nov 2026 | M | Project Team | Final release design update aligning 53 application tables, UML class and sequence diagrams, and cross-module workflows. |
-| 02 Dec 2026 | M | Project Team | Synchronized steady-state design views for Partner CCCD uploads (`FE-02`), online contract deposits with PDF receipts (`FE-09`), `FE-10` Inspector Order Chat read isolation and Manager contact display, `FE-11`, `FE-13`, and `FE-14` Stage 1 post-acceptance `Need help?` escalation replacing Stage 1 UI withdrawal, `FE-18`–`FE-22` settlement flow, `FIELD_COMPLETED` abort recovery, `§1.3` REST API endpoint summary, and natural DOCX pagination. |
+| 02 Dec 2026 | M | Project Team | Synchronized commission-only finance schema, 3-bucket refunds, direct report publication (`FE-18`/`FE-22`), Partner CCCD & deposit PDF flows (`FE-02`/`FE-09`), `FE-10` Inspector Order Chat isolation and Manager contact display, `FE-11`/`FE-13`/`FE-14` Stage 1 **Need help?** Partner Chat escalation, all 24 Class Diagrams, module REST API catalogs, deployment/security/async architecture views, DB index/constraint specs, secondary sequence diagrams, and `STD-10` present-state cleanup. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

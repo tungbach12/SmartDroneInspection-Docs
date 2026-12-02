@@ -111,16 +111,16 @@
         <mxCell id="mf4-lane" parent="1" style="swimlane;startSize=36;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#000000;rounded=0;" value="MF4 · Reporting, Payout &amp; Settlement" vertex="1">
           <mxGeometry height="440" width="300" x="1030" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="mf4-s1" parent="mf4-lane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="&lt;b&gt;FE-18 · Independent Report Publication&lt;/b&gt;&lt;br&gt;Non-author MANAGER approves (APPROVED),&lt;br&gt;gates on payout, then publishes PDF (PUBLISHED)" vertex="1">
+        <mxCell id="mf4-s1" parent="mf4-lane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="&lt;b&gt;FE-18 · Independent Report Publication&lt;/b&gt;&lt;br&gt;Non-author MANAGER approves and publishes PDF (PUBLISHED) on demand" vertex="1">
           <mxGeometry height="76" width="260" x="20" y="56" as="geometry" />
         </mxCell>
-        <mxCell id="mf4-s2" parent="mf4-lane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="&lt;b&gt;FE-22 · Partner Payout (SePay VietQR)&lt;/b&gt;&lt;br&gt;Inspector bank setup (VIETQR_BANKS),&lt;br&gt;Step 3 SDIPAY payout &amp;amp; outgoing webhook" vertex="1">
+        <mxCell id="mf4-s2" parent="mf4-lane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="&lt;b&gt;FE-22 · Partner Payout (Sepay VietQR)&lt;/b&gt;&lt;br&gt;Inspector bank setup (VIETQR_BANKS),&lt;br&gt;Step 3 SDIPAY payout &amp;amp; outgoing webhook" vertex="1">
           <mxGeometry height="76" width="260" x="20" y="160" as="geometry" />
         </mxCell>
         <mxCell id="mf4-s3" parent="mf4-lane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="&lt;b&gt;FE-19–21 · Acceptance, Rating &amp;amp; Checkout&lt;/b&gt;&lt;br&gt;Customer accepts report, rates Inspector,&lt;br&gt;pays via Sepay VietQR / VNPay + PDF receipt" vertex="1">
           <mxGeometry height="76" width="260" x="20" y="264" as="geometry" />
         </mxCell>
-        <mxCell id="mf4-s4" parent="mf4-lane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="&lt;b&gt;FE-23, FE-24 &amp;amp; FE-05 · Refunds &amp;amp; Ledger&lt;/b&gt;&lt;br&gt;5-part refund &amp;amp; receivables, re-inspection&lt;br&gt;(Resolved/Unresolved/Inconclusive) &amp;amp; ledger" vertex="1">
+        <mxCell id="mf4-s4" parent="mf4-lane" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="&lt;b&gt;FE-23, FE-24 &amp;amp; FE-05 · Refunds &amp;amp; Ledger&lt;/b&gt;&lt;br&gt;3-bucket commission-only refund &amp;amp; receivables, re-inspection &amp;amp; ledger" vertex="1">
           <mxGeometry height="72" width="260" x="20" y="356" as="geometry" />
         </mxCell>
         <mxCell id="e-mf1-mf2" edge="1" parent="1" source="mf1-lane" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="mf2-lane" value="">

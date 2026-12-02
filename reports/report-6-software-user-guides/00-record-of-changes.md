@@ -9,7 +9,7 @@ source: "Report6_Software User Guides.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 01 Dec 2026 | M | Project Team | Updated release package summary to `Report5_Test Report.xlsx` v3.29 (`80/80 Passed`), added Admin deposit-rate configuration and a 25% balance example, clarified publication before Customer settlement and Inspector payout, and documented the localized Customer balance without a separate VAT row. |
+| 02 Dec 2026 | M | Project Team | Refreshed Report 6 screenshots against clean seeded portals, aligned Stage 1 Flight Permit and **Need help?** Manager escalation workflows, enforced end-to-end chronological ordering across Workflows 6 and 7, aligned numbered callouts (`1:1`) to live UI controls, removed redundant lookup steps, and re-verified all deliverables (`Report5_Test Report.xlsx` v3.30, 80/80 Passed). |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

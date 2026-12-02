@@ -1,5 +1,10 @@
+import base64
+import html
+import json
 import re
 import unittest
+import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -218,6 +223,82 @@ class StandardsComplianceTests(unittest.TestCase):
                 match = diff_phrasing_re.search(raw)
                 if match:
                     violations.append(f"TST-07 diff phrasing '{match.group(0)}' in test-case-list.md:{line_no}")
+
+        self.assertEqual(violations, [], "\n".join(violations))
+
+    def test_std10_present_state_prose_and_diagrams(self):
+        """Enforce STD-10 present-state canon across Reports 1-7, DBML, diagrams, and JUnit tracing."""
+        retired_re = re.compile(
+            r"(?:\bPayOS\b|\bMAINTENANCE_ENGINEER\b|\bVAT_RATE\b|\bTNCN\b|Pre-VAT|five-part|five-way|"
+            r"historical_note|requiresPayoutBeforePublish|\bno longer\b|\bused to be\b|instead of VAT|"
+            r"without waiting for Inspector payout|\bdropped from\b|\bremoved legacy\b)",
+            re.IGNORECASE,
+        )
+        violations: list[str] = []
+
+        # 1. Reports 1-7 active prose (excluding RoC and README metadata)
+        for md_path in sorted(REPORTS.rglob("*.md")):
+            rel = md_path.relative_to(REPORTS)
+            if not rel.parts[0].startswith("report-"):
+                continue
+            if md_path.name in {"00-record-of-changes.md", "record-of-changes.md", "README.md"} or "generated" in rel.parts:
+                continue
+            in_code = False
+            for line_no, raw in enumerate(md_path.read_text(encoding="utf-8").splitlines(), 1):
+                if raw.strip().startswith("```"):
+                    in_code = not in_code
+                    continue
+                if in_code:
+                    continue
+                cleaned = INLINE_CODE_RE.sub("", raw)
+                match = retired_re.search(cleaned)
+                if match:
+                    violations.append(f"STD-10 retired/contrastive term '{match.group(0)}' in {rel}:{line_no}")
+
+        # 2. Physical DBML schema parity (V90 commission-only & 3-bucket refunds)
+        diagrams_dir = REPORTS.parent / "diagrams"
+        dbml_text = (diagrams_dir / "smartdrone-physical-erd.dbml").read_text(encoding="utf-8").lower()
+        for required_token in ("service_payments", "service_refunds", "inspector_receivables", "commission_rate"):
+            if required_token not in dbml_text:
+                violations.append(f"DBML missing required V90 token: {required_token}")
+        for retired_token in ("vat_rate", "tncn", "withholding", "maintenance_work_orders"):
+            if retired_token in dbml_text:
+                violations.append(f"DBML retains retired token: {retired_token}")
+
+        # 3. Draw.io diagrams present-state parity
+        drawio_retired_re = re.compile(
+            r"(?:\bPayOS\b|\bMAINTENANCE_ENGINEER\b|\bVAT_RATE\b|\bTNCN\b|Pre-VAT|"
+            r"requiresPayoutBeforePublish|historical_note)",
+            re.IGNORECASE,
+        )
+        for drawio_path in sorted(diagrams_dir.glob("*.drawio")):
+            root = ET.parse(drawio_path).getroot()
+            for diagram in root.findall(".//diagram"):
+                tab_name = diagram.attrib.get("name", "?")
+                raw_text = html.unescape(re.sub(r"<[^>]+>", " ", ET.tostring(diagram, encoding="unicode")))
+                if diagram.text and diagram.text.strip():
+                    try:
+                        raw_xml = zlib.decompress(base64.b64decode(diagram.text.strip()), -zlib.MAX_WBITS).decode("utf-8")
+                        raw_text += " " + html.unescape(re.sub(r"<[^>]+>", " ", raw_xml))
+                    except Exception:
+                        pass
+                match = drawio_retired_re.search(raw_text)
+                if match:
+                    violations.append(f"Diagram {drawio_path.name} [{tab_name}] retains retired term '{match.group(0)}'")
+
+        # 4. Unit test JSON JUnit method parity against live backend test suite
+        backend_tests_dir = REPORTS.parents[1] / "SmartDroneInspection-backend" / "src" / "test" / "java"
+        if backend_tests_dir.is_dir():
+            test_sources = "\n".join(
+                p.read_text(encoding="utf-8", errors="ignore")
+                for p in backend_tests_dir.rglob("*Test.java")
+            )
+            unit_data = json.loads((REPORTS / "report-5-unit-test" / "unit-test-data.json").read_text(encoding="utf-8"))
+            for fn in unit_data["functions"]:
+                for case in fn["cases"]:
+                    method = case["method"]
+                    if f"{method}(" not in test_sources:
+                        violations.append(f"Unit test method missing in backend suite: {fn['code']}::{method}")
 
         self.assertEqual(violations, [], "\n".join(violations))
 

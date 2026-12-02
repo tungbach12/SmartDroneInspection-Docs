@@ -299,5 +299,37 @@ class OutlineTests(unittest.TestCase):
             )
 
 
+class Report6ManualStructureTests(unittest.TestCase):
+    """Report 6 steps, callout markers, sequential Figure numbers, and manual assets stay 1:1."""
+
+    def test_report6_steps_callouts_figures_and_assets_stay_aligned(self):
+        guide = REPORTS / "report-6-software-user-guides/01-user-guides.md"
+        text = guide.read_text(encoding="utf-8")
+        manual_dir = REPORTS / "report-6-software-user-guides/assets/manual"
+
+        # 1. Sequential Figure 6.1 .. 6.N captions with zero gaps or duplicates
+        fig_nums = [int(n) for n in re.findall(r"^\*Figure 6\.(\d+)\s+[—-]", text, re.MULTILINE)]
+        self.assertGreaterEqual(len(fig_nums), 70)
+        self.assertEqual(fig_nums, list(range(1, len(fig_nums) + 1)))
+
+        # 2. Every manual image reference resolves cleanly and no orphan PNG remains
+        referenced = re.findall(r"!\[[^\]]*\]\(assets/manual/([^)]+\.png)\)", text)
+        self.assertEqual(len(referenced), len(fig_nums))
+        self.assertEqual(len(set(referenced)), len(referenced), "Duplicate screenshot references in Report 6")
+        on_disk = {p.name for p in manual_dir.glob("*.png")}
+        self.assertEqual(set(referenced), on_disk, "Referenced manual PNGs must match assets/manual cleanly")
+
+        # 3. Every Step block under ## 3. User Manual declares sequential ❶..❸ markers without skipping
+        marker_map = {"❶": 1, "❷": 2, "❸": 3}
+        user_manual = text.split("## 3. User Manual", 1)[1]
+        steps = re.split(r"(?=^\*\*Step \d+\s+—)", user_manual, flags=re.MULTILINE)
+        step_blocks = [s for s in steps if s.startswith("**Step ")]
+        self.assertEqual(len(step_blocks), len(fig_nums))
+        for block in step_blocks:
+            found = [marker_map[m] for m in re.findall(r"^[❶❷❸]", block, re.MULTILINE)]
+            self.assertTrue(found, f"Missing numbered callout marker in step: {block.splitlines()[0]}")
+            self.assertEqual(found, list(range(1, len(found) + 1)), f"Non-sequential callout markers in {block.splitlines()[0]}: {found}")
+
+
 if __name__ == "__main__":
     unittest.main()

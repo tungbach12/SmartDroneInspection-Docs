@@ -19,6 +19,9 @@ SOURCES = ["report-3-software-requirement-specification/" + name + ".md" for nam
 TABLE_WIDTHS = {
     ("Lifecycle Entity", 3): (1750, 2150, 5032),
     ("Domain & Feature", 4): (1750, 1850, 2500, 2704),
+    ("Portal / Client Interface", 4): (1850, 1450, 3332, 2300),
+    ("Hardware / Telemetry Feed", 4): (1950, 1750, 1750, 3482),
+    ("Artifact Category", 4): (2000, 1750, 1650, 3532),
     ("External Interface", 3): (2050, 1850, 5032),
     ("NFR ID", 6): (850, 1250, 2350, 1450, 1650, 1450),
     ("Product Feature", 6): (850, 2150, 750, 750, 3432, 1150),
