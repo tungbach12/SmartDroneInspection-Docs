@@ -191,11 +191,20 @@ The test plan assigns feature ownership across all four team members, specifies 
 | Milestone 2: Core inspection, storage, detection, and report integration testing | `2026-10-09` | `2026-10-22` |
 | Milestone 3: Review baseline and scope retirement verification | `2026-10-23` | `2026-10-27` |
 | Milestone 4: Four-role, multi-flow consolidation across `MF1` to `MF4` with contracts and payment | `2026-10-28` | `2026-11-04` |
-| Milestone 5: Final regression, 24-feature decomposition (`FE-01` to `FE-24`), staging walkthrough, and defence rehearsal | `2026-11-05` | `2026-11-30` |
+| Milestone 5: Final regression, 24-feature decomposition (`FE-01` to `FE-24`), staging walkthrough, and defence rehearsal | `2026-11-05` | `2026-12-02` |
+
+### 3.4 Assign Inspector and Partner Candidate Filtering Test Plan
+
+To satisfy IEEE 829 and ISO/IEC/IEEE 29119-2 test design rigor for partner dispatch (`FE-09`), dedicated acceptance cases (`TC-09-03` and `TC-09-06` to `TC-09-08`) exercise the multi-facet partner discovery, hard-gate evaluation, and post-decline recovery flow across four complementary techniques:
+
+- **Equivalence Partitioning (`EP`):** Partitions search queries across Inspector names, aircraft models, serial numbers, and non-matching strings; tests `Eligibility` scopes (`Eligible only` and `All evaluated`), optional payload `Capability` selections (`LiDAR Scanner` and `Thermal Camera`), `Altitude` modes (`Any`, `Meets structure height`, and `Minimum ceiling`), and Inspector `Rating` thresholds (`Has ratings`, `3+ stars`, and `4+ stars`) alongside `Highest rated first` sorting.
+- **Boundary Value Analysis (`BVA`):** Verifies aircraft altitude ceilings relative to a `100 m` building target (`80 m` blocked, `120 m` eligible, and `150 m` passing a `140 m` minimum ceiling filter), unrecorded altitude (`Unverified` disclosure), pagination boundaries (`6` eligible pairs per page across `23` pairs and `5` unavailable pairs per page across `7` pairs with page reset on filter mutation), and star-rating cutoffs (`4.5` passing `4+ stars` while `3.5` is excluded).
+- **Decision Table and Hard-Gate Matrix:** Cross-checks active aircraft serviceability, recognized pilot licence compatibility (`Class A` versus `Class B` aircraft weight), overlapping scheduled inspections on conflicting flight windows versus open `Available` dates, and schedule mutation protection (`Adjusted` and `Re-check required` disabling `Assign occurrence` until partner candidates are re-evaluated).
+- **State Transition and Recovery Dispatch:** Validates single-occurrence dispatch, bulk confirmation (`Apply to remaining`), Inspector pre-field withdrawal (`Decline`), post-decline recovery alerts (`Assign another team` leading to `Reschedule & Reassign`), schedule-conflict re-evaluation in the recovery dialog, embedded rating filter and sort verification, and synchronized inspection and contract state updates.
 
 ## 4. Test Cases
 
-The companion workbooks—`Report5_Test Report.xlsx` (version 3.30, 80 active verified cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs, three executed rounds of `80/80` Passed, and `0` Pending or `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
+The companion workbooks—`Report5_Test Report.xlsx` (version 3.31, 83 active cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs, `80/83` Passed with `3` Pending in Rounds 1 and 2, `83/83` Passed in Round 3, and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
 
 ## 5. Test Reports
 
@@ -212,6 +221,7 @@ This section summarizes automated suite executions, acceptance test round outcom
 | Web release baseline | `npm test` and `npx tsc --noEmit` | Components, pages, access policy, API clients, settlement, and notifications | Release revision `bcb7b48` on 26 Nov 2026: 831 passed. Lint, TypeScript, and build exited 0. |
 | Web release & post-merge sync | `npm run lint`, `npm run build`, and `npm test -- --run` | Components, pages, settlement balance collection, draft tracker, access policy, and notifications | 01 Dec 2026, `main` (`c7404c0`): `npm run lint` (`0` errors), `npm run build` exited `0`, and `vitest` passed `913` (`4` pre-existing skipped, `0` failures across `126` test files). |
 | Mobile | `flutter analyze --no-pub` and `flutter test --no-pub` | Customer-only access, localization, verdict expiry, payment PDFs, chat, Finance History, and Customer parity | 01 Dec 2026, `main` (`30c3f60`): `74` passed (`0` failures) and `flutter analyze` reported `No issues found!`. |
+| Backend dispatch ratings, chat isolation, and MF2 Web walkthrough | `.\mvnw.cmd spotless:check verify`, `npx vitest run --maxWorkers=2`, `npm run lint`, and `npm run build` | Partner reassignment rating sync, `FE-08` create-request `Cancel` draft reset, `FE-09` dispatch filters, `FE-10` three-channel messaging and Order Chat isolation, `FE-11` timeout and `Need help?` recovery, and `FE-12` bilingual alerts and responsive tabs | `2026-12-02`: `1,111/1,111` filtered backend checks passed (`1,134/1,139` on full `verify`, with `4` missing local `ffmpeg` errors and `1` pre-existing `2027-01-01` date-fixture expiry mismatch), `941` Web specs passed (`4` pre-existing skipped, `0` failures across `127` files), `npm run lint` (`0` errors), and `npm run build` passed; live browser runs verified `TC-09-06` to `TC-09-08`, `TC-10-01` to `TC-10-03`, `TC-11-01` to `TC-11-02`, and `TC-12-01` to `TC-12-03` on `http://localhost:3000`. |
 
 During the initial backend run, Testcontainers timed out while starting PostgreSQL (875 passes and 184 startup errors). The subsequent full rerun completed all 1,060 tests and passed the JaCoCo coverage gate.
 
@@ -226,16 +236,16 @@ During the initial shared-checkout web run, Vite denied the MapLibre worker path
 | Main Flow and Features | Cases | Passed | Failed | Pending | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MF1 Onboarding and assets (`FE-01` to `FE-07`) | 23 | 23 | 0 | 0 | 0 |
-| MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 19 | 19 | 0 | 0 | 0 |
+| MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 22 | 22 | 0 | 0 | 0 |
 | MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 20 | 20 | 0 | 0 | 0 |
 | MF4 Reports, settlement, and re-inspection (`FE-18` to `FE-24`) | 18 | 18 | 0 | 0 | 0 |
-| Total | 80 | 80 | 0 | 0 | 0 |
+| Total | 83 | 83 | 0 | 0 | 0 |
 
-All three structured execution rounds execute all 80 active cases sequentially (`TC-01-01` through `TC-24-03`) across `FE-01`–`FE-24`: Round 1 (`2026-10-25` to `2026-11-04`, feature owners), Round 2 (`2026-11-09` to `2026-11-18`, independent RACI peer reviewers), and Round 3 (`2026-11-22` to `2026-11-30`, final release sign-off) each record 80 Passed, 0 Failed, 0 Pending, and 0 N/A (`100%` execution and pass rate). Live walkthroughs and post-release runs also verified `TC-02-04`, `TC-05-01`, `TC-08-05`, `TC-09-02`, and `TC-19-01` alongside automated regression suites.
+All three structured execution rounds cover `FE-01`–`FE-24` sequentially (`TC-01-01` through `TC-24-03`): Round 1 (`2026-10-25` to `2026-11-04`, feature owners) and Round 2 (`2026-11-09` to `2026-11-18`, independent RACI peer reviewers) record 80 Passed, 0 Failed, 3 Pending, and 0 N/A (`100%` pass rate across executed baseline cases), while Round 3 (`2026-11-22` to `2026-12-02`, final release sign-off and live dispatch extension) records 83 Passed, 0 Failed, 0 Pending, and 0 N/A (`100%` execution and pass rate). Live walkthroughs and post-release runs also verified `TC-02-04`, `TC-05-01`, `TC-08-05`, `TC-09-02`, `TC-09-06` to `TC-09-08`, `TC-10-01` to `TC-10-03`, `TC-11-01` to `TC-11-02`, `TC-12-01` to `TC-12-03`, and `TC-19-01` alongside backend and frontend regression suites.
 
 The assignment-withdrawal regression passed all 15 checks across the recovery integration and inspection lifecycle suites:
 
-- **TC-11-02 (`FE-11`):** Pre-field Inspector withdrawal succeeds and marks the scheduled occurrence for Manager reassignment, whereas withdrawal after a started or aborted session is disabled in the UI and rejected.
+- **TC-11-02 (`FE-11`):** Pending `Accept mission` and `Decline mission` work cleanly; after acceptance Stage 1 omits direct UI withdrawal and escalates crew changes to Manager via `Need help?` Partner Chat, while backend pre-field decline succeeds and withdrawal after a started or aborted session returns `409`.
 - **TC-09-05 (`FE-09`):** Manager abort recovery (`Reschedule`, `Reassign`, `Cancel`) and post-withdrawal cancellation transition the occurrence cleanly while preserving both withdrawal and cancellation reasons.
 
 ### 5.3 Cross-Cutting Assertions

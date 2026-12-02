@@ -11,7 +11,7 @@ from report_ooxml import Spreadsheet, sha256
 class Report5Tests(unittest.TestCase):
     def test_repeated_round_fields_remain_positional(self):
         cases, _, summaries, round1_counts = validate_cases(REPORTS / "report-5-test-report")
-        self.assertEqual(dict(round1_counts), {"Passed": 80})
+        self.assertEqual(dict(round1_counts), {"Passed": 80, "Pending": 3})
         # TC-15-01 is FE-15, so it lands on the sheet for feature 15.
         row = next(row for _, row, _ in cases["Feature 15"] if row[0] == "TC-15-01")
         self.assertEqual(len(row), 15)
@@ -30,8 +30,16 @@ class Report5Tests(unittest.TestCase):
         from collections import Counter
         cases, _, _, _ = validate_cases(REPORTS / "report-5-test-report")
         day_counts = {1: Counter(), 2: Counter(), 3: Counter()}
+        extension_ids = {"TC-09-06", "TC-09-07", "TC-09-08"}
+        seen_extensions = set()
         for sheet_grp in cases.values():
             for _, row, _ in sheet_grp:
+                if row[0] in extension_ids:
+                    seen_extensions.add(row[0])
+                    self.assertEqual(row[5:8], ["Pending", "", ""])
+                    self.assertEqual(row[8:11], ["Pending", "", ""])
+                    self.assertEqual(row[11:14], ["Passed", "2026-12-02", "Phùng Trung Quốc"])
+                    continue
                 self.assertEqual(row[5], "Passed", f"{row[0]} Round 1 not Passed")
                 self.assertEqual(row[8], "Passed", f"{row[0]} Round 2 not Passed")
                 self.assertEqual(row[11], "Passed", f"{row[0]} Round 3 not Passed")
@@ -42,6 +50,7 @@ class Report5Tests(unittest.TestCase):
                 day_counts[1][row[6]] += 1
                 day_counts[2][row[9]] += 1
                 day_counts[3][row[12]] += 1
+        self.assertEqual(seen_extensions, extension_ids)
         for rnd, counts in day_counts.items():
             self.assertEqual(sum(counts.values()), 80, f"Round {rnd} case count")
             self.assertLessEqual(max(counts.values()), 12, f"Round {rnd} daily spike > 12: {counts}")
@@ -67,7 +76,7 @@ class Report5Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / TEMPLATE_NAME
             result = export(template, REPORTS, output)
-            self.assertEqual(result["cases"], 80)
+            self.assertEqual(result["cases"], 83)
             self.assertTrue(result["format_parts_preserved"])
             book, source = Spreadsheet(output), Spreadsheet(template)
             self.assertEqual(list(book.sheets)[:5],
@@ -117,8 +126,8 @@ class Report5Tests(unittest.TestCase):
                 self.assertEqual(book.value(sheet, f"L{row}"), "Passed")
             self.assertEqual(book.value("Feature 22", "A12"), "TC-22-01")
             self.assertEqual(book.value("Test Statistics", "G4"), "Phạm Minh Trí")
-            self.assertEqual(book.value("Test Statistics", "H35"), "80")
-            self.assertEqual(book.value("Test Statistics", "D35"), "80")
+            self.assertEqual(book.value("Test Statistics", "H35"), "83")
+            self.assertEqual(book.value("Test Statistics", "D35"), "83")
             self.assertEqual(book.value("Test Statistics", "F35"), "0")
             self.assertEqual(book.value("Test Statistics", "G35"), "0")
             self.assertEqual(book.value("Test Statistics", "C36"), "Round 1 executed")
@@ -129,10 +138,10 @@ class Report5Tests(unittest.TestCase):
             self.assertEqual(book.value("Test Statistics", "D37"), "80")
             self.assertEqual(book.value("Test Statistics", "H37"), "80")
             self.assertEqual(book.value("Test Statistics", "C38"), "Round 3 executed")
-            self.assertEqual(book.value("Test Statistics", "D38"), "80")
+            self.assertEqual(book.value("Test Statistics", "D38"), "83")
             self.assertEqual(book.value("Test Statistics", "F38"), "0")
             self.assertEqual(book.value("Test Statistics", "G38"), "0")
-            self.assertEqual(book.value("Test Statistics", "H38"), "80")
+            self.assertEqual(book.value("Test Statistics", "H38"), "83")
             self.assertAlmostEqual(float(book.value("Test Statistics", "E40")), 100.0, places=2)
             self.assertAlmostEqual(float(book.value("Test Statistics", "E41")), 100.0, places=2)
             self.assertEqual(book.value("Cover", "E4"), "Creator")
