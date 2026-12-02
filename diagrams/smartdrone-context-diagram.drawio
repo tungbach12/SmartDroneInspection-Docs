@@ -1,165 +1,401 @@
 <mxfile host="app.diagrams.net" pages="1">
   <diagram id="ctmCYANqdROb9zNJYfJp" name="Context Diagram">
-    <mxGraphModel dx="1607" dy="1219" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1980" dy="1250" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1980" pageHeight="1250" math="0" shadow="0">
       <root>
-            <mxCell id="0" />
-            <mxCell id="1" parent="0" />
-            <mxCell id="proc" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;gradientColor=none;" value="SmartDroneInspection&lt;br&gt;System" vertex="1">
-                  <mxGeometry height="280" width="280" x="500" y="220" as="geometry" />
-            </mxCell>
-            <mxCell id="pa" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="Admin" vertex="1">
-                  <mxGeometry height="70" width="195" x="40" y="55" as="geometry" />
-            </mxCell>
-            <mxCell id="pm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="Manager" vertex="1">
-                  <mxGeometry height="70" width="195" x="40" y="230" as="geometry" />
-            </mxCell>
-            <mxCell id="oa" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="Customer" vertex="1">
-                  <mxGeometry height="70" width="195" x="40" y="340" as="geometry" />
-            </mxCell>
-            <mxCell id="ins" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="Inspector" vertex="1">
-                  <mxGeometry height="70" width="195" x="40" y="590" as="geometry" />
-            </mxCell>
-            <mxCell id="ai" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="AI Service" vertex="1">
-                  <mxGeometry height="70" width="195" x="1055" y="55" as="geometry" />
-            </mxCell>
-            <mxCell id="s3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="Object Storage" vertex="1">
-                  <mxGeometry height="70" width="195" x="1055" y="230" as="geometry" />
-            </mxCell>
-            <mxCell id="hub" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="SmartDroneHub" vertex="1">
-                  <mxGeometry height="70" width="195" x="1055" y="340" as="geometry" />
-            </mxCell>
-            <mxCell id="pay" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Helvetica;align=center;" value="Payment, OAuth2 &amp; Mail" vertex="1">
-                  <mxGeometry height="70" width="195" x="1055" y="530" as="geometry" />
-            </mxCell>
-            <mxCell id="e_pa_1" edge="1" parent="1" source="pa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitPerimeter=0;entryX=0.41;entryY=0.012;entryPerimeter=0;" target="proc" value="Accounts, catalogs &amp;&lt;br&gt;platform settings">
-                  <mxGeometry relative="1" x="-0.22" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="615" y="72.5" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_pa_2" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.268;exitY=0.06;exitPerimeter=0;entryX=1;entryY=0.786;entryPerimeter=0;" target="pa" value="Audit logs, dashboard analytics&lt;br&gt;&amp; system status">
-                  <mxGeometry relative="1" x="0.22" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="575" y="110" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_pm_1" edge="1" parent="1" source="pm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitPerimeter=0;entryX=0.205;entryY=0.098;entryPerimeter=0;" target="proc" value="Partner/drone reviews, quotes,&lt;br&gt;dispatches, reports &amp; payouts">
-                  <mxGeometry relative="1" x="-0.08" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="390" y="247.5" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_pm_2" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.082;exitY=0.232;exitPerimeter=0;entryX=1;entryY=0.786;entryPerimeter=0;" target="pm" value="Service requests, chat messages,&lt;br&gt;submitted reports &amp; flight traces">
-                  <mxGeometry relative="1" x="0.06" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="390" y="285" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_oa_1" edge="1" parent="1" source="oa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitPerimeter=0;entryX=0.001;entryY=0.491;entryPerimeter=0;" target="proc" value="Buildings, requests, ratings,&lt;br&gt;quote/report actions &amp; payments">
-                  <mxGeometry relative="1" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="390" y="357.5" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_oa_2" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.016;exitY=0.625;exitPerimeter=0;entryX=1;entryY=0.786;entryPerimeter=0;" target="oa" value="Quotations, published reports,&lt;br&gt;flight traces &amp; payment receipts">
-                  <mxGeometry relative="1" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="390" y="395" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_ins_2" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.118;exitY=0.821;exitPerimeter=0;entryX=0.333;entryY=0;entryPerimeter=0;" target="ins" value="Dispatched missions, live telemetry,&lt;br&gt;AI detections &amp; RAG guidance">
-                  <mxGeometry relative="1" x="-0.15" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="105" y="450" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_ins_1" edge="1" parent="1" source="ins" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.667;exitY=0;exitPerimeter=0;entryX=0.254;entryY=0.936;entryPerimeter=0;" target="proc" value="License/drone/bank docs, permits,&lt;br&gt;field evidence &amp; verifications">
-                  <mxGeometry relative="1" x="0.22" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="170" y="482" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_ai_1" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.589;exitY=0.012;exitPerimeter=0;entryX=0;entryY=0.25;entryPerimeter=0;" target="ai" value="Evidence media, defect queries&lt;br&gt;&amp; report summary context">
-                  <mxGeometry relative="1" x="0.22" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="665" y="72.5" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_ai_2" edge="1" parent="1" source="ai" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.786;exitPerimeter=0;entryX=0.732;entryY=0.06;entryPerimeter=0;" target="proc" value="Defect detections, embeddings,&lt;br&gt;AI notes &amp; executive summaries">
-                  <mxGeometry relative="1" x="-0.22" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="705" y="110" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_s3_1" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.795;exitY=0.098;exitPerimeter=0;entryX=0;entryY=0.25;entryPerimeter=0;" target="s3" value="Contracts, drone docs, permits,&lt;br&gt;evidence media &amp; PDFs">
-                  <mxGeometry relative="1" x="0.06" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="910" y="247.5" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_s3_2" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.786;exitPerimeter=0;entryX=0.918;entryY=0.232;entryPerimeter=0;" target="proc" value="Stored documents &amp;amp;&lt;br&gt;evidence media streams">
-                  <mxGeometry relative="1" x="-0.06" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="910" y="285" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_hub_1" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.999;exitY=0.491;exitPerimeter=0;entryX=0;entryY=0.25;entryPerimeter=0;" target="hub" value="Session parameters, telemetry&lt;br&gt;&amp;amp; media capture requests">
-                  <mxGeometry relative="1" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="910" y="357.5" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_hub_2" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.786;exitPerimeter=0;entryX=0.984;entryY=0.625;entryPerimeter=0;" target="proc" value="Live telemetry, flight traces,&lt;br&gt;flight reports &amp;amp; MP4 recordings">
-                  <mxGeometry relative="1" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="910" y="395" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_pay_2" edge="1" parent="1" source="pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.25;exitPerimeter=0;entryX=0.839;entryY=0.864;entryPerimeter=0;" target="proc" value="Payment webhooks/IPN &amp;&lt;br&gt;verified Google profiles">
-                  <mxGeometry relative="1" x="-0.22" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="735" y="547.5" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
-            <mxCell id="e_pay_1" edge="1" parent="1" source="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.714;exitY=0.946;exitPerimeter=0;entryX=0;entryY=0.786;entryPerimeter=0;" target="pay" value="Sepay/VNPay checkouts, OAuth2&lt;br&gt;requests &amp; OTP/alert emails">
-                  <mxGeometry relative="1" x="0.22" as="geometry">
-                        <mxPoint as="offset" />
-                        <Array as="points">
-                              <mxPoint x="700" y="585" />
-                        </Array>
-                  </mxGeometry>
-            </mxCell>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="proc" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5a3b7;strokeColor=#b85450;strokeWidth=1.5;fontStyle=1;fontSize=17;fontColor=#000000;fontFamily=Helvetica;align=center;gradientColor=none;" value="SmartDroneInspection&lt;br&gt;System" vertex="1">
+          <mxGeometry x="830" y="450" width="340" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a6f0dc;strokeColor=#3d947e;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="Admin" vertex="1">
+          <mxGeometry x="40" y="50" width="230" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="inspector" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a6f0dc;strokeColor=#3d947e;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="Inspector" vertex="1">
+          <mxGeometry x="40" y="536" width="230" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a6f0dc;strokeColor=#3d947e;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="Customer" vertex="1">
+          <mxGeometry x="40" y="1045" width="230" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="manager" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a6f0dc;strokeColor=#3d947e;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="Manager" vertex="1">
+          <mxGeometry x="1710" y="40" width="230" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe08a;strokeColor=#c99e32;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="AI &amp; Knowledge Service" vertex="1">
+          <mxGeometry x="1710" y="515" width="230" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe08a;strokeColor=#c99e32;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="SmartDroneHub" vertex="1">
+          <mxGeometry x="1710" y="675" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe08a;strokeColor=#c99e32;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="Payment Gateway&lt;br&gt;(Sepay VietQR &amp; VNPay)" vertex="1">
+          <mxGeometry x="1710" y="825" width="230" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="authmail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe08a;strokeColor=#c99e32;strokeWidth=1.5;fontStyle=1;fontSize=14;fontColor=#000000;fontFamily=Helvetica;align=center;" value="Google OAuth2 &amp; Email Service" vertex="1">
+          <mxGeometry x="1710" y="1045" width="230" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e_adm_in_1" edge="1" parent="1" source="admin" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.1667;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3676;entryY=0.0178;entryDx=0;entryDy=0;entryPerimeter=0;" value="Account status and role policies">
+          <mxGeometry x="-0.12" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="955" y="68" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_adm_in_2" edge="1" parent="1" source="admin" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2794;entryY=0.0513;entryDx=0;entryDy=0;entryPerimeter=0;" value="Building categories and checkpoint catalogs">
+          <mxGeometry x="-0.12" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="925" y="104" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_adm_in_3" edge="1" parent="1" source="admin" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.8333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1912;entryY=0.1068;entryDx=0;entryDy=0;entryPerimeter=0;" value="Drone rules, finance, AI, and timeout settings">
+          <mxGeometry x="-0.12" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="895" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_adm_out_1" edge="1" parent="1" source="proc" target="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.1324;exitY=0.1611;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7826;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Platform audit logs">
+          <mxGeometry x="0.08" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="875" y="208" />
+              <mxPoint x="220" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_adm_out_2" edge="1" parent="1" source="proc" target="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0941;exitY=0.208;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.587;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Platform analytics dashboard">
+          <mxGeometry x="0.08" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="862" y="244" />
+              <mxPoint x="175" y="244" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_adm_out_3" edge="1" parent="1" source="proc" target="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0588;exitY=0.2647;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3913;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Onboarding, drone, and report records">
+          <mxGeometry x="0.08" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="850" y="280" />
+              <mxPoint x="130" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_in_1" edge="1" parent="1" source="inspector" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.3913;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2761;entryY=0.0529;entryDx=0;entryDy=0;entryPerimeter=0;" value="Partner application and qualification documents">
+          <mxGeometry x="0.08" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="130" y="468" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_in_2" edge="1" parent="1" source="inspector" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.6957;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1345;entryY=0.1588;entryDx=0;entryDy=0;entryPerimeter=0;" value="Owned drone specifications and documents">
+          <mxGeometry x="0.08" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="200" y="504" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_in_3" edge="1" parent="1" source="inspector" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0444;entryY=0.2941;entryDx=0;entryDy=0;entryPerimeter=0;" value="Assignment decisions and self-attested permits">
+          <mxGeometry x="0.0" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_in_4" edge="1" parent="1" source="inspector" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1.0;exitY=0.3571;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0101;entryY=0.4;entryDx=0;entryDy=0;entryPerimeter=0;" value="Field evidence, confirmed findings, and report drafts">
+          <mxGeometry x="0.0" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_out_1" edge="1" parent="1" source="proc" target="inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0003;exitY=0.5176;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.6429;entryDx=0;entryDy=0;entryPerimeter=0;" value="Assignment offers and dispatch schedules">
+          <mxGeometry x="0.0" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_out_2" edge="1" parent="1" source="proc" target="inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0155;exitY=0.6235;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.9;entryDx=0;entryDy=0;entryPerimeter=0;" value="Live telemetry, AI detections, and RAG references">
+          <mxGeometry x="0.0" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_out_3" edge="1" parent="1" source="proc" target="inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0653;exitY=0.7471;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6957;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Returned report feedback and payout summaries">
+          <mxGeometry x="-0.08" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="200" y="704" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ins_out_4" edge="1" parent="1" source="proc" target="inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.1458;exitY=0.8529;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3913;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Partner chat, inspection chat, and alerts">
+          <mxGeometry x="-0.08" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="130" y="740" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_in_1" edge="1" parent="1" source="customer" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.1522;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3676;entryY=0.9822;entryDx=0;entryDy=0;entryPerimeter=0;" value="Account registration and profile data">
+          <mxGeometry x="0.02" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="75" y="812" />
+              <mxPoint x="955" y="812" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_in_2" edge="1" parent="1" source="customer" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.3261;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3176;entryY=0.9656;entryDx=0;entryDy=0;entryPerimeter=0;" value="Building details and reference documents">
+          <mxGeometry x="0.02" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="115" y="848" />
+              <mxPoint x="938" y="848" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_in_3" edge="1" parent="1" source="customer" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2676;entryY=0.9427;entryDx=0;entryDy=0;entryPerimeter=0;" value="Service requests and quotation decisions">
+          <mxGeometry x="0.02" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="155" y="884" />
+              <mxPoint x="921" y="884" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_in_4" edge="1" parent="1" source="customer" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.6739;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2176;entryY=0.9126;entryDx=0;entryDy=0;entryPerimeter=0;" value="Report acceptance, clarifications, and ratings">
+          <mxGeometry x="0.02" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="195" y="920" />
+              <mxPoint x="904" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_in_5" edge="1" parent="1" source="customer" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.8478;exitY=0.0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1676;entryY=0.8736;entryDx=0;entryDy=0;entryPerimeter=0;" value="Deposit, payment requests, and chat messages">
+          <mxGeometry x="0.02" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="235" y="956" />
+              <mxPoint x="887" y="956" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_out_1" edge="1" parent="1" source="proc" target="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.4;exitY=0.9899;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.1308;entryDx=0;entryDy=0;entryPerimeter=0;" value="Airspace screening and permit advisories">
+          <mxGeometry x="0.06" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="966" y="1062" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_out_2" edge="1" parent="1" source="proc" target="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.4206;exitY=0.9937;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.3769;entryDx=0;entryDy=0;entryPerimeter=0;" value="VND quotations and signed contract scans">
+          <mxGeometry x="0.06" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="973" y="1094" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_out_3" edge="1" parent="1" source="proc" target="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.4412;exitY=0.9965;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.6231;entryDx=0;entryDy=0;entryPerimeter=0;" value="Inspection progress and published reports">
+          <mxGeometry x="0.06" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="980" y="1126" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_out_4" edge="1" parent="1" source="proc" target="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.4618;exitY=0.9985;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0;entryY=0.8692;entryDx=0;entryDy=0;entryPerimeter=0;" value="Payment notices, receipts, and flight traces">
+          <mxGeometry x="0.06" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="987" y="1158" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cus_out_5" edge="1" parent="1" source="proc" target="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.4824;exitY=0.9997;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Order chat, inspection chat, and notifications">
+          <mxGeometry x="0.05" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="994" y="1198" />
+              <mxPoint x="155" y="1198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_in_1" edge="1" parent="1" source="manager" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.0933;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5294;entryY=0.0009;entryDx=0;entryDy=0;entryPerimeter=0;" value="Partner and drone review decisions">
+          <mxGeometry x="0.05" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1010" y="54" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_in_2" edge="1" parent="1" source="manager" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.2933;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5735;entryY=0.0054;entryDx=0;entryDy=0;entryPerimeter=0;" value="VND quotations and request checkpoints">
+          <mxGeometry x="0.05" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1025" y="84" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_in_3" edge="1" parent="1" source="manager" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.4933;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6176;entryY=0.014;entryDx=0;entryDy=0;entryPerimeter=0;" value="Signed contracts and crew assignments">
+          <mxGeometry x="0.05" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1040" y="114" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_in_4" edge="1" parent="1" source="manager" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.6933;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6618;entryY=0.0269;entryDx=0;entryDy=0;entryPerimeter=0;" value="Report review and publication decisions">
+          <mxGeometry x="0.05" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1055" y="144" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_in_5" edge="1" parent="1" source="manager" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.8933;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7059;entryY=0.0444;entryDx=0;entryDy=0;entryPerimeter=0;" value="Partner payouts and refund allocations">
+          <mxGeometry x="0.05" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1070" y="174" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_out_1" edge="1" parent="1" source="proc" target="manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0.067;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1522;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Partner and drone applications">
+          <mxGeometry x="-0.06" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1085" y="228" />
+              <mxPoint x="1745" y="228" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_out_2" edge="1" parent="1" source="proc" target="manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.7882;exitY=0.0914;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3478;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Service requests and acceptance snapshots">
+          <mxGeometry x="-0.06" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1098" y="264" />
+              <mxPoint x="1790" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_out_3" edge="1" parent="1" source="proc" target="manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.8265;exitY=0.1213;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5435;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Submitted reports and flight traces">
+          <mxGeometry x="-0.06" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1111" y="300" />
+              <mxPoint x="1835" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mgr_out_4" edge="1" parent="1" source="proc" target="manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.8647;exitY=0.158;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7391;entryY=1.0;entryDx=0;entryDy=0;entryPerimeter=0;" value="Order chat, partner chat, and escalations">
+          <mxGeometry x="-0.06" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1124" y="336" />
+              <mxPoint x="1880" y="336" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ai_1" edge="1" parent="1" source="proc" target="ai" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.9278;exitY=0.2412;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.1259;entryDx=0;entryDy=0;entryPerimeter=0;" value="Evidence images and video frames">
+          <mxGeometry x="0.0" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ai_2" edge="1" parent="1" source="proc" target="ai" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.9741;exitY=0.3412;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.3778;entryDx=0;entryDy=0;entryPerimeter=0;" value="Defect queries and report summary context">
+          <mxGeometry x="0.0" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ai_3" edge="1" parent="1" source="ai" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.6296;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.9965;entryY=0.4412;entryDx=0;entryDy=0;entryPerimeter=0;" value="Candidate defect detections">
+          <mxGeometry x="0.0" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ai_4" edge="1" parent="1" source="ai" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.8815;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.9983;entryY=0.5412;entryDx=0;entryDy=0;entryPerimeter=0;" value="Advisory notes, summaries, and RAG matches">
+          <mxGeometry x="0.0" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_hub_1" edge="1" parent="1" source="proc" target="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.9529;exitY=0.7118;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.1545;entryDx=0;entryDy=0;entryPerimeter=0;" value="Read-only telemetry stream subscription">
+          <mxGeometry x="0.0" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_hub_2" edge="1" parent="1" source="hub" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.4818;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8861;entryY=0.8176;entryDx=0;entryDy=0;entryPerimeter=0;" value="Live MAVLink telemetry and GPS traces">
+          <mxGeometry x="0.0" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_hub_3" edge="1" parent="1" source="hub" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.8091;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7657;entryY=0.9235;entryDx=0;entryDy=0;entryPerimeter=0;" value="Mission flight reports and MP4 recordings">
+          <mxGeometry x="0.0" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pay_1" edge="1" parent="1" source="proc" target="pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.7294;exitY=0.9443;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.1259;entryDx=0;entryDy=0;entryPerimeter=0;" value="Deposit and service payment requests">
+          <mxGeometry x="0.06" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1078" y="842" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pay_2" edge="1" parent="1" source="proc" target="pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.6941;exitY=0.9608;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.3778;entryDx=0;entryDy=0;entryPerimeter=0;" value="Partner VietQR payout instructions">
+          <mxGeometry x="0.06" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1066" y="876" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pay_3" edge="1" parent="1" source="pay" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.6296;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6588;entryY=0.9741;entryDx=0;entryDy=0;entryPerimeter=0;" value="VietQR checkout and payout payloads">
+          <mxGeometry x="-0.06" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1054" y="910" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pay_4" edge="1" parent="1" source="pay" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.8815;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6235;entryY=0.9845;entryDx=0;entryDy=0;entryPerimeter=0;" value="Signed payment webhook and IPN callbacks">
+          <mxGeometry x="-0.06" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1042" y="944" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auth_1" edge="1" parent="1" source="proc" target="authmail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5882;exitY=0.9922;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.1259;entryDx=0;entryDy=0;entryPerimeter=0;" value="OAuth2 sign-in verification requests">
+          <mxGeometry x="0.14" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1030" y="1062" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auth_2" edge="1" parent="1" source="proc" target="authmail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5618;exitY=0.9962;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0;entryY=0.3778;entryDx=0;entryDy=0;entryPerimeter=0;" value="OTP and critical notification emails">
+          <mxGeometry x="0.14" y="11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1021" y="1096" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auth_3" edge="1" parent="1" source="authmail" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.6296;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5353;entryY=0.9988;entryDx=0;entryDy=0;entryPerimeter=0;" value="Verified Google account profiles">
+          <mxGeometry x="-0.14" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1012" y="1130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auth_4" edge="1" parent="1" source="authmail" target="proc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=classic;endFill=1;fontSize=12;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.0;exitY=0.8815;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5088;entryY=0.9999;entryDx=0;entryDy=0;entryPerimeter=0;" value="Email delivery status">
+          <mxGeometry x="-0.14" y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1003" y="1164" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
       </root>
-</mxGraphModel>
+    </mxGraphModel>
   </diagram>
 </mxfile>
