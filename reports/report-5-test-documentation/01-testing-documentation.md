@@ -44,10 +44,10 @@ Chapter III, Section 3.26 of the Software Requirement Specification (SRS) define
 
 SmartDroneInspection uses a workflow-driven test model organized around the four connected main flows (`MF1` to `MF4`) rather than isolated screens:
 
-- **MF1: Onboarding and readiness (`FE-01` to `FE-07`).** Accounts register and authenticate, Managers approve Partner Inspectors with signed contracts, Inspectors register compliant drones, and Customers register buildings with airspace screening and restricted-zone advisories.
+- **MF1: Onboarding, building assets, and airspace readiness (`FE-01`–`FE-04`, `FE-06`–`FE-07`).** Accounts register and authenticate, Managers approve Partner Inspectors with signed contracts, Inspectors register compliant drones, and Customers register buildings with airspace screening and restricted-zone advisories.
 - **MF2: Commercial workflow and dispatch (`FE-08` to `FE-12`).** Customers open building inspection requests, Admin maintains category-standard checkpoints, Managers configure per-request checkpoints, prepare VND quotations, and record signed contracts, eligible crews are dispatched, and Inspectors accept or decline offers and coordinate post-acceptance changes through **Need help?** Partner Chat.
 - **MF3: Permits, field operations, and findings (`FE-13` to `FE-17`).** Inspectors attach flight permits, complete multi-flight field sessions, upload photos or chunked video, run AI-assisted defect detection with fallback support, and confirm the findings baseline.
-- **MF4: Reporting, settlement, and re-inspection (`FE-18` to `FE-24`).** Inspectors author reports, independent Managers review and publish deliverables directly, Customers accept and pay remaining balances via Sepay VietQR or VNPay (unlocking Inspector payout eligibility for Manager disbursement), and post-remediation re-inspections verify prior defects with fresh evidence.
+- **MF4: Reporting, settlement, ledger, and re-inspection (`FE-05`, `FE-18`–`FE-24`).** Inspectors author reports, independent Managers review and publish deliverables directly, Customers accept and pay remaining balances via Sepay VietQR or VNPay (unlocking Inspector payout eligibility for Manager disbursement), role-scoped financial ledgers track payments, commissions, payouts, and refunds, and post-remediation re-inspections verify prior defects with fresh evidence.
 
 ### 1.2 Test Level
 
@@ -235,10 +235,10 @@ During the initial shared-checkout web run, Vite denied the MapLibre worker path
 
 | Main Flow and Features | Cases | Passed | Failed | Pending | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MF1 Onboarding and assets (`FE-01` to `FE-07`) | 23 | 23 | 0 | 0 | 0 |
+| MF1 Onboarding, building assets, and airspace (`FE-01`–`FE-04`, `FE-06`–`FE-07`) | 21 | 21 | 0 | 0 | 0 |
 | MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 22 | 22 | 0 | 0 | 0 |
 | MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 20 | 20 | 0 | 0 | 0 |
-| MF4 Reports, settlement, and re-inspection (`FE-18` to `FE-24`) | 18 | 18 | 0 | 0 | 0 |
+| MF4 Reports, settlement, ledger, and re-inspection (`FE-05`, `FE-18`–`FE-24`) | 20 | 20 | 0 | 0 | 0 |
 | Total | 83 | 83 | 0 | 0 | 0 |
 
 All three structured execution rounds cover `FE-01`–`FE-24` sequentially (`TC-01-01` through `TC-24-03`): Round 1 (`2026-10-25` to `2026-11-04`, feature owners) and Round 2 (`2026-11-09` to `2026-11-18`, independent RACI peer reviewers) record 80 Passed, 0 Failed, 3 Pending, and 0 N/A (`100%` pass rate across executed baseline cases), while Round 3 (`2026-11-22` to `2026-12-02`, final release sign-off and live dispatch extension) records 83 Passed, 0 Failed, 0 Pending, and 0 N/A (`100%` execution and pass rate). Live walkthroughs and post-release runs also verified `TC-02-04`, `TC-05-01`, `TC-08-05`, `TC-09-02`, `TC-09-06` to `TC-09-08`, `TC-10-01` to `TC-10-03`, `TC-11-01` to `TC-11-02`, `TC-12-01` to `TC-12-03`, and `TC-19-01` alongside backend and frontend regression suites.
