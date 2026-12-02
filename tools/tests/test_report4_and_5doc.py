@@ -81,6 +81,10 @@ class Report4And5DocTests(unittest.TestCase):
             [b.text for b in blocks if b.kind == "heading" and b.level == 2],
             ["1. System Design", "2. Database Design", "3. Detailed Design"],
         )
+        detailed = next(i for i, b in enumerate(blocks) if b.kind == "heading"
+                        and b.text == "3. Detailed Design")
+        self.assertTrue(any(b.kind == "paragraph" and "Report 5 Test Report workbook" in b.text
+                            for b in blocks[detailed + 1:]))
         feature_starts = [i for i, b in enumerate(blocks) if b.kind == "heading"
                           and b.level == 3 and " FE-" in b.text]
         self.assertEqual(len(feature_starts), 24)
@@ -91,7 +95,7 @@ class Report4And5DocTests(unittest.TestCase):
                         if b.kind == "heading" and b.text.startswith(prefix)]
             self.assertEqual(headings[0], "1 Class Diagram")
             self.assertTrue(headings[1].startswith("2 ") and "Sequence" in headings[1])
-            self.assertEqual(headings[-1].split(" ", 1)[1], "Design Rules and Test References")
+            self.assertFalse(any(block.kind == "table" for block in design))
             self.assertTrue(design[0].text.startswith(f"3.{feature} FE-{feature:02d} "))
             self.assertEqual([heading.split(" ", 1)[0] for heading in headings],
                              [str(index) for index in range(1, len(headings) + 1)])
