@@ -932,22 +932,11 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 ### 3.15 FE-15 Photo and Video Evidence
 
-The system links each upload to its inspection and field session. Video uploads can resume after interruption. Processed media becomes available to authorized users once the playable file is ready.
-
 #### 3.15.1 Class Diagram
 
 ![Evidence Intake and Streaming Class Diagram](assets/diagrams/cls-fe-15-coverage.png)
 
 *Figure 4.81 Evidence Intake and Streaming Class Diagram*
-
-**Class Specifications**
-
-| No | Class or Component | Responsibility |
-| :---: | :--- | :--- |
-| 01 | EvidenceService and ImageNormalizer | Read capture details from photos, prepare thumbnails, and link the images to the inspection. |
-| 02 | EvidenceUploadSessionService | Tracks the parts of resumable video uploads and records completion or failure. |
-| 03 | VideoProcessingWorker and MediaTicketService | Prepare playable video and issue short-lived access tickets for authorized viewing. |
-| 04 | Evidence workspace | Lets Inspectors upload files, review locations, and select video frames as evidence. |
 
 #### 3.15.2 Evidence Upload and Processing Sequence
 
@@ -955,40 +944,23 @@ The system links each upload to its inspection and field session. Video uploads 
 
 *Figure 4.82 Evidence Upload and Processing Sequence*
 
-#### 3.15.3 Resume an Interrupted Video Upload
+#### 3.15.3 Video Processing Retry Sequence
 
-![Resume an Interrupted Video Upload](assets/diagrams/seq-fe-15-alternate.png)
+![Video Processing Retry Sequence](assets/diagrams/seq-fe-15-retry-processing.png)
 
-*Figure 4.83 Resume an Interrupted Video Upload*
+*Figure 4.83 Video Processing Retry Sequence*
 
-#### 3.15.4 Failed Video Transcode Retry Sequence
+#### 3.15.4 Signed Media Playback Sequence
 
-![Failed Video Transcode Retry Sequence](assets/diagrams/seq-fe-15-retry-processing.png)
+![Signed Media Playback Sequence](assets/diagrams/seq-fe-15-media-ticket-stream.png)
 
-*Figure 4.84 Failed Video Transcode Retry Sequence*
+*Figure 4.84 Signed Media Playback Sequence*
 
 #### 3.15.5 Design Rules and Test References
 
-An upload session and the playable evidence item have different lifecycles.
+Upload sessions track received parts so the client can resume an interrupted transfer. Video processing runs after the upload transaction commits. A failed job retains its raw source for retry. The evidence endpoint returns the queued state, and the workspace refreshes the evidence list to show the later result.
 
-These scenarios describe expected behavior. See Report 5 for the execution result and supporting evidence.
-
-| Case | Scenario | Expected behavior |
-| --- | --- | --- |
-| TC-15-01 | Upload evidence and handle repeated filenames. | Preserve capture metadata, assign distinct filenames, and reject corrupt or unauthorized uploads. |
-| TC-15-02 | Normalize an image and create its preview. | Preserve capture time, GPS and orientation. Store a thumbnail and retain the original size alongside the processed size. |
-| TC-15-03 | Resume or cancel a multipart video upload. | Retrying a part or completion is safe. Cancellation aborts unfinished parts. Reject expired sessions and unauthorized requests. |
-| TC-15-04 | Process a video in the background. | Keep raw data until the processed video and preview are verified and ready. A failed job retains enough data to retry. |
-| TC-15-05 | Stream evidence with a scoped access ticket. | Authorize the specific evidence and variant. Support byte ranges without exposing sign-in tokens in playback links. |
-
-**Architectural Trade-Off & Rationale:** Splitting video upload orchestration (`evidence_upload_sessions`), asynchronous FFmpeg transcoding (`processing_locked_at`), and `5-min` HMAC playback tickets isolates heavy binary streaming from interactive servlet threads.
-
-**Design Invariants & Interface Contracts**
-
-| Design Invariant | Enforcing Component | Persistence & Guard Rule |
-| :--- | :--- | :--- |
-| Resumable `10 MiB` Chunked Upload Protocol | `EvidenceUploadSessionService`, `evidence_upload_sessions` | Supports part retries and resumption up to `2 GiB` (`video/mp4`) alongside `<= 10 MB` normalized inspection photographs. |
-| Non-Buffering Byte-Range Media Tickets | `MediaTicketService`, `VideoProcessingWorker` | Binds `5-min` HMAC playback tickets to `(evidenceId, variant)` for HTTP `206` streaming without keeping tokens in DOM URLs. |
+The media ticket binds the authorized viewer, inspection, evidence item, and variant for a short duration. The streaming endpoint verifies the ticket and rechecks scope before opening the requested object range. This lets the browser seek within the video using a scoped URL. See Report 5 cases TC-15-01 through TC-15-05.
 
 ### 3.16 FE-16 Defect Detection and Findings
 
@@ -1108,21 +1080,11 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 ### 3.18 FE-18 Report Review and Publication
 
-The Inspector submits a report version based on confirmed findings. A non-author Manager reviews it against evidence and either returns it with reasons or approves and publishes the official deliverable directly (`PUBLISHED`). The published PDF is the official Customer deliverable.
-
 #### 3.18.1 Class Diagram
 
 ![Report Review Class Diagram](assets/diagrams/cls-fe-18-report-publication.png)
 
 *Figure 4.93 Report Review Class Diagram*
-
-**Class Specifications**
-
-| No | Class or Component | Responsibility |
-| --- | --- | --- |
-| 01 | ReportService | Manages versions, enforces non-author separation of duties, and executes direct publication upon approval. |
-| 02 | ReportDraftClient | Drafts an advisory executive summary from confirmed inspection context. |
-| 03 | PdfReportRenderer | Renders immutable A4 official PDFs into private MinIO storage without buffering mission video streams. |
 
 #### 3.18.2 Report Review and Publication Sequence
 
@@ -1130,34 +1092,23 @@ The Inspector submits a report version based on confirmed findings. A non-author
 
 *Figure 4.94 Report Review and Publication Sequence*
 
-#### 3.18.3 Report Returned for Correction
+#### 3.18.3 Report Withdrawal and Resubmission Sequence
 
-![Report Returned for Correction](assets/diagrams/seq-fe-18-alternate.png)
+![Report Withdrawal and Resubmission Sequence](assets/diagrams/seq-fe-18-withdraw-resubmit.png)
 
-*Figure 4.95 Report Returned for Correction*
+*Figure 4.95 Report Withdrawal and Resubmission Sequence*
 
-#### 3.18.4 Official Publication and Settlement
+#### 3.18.4 Report Version State Diagram
+
+![Report Version State Diagram](assets/diagrams/state-inspection-report.png)
+
+*Figure 4.96 Report Version State Diagram*
+
+#### 3.18.5 Official Publication and Settlement
 
 ![Official Publication and Settlement](assets/diagrams/act-mf4-report-finance.png)
 
-*Figure 4.96 Official Publication and Settlement*
-
-| Step | Record Used | Rule |
-| --- | --- | --- |
-| Review and publish | Report version and reviewer scope | Return a submitted report for correction or approve and publish it directly as an immutable official record. |
-| Official report | Published version and ownership | The owning Customer gains access to the official report immediately after publication. |
-| Customer settlement | Accepted version, invoice and payment order | Acceptance opens balance settlement. The backend verifies gateway notifications and matches exact whole-VND amounts. |
-| Follow-up | Receipt, refund ledger or re-inspection | Keep original inspection and payment history intact. Re-inspection links new findings and evidence to the source inspection. |
-
-#### 3.18.5 Report Version
-
-![Report Version State Model](assets/diagrams/state-inspection-report.png)
-
-*Figure 4.97 Report Version State Model*
-
-An independent non-author Manager either returns a submitted report for revision (`RETURNED`) or approves and publishes it directly (`APPROVED -> PUBLISHED`). Prior published versions transition to `SUPERSEDED` while staying preserved in history, and published report access remains completely decoupled from Inspector payout disbursement.
-
-Related design sections are FE-18, FE-19, and FE-22.
+*Figure 4.97 Official Publication and Settlement*
 
 #### 3.18.6 Published Report Version Superseding Sequence
 
@@ -1167,25 +1118,9 @@ Related design sections are FE-18, FE-19, and FE-22.
 
 #### 3.18.7 Design Rules and Test References
 
-Only an independently reviewed version can move to `PUBLISHED`.
+Only a qualified, non-author Manager can approve and publish, so the official deliverable receives independent review. The owning Customer can access the published version. Customer acceptance opens balance settlement. The server renders the official PDF on demand and retains superseded versions in history.
 
-These scenarios describe expected behavior. See Report 5 for the execution result and supporting evidence.
-
-| Case | Scenario | Expected behavior |
-| --- | --- | --- |
-| TC-18-01 | Prepare the executive summary and submit the inspection report. | Move the version into review and retain the submitted summary and findings. |
-| TC-18-02 | Independently review and publish the inspection report. | Reject self-review and Admin mutations. Approval publishes the official deliverable directly; Customer acceptance opens balance settlement through Sepay or VNPay. |
-| TC-18-03 | Read progress and report queues with scoped access. | The Inspector reads assigned inspections and the Customer reads their own. Staff reads follow the server scope. The official report is visible to the owning Customer after publication. |
-| TC-18-04 | Download the report PDF and publish a newer report version. | Generate the PDF when requested. Keep the earlier version and its PDF in the version history. |
-
-**Architectural Trade-Off & Rationale:** Enforcing non-author report review (`authorId != reviewerId`) directly in `ReportService`, generating cached immutable A4 PDFs, and decoupling `PUBLISHED` availability from payout timing keeps technical delivery transparent and auditable.
-
-**Design Invariants & Interface Contracts**
-
-| Design Invariant | Enforcing Component | Persistence & Guard Rule |
-| :--- | :--- | :--- |
-| Non-Author Peer Review Segregation | `ReportService`, `inspection_reports` | Rejects self-review (`authorId != reviewerId`) and non-`MANAGER` decisions (`ADMIN` strictly read-only); publishes directly on approval. |
-| On-Demand Cached A4 PDF Generation | `PdfReportRenderer`, `GET .../report/versions/{id}/document` | Compiles normalized photos and confirmed findings into immutable private PDFs without loading mission video objects into memory. |
+An author can withdraw a submitted version before review. A Manager can return a submitted version with a reason. Both actions keep the version available for revision. The author resubmits that version after the server checks the evidence and findings snapshots and confirms the current findings baseline. See Report 5 cases TC-18-01 through TC-18-04.
 
 ### 3.19 FE-19 Report Acceptance and Clarification
 
@@ -1245,22 +1180,11 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 ### 3.20 FE-20 Online Payment
 
-After accepting a report, the Customer can pay in VND through Sepay VietQR or VNPay. The backend checks the gateway message and matches the order and amount before recording payment. Returning from the gateway shows the stored result.
-
 #### 3.20.1 Class Diagram
 
 ![Online Settlement Class Diagram](assets/diagrams/cls-fe-20-coverage.png)
 
 *Figure 4.103 Online Settlement Class Diagram*
-
-**Class Specifications**
-
-| No | Class or Component | Responsibility |
-| :---: | :--- | :--- |
-| 01 | SepayPaymentGateway | Creates VietQR transfer details and verifies notifications from Sepay. |
-| 02 | GatewayInboundTransactionService | Records gateway events, protects against repeat processing, and preserves the result for audit. |
-| 03 | VnPayPaymentGateway | Signs checkout requests, verifies payment notifications, and returns the Customer to the settlement screen. |
-| 04 | ContractWorkflowService | Keeps one active unresolved order and releases it when the gateway confirms cancellation or expiry. |
 
 #### 3.20.2 Online Payment Sequence
 
@@ -1268,21 +1192,17 @@ After accepting a report, the Customer can pay in VND through Sepay VietQR or VN
 
 *Figure 4.104 Online Payment Sequence*
 
-#### 3.20.3 Gateway Amount Does Not Match
+#### 3.20.3 Sepay Settlement Callback Sequence
 
-![Gateway Amount Does Not Match](assets/diagrams/seq-fe-20-alternate.png)
+![Sepay Settlement Callback Sequence](assets/diagrams/seq-fe-20-sepay-callback.png)
 
-*Figure 4.105 Gateway Amount Does Not Match*
+*Figure 4.105 Sepay Settlement Callback Sequence*
 
-#### 3.20.4 Customer Payment
+#### 3.20.4 Customer Payment State Diagram
 
-![Customer Payment State Model](assets/diagrams/state-service-payment.png)
+![Customer Payment State Diagram](assets/diagrams/state-service-payment.png)
 
-*Figure 4.106 Customer Payment State Model*
-
-Customer acceptance opens payment for the visit. Gateway verification checks the active order and exact amount before recording payment. Payment and refund history remain traceable.
-
-Related design sections are FE-19, FE-20 and FE-21.
+*Figure 4.106 Customer Payment State Diagram*
 
 #### 3.20.5 Gateway Switching and Superseded Order Sequence
 
@@ -1292,24 +1212,9 @@ Related design sections are FE-19, FE-20 and FE-21.
 
 #### 3.20.6 Design Rules and Test References
 
-An authenticated callback must still match the amount and reference.
+Customer acceptance opens payment for the visit. Settlement requires an authenticated gateway callback for the active order and the exact remaining VND balance after the allocated deposit. The Customer's browser return shows the recorded payment state. Sepay acknowledges a callback with an existing final result, and the occurrence payment transition is idempotent under the order lock. Amount mismatches are recorded for reconciliation while payment stays due.
 
-These scenarios describe expected behavior. See Report 5 for the execution result and supporting evidence.
-
-| Case | Scenario | Expected behavior |
-| --- | --- | --- |
-| TC-20-01 | Initiate `VNPay` v2.1.0 hosted checkout, verify Return and IPN HMAC signatures, and enforce exact remaining balance after deposit. | Do not settle on browser redirects; reset unpaid orders cleanly; reject the gross total after a confirmed deposit; unlock payout eligibility only after verified settlement. |
-| TC-20-02 | Settle an accepted invoice remaining balance via `Sepay VietQR` on Web and Mobile with role masking. | Follow `PUBLISHED -> ACCEPTED -> Payment (remaining balance) -> Payout ELIGIBLE -> PAID`; display exact remaining balance without disturbing contract total and deposit and mask internal finance fields. |
-| TC-20-03 | Enforce Sepay incoming webhook API-key verification, idempotency, and amount and account checks. | Reject unauthorized callbacks, reject gross totals once a deposit is confirmed, ignore duplicate replays safely, and reject mismatched amounts or bank accounts. |
-
-**Architectural Trade-Off & Rationale:** Maintaining one active online payment order at a time while automatically superseding stale VietQR or VNPay tokens on gateway switch prevents duplicate settlements and surfaces clear recovery states when manual wire approvals remain open.
-
-**Design Invariants & Interface Contracts**
-
-| Design Invariant | Enforcing Component | Persistence & Guard Rule |
-| :--- | :--- | :--- |
-| Whole-VND Remaining Balance Validation | `SepayWebhookController`, `VnPayWebhookController` | Validates exact remaining balance (`contractTotal - allocatedDeposit`) against gateway callbacks using `ux_gateway_inbound_gateway_external`. |
-| Seamless Gateway Switch & Order Cleanup | `POST /report/cancel-unpaid-order`, `ContractWorkflowService` | Switching between unpaid Sepay and VNPay supersedes prior online order codes while guarding pending manual wire confirmations (`MSG49`). |
+A gateway switch replaces the active unpaid online order. A callback for an unmatched old reference is kept for reconciliation. See FE-21 for manual settlement and unpaid order cancellation, and Report 5 cases TC-20-01 through TC-20-03.
 
 ### 3.21 FE-21 Invoices and Payment Deadlines
 
