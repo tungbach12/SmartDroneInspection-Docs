@@ -63,7 +63,7 @@ avoids overwriting an Office workbook already open or edited by someone.
 | Report 3 Project Tracking | `project-tracking/project-tracking.md` | Generated XLSX |
 | Report 4 SDD | Record of changes, architecture, database design, detailed design and diagram assets | Generated DOCX |
 | Report 5 Test Documentation | Two ordered sources in `report-5-test-documentation/` | Generated DOCX |
-| Report 5 Test Report (`Feature 1`–`Feature 24`) | Cover, history, case index, statistics and 24 feature sheets (`90` cases) | Generated XLSX |
+| Report 5 Test Report (`Feature 1`–`Feature 24`) | Cover, history, case index, statistics and 24 feature sheets (`83` cases) | Generated XLSX |
 | Report 5 Unit Test (`Function 1`–`Function 14`) | `report-5-unit-test/unit-test-data.json` (`14` modules / `202` JUnit 5 cases) | Generated XLSX |
 | Report 6 User Guides | `report-6-software-user-guides/` (Cover, history, deliverable package, install, 71 annotated user-guide screenshots) | Generated DOCX |
 | Report 7 Final Project Report | Assembled directly from Reports 1–6 sources, plus `report-7-final-project-report/00-record-of-changes.md` and `07-submission-index.md` | Generated DOCX |

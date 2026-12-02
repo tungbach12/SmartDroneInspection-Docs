@@ -4,7 +4,7 @@ This folder separates the contents of the supplied `Report5_Test Report.xlsx`
 template so the team can update test cases without repeatedly rebuilding the
 whole workbook.
 
-Version 3.30 lists 80 active verified cases sequentially per feature (`TC-01-01`–`TC-24-03`, `0` N/A) across 24 features. Round 1 (`2026-10-25` to `2026-11-04`, feature owners), Round 2 (`2026-11-09` to `2026-11-18`, independent RACI peer reviewers), and Round 3 (`2026-11-22` to `2026-11-30`, final release sign-off) each record 80 Passed, 0 Failed, 0 Pending, and 0 N/A (`100.00%` execution and pass rate). See the [26 November regression evidence](regression-evidence-2026-11-26.md) and [Test Documentation, Section 5](../report-5-test-documentation/01-testing-documentation.md#5-test-reports) for suite results.
+Version 3.31 lists 83 active cases sequentially per feature (`TC-01-01`–`TC-24-03`, `0` N/A) across 24 features. Round 1 (`2026-10-25` to `2026-11-04`, feature owners) and Round 2 (`2026-11-09` to `2026-11-18`, independent RACI peer reviewers) record `80 Passed, 0 Failed, 3 Pending, 0 N/A`; Round 3 (`2026-11-22` to `2026-12-02`, final release sign-off) records `83 Passed, 0 Failed, 0 Pending, 0 N/A` (`100.00%` execution and pass rate). See the [26 November regression evidence](regression-evidence-2026-11-26.md) and [Test Documentation, Section 5](../report-5-test-documentation/01-testing-documentation.md#5-test-reports) for suite results.
 
 The original workbook template remains unchanged; generated copies contain twenty-four active feature sheets (`Feature 1`–`Feature 24`).
 
@@ -38,10 +38,10 @@ current Report 3 feature (`FE-01`–`FE-24`). Sheet `Feature N` contains SRS fea
 | Folder/file | Workbook area | Purpose |
 | --- | --- | --- |
 | `00-cover/` | `Cover` | Project metadata and record of changes. |
-| `01-test-cases/` | `Test Cases` | Complete index of all 80 active test cases (`TC-01-01`–`TC-24-03`, 0 N/A) across `Feature 1`–`Feature 24`. |
+| `01-test-cases/` | `Test Cases` | Complete index of all 83 active test cases (`TC-01-01`–`TC-24-03`, 0 N/A) across `Feature 1`–`Feature 24`. |
 | `02-test-statistics/` | `Test Statistics` | Module totals, coverage, and execution summary across active `Feature 1`–`Feature 24`. |
 | `03-features/fe-01-*.md` – `fe-07-*.md` | `Feature 1`–`7` sheets | Owner: Trần Hoàng Trung Hiếu (`FE-01`–`FE-07`, 23 cases). |
-| `03-features/fe-08-*.md` – `fe-12-*.md` | `Feature 8`–`12` sheets | Owner: Phùng Trung Quốc (`FE-08`–`FE-12`, 19 cases). |
+| `03-features/fe-08-*.md` – `fe-12-*.md` | `Feature 8`–`12` sheets | Owner: Phùng Trung Quốc (`FE-08`–`FE-12`, 22 cases). |
 | `03-features/fe-13-*.md` – `fe-18-*.md` | `Feature 13`–`18` sheets | Owner: Trần Tùng Bách (`FE-13`–`FE-18`, 24 cases). |
 | `03-features/fe-19-*.md` – `fe-24-*.md` | `Feature 19`–`24` sheets | Owner: Trương Thái Như (`FE-19`–`FE-24`, 14 cases). |
 | `template-layout.md` | All sheets | Exact sheet, column, and section reference. |
@@ -59,7 +59,7 @@ The `FE-01`–`FE-24` codes and their Report 3 sections are:
 | `FE-06` | `3.7` | Building Asset Registry & Reference Documents | Trần Hoàng Trung Hiếu (`SE184212`) | 3 |
 | `FE-07` | `3.8` | Restricted Airspace Advisory Warning & Immediate Onboarding | Trần Hoàng Trung Hiếu (`SE184212`) | 2 |
 | `FE-08` | `3.9` | Service Requests, Inspection Checkpoints & VND Quotations | Phùng Trung Quốc (`SE170027`) | 6 |
-| `FE-09` | `3.10` | Offline Signed Contract & Occurrence Dispatch Scheduling | Phùng Trung Quốc (`SE170027`) | 5 |
+| `FE-09` | `3.10` | Offline Signed Contract & Occurrence Dispatch Scheduling | Phùng Trung Quốc (`SE170027`) | 8 |
 | `FE-10` | `3.11` | Three-Channel Messaging (Order Chat, Partner Chat & Inspection Chat) | Phùng Trung Quốc (`SE170027`) | 3 |
 | `FE-11` | `3.12` | Assignment Acceptance Timeout & Escalation Handling | Phùng Trung Quốc (`SE170027`) | 2 |
 | `FE-12` | `3.13` | System Notifications & Alert Center | Phùng Trung Quốc (`SE170027`) | 3 |

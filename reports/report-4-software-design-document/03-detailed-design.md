@@ -590,7 +590,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | TC-09-02 | Enforce Admin-configurable online contract deposit (`Sepay VietQR` / `VNPay`) with PDF receipt proof and non-refundable allocation. | Block dispatch until deposit settlement (or `0%` waiver), allocate deposit shares across occurrences, serve `View receipt` / `Download` PDFs, and retain deposits on cancellation. |
 | TC-09-03 | Dispatch eligible Inspector and drone individually or in batch while blocking schedule conflicts and unauthorized roles. | Verify Class A/B licence, serviceable owned drone, and zero cross-customer schedule overlap; support `Apply this team to the remaining` with 4-role RBAC enforcement. |
 | TC-09-04 | Open an inspection review from the Manager dispatch screen. | Navigate directly to reviewer Step 1 (Field Audit) rather than skipping to Step 2, including when field audit is incomplete. |
-| TC-09-05 | Recover aborted sessions (`Reschedule`, `Reassign`, `Cancel`) and cancel occurrences after Inspector withdrawal. | Require rescheduling when aborted windows expired; preserve both withdrawal and cancellation reasons cleanly and transition parent requests when all remaining occurrences cancel. |
+| TC-09-05 | Recover aborted sessions (`Reschedule`, `Reassign`, `Cancel`) and cancel occurrences after Inspector decline or backend withdrawal. | Require rescheduling when aborted windows expired; preserve both decline or withdrawal reasons and cancellation reasons cleanly and transition parent requests when all remaining occurrences cancel. |
 
 **Architectural Trade-Off & Rationale:** Snapshotting `depositRate` (`0.00%–100.00%`), contract total, and schedule anchors at quotation acceptance prevents subsequent Admin settings updates from retroactively mutating existing contracts or recurring occurrence counts.
 
@@ -615,7 +615,7 @@ Order chat connects the Customer and assigned Manager. Partner chat connects the
 
 | No | Class or Component | Responsibility |
 | :---: | :--- | :--- |
-| 01 | ContractWorkflowController | Handles messages and attachments between the Customer and the assigned Manager. |
+| 01 | ContractWorkflowController | Handles Order Chat messages, attachments, and read-only Manager contact metadata between the Customer and assigned Manager while refusing Inspectors (`403`) and withholding commercial messages from Admin (`messages: []`). |
 | 02 | InspectionChatService | Limits inspection messages and attachments to the owning Customer and assigned Inspector. |
 | 03 | ServiceRequestPartnerChatService | Limits partner messages and attachments to the Manager and Inspector for the request. |
 | 04 | ChatAttachmentValidator | Checks file type, name, and size before storing an attachment. |
@@ -647,7 +647,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
-| TC-10-01 | Keep Order Chat and Inspection Chat isolated with validated attachments. | Only authorized thread participants can access Order Chat or Inspection Chat messages and attachments; `ADMIN` is blocked from chat. |
+| TC-10-01 | Keep Order Chat and Inspection Chat isolated with validated attachments. | Only the owning Customer and assigned Manager can read request Order Chat messages (`403` to Inspectors, commercial messages redacted for `ADMIN`), Customer sees read-only Manager contact details, and Inspection Chat isolates field threads. |
 | TC-10-02 | Share a message and attachment in private per-request Manager–Inspector Partner Chat. | Store messages and attachments privately, update read state, and block `CUSTOMER`, `ADMIN`, and uninvolved accounts. |
 | TC-10-03 | Enforce cross-order access denial and payload size or file-type limits across all three chat channels. | Block unauthorized cross-order readers (`403` Forbidden or `404` Not Found) and reject disallowed file types, >5 files, >10 MiB/file, or >20 MiB/message payloads. |
 
@@ -676,7 +676,7 @@ An unanswered assignment expires after the configured window. The system release
 | :---: | :--- | :--- |
 | 01 | PlatformOperationsSettingsService | Lets an Admin configure how long an Inspector has to accept an offer. |
 | 02 | InspectionAssignmentTimeoutMonitor | Clears expired offers and returns the affected visit to the assignment queue. |
-| 03 | Settings and expiry notification | Show the configured timeout and take the Manager to the request that needs a new assignment. |
+| 03 | Settings and expiry notification | Show the configured timeout, link the Manager to reassignment actions, and provide header **Need help?** Manager Partner Chat escalation in accepted Inspector Stage 1 workspaces. |
 
 #### 3.11.2 Assignment Expiry Sequence
 
@@ -696,7 +696,7 @@ An unanswered assignment expires after the configured window. The system release
 
 *Figure 4.64 Inspection State Model*
 
-A scheduled inspection can start field work only after its access, assignment, and permit checks succeed. For pre-field withdrawal the inspection remains scheduled while the assignment becomes declined and requires replacement.
+A scheduled inspection can start field work only after its access, assignment, and permit checks succeed. Pending missions offer `Accept mission` and `Decline mission` with a written reason; once accepted, Stage 1 coordinates crew or schedule changes through header **Need help?** Partner Chat escalation while the backend `decline` endpoint allows pre-field cancellation (`DECLINED`) before a session starts and rejects calls once field work starts (`409` Conflict).
 
 Related design sections are FE-11, FE-13 and FE-14.
 
@@ -708,14 +708,14 @@ Related design sections are FE-11, FE-13 and FE-14.
 
 #### 3.11.6 Design Rules and Test References
 
-Withdrawal sets the assignment to `DECLINED` while the inspection remains `SCHEDULED`. The reassignment flag stays set until the Manager recovers or cancels the visit.
+Pending `Decline mission` and backend pre-field `decline` set the assignment to `DECLINED` while the inspection stays `SCHEDULED` (or `FIELD_COMPLETED` after reassignment prior to field resumption), keeping the reassignment flag active until the Manager recovers or cancels the visit. Once accepted in Web UI, Stage 1 directs schedule or crew changes through header **Need help?** Partner Chat escalation to the Manager.
 
 These scenarios describe expected behavior. See Report 5 for the execution result and supporting evidence.
 
 | Case | Scenario | Expected behavior |
 | --- | --- | --- |
 | TC-11-01 | Let a pending assignment expire before the Inspector accepts it. | Make the visit available for reassignment and notify the responsible Manager. |
-| TC-11-02 | Accept, decline, or withdraw an accepted assignment before field work, and block withdrawal after a started or aborted session. | Withdrawal is allowed prior to field start (flagging Manager reassignment) and rejected cleanly (`409` Conflict) once a session has started or aborted. |
+| TC-11-02 | Accept or decline pending missions, escalate post-accept issues via **Need help?**, and block backend pre-field decline after field start. | Pending `Decline mission` frees the visit for Manager reassignment; after acceptance Stage 1 directs crew or schedule requests through header **Need help?** Partner Chat while backend `decline` permits pre-field cancellation and returns `409` Conflict once a session has started or aborted. |
 
 **Architectural Trade-Off & Rationale:** Tracking assignment responses separately from the parent `InspectionOccurrence` allows unanswered offers to expire and declined pre-field missions to recycle cleanly (`SCHEDULED` retained) without invalidating upstream commercial terms.
 
@@ -724,7 +724,7 @@ These scenarios describe expected behavior. See Report 5 for the execution resul
 | Design Invariant | Enforcing Component | Persistence & Guard Rule |
 | :--- | :--- | :--- |
 | Configurable Acceptance Window & No-Show Flag | `PlatformOperationsSettingsController`, `InspectionAssignmentTimeoutMonitor` | Default acceptance window expires unanswered offers back to `PENDING_ASSIGNMENT` while logging `uq_reliability_no_show`. |
-| Pre-Field Withdrawal Boundary | `InspectionController`, `/decline` | Inspector withdrawal stays permitted while `SCHEDULED` with no started/aborted session (`409` Conflict after field start). |
+| Post-Acceptance Escalation & Backend Decline Boundary | `NeedHelpManagerDialog`, `InspectionController`, `/decline` | Accepted Stage 1 UI escalates crew changes via **Need help?** Partner Chat; backend `/decline` stays permitted before field start (`409` Conflict after field start). |
 
 ### 3.12 FE-12 Notifications
 
@@ -802,7 +802,7 @@ The permit subsystem pairs `InspectionFlightPermit` persistence with `FlightPerm
 | 01 | InspectionController | Accepts multipart permit uploads and PDF previews from authorized inspection participants. |
 | 02 | FlightPermitPolicy | Validates file integrity, aircraft assignment match, scheduled window coverage, and restricted-zone rules. |
 | 03 | InspectionFlightPermit | Stores issuing authority, permit number, validity dates, altitude ceiling, and `APPROVED` / `PENDING_REVIEW` status. |
-| 04 | Permit panel and preview | Show self-attestation validation status and allow pre-field withdrawal if a valid permit cannot be obtained. |
+| 04 | Permit panel and preview | Show self-attestation validation status and provide header **Need help?** Partner Chat escalation when permit or schedule issues arise. |
 
 #### 3.13.2 Flight Permit Validation Sequence
 
@@ -898,7 +898,7 @@ The Inspector completes safety checks and records each flight within a field ses
 
 *Figure 4.79 Field Session State Model*
 
-The assigned Inspector completes or aborts a started session. A recorded abort preserves the reason and triggers the Manager recovery flow. It does not restore pre-field withdrawal eligibility for the same assignment.
+The assigned Inspector completes or aborts a started session. A recorded abort preserves the reason and triggers the Manager recovery flow. It does not restore backend pre-field withdrawal eligibility (`409`) for the same assignment.
 
 Related design sections are FE-13 and FE-14.
 
@@ -910,7 +910,7 @@ Related design sections are FE-13 and FE-14.
 
 #### 3.14.8 Design Rules and Test References
 
-Field abort and pre-field withdrawal use different recovery rules.
+Field abort recovery and backend pre-field decline follow distinct eligibility guards, while accepted Stage 1 Web workspaces direct Inspector crew or schedule requests to the Manager via header **Need help?**.
 
 These scenarios describe expected behavior. See Report 5 for the execution result and supporting evidence.
 

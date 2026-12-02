@@ -12,7 +12,7 @@ SHEET_COUNT = 24
 EXPECTED_CASE_COUNTS = {
     "Feature 1": 6, "Feature 2": 4, "Feature 3": 3, "Feature 4": 3,
     "Feature 5": 2, "Feature 6": 3, "Feature 7": 2, "Feature 8": 6,
-    "Feature 9": 5, "Feature 10": 3, "Feature 11": 2, "Feature 12": 3,
+    "Feature 9": 8, "Feature 10": 3, "Feature 11": 2, "Feature 12": 3,
     "Feature 13": 3, "Feature 14": 4, "Feature 15": 5, "Feature 16": 5,
     "Feature 17": 3, "Feature 18": 4, "Feature 19": 2, "Feature 20": 3,
     "Feature 21": 2, "Feature 22": 2, "Feature 23": 2, "Feature 24": 3,
@@ -94,8 +94,8 @@ class FeatureSheetTests(unittest.TestCase):
             self.assertIn("TC-08-01", counts["Feature 8"])
             self.assertIn("TC-08-05", counts["Feature 8"])
             self.assertIn("TC-08-06", counts["Feature 8"])
-            self.assertIn("TC-09-01", counts["Feature 9"])
-            self.assertIn("TC-09-05", counts["Feature 9"])
+            for case_id in ("TC-09-01", "TC-09-05", "TC-09-06", "TC-09-07", "TC-09-08"):
+                self.assertIn(case_id, counts["Feature 9"])
             self.assertIn("TC-10-01", counts["Feature 10"])
             self.assertIn("TC-11-01", counts["Feature 11"])
             self.assertIn("TC-12-02", counts["Feature 12"])
@@ -119,7 +119,7 @@ class FeatureSheetTests(unittest.TestCase):
             self.assertIn("TC-23-01", counts["Feature 23"])
             for case_id in ("TC-24-01", "TC-24-02"):
                 self.assertIn(case_id, counts["Feature 24"])
-            self.assertEqual(sum(len(v) for v in counts.values()), 80)
+            self.assertEqual(sum(len(v) for v in counts.values()), 83)
 
     def test_statistics_lists_all_twenty_four_modules_with_a_correct_subtotal(self):
         book, temp = generated_workbook()
@@ -129,8 +129,8 @@ class FeatureSheetTests(unittest.TestCase):
                 row = 10 + number
                 self.assertEqual(book.value(stats, f"C{row}"), book.value(sheet, "B2"))
                 self.assertEqual(book.value(stats, f"B{row}"), str(number))
-            self.assertEqual(book.value(stats, "H35"), "80")
-            self.assertEqual(book.value(stats, "D35"), "80")
+            self.assertEqual(book.value(stats, "H35"), "83")
+            self.assertEqual(book.value(stats, "D35"), "83")
             self.assertEqual(book.value(stats, "E35"), "0")
             self.assertEqual(book.value(stats, "F35"), "0")
             self.assertEqual(book.value(stats, "G35"), "0")
@@ -145,11 +145,11 @@ class FeatureSheetTests(unittest.TestCase):
             self.assertEqual(book.value(stats, "D37"), "80")
             self.assertEqual(book.value(stats, "H37"), "80")
             self.assertEqual(book.value(stats, "C38"), "Round 3 executed")
-            self.assertEqual(book.value(stats, "D38"), "80")
+            self.assertEqual(book.value(stats, "D38"), "83")
             self.assertEqual(book.value(stats, "E38"), "0")
             self.assertEqual(book.value(stats, "F38"), "0")
             self.assertEqual(book.value(stats, "G38"), "0")
-            self.assertEqual(book.value(stats, "H38"), "80")
+            self.assertEqual(book.value(stats, "H38"), "83")
             self.assertEqual(book.value(stats, "C40"), "Test coverage")
             self.assertEqual(book.value(stats, "C41"), "Test successful coverage")
             self.assertAlmostEqual(float(book.value(stats, "E40")), 100.0, places=2)
