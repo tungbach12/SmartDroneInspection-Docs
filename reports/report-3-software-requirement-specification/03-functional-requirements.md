@@ -21,13 +21,13 @@ The application separates its four role-scoped Web portals from its Customer-onl
 
 ![Web Application Screen Flow Diagram](assets/diagrams/screen-flow-web.png)
 
-Figure 3.1.1 Web Application Screen Flow across Public, Shared, Admin, Manager, Customer, and Inspector portals.
+*Figure 3.1 — Web Application Screen Flow across Public, Shared, Admin, Manager, Customer, and Inspector portals.*
 
 ##### 3.1.1.2 Mobile Application Screen Flow
 
 ![Mobile Application Screen Flow Diagram](assets/diagrams/screen-flow-mobile.png)
 
-Figure 3.1.2 Mobile Application Screen Flow (Customer App).
+*Figure 3.2 — Mobile Application Screen Flow (Customer App).*
 
 #### 3.1.2 Screen Descriptions
 
@@ -46,7 +46,7 @@ The screens below are the implemented application surfaces. Screenshots were cap
 | 9 | FE-06, FE-08 | Building asset catalogue | Maintains the six building categories (`FE-06`) and default inspection checkpoints per category (`FE-08`). |
 | 10 | FE-02 | UAV licence classes | Maintains the pilot-licence classes used for assignment qualification. |
 | 11 | FE-03 | Required drone documents | Maintains the set of registration, ownership, and technical-inspection documents an Inspector must supply. |
-| 12 | FE-20, FE-21 | Finance settings | Maintains the platform commission, VAT, TNCN, and payment-due window settings used in settlement. |
+| 12 | FE-20, FE-21 | Finance settings | Maintains the contract deposit rate, platform commission rate, and payment-due window settings used in settlement. |
 | 13 | FE-08 | Admin service requests | Read-only assignment registry letting `ADMIN` assign, reassign, or unassign Manager request ownership. |
 | 14 | FE-06 | Admin buildings | Platform-wide building list across all Customer accounts. |
 | 15 | FE-16 | AI settings | Maintains the system-wide AI configuration: automatic defect-confirmation threshold (`70%` default) and secondary vision fallback preference. |
@@ -78,7 +78,7 @@ The screens below are the implemented application surfaces. Screenshots were cap
 | 41 | FE-03 | My drones | Drone registration applications with photographs, capabilities, checklist items, and uploaded documents. |
 | 42 | FE-12 | Notifications | In-app notices with read state, deduplicated per event. |
 | 43 | FE-01 | Settings | Profile, security, and notification preferences for the signed-in user. |
-| 44 | FE-05 | Financial history ledger | Role-scoped financial ledgers for the Customer (payments and receipts), Inspector (mission fees and net payouts), and Manager (platform revenue, commissions, and taxes). |
+| 44 | FE-05 | Financial history ledger | Role-scoped financial ledgers for the Customer (deposits, payments, and receipts), Inspector (mission fees and net payouts), and Manager (platform revenue, earned commissions, and payouts). |
 
 **Customer Mobile Application Screens (`CUSTOMER` role only)**
 
@@ -99,151 +99,183 @@ The native Flutter mobile client mirrors the Customer portal across ten focused 
 
 ![Public landing page](assets/screens/public-landing.png)
 
-Figure 3.1 Public landing page.
+*Figure 3.3 — Public landing page.*
 
 ![Customer account registration](assets/screens/public-register-customer.png)
 
-Figure 3.2 Customer registration at the account details step.
+*Figure 3.4 — Customer registration at the account details step.*
 
 ![Partner Inspector application](assets/screens/public-register-inspector.png)
 
-Figure 3.3 Public partner Inspector application.
+*Figure 3.5 — Public partner Inspector application.*
 
 ![Admin dashboard](assets/screens/admin-dashboard.png)
 
-Figure 3.4 Administrator dashboard.
+*Figure 3.6 — Administrator dashboard.*
 
 ![Manager onboarding reviews](assets/screens/admin-onboarding-reviews.png)
 
-Figure 3.5 Manager partner onboarding review queue.
+*Figure 3.7 — Manager partner onboarding review queue.*
 
 ![Partner inspectors roster](assets/screens/manager-partner-inspectors.png)
 
-Figure 3.6 Manager partner Inspector roster.
+*Figure 3.8 — Manager partner Inspector roster.*
 
 ![Manager service requests](assets/screens/manager-service-requests.png)
 
-Figure 3.7 Manager service request queue.
+*Figure 3.9 — Manager service request queue.*
 
 ![Customer buildings](assets/screens/client-assets.png)
 
-Figure 3.8 Customer building inventory.
+*Figure 3.10 — Customer building inventory.*
 
 ![Inspector inspection workspace — findings](assets/screens/inspector-ws-findings.png)
 
-Figure 3.9 Inspection workspace findings review.
+*Figure 3.11 — Inspection workspace findings review.*
 
 ![Manager report review](assets/screens/manager-ws-review.png)
 
-Figure 3.10 Manager report decision and publication readiness.
+*Figure 3.12 — Manager report decision and publication readiness.*
 
 ##### Role-specific screen examples
 
-These screen examples use demonstration accounts and building data. The images include current web captures and retained demonstration states from Report 7. Each screen appears only for an authorized role and an applicable inspection or request state.
+These screen examples show live role-scoped workflows with sample building records and seeded accounts. Each screen appears only for an authorized role and an applicable inspection or request state.
 
 ![Administrator account directory](assets/screens/adm-platform-accounts.png)
 
-*Figure 3.11 — Administrator account directory (demo data).*
+*Figure 3.13 — Administrator account directory.*
 
 ![Administrator building category catalog](assets/screens/adm-asset-catalog.png)
 
-*Figure 3.12 — Administrator building category catalog (demo data).*
+*Figure 3.14 — Administrator building category catalog.*
 
 ![Administrator flight-document configuration](assets/screens/adm-flight-config-documents.png)
 
-*Figure 3.13 — Administrator flight-document configuration (demo data).*
+*Figure 3.15 — Administrator flight-document configuration.*
 
 ![Administrator audit log](assets/screens/adm-audit-logs.png)
 
-*Figure 3.14 — Administrator audit log (demo data).*
+*Figure 3.16 — Administrator audit log.*
 
 ![Manager request and dispatch workspace](assets/screens/mgr-request-quote-dispatch.png)
 
-*Figure 3.15 — Manager request and dispatch workspace (demo data).*
+*Figure 3.17 — Manager request and dispatch workspace.*
 
 ![Manager request conversations](assets/screens/mgr-messages.png)
 
-*Figure 3.16 — Manager request conversations (demo data).*
+*Figure 3.18 — Manager request conversations.*
 
 ![Manager inspection queue](assets/screens/mgr-inspections.png)
 
-*Figure 3.17 — Manager inspection queue (demo data).*
+*Figure 3.19 — Manager inspection queue.*
 
 ![Manager field audit](assets/screens/mgr-ws-audit.png)
 
-*Figure 3.18 — Manager field audit (demo data).*
+*Figure 3.20 — Manager field audit.*
 
 ![Manager financial history](assets/screens/mgr-finance-history.png)
 
-*Figure 3.19 — Manager financial history (demo data).*
+*Figure 3.21 — Manager financial history.*
 
 ![Inspector drone inventory](assets/screens/ins-my-drones.png)
 
-*Figure 3.20 — Inspector drone inventory (demo data).*
+*Figure 3.22 — Inspector drone inventory.*
 
 ![Inspector inspection queue](assets/screens/ins-inspections.png)
 
-*Figure 3.21 — Inspector inspection queue (demo data).*
+*Figure 3.23 — Inspector inspection queue.*
 
 ![Inspector flight permit stage](assets/screens/ins-ws-permit.png)
 
-*Figure 3.22 — Inspector flight permit stage (demo data).*
+*Figure 3.24 — Inspector flight permit stage.*
 
 ![Inspector pre-flight checklist](assets/screens/ins-ws-preflight.png)
 
-*Figure 3.23 — Inspector pre-flight checklist (demo data).*
+*Figure 3.25 — Inspector pre-flight checklist.*
 
 ![Inspector field session](assets/screens/ins-ws-flightsession.png)
 
-*Figure 3.24 — Inspector field session (demo data).*
+*Figure 3.26 — Inspector field session.*
 
 ![Inspector post-flight checks](assets/screens/ins-ws-postflight.png)
 
-*Figure 3.25 — Inspector post-flight checks (demo data).*
+*Figure 3.27 — Inspector post-flight checks.*
 
 ![Inspector evidence workspace](assets/screens/ins-ws-evidence.png)
 
-*Figure 3.26 — Inspector evidence workspace (demo data).*
+*Figure 3.28 — Inspector evidence workspace.*
 
 ![Inspector view of a published report](assets/screens/ins-ws-report.png)
 
-*Figure 3.27 — Inspector view of a published report (demo data).*
+*Figure 3.29 — Inspector view of a published report.*
 
 ![Customer building detail](assets/screens/cus-asset-detail.png)
 
-*Figure 3.28 — Customer building detail (demo data).*
+*Figure 3.30 — Customer building detail.*
 
 ![Customer service requests](assets/screens/cus-service-requests.png)
 
-*Figure 3.29 — Customer service requests (demo data).*
+*Figure 3.31 — Customer service requests.*
 
 ![Customer inspection progress](assets/screens/cus-inspection-tracking.png)
 
-*Figure 3.30 — Customer inspection progress before Manager publication (demo data).*
+*Figure 3.32 — Customer inspection progress before Manager publication.*
 
-![Customer published report](assets/screens/cus-inspection-report.png)
+![Customer published report awaiting acceptance](assets/screens/cus-inspection-report.png)
 
-*Figure 3.31 — Customer published report (demo data).*
+*Figure 3.33 — Customer published report awaiting acceptance.*
 
 ![Customer settlement](assets/screens/cus-inspection-settlement.png)
 
-*Figure 3.32 — Customer settlement (demo data).*
+*Figure 3.34 — Customer settlement.*
 
 ![Mobile Customer home](assets/screens/mob-home.png)
 
-*Figure 3.33 — Mobile Customer home (demo data).*
+*Figure 3.35 — Mobile Customer home.*
 
 ![Mobile Customer service requests](assets/screens/mob-requests.png)
 
-*Figure 3.34 — Mobile Customer service requests (demo data).*
+*Figure 3.36 — Mobile Customer service requests.*
 
 ![Mobile Customer inspection progress](assets/screens/mob-inspection-detail.png)
 
-*Figure 3.35 — Mobile Customer inspection progress (demo data).*
+*Figure 3.37 — Mobile Customer inspection progress.*
 
 ![Mobile Customer published report](assets/screens/mob-inspection-report.png)
 
-*Figure 3.36 — Mobile Customer published report (demo data).*
+*Figure 3.38 — Mobile Customer published report.*
+
+![Administrator finance and commission settings](assets/screens/admin-finance-settings.png)
+
+*Figure 3.39 — Administrator commission, contract deposit, and payment gateway configuration.*
+
+![Administrator operations and dispatch rules](assets/screens/adm-platform-settings-ops.png)
+
+*Figure 3.40 — Administrator operations and dispatch scheduling rules.*
+
+![Manager signed contract and 30% deposit summary](assets/screens/mgr-request-record-contract.png)
+
+*Figure 3.41 — Manager signed contract scan management and 30% deposit settlement summary.*
+
+![Manager revenue ledger with payment type filter](assets/screens/mgr-revenue-type-open.png)
+
+*Figure 3.42 — Manager Revenue & payments ledger with payment-type filter open.*
+
+![Manager inspector payout queue](assets/screens/mgr-payouts-clean.png)
+
+*Figure 3.43 — Manager Inspector payouts reconciliation queue.*
+
+![Manager refunds and adjustments dialog](assets/screens/mgr-ws-refund-3bucket-modal.png)
+
+*Figure 3.44 — Manager refunds and adjustments workflow with contract-backed allocation.*
+
+![Customer payment history ledger](assets/screens/cus-finance-history.png)
+
+*Figure 3.45 — Customer Payment history showing upfront contract deposits and flight settlements.*
+
+![Mobile Customer settlement screen](assets/screens/mob-inspection-settlement.png)
+
+*Figure 3.46 — Mobile Customer inspection settlement with confirmed deposit deduction, report PDF, rating, and re-inspection trigger.*
 
 #### 3.1.3 Screen Authorization
 
@@ -287,7 +319,7 @@ These capabilities have no dedicated screen of their own; they run inside a user
 | 5 | FE-08 | Building-inspection item seeding | Generates the default inspection checkpoints for a building from its category on registration and locks edits once an inspection exists. |
 | 6 | FE-09 | Occurrence materialization | Creates the individual inspection occurrences covered by an accepted recurring agreement with month-end anchoring. |
 | 7 | FE-09 | Schedule-conflict detection | Detects overlapping Inspector or drone commitments across all Customer accounts before assignment. |
-| 8 | FE-08, FE-09 | Quotation validity evaluation | Revalidates pilot licence and drone registration against every scheduled occurrence before a quote is saved or accepted. |
+| 8 | FE-08, FE-09 | Dispatch & occurrence eligibility | Revalidates pilot licence, owned active drone registration, and cross-customer schedule conflicts before saving or dispatching an occurrence assignment. |
 | 9 | FE-11 | Assignment acceptance timeout monitor | Scheduled job that automatically cancels unaccepted assignments after the administrator-configured response deadline, frees crew schedules, returns the occurrence for reassignment, and notifies the owning Manager. |
 | 10 | FE-12 | Duplicate-notification suppression | Ensures retried lifecycle events produce at most one notification per intended recipient. |
 | 11 | FE-13 | Permit re-upload required | Invalidates the inspector-uploaded permit and requires a fresh inspector upload when the drone is changed or the schedule moves outside the permit window. |
@@ -300,16 +332,16 @@ These capabilities have no dedicated screen of their own; they run inside a user
 | 18 | FE-17 | Knowledge indexing & retrieval preparation | Indexes confirmed findings automatically when a report is published and maintains semantic similarity search with automatic keyword-matching fallback. |
 | 19 | FE-17, FE-18 | Advisory narrative & note drafting + structured report compilation | Generates advisory finding notes or single-shot executive summary with matched references, while official report sections assemble consistently from confirmed findings. |
 | 20 | FE-20 | Payment gateway callback verification | Verifies the cryptographic signature or authenticated service credentials of a Sepay or VNPay callback before treating a payment as settled. |
-| 21 | FE-21 | Invoice & overdue reminder scan | Captures commercial rate snapshots when a report is accepted, sets the payment due date, and sends a single overdue reminder without revoking report access. |
+| 21 | FE-21 | Invoice & overdue reminder scan | Captures commercial rate snapshots when a report is accepted, sets the payment due date, and sends a single overdue reminder while preserving report access. |
 | 22 | FE-22, FE-23 | Payout hold & allocation reconciliation | Enforces refund holds on unpaid payouts, requires balanced refund allocations after external transfer, and tracks separate Inspector receivables for post-payout refunds. |
 
 #### 3.1.5 Entity Relationship Diagram
 
-Figure 3.37 presents the conceptual Entity Relationship Diagram for the building-inspection domain across identity, buildings, partner onboarding, contracting, field operations, knowledge retrieval, reporting, ratings, and financial settlement. The physical relational database schema, column definitions, constraints, and migration inventory are specified in Report 4 §2.
+Figure 3.47 presents the conceptual Entity Relationship Diagram for the building-inspection domain across identity, buildings, partner onboarding, contracting, field operations, knowledge retrieval, reporting, ratings, and financial settlement. The physical relational database schema, column definitions, constraints, and index inventory are specified in Report 4 §2.
 
 ![Conceptual Entity Relationship Diagram (Chen)](assets/erd.png)
 
-Figure 3.37 Conceptual Entity Relationship Diagram (Chen).
+*Figure 3.47 — Conceptual Entity Relationship Diagram (Chen).*
 
 **Entities Description**
 
@@ -319,7 +351,7 @@ Figure 3.37 Conceptual Entity Relationship Diagram (Chen).
 | 2 | Authentication Session | Active sign-in session tracking credential rotation and revocation state. |
 | 3 | One-Time Verification Code | Short-lived verification code issued for registration, sign-in, or password reset with attempt limits and expiry. |
 | 4 | Audit Event | Attributable record of an important governance, commercial, operational, or financial decision with actor, action, target, and timestamp. |
-| 5 | Pilot Licence Class | Catalogue of recognized pilot-licence classes used to qualify an Inspector for an aircraft weight category. |
+| 5 | Pilot Licence Class | Catalogue of recognized pilot-licence classes qualifying an Inspector for an aircraft weight category. |
 | 6 | Building Category | Catalogue of the six building structural categories available to Customers. |
 | 7 | Building Asset | Customer-owned building with location coordinates, airspace classification, plain-text ownership details (up to 1,000 characters), structural specifications, and lifecycle state. |
 | 8 | Building Reference Document | Engineering blueprint or reference file attached to a building with integrity checksum verification. |
@@ -346,14 +378,14 @@ Figure 3.37 Conceptual Entity Relationship Diagram (Chen).
 | 29 | Order Chat Message | Commercial negotiation message and optional file attachments exchanged between Customer and assigned Manager. |
 | 30 | Partner Chat Message | Private pre-dispatch coordination message and optional attachments exchanged between assigned Manager and assigned Inspector. |
 | 31 | Inspection Chat Message | Site-access coordination message and optional attachments exchanged between Customer and assigned Inspector for an inspection. |
-| 32 | Service Invoice | Financial obligation record generated per occurrence from accepted commercial terms and configured tax and commission rates. |
+| 32 | Service Invoice | Financial obligation record generated per occurrence from accepted commercial terms and configured platform commission rate. |
 | 33 | Service Payment | Customer payment attempt and settlement record tracking gateway order reference, due date, overdue notice state, and refund totals. |
 | 34 | Payment Callback Audit Record | Deduplicated log of inbound payment-gateway notifications for reconciliation and prevention of duplicate settlement. |
-| 35 | Service Refund | Refund record tracking pending payout hold, external bank-transfer reference, and five-part accounting allocation. |
+| 35 | Service Refund | Refund record tracking pending payout hold, external bank-transfer reference, and three-bucket commission-only accounting allocation (`Inspector payout reduction`, `Platform commission adjustment`, `Platform absorbed amount`). |
 | 36 | Inspector Payout | Partner disbursement record tracking eligibility after Customer payment, payout hold status, and settled VietQR or manual bank transfer reference. |
 | 37 | Inspector Receivable | Recoverable partner balance created when a customer refund follows an already-disbursed payout. |
 | 38 | Receivable Recovery | Attributable collection record reducing an outstanding Inspector receivable. |
-| 39 | Finance Settings | Platform-level rates for commission, VAT, personal income tax (TNCN), and default payment due window. |
+| 39 | Finance Settings | Platform-level settings for contract deposit rate, platform commission rate, gateway enablement, and default payment-due window. |
 | 40 | AI Settings | Platform-level automated defect-detection configuration including auto-confirm threshold and secondary vision fallback controls. |
 | 41 | Operations Settings | Platform-level operations configuration including the assignment-acceptance timeout window. |
 | 42 | Partner Inspector Application | Public self-service partner application with pilot-licence scan and Manager approval or rejection decision. |
@@ -373,23 +405,23 @@ The five activity diagrams below illustrate the end-to-end operational behavior 
 
 ![MF1A Customer Onboarding Activity Diagram](assets/diagrams/act-mf1a-customer-onboarding.png)
 
-Figure 3.38 Activity Diagram — `MF1A` Customer Onboarding & Airspace Screening.
+*Figure 3.48 — Activity Diagram (`MF1A`: Customer Onboarding & Airspace Screening).*
 
 ![MF1B Partner and Drone Onboarding Activity Diagram](assets/diagrams/act-mf1b-partner-drone.png)
 
-Figure 3.39 Activity Diagram — `MF1B` Partner Inspector & Drone Onboarding.
+*Figure 3.49 — Activity Diagram (`MF1B`: Partner Inspector & Drone Onboarding).*
 
 ![MF2 Commercial Contracting and Dispatch Activity Diagram](assets/diagrams/act-mf2-commercial-dispatch.png)
 
-Figure 3.40 Activity Diagram — `MF2` Commercial Contracting & Dispatch.
+*Figure 3.50 — Activity Diagram (`MF2`: Commercial Contracting & Dispatch).*
 
 ![MF3 Permit, Field Execution and AI Activity Diagram](assets/diagrams/act-mf3-permit-field-ai.png)
 
-Figure 3.41 Activity Diagram — `MF3` Self-Attested Permit, Field Execution & AI Analysis.
+*Figure 3.51 — Activity Diagram (`MF3`: Self-Attested Permit, Field Execution & AI Analysis).*
 
 ![MF4 Report, Finance and Reinspection Activity Diagram](assets/diagrams/act-mf4-report-finance-reinspection.png)
 
-Figure 3.42 Activity Diagram — `MF4` Report Publication, Payout, Settlement & Re-inspection.
+*Figure 3.52 — Activity Diagram (`MF4`: Report Publication, Customer Settlement, Payout & Re-inspection).*
 
 #### 3.1.7 Lifecycle State Transitions
 
@@ -397,13 +429,13 @@ The table below consolidates the core operational, reporting, and financial life
 
 | Lifecycle Entity | Core States | Lifecycle Flow & Governing Gates |
 | --- | --- | --- |
-| **Service Request** | `Open`, `Quoted`, `Accepted`, `Contract Signed`, `Assigned`, `Cancelled` | - `Open` to `Quoted` to `Accepted`: Assigned Manager issues a VND quote and the owning Customer accepts, locking terms and deposit rate.<br>- `Accepted` to `Contract Signed` to `Assigned`: Manager records the offline signed contract, online contract deposit settles (`Paid` or waived), and occurrences are dispatched.<br>- Reopens to `Contract Signed` if occurrences unassign; moves to `Cancelled` before acceptance or if all contracted occurrences are cancelled. |
+| **Service Request** | `Open`, `Quoted`, `Accepted`, `Contract Signed`, `Assigned`, `Cancelled` | - From `Open` through `Quoted` to `Accepted`: Assigned Manager issues a VND quote and the owning Customer accepts, locking terms and deposit rate.<br>- From `Accepted` through `Contract Signed` to `Assigned`: Manager records the offline signed contract, online contract deposit settles (`Paid` or waived), and occurrences are dispatched.<br>- Reopens to `Contract Signed` if occurrences unassign; moves to `Cancelled` before acceptance or if all contracted occurrences are cancelled. |
 | **Planned Occurrence** | `Pending Assignment`, `Assigned`, `Cancelled` | - Moves to `Assigned` when Manager dispatches an eligible Inspector and owned active drone after contract deposit settlement.<br>- Returns to `Pending Assignment` on acceptance timeout, pre-field Inspector withdrawal, or Manager unassignment.<br>- Moves to `Cancelled` on Manager cancellation before acceptance or settlement (allocated deposit remains non-refundable). |
 | **Inspection Occurrence** | `Scheduled`, `In Progress`, `Field Completed`, `Under Review`, `Completed`, `Cancelled` | - Starts `In Progress` after an effective self-attested permit and pre-flight checks; completes normally to `Field Completed` (additional sorties may reopen `In Progress` prior to baseline confirmation).<br>- On session abort, keeps `Field Completed` if an earlier sortie completed or reopens to `Scheduled`, allowing Manager reschedule, reassignment, or cancellation prior to report submission and settlement.<br>- Moves to `Under Review` on Inspector submission, returns to `Field Completed` if sent back with reasons, and finishes `Completed` on independent Manager publication. |
-| **Inspection Report Version** | `Submitted`, `Returned`, `Approved`, `Published`, `Superseded` | - Author submits confirmed findings (`Submitted`); a non-author Manager either rejects with reasons (`Returned`) or approves (`Approved`) and publishes directly without waiting for Inspector payout (`Published`).<br>- Publishing a newer revision marks the prior published version `Superseded` while preserving its audit history. |
-| **Customer Payment** | `Pending`, `Payment Due`, `Paid` | - Moves to `Payment Due` when the owning Customer accepts the published report, stamping the due deadline.<br>- Moves to `Paid` only on verified Sepay VietQR or VNPay callback, or authorized Manager manual wire confirmation; overdue status triggers one reminder without revoking report access. |
-| **Inspector Payout** | `Pending`, `Eligible`, `Paid` | - Becomes `Eligible` once Customer final payment is verified `Paid` (not upon report approval).<br>- Moves to `Paid` on verified outgoing Sepay VietQR disbursement or Manager manual transfer recording, held while any active refund or unreconciled receivable exists. |
-| **Service Refund** | `Initiated`, `Completed`, `Cancelled` | - `Initiated` reserves refundable balance and places a hold on any unpaid payout.<br>- Completes to `Completed` after external transfer with balanced five-part allocation (creating an Inspector receivable if payout was already `Paid`), or `Cancelled` with reason before transfer. |
+| **Inspection Report Version** | `Submitted`, `Returned`, `Approved`, `Published`, `Superseded` | - Author submits confirmed findings (`Submitted`); a non-author Manager either rejects with reasons (`Returned`) or approves (`Approved`) and publishes directly (`Published`).<br>- Publishing a newer revision marks the prior published version `Superseded` while preserving its audit history. |
+| **Customer Payment** | `Pending`, `Payment Due`, `Paid` | - Moves to `Payment Due` when the owning Customer accepts the published report, stamping the due deadline.<br>- Moves to `Paid` only on verified Sepay VietQR or VNPay callback, or authorized Manager manual wire confirmation; overdue status triggers one reminder while preserving report access. |
+| **Inspector Payout** | `Pending`, `Eligible`, `Paid` | - Becomes `Eligible` once Customer final payment is verified `Paid`.<br>- Moves to `Paid` on verified outgoing Sepay VietQR disbursement or Manager manual transfer recording, held while any active refund or unreconciled receivable exists. |
+| **Service Refund** | `Initiated`, `Completed`, `Cancelled` | - `Initiated` reserves refundable balance and places a hold on any unpaid payout.<br>- Completes to `Completed` after external transfer with balanced three-bucket commission-only allocation (creating an Inspector receivable if payout was already `Paid`), or `Cancelled` with reason before transfer. |
 
 #### 3.1.8 Key Validation and Operational Thresholds
 
@@ -435,7 +467,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: A prospective Customer registers a Customer account and its first building, a user signs in by password, email one-time code, or Customer mobile Google sign-in, updates profile information, resets password, or ends an active session, or `ADMIN` manages platform accounts.
 - **Actors**: All Roles (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`); prospective Customer; automated identity service.
 - **Function description**: Authenticate users securely across web and mobile portals, maintain active session controls and lockout protection, and enforce strict four-role access and scope separation across every role workspace and service action.
-- **Screen layout (mock-up)**: Public landing, customer registration, credential and email OTP sign-in (with the Google sign-in button omitted from Web authentication forms), password reset, Admin platform accounts console, and Account settings (`Profile`, `Security`, and `Notification` tabs). See Figure 3.2 and Figure 3.4.
+- **Screen layout (mock-up)**: Public landing, customer registration, credential and email OTP sign-in, password reset, Admin platform accounts console, and Account settings (`Profile`, `Security`, and `Notification` tabs). See Figure 3.4 and Figure 3.6.
 - **Requirements**:
   - Recognized human login roles are `ADMIN`, `MANAGER`, `CUSTOMER`, and `INSPECTOR`. Every user holds exactly one role.
   - Password sign-in locks an account for fifteen minutes after five consecutive failed attempts; sign-in and one-time-code actions enforce request rate limiting.
@@ -452,8 +484,8 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 - **Function trigger**: A prospective partner Inspector submits a public application, or `MANAGER` reviews it, records the signed partner contract, or updates qualification records (`ADMIN` retains read-only visibility).
 - **Actors**: Public applicant, `MANAGER`, `INSPECTOR`, `ADMIN` (read-only view).
-- **Function description**: Admit qualified partner drone pilots through a platform-reviewed self-service application (without requiring drone ownership at signup) and maintain pilot licence classes, expiry dates, scans, signed partner contracts, and flight logs.
-- **Screen layout (mock-up)**: Multi-step public Inspector application form, Onboarding Reviews queue (`Inspector Applications` tab), Partner Inspectors roster, Admin UAV Licence Classes screen, and Inspector profile security and qualification panel. See Figure 3.3 and Figure 3.6.
+- **Function description**: Admit qualified partner drone pilots through a platform-reviewed self-service application (requiring identity verification and pilot licence credentials prior to account approval) and maintain pilot licence classes, expiry dates, scans, signed partner contracts, and flight logs.
+- **Screen layout (mock-up)**: Multi-step public Inspector application form, Onboarding Reviews queue (`Inspector Applications` tab), Partner Inspectors roster, Admin UAV Licence Classes screen, and Inspector profile security and qualification panel. See Figure 3.5 and Figure 3.8.
 - **Requirements**:
   - Public application collects identity, contact details, mandatory front and back citizen ID (CCCD) images (`PNG`, `JPEG`, or `WEBP` up to `10 MB` with automatic field pre-fill assistance stored in private document storage), Email OTP verification, pilot-licence number, recognized licence class, future expiry date, and a verified licence scan stored in private document storage.
   - Submission creates no login account immediately. Only an attributable approval decision by `MANAGER` provisions an active `INSPECTOR` account and qualification profile together while carrying both citizen ID images onto the approved Inspector profile; rejection requires a written reason, notifies the applicant, and deletes the rejected licence and citizen ID scans, while `ADMIN` has read-only oversight visibility (`MANAGER`, `ADMIN`, and the owning `INSPECTOR` may view the active Inspector's stored ID scans).
@@ -470,13 +502,13 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: An approved `INSPECTOR` submits, renews, maintains, or retires an owned drone, or `ADMIN` configures required drone documents and capability checklists, or `MANAGER` reviews a pending drone application (`ADMIN` retains read-only queue visibility).
 - **Actors**: `INSPECTOR`, `MANAGER`, `ADMIN` (configuration and read-only view).
 - **Function description**: Maintain administrator-configurable drone compliance rules and allow partner Inspectors to register owned drones with photographs, outdoor capabilities, and required documents for `MANAGER` review prior to mission dispatch.
-- **Screen layout (mock-up)**: Inspector `My drones` fleet inventory and registration modal, Onboarding Reviews `Drone Registrations` tab, and Admin Flight & Drone Configuration (`Required Documents` and feature checklist tabs). See Figure 3.5.
+- **Screen layout (mock-up)**: Inspector `My drones` fleet inventory and registration modal, Onboarding Reviews `Drone Registrations` tab, and Admin Flight & Drone Configuration (`Required Documents` and feature checklist tabs). See Figure 3.7.
 - **Requirements**:
   - `ADMIN` maintains required and optional drone compliance documents (registration and ownership documents active and required by default; technical inspection document configurable) and configurable drone capability and safety checklist items.
   - Inspector submissions require identifying serial, model, and manufacturer data, at least one real aircraft photograph, outdoor flight capabilities (wind resistance, optical zoom, thermal or RTK), selected safety checklist items, and all required supporting documents.
   - Aircraft weight categories follow Decree 288/2025/ND-CP Article 4; airframes at `>= 2.0 kg` require the assigned Inspector to hold a recognized Class B pilot licence (Article 27), whereas Class A covers known airframes `< 2.0 kg`. Unknown weight or unknown licence class fails eligibility.
   - Duplicate serial numbers belonging to another owner or submitting a second pending update while one is already pending review are rejected.
-  - Inspectors may renew active drone registrations or switch owned drone serviceability between Active, In Maintenance, and Retired (and reactivate a previously retired aircraft, while Admin-suspended drones remain locked and retired drones cannot submit renewal applications while retired). Only active, approved, non-expired drones owned by the assigned Inspector are selectable at dispatch.
+  - Inspectors may renew active drone registrations or switch owned drone serviceability between Active, In Maintenance, and Retired (reactivating a retired aircraft cleanly when returning it to service, while Admin-suspended drones remain locked and retired drones must be reactivated before submitting a renewal application). Only active, approved, non-expired drones owned by the assigned Inspector are selectable at dispatch.
 - **Normal cases**: `ADMIN` configures required documents; Inspector registers a `DJI` aircraft with real photos and required files; `MANAGER` approves the drone, enabling assignment.
 - **Abnormal cases**: Missing photo or required document, duplicate external serial, Class A pilot paired with heavy drone, expired registration, retired or suspended serviceability, or non-`MANAGER` approval or rejection attempt (including `ADMIN`) blocks progression.
 
@@ -487,7 +519,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: A Customer pins an initial building location during account registration or adds or edits a building, or any authorized user evaluates coordinates and altitude against Vietnam airspace zones.
 - **Actors**: Public applicant, `CUSTOMER`, `ADMIN`, `MANAGER`, `INSPECTOR`, `SYSTEM`.
 - **Function description**: Screen building and mission coordinates against platform-configured prohibited (`No-Fly Zone`), restricted (`Restricted Zone`), and clear (`Clear Zone`) airspace regions using interactive maps on Web and Mobile alongside server-side distance checks.
-- **Screen layout (mock-up)**: Interactive coordinate picker modal on the Web portal, customer registration step-2 map preview, and mobile airspace advisory summary card. See Figure 3.2 and Figure 3.8.
+- **Screen layout (mock-up)**: Interactive coordinate picker modal on the Web portal, customer registration step-2 map preview, and mobile airspace advisory summary card. See Figure 3.4 and Figure 3.10.
 - **Requirements**:
   - Airspace evaluation validates latitude (`[-90, 90]`) and longitude (`[-180, 180]`), measures proximity against active airspace polygons, and classifies locations into Clear Zone, Restricted Zone, or No-Fly Zone.
   - Coordinates falling inside a No-Fly Zone block self-service Customer registration and building creation.
@@ -502,14 +534,14 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 - **Function trigger**: An authenticated `CUSTOMER`, `INSPECTOR`, or `MANAGER` opens their role-scoped financial history view or inspects per-occurrence invoice, payment, and payout summaries.
 - **Actors**: `CUSTOMER`, `INSPECTOR`, `MANAGER`.
-- **Function description**: Provide each non-admin operational role with a dedicated, permission-scoped financial ledger tracking Customer payments and downloadable receipts, Inspector net payouts and deductions, and Platform Manager revenue, commissions, VAT and TNCN taxes, and refund adjustments.
+- **Function description**: Provide each non-admin operational role with a dedicated, permission-scoped financial ledger tracking Customer deposits, settlements, and downloadable receipts, Inspector mission earnings and net payouts, and Platform Manager revenue, earned commissions, payouts, and refund adjustments.
 - **Screen layout (mock-up)**: Dedicated role-scoped Financial History ledger pages and occurrence financial detail panels across Customer, Inspector, and Manager portals.
 - **Requirements**:
-  - Customer view lists only occurrences belonging to the signed-in Customer account, displaying agreed VND totals, invoice and VAT breakdown, payment due date and status, gateway transaction reference, and receipt download actions, while hiding internal partner payout and receivable figures. Both Customer **Payment history** and Manager **Revenue & payments** also surface settled (`Paid`) upfront online contract deposits (`Sepay VietQR`, `VNPay`, or waived `0%`) in a clearly labelled `Contract deposits (upfront)` table alongside `Flight settlements`, displaying gateway references, confirmed timestamps, and inline PDF deposit receipt preview and download actions.
-  - Inspector view lists only occurrences assigned to the signed-in Inspector, showing mission gross amount, platform commission (`15%`), personal income tax (TNCN) withholding, hold status, and net disbursed payout reference.
-  - Manager view aggregates platform inflows, earned commission revenue, VAT and TNCN totals, and occurrence-level payout, refund, and receivable summaries for managed occurrences.
+  - Customer **Payment history** lists only occurrences belonging to the signed-in Customer account, displaying agreed VND totals, confirmed upfront contract deposits (`Sepay VietQR`, `VNPay`, or waived `0%`) in `Contract deposits (upfront)` alongside `Flight settlements`, payment due dates and statuses, gateway transaction references, and inline PDF deposit and settlement receipt preview and download actions, while hiding internal partner payout and receivable figures.
+  - Inspector **Payment history** lists only occurrences assigned to the signed-in Inspector, displaying receiving VietQR bank account details, mission gross fee, platform commission (`15%`), hold status, net disbursed payout amount, and transfer reference.
+  - Manager **Revenue & payments** aggregates platform collected cash, earned commission revenue, and total net payout, with search, **Type** filter across `All types`, `Contract deposits (30%)`, and `Remaining settlements`, status filter, method filter, and sort controls across managed occurrences.
   - Unauthenticated users or callers attempting to read another Customer's or unassigned occurrence's financial record are refused.
-- **Normal cases**: Customer audits historical payments and receipts, Inspector verifies net earnings and TNCN deductions, and Manager reconciles platform revenue and commission totals.
+- **Normal cases**: Customer audits deposits, flight settlements, and PDF receipts, Inspector verifies net earnings and payout status, and Manager filters transactions by payment type and reconciles collected cash and commission totals.
 - **Abnormal cases**: Cross-role or cross-customer ledger queries (such as a Customer opening Manager revenue totals or an Inspector inspecting a colleague's occurrence) are rejected.
 
 ---
@@ -519,7 +551,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: `ADMIN` maintains the six building categories. `CUSTOMER` creates, updates, uploads reference documents for, or retires a building. `MANAGER` or `ADMIN` views authorized building records.
 - **Actors**: `CUSTOMER`, `ADMIN`, `MANAGER`.
 - **Function description**: Maintain the building-only asset inventory, structural specifications, plain-text ownership metadata, and duplicate-free engineering reference documents under the airspace gate.
-- **Screen layout (mock-up)**: Customer `Assets` register and detail view, New or Edit Building modal, Admin `Asset Catalog` and category dialog, and Admin and Manager building directories. See Figure 3.8.
+- **Screen layout (mock-up)**: Customer `Assets` register and detail view, New or Edit Building modal, Admin `Asset Catalog` and category dialog, and Admin and Manager building directories. See Figure 3.10.
 - **Requirements**:
   - Supported asset categories are restricted exclusively to the six platform-managed **building categories**. Non-building infrastructure categories cannot be registered (`MSG23`). Updating a category does not mutate existing building records retroactively.
   - Building ownership details are stored as dedicated plain text (up to `1,000` characters) alongside structural specifications so users can enter readable ownership notes directly without special formatting.
@@ -535,7 +567,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 - **Function trigger**: A prospective Customer registers an account with an initial building in a restricted airspace zone, a Customer creates or edits a building or service request in a restricted zone, or `MANAGER` or `INSPECTOR` views building and inspection airspace advisories.
 - **Actors**: Prospective Customer, `CUSTOMER`, `MANAGER`, `INSPECTOR`, `SYSTEM`.
-- **Function description**: Surface amber `MSG28` advisory warnings (zone name, governing authority, ceiling altitude `<= X m AGL`, and `https://cambay.mod.gov.vn` reference) whenever building coordinates lie in restricted airspace, activating accounts immediately without a pre-registration Administrator approval queue while enforcing the hard No-Fly Zone gate and Inspector mission flight-permit gate.
+- **Function description**: Surface amber `MSG28` advisory warnings (zone name, governing authority, ceiling altitude `<= X m AGL`, and `https://cambay.mod.gov.vn` reference) whenever building coordinates lie in restricted airspace, activating verified Customer accounts directly while enforcing the hard No-Fly Zone gate and Inspector mission flight-permit gate.
 - **Screen layout (mock-up)**: Coordinate picker and Customer registration map amber `Alert` banner (`MSG28`), post-registration notice on Sign-In (Web & Mobile), Service Request inline alert, and Building and Overview `Restricted airspace · <= Xm AGL` badge.
 - **Requirements**:
   - Customer registration whose initial building coordinates fall in restricted (or unclassified) airspace after valid OTP activates the `CUSTOMER` account and initial building immediately while returning the airspace classification and advisory notice (`MSG28`) instead of holding the account for pre-approval.
@@ -551,17 +583,17 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: `ADMIN` configures default inspection checkpoints for building categories. `CUSTOMER` creates a one-time or recurring request for an active building; an active `MANAGER` claims it (or `ADMIN` assigns or reassigns Manager ownership); and the `MANAGER` configures per-request checkpoints and issues or updates a VND quotation.
 - **Actors**: `CUSTOMER`, `MANAGER`, `ADMIN` (category checkpoint catalog and assignment oversight only).
 - **Function description**: Govern category-seeded and per-request inspection checkpoints alongside one-time and monthly recurring inspection demand with deterministic scheduling bounds, single-Manager request ownership, and active VND quotation negotiation.
-- **Screen layout (mock-up)**: Admin `Asset Catalog` category-checkpoint editor, compact 4-column desktop request list (`Request & Asset`, `Schedule`, `Stage`, `Action`) with service-type chip, compact time range (`08:00 – 17:00`), occurrence count summary, role-scoped non-collapsible Request Summary card with clickable `Asset`, `Checkpoints`, `Customer`, and `Inspector` read-only modals, immediate detail opening after Manager claim, quote summary card, and streamlined Manager `Request review` and quote workspace embedding a compact single-row **Inspection Checkpoints** summary and popup configurator. See Figure 3.7.
+- **Screen layout (mock-up)**: Admin `Asset Catalog` category-checkpoint editor, compact 4-column desktop request list (`Request & Asset`, `Schedule`, `Stage`, `Action`) with service-type chip, compact time range (`08:00 – 17:00`), occurrence count summary, role-scoped non-collapsible Request Summary card with clickable `Asset`, `Checkpoints`, `Customer`, and `Inspector` read-only modals, immediate detail opening after Manager claim, quote summary card, and streamlined Manager `Request review` and quote workspace embedding a compact single-row **Inspection Checkpoints** summary and popup configurator. See Figure 3.9.
 - **Requirements**:
   - `ADMIN` configures standard inspection checkpoint templates per building category in the Asset Catalog; updating a category template applies to future buildings without retroactively mutating existing buildings' seeded checkpoints.
   - When a new building is created, the system seeds default inspection checkpoints from its chosen category. Customer building screens on web and mobile omit checkpoint management, while authorized staff inspect building checkpoints in web detail. Before any inspection exists, building-level default checkpoints may be updated safely; once an inspection exists, building-level default checkpoint edits are locked.
-  - Customer creates requests by selecting the target date(s) without custom flight-hour inputs (defaulting to the standard `08:00 – 17:00` operational window). One-time requests specify a single date; recurring requests specify `1–120` month intervals and either **`Fixed count`** (`2–100` occurrences) or **`On an end date`** (where the UI date picker enforces a minimum end date yielding at least `2` occurrences, up to `100`). Auto-generated titles use concise readable patterns (such as `<Building> · Monthly inspection`).
+  - Customer creates requests by selecting the target date(s) within the standard `08:00 – 17:00` operational window. One-time requests specify a single date; recurring requests specify `1–120` month intervals and either **`Fixed count`** (`2–100` occurrences) or **`On an end date`** (where the UI date picker enforces a minimum end date yielding at least `2` occurrences, up to `100`). Auto-generated titles use concise readable patterns (such as `<Building> · Monthly inspection`).
   - First requested inspection date must meet the `ADMIN`-configured minimum scheduling lead time (`0–365` calendar days, default `20`) in Vietnam business time (`Asia/Ho_Chi_Minh`). `ADMIN` configures this value under Platform Settings (*Operations & Dispatch*); Web and Mobile clients read the active lead-time setting automatically before request submission.
   - While an `OPEN` request is unclaimed, active Managers see it in the request queue; once a `MANAGER` claims it atomically, the request opens immediately in that Manager's commercial workspace and disappears from other Managers' queues on refresh, while any stale or concurrent claim attempt fails cleanly (`MSG31`). Only the assigned `MANAGER` may view negotiation details or quote or dispatch; `ADMIN` sees an assignment oversight registry to assign, reassign, or unassign Managers with audit logging and never quotes or negotiates.
   - The assigned Manager may cancel an open or quoted request that cannot proceed (updating the request status in the outer list to `Cancelled` and unlocking the building immediately). An accepted request cannot be cancelled through this action.
   - The assigned `MANAGER` configures per-request **Inspection Checkpoints** inside the `Request review` popup before any occurrence is dispatched (alongside or prior to saving the quotation). Existing building checkpoints act as selectable suggestions alongside `ADMIN`-configured building-category templates and custom items. Once any occurrence is dispatched, or the request becomes assigned or cancelled, checkpoint edits are locked.
   - `MANAGER` maintains a single active VND quotation per request using explicit start and end date-time schedule inputs. The first quoted occurrence may be on or after the Customer-requested start date but never earlier. A one-time quote may move to a later date; an end-date recurring quote keeps the Customer-selected end date and must retain `2–100` occurrences; a count-based recurring term shifts with the new first date. Any date change requires a revised quote and explicit Customer acceptance. The quote deliberately does not select a partner Inspector or drone; partner eligibility is evaluated for the concrete occurrence during dispatch.
-  - Request Summary cards adapt strictly by role without a collapsible `Overview` toggle: `MANAGER` sees clickable `Customer` (read-only contact modal), `Inspector` (`Unassigned`, `Pending acceptance`, or accepted Inspector summary opening a read-only modal—or selector menu when `> 1`), clickable `Checkpoints` modal, `Requested window`, and clickable `Asset` modal; `CUSTOMER` sees read-only `Service manager`, `Location`, clickable `Checkpoints` modal, `Requested window`, and clickable `Asset` modal showing asset specs including `Structure height` and `Footprint area`.
+  - Fixed role-scoped Request Summary cards display clean read-only context: `MANAGER` sees clickable `Customer` (read-only contact modal), `Inspector` (`Unassigned`, `Pending acceptance`, or accepted Inspector summary opening a read-only modal—or selector menu when `> 1`), clickable `Checkpoints` modal, `Requested window`, and clickable `Asset` modal; `CUSTOMER` sees read-only `Service manager`, `Location`, clickable `Checkpoints` modal, `Requested window`, and clickable `Asset` modal showing asset specs including `Structure height` and `Footprint area`.
 - **Normal cases**: Customer creates a recurring request; Manager claims it, configures per-request checkpoints from building suggestions, category templates, or custom entries via the `Request review` popup, saves a VND quote with start and end date-times (moving the first inspection later when required), and Customer reviews and accepts the revised terms while inspecting compact Asset and Checkpoints popups in Overview.
 - **Abnormal cases**: Start date inside the configured lead time (default `20` days), multi-day range on a one-time request, fewer than 2 or more than 100 recurring occurrences, a quote earlier than the Customer-requested date, an end-date recurring revision that leaves fewer than two occurrences, checkpoint mutation by an unassigned Manager or after dispatch starts, concurrent Manager claim (`MSG31`), or `ADMIN` commercial mutation attempt is refused. An expired partner credential at dispatch of a planned occurrence is rejected.
 
@@ -572,10 +604,10 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: A `CUSTOMER` accepts the active VND quotation, `MANAGER` uploads the executed offline paper contract scan, and `MANAGER` dispatches eligible Inspector and drone pairs to materialized occurrences (or recovers an aborted field session).
 - **Actors**: `CUSTOMER`, `MANAGER`, `INSPECTOR`, Automated System.
 - **Function description**: Lock accepted commercial terms into an immutable snapshot, materialize recurring inspection occurrences, record offline signed paper contracts, collect non-refundable online contract deposits via Sepay VietQR or VNPay with downloadable official PDF deposit receipt proof, and dispatch qualified Inspectors and owned drones without cross-customer double-booking.
-- **Screen layout (mock-up)**: Quote acceptance action (with configured contract deposit preview), four-stage Contract Lifecycle Stepper, Signed Paper Contract card, Contract Deposit card (Customer Sepay VietQR or VNPay checkout, pending order cancellation, transaction summary table, and official PDF deposit receipt `View receipt` and `Download` actions), Step 4 Customer crew-dispatch waiting and tracking guidance banner with direct `Messages` action, Partner Candidate selection panel (search by Inspector name, drone model, or serial number, `Filters` for `Eligibility`, `Altitude` [`Any altitude`, `Meets structure height`, `Minimum ceiling (m)`], `Capability`, `Rating`, and `Sort by` [`Default order`, `Highest rated first`], unavailable-pair disclosure, clear spaced columns, and detail icon opening `Eligibility checks`, `Capability fit`, `Declines`, and `Aborts`), `Apply this team to the remaining` bulk modal, `Assign another team` decline-recovery action, and Manager abort recovery dialog (`Reschedule`, `Reassign`, `Cancel`).
+- **Screen layout (mock-up)**: Quote acceptance action with configured contract deposit preview, four-stage Contract Lifecycle Stepper, Signed Paper Contract card, Contract Deposit card (`View receipt` and `Download` PDF actions, Sepay VietQR or VNPay checkout, pending order cancellation, and transaction summary), Step 4 Customer crew-dispatch tracking guidance with direct `Messages` action, Partner Candidate selection panel (search by Inspector name, drone model, or serial number; `Filters` for `Eligibility`, `Altitude` covering `Any altitude`, `Meets structure height`, or `Minimum ceiling` in metres, `Capability`, `Rating`, and `Sort by` for `Default order` or `Highest rated first`; unavailable-pair disclosure; and detail modal covering `Eligibility checks`, `Capability fit`, `Declines`, and `Aborts`), `Apply this team to the remaining` bulk modal, `Assign another team` decline-recovery action, and Manager abort recovery dialog (`Reschedule`, `Reassign`, `Cancel`).
 - **Requirements**:
   - Quotation acceptance verifies the latest quote version, stores an immutable snapshot of agreed terms plus the currently active Admin-configured contract deposit rate (`0.00%–100.00%`, default `30.00%`), computes the single contract deposit on the contracted total (full quote total for one-time or per-occurrence price multiplied by total occurrences for recurring), and creates each inspection occurrence from the accepted first date using month-end date clamping (`Jan 31` to `Feb 28` or `29`, then `Mar 31`). A revised first date is only effective after the Customer accepts the updated quote. Partner Inspector and drone eligibility is evaluated at dispatch, not frozen into the quote.
-  - `MANAGER` uploads the offline signed agreement (`PDF`, `DOCX`, `JPEG`, or `PNG`) to private storage, moving the request to `Contract Signed`; before any occurrence is dispatched, the assigned `MANAGER` may replace that uploaded contract scan cleanly (deleting the superseded file best-effort), while replacement locks once dispatch starts. Dispatch remains blocked until the non-refundable online contract deposit reaches `Paid`.
+  - `MANAGER` uploads the offline signed agreement (`PDF`, `DOCX`, `JPEG`, or `PNG`) to private storage, moving the request to `Contract Signed`; before any occurrence is dispatched, the assigned `MANAGER` may replace that uploaded contract scan cleanly (purging the prior file best-effort), while replacement locks once dispatch starts. Dispatch remains blocked until the non-refundable online contract deposit reaches `Paid`.
   - Contract deposits settle strictly online (`Sepay VietQR` or `VNPay`, or automatically `Paid` as waived when set to `0%`), initiated by the owning `CUSTOMER` or assigned `MANAGER` and confirmed automatically upon gateway verification, unlocking Step 4 immediately once settled. Settling the deposit allocates its share cleanly across all active occurrences (with any rounding remainder absorbed by the final flight). All deposits are non-refundable, including if an occurrence or contracted request is later cancelled. For every settled deposit, owning `CUSTOMER`, assigned `MANAGER`, and read-only `ADMIN` can preview an official PDF deposit receipt inline (`View receipt`) or download it from Step 3, Customer and Manager Financial History, and Mobile, displaying the contract total, deposit percentage and amount, payment method, gateway reference, order code, and confirmed timestamp; meanwhile Customer Step 4 (`Preparing schedule` and `Assigned`) shows contextual crew-scheduling guidance with a direct `Messages` action.
   - Before dispatching any occurrence, the system verifies active Inspector status, valid pilot licence matching the drone's Decree 288 weight class, active owned approved drone with current registration, and zero cross-customer schedule conflicts. Dispatch propagates the request-configured inspection checkpoints onto the created inspection occurrence for flight documentation and report compilation, falling back to the building's default checkpoints only when the request has no custom selection.
   - Recurring engagements support bulk assignment (`Apply this team to the remaining`), validating each remaining unassigned occurrence independently and reporting skipped conflicts cleanly.
@@ -727,10 +759,10 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: Assigned `INSPECTOR` opens Report tab, prepares and submits a report version after findings confirmation, or an independent `MANAGER` approves, publishes, or returns a submitted version (`ADMIN` retains read-only visibility), or an authorized reader downloads the rendered PDF.
 - **Actors**: `INSPECTOR`, `MANAGER`, `CUSTOMER`, `ADMIN` (read-only view).
 - **Function description**: Consistently compile versioned inspection reports from confirmed findings and field telemetry, enforce independent non-author `MANAGER` review (`Submitted`, `Returned`, `Approved`, `Published`, `Superseded`), publish immutable official versions, and generate A4 PDFs on demand without buffering video bytes.
-- **Screen layout (mock-up)**: Stage 7 (`Report` authoring panel with single-shot advisory narrative draft and PDF preview), Manager `Reports` review queue, Manager Workspace `Review` screen (Approve, Return-with-Reason, and Publish; `ADMIN` sees read-only inspection without decision actions), and Customer `Reports` archive. See Figure 3.10.
+- **Screen layout (mock-up)**: Stage 7 (`Report` authoring panel with single-shot advisory narrative draft and PDF preview), Manager `Reports` review queue, Manager Workspace `Review` screen (Approve, Return-with-Reason, and Publish; `ADMIN` sees read-only inspection without decision actions), and Customer `Reports` archive. See Figure 3.12.
 - **Requirements**:
   - **Compilation & Submission**: Report sections compile consistently from a fixed numbered structure using only confirmed findings, evidence metadata, and field session data once the findings baseline is confirmed; opening the screen never submits automatically, and report generation never loads video files into memory. Authors may request a single advisory narrative draft clearly marked advisory before explicitly submitting the report for review.
-  - **Independent Review & Publication**: Only a `MANAGER` who is not the report author independently approves and publishes the report without waiting for Inspector payout or returns it with a mandatory written reason (reverting the inspection for revision); `ADMIN` holds read-only view access only and cannot review or publish. Previously published versions become `Superseded` while remaining preserved in history.
+  - **Independent Review & Publication**: Only a `MANAGER` who is not the report author independently approves and publishes the report directly or returns it with a mandatory written reason (reverting the inspection for revision); `ADMIN` holds read-only view access only and cannot review or publish. Prior published versions remain preserved in history as `Superseded`.
   - **Customer Visibility & PDF**: Customers see only `Published` report versions (never `Submitted`, `Returned`, or un-published `Approved` drafts). Normalized evidence photographs and confirmed findings render on demand into cached A4 PDFs stored privately.
 - **Normal cases**: Inspector prepares report `v1`, edits optional advisory summary, and submits; another Manager reviews side-by-side evidence and confirmed findings, approves it, and publishes `v1`. The Customer can download the official PDF before making the final payment.
 - **Abnormal cases**: Submitting before findings confirmation (`MSG33`), author attempting self-review or self-publication, `ADMIN` or non-`MANAGER` attempting review or publication, returning without reason (`MSG15`), or Customer requesting an unpublished draft fails closed.
@@ -757,11 +789,11 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: After report acceptance (`Payment Due`), Customer initiates `Sepay` VietQR or `VNPay` checkout, payment gateways send verified confirmation callbacks, or Manager confirms manual payment or clears an unpaid gateway order.
 - **Actors**: `CUSTOMER`, `MANAGER`, `Sepay`, `VNPay`.
 - **Function description**: Process VND inspection fee settlement through configuration-gated online payment gateways with verified callback authentication and safe fallback to authorized manual confirmation.
-- **Screen layout (mock-up)**: Step 2 of Customer Settlement card on Web and Customer Inspection detail on Mobile (Sepay VietQR dialog with copyable transfer code or VNPay launch, displaying localized `Amount due` without any fixed deposit percentage), Customer or Manager unpaid-order reset action, Manager manual wire confirmation, and Finance Settings gateway switches.
+- **Screen layout (mock-up)**: Step 2 of Customer Settlement card on Web and Customer Inspection detail on Mobile (Sepay VietQR dialog with copyable transfer code or VNPay launch, displaying the calculated localized `Amount due`), Customer or Manager unpaid-order reset action, Manager manual wire confirmation, and Finance Settings gateway switches.
 - **Requirements**:
   - Initiating online checkout is allowed only after report acceptance (`Payment Due`) and validates whole-VND payable totals. Online checkout supports Sepay VietQR and VNPay across Web and Customer Mobile: Sepay generates a VietQR payment code carrying the occurrence transfer code and authenticates incoming bank-transfer notifications, checking the receiving account number, rejecting mismatched transfer amounts, and persisting every processed notification without duplicate settlement; Web and Mobile clients display the QR and bank details, refresh status automatically, and close cleanly once `Paid`. VNPay verifies its callback cryptographic signature and redirects Web or Customer Mobile back to the settlement screen, confirming settlement only after verified server-side confirmation (`Paid`), and receipt PDFs render the recorded settlement confirmation timestamp.
-  - The final settlement amount is derived from the invoice and confirmed deposit: when a contract deposit is paid, each inspection owes only the remaining balance after its allocated share of the deposit (for example, `70%` under the default `30%` rate or `75%` under a `25%` rate). Customer Web and Mobile render this calculated balance under the localized `Amount due` label rather than hardcoding a percentage. Records without a confirmed deposit still use the full total. Checkout displays this amount without asking the Customer to enter it. Gateway and manual confirmation both reject a different amount without changing the agreed invoice total or deposit. In the Manager's Web collection dialog, enter the wire reference to confirm the displayed outstanding balance without manual amount entry.
-  - Switching between unpaid online gateways (Sepay or VNPay) or retrying checkout while `Payment Due` automatically releases the superseded unpaid online order reference so customers move smoothly between VietQR and VNPay without manual resets; unresolved manual wire orders remain guarded (`MSG49`). Cancelled or timed-out online orders also release automatically, while any late or superseded callbacks are logged in the payment audit ledger for reconciliation without double-settling. Assigned Managers and owning Customers retain explicit unpaid-order cleanup actions when needed.
+  - The final settlement amount is derived from the invoice and confirmed deposit: when a contract deposit is paid, each inspection owes only the remaining balance after its allocated share of the deposit (for example, `70%` under the default `30%` rate or `75%` under a `25%` rate). Customer Web and Mobile display this calculated balance under the localized `Amount due` label. Records with a `0%` waived deposit or no prior deposit use the full agreed contract total. Checkout presents the exact payable balance as read-only (`Customer` confirms via gateway) and both gateway callbacks and manual Manager wire confirmations validate strictly against that expected balance against the immutable invoice and deposit records.
+  - Switching between unpaid online gateways (Sepay or VNPay) or retrying checkout while `Payment Due` automatically releases the prior unpaid online order reference so customers switch cleanly between VietQR and VNPay; unresolved manual wire orders remain guarded (`MSG49`). Cancelled or timed-out online orders also release automatically, while any late or superseded callbacks are logged in the payment audit ledger for reconciliation cleanly preventing double settlement. Assigned Managers and owning Customers retain explicit unpaid-order cleanup actions when needed.
   - Both gateways may be disabled by configuration; when enabled in `Payment Due` after report acceptance, an authorized `MANAGER` may also record an attributable manual wire confirmation. Verified Customer settlement makes the Partner Inspector payout eligible, but does not send it.
 - **Normal cases**: Customer pays via Sepay VietQR or VNPay, a verified callback arrives, payment marks `Paid`, and stakeholders are notified (`MSG47`).
 - **Abnormal cases**: Payment attempt before report acceptance, switching gateway while a manual wire order is still pending (`MSG49`), forged callback credentials or signature or mismatched transfer amount, or duplicate or superseded gateway callback is handled cleanly without double-counting.
@@ -772,12 +804,12 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 - **Function trigger**: Customer report acceptance creates and stamps an invoice and due deadline; a daily background check monitors unpaid due windows; or an authorized Customer, Manager, or assigned Inspector downloads the payment notice or receipt PDF.
 - **Actors**: `CUSTOMER`, `MANAGER`, `INSPECTOR`, `SYSTEM`.
-- **Function description**: Snapshot financial rates onto per-occurrence invoices, enforce configurable payment-due deadlines with a single overdue reminder without revoking report access, and generate role-scoped non-tax-invoice payment notice and receipt PDFs. The published report PDF is an inspection record: it is available to in-scope actors from publication onward, independent of payment status.
-- **Screen layout (mock-up)**: Payment-due countdown badge in Customer and Manager views, the Web settlement card for Managers and Admins showing the base fee and the unchanged order total without a separate VAT row, the Customer Web card labeling the exact unpaid balance **Amount to pay** without a fixed percentage, and actions to download a payment notice or receipt as a PDF across Web and Mobile.
+- **Function description**: Snapshot commission and commercial terms onto per-occurrence invoices, enforce configurable payment-due deadlines with a single overdue reminder while preserving report access, and generate role-scoped non-tax-invoice payment notice and receipt PDFs. The published report PDF is an inspection record available to in-scope actors from publication onward.
+- **Screen layout (mock-up)**: Payment-due countdown badge in Customer and Manager views, the Web settlement card for Managers and Admins showing the agreed order total, earned platform commission, and net Inspector share, the Customer Web card showing the contract total, confirmed deposit deduction, and **Amount to pay** balance, and actions to download a payment notice or receipt as a PDF across Web and Mobile.
 - **Requirements**:
-  - Every service invoice captures the agreed VND price plus configured platform commission, VAT, and personal income tax (TNCN) percentages at creation time.
-  - Accepting a report stamps the payment due date as `accepted date + configured window` (`15` days by default). When an unpaid invoice passes its due date, the system sends at most one overdue reminder notification to the owning Customer and active Managers; overdue status never revokes access to the published report or alters `Payment Due` state. Final payment does not gate access to the published report PDF. Once payment is confirmed, the Customer can download the payment receipt and the Inspector payout becomes eligible.
-  - Requesting the payment document PDF is refused before report acceptance (`MSG48`), renders an internal A4 Payment Notice while payment is due (showing the due date and exact amount due), and renders a Payment Receipt once paid (showing the full amount paid, recorded method, available gateway order reference, and recorded confirmation timestamp). Both PDFs show the stored contract total without VAT rows and show the paid deposit and installment breakdown if the deposit was confirmed. They carry a not-a-tax-invoice notice, never mutate payment state, and are restricted to the owning Customer, assigned Inspector, `MANAGER`, and `ADMIN`. A paid receipt remains available even when the payment provider is unavailable.
+  - Every service invoice captures the agreed VND price and configured platform commission percentage (`commissionRate`, default `15%`) at creation time.
+  - Accepting a report stamps the payment due date as `accepted date + configured window` (`15` days by default). When an unpaid invoice passes its due date, the system sends at most one overdue reminder notification to the owning Customer and active Managers while preserving `Payment Due` state and published report access. Once payment is confirmed, the Customer can download the payment receipt and the Inspector payout becomes eligible.
+  - Requesting the payment document PDF is refused before report acceptance (`MSG48`), renders an internal A4 Payment Notice while payment is due (showing the due date and exact amount due), and renders a Payment Receipt once paid (showing the full amount paid, recorded method, available gateway order reference, and recorded confirmation timestamp). Both PDFs present the stored commission-only contract total along with the paid deposit and installment breakdown when a deposit is confirmed, carry an internal non-tax-invoice notice, keep payment state read-only, and restrict access to the owning Customer, assigned Inspector, `MANAGER`, and `ADMIN`. A paid receipt remains available regardless of live gateway availability.
 - **Normal cases**: Customer reads the published report and its official PDF from publication onward, accepts it (`due +15d` stamped), downloads the notice PDF, pays later, and downloads the verified receipt PDF on Web or Mobile.
 - **Abnormal cases**: Requesting payment document before report acceptance (`MSG48`), another Customer or unassigned Inspector requesting the document, or repeated daily checks firing duplicate overdue alerts is prevented cleanly.
 
@@ -790,10 +822,10 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function description**: Settle the Inspector's net earnings separately from report publication and Customer collection. Require complete Inspector bank details, reconcile verified outgoing Sepay transfers or Manager-recorded manual transfers, and respect refund holds and role-based access.
 - **Screen layout (mock-up)**: Manager `Inspector Payout` and `Inspector payouts` views show the eligible net amount, the Inspector's receiving account, and Sepay VietQR or manual settlement actions. Inspectors configure their receiving account in their profile.
 - **Requirements**:
-  - The payout stays `Pending` while Customer payment is outstanding, even after report publication. Confirmed Customer payment makes it `Eligible` without recording a transfer. It becomes `Paid` only after a verified outgoing Sepay transfer for the correct amount or attributable Manager confirmation.
-  - Inspectors configure their complete receiving bank details (standardized VietQR bank name, account number, account holder, and optional branch) before any payout link or disbursement can be created, never falling back to a platform merchant account. Manager, Admin, and Inspector views display those bank details cleanly while Customer views always mask them.
+  - The payout stays `Pending` while Customer payment is outstanding, even after report publication. Confirmed Customer payment makes it `Eligible`. It becomes `Paid` only after a verified outgoing Sepay transfer for the correct amount or attributable Manager confirmation.
+  - Inspectors configure their complete receiving bank details (standardized VietQR bank name, account number, account holder, and optional branch) before any payout link or disbursement can be created, using the Inspector's registered account rather than a platform merchant account. Manager, Admin, and Inspector views display those bank details cleanly while Customer views mask them.
   - Final payable amount is capped after verified refund reductions, and any active pending refund or unreconciled historical refund holds payout disbursement until resolved or released.
-  - Finance views hide internal platform commission, personal income tax (TNCN), payout references, bank account details, and receivable and recovery ledgers from `CUSTOMER` users while showing Manager and Inspector permitted fields cleanly.
+  - Finance views hide internal platform commission, payout references, bank account details, and receivable and recovery ledgers from `CUSTOMER` users while showing Manager and Inspector permitted fields cleanly.
 - **Normal cases**: The Manager publishes the report. The Customer accepts it and settles the balance. The Manager pays the now-eligible Inspector using Sepay VietQR or records a manual transfer. The payout is marked `Paid` after confirmation.
 - **Abnormal cases**: Payout is blocked while Customer payment is outstanding, the Inspector's bank details are incomplete, or a refund hold is active. An outgoing transfer with a mismatched amount or account does not settle payout. Customers cannot perform payout actions or view Inspector bank details.
 
@@ -803,14 +835,14 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 - **Function trigger**: A `MANAGER` initiates a refund against a captured payment, completes it after offline external bank transfer with exact accounting allocation, cancels an untransferred pending refund, reconciles an older refund record individually, or records collection against a post-payout Inspector receivable.
 - **Actors**: `MANAGER`, `INSPECTOR`.
-- **Function description**: Track multi-stage offline-transferred refunds with exact five-way financial allocations, handle untransferred cancellations and historical row reconciliations, and record attributable post-payout Inspector receivables without modifying paid payouts or automatically deducting future payouts.
+- **Function description**: Track multi-stage offline-transferred refunds with exact three-bucket commission-only financial allocations, handle untransferred cancellations and historical row reconciliations, and record attributable post-payout Inspector receivables while keeping paid payouts immutable and recording recoveries explicitly.
 - **Screen layout (mock-up)**: Manager Settlement Console separate sections for Refund Initiation, Refund Completion or Cancellation, Historical Allocation Reconciliation (by refund), and Inspector Receivable Recovery ledger.
 - **Requirements**:
   - **Initiation**: Initiating a refund verifies remaining refundable balance and request uniqueness, creates an `Initiated` refund record, reserves the amount, and immediately places a hold on any unpaid payout.
-  - **Completion & Allocation**: After offline external bank transfer, completing the refund requires a globally unique external reference and an exact five-way allocation (`Inspector payout reduction + Platform commission + VAT + TNCN + Platform absorption == Refund amount`). Cancelling an untransferred refund requires a written reason and is forbidden once completed (`MSG15`).
+  - **Completion & Allocation**: After offline external bank transfer, completing the refund requires a globally unique external reference and an exact three-bucket allocation (`Inspector payout reduction + Platform commission adjustment + Platform absorbed amount == Refund amount`). Cancelling an untransferred refund requires a written reason and is forbidden once completed (`MSG15`).
   - **Historical Reconciliation**: Historical completed refunds lacking breakdown allocations are reconciled individually with a transfer evidence reference and note.
-  - **Receivables & Recovery**: A refund against an already-disbursed payout leaves the paid payout immutable and creates an attributable Inspector receivable. Recoveries are recorded separately against the receivable balance under concurrency protection and never automatically deduct from future mission payouts. Assigned `INSPECTOR` views expose a masked refund summary showing only payout reduction and receivable impact while hiding platform absorption, commission and VAT adjustments, and internal notes.
-- **Normal cases**: Manager initiates refund, executes external bank transfer, and completes it with exact 5-part allocation; if post-payout, tracks the receivable and logs a manual recovery reference.
+  - **Receivables & Recovery**: A refund against an already-disbursed payout leaves the paid payout immutable and creates an attributable Inspector receivable. Recoveries are recorded separately against the receivable balance under concurrency protection through explicit manual recovery records. Assigned `INSPECTOR` views expose a masked refund summary showing only payout reduction and receivable impact while hiding platform absorption, commission adjustments, and internal notes.
+- **Normal cases**: Manager initiates refund, executes external bank transfer, and completes it with exact 3-bucket allocation; if post-payout, tracks the receivable and logs a manual recovery reference.
 - **Abnormal cases**: Refund exceeding captured payment (`MSG50`), allocation sum mismatch, duplicate external reference, cancelling a completed refund, over-recovering a receivable, or Customer or Inspector invoking refund actions is refused.
 
 ---
@@ -832,7 +864,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 
 ---
 
-### 3.26 Out-of-Scope Domains and Retired Capability
+### 3.26 Out-of-Scope Domains
 
 The application scope is limited to **building inspection** as described in §1. The following are outside the delivered product:
 

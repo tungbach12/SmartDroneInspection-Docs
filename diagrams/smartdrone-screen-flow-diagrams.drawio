@@ -1,147 +1,147 @@
 <mxfile host="app.diagrams.net" pages="2">
   <diagram id="sdi-screen-flow-web" name="Web Application Screen Flow">
-    <mxGraphModel dx="1650" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1420" math="0" shadow="0">
+    <mxGraphModel dx="1650" dy="1680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1680" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="web-landing" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Landing Page" vertex="1">
-          <mxGeometry height="44" width="150" x="40" y="640" as="geometry" />
+          <mxGeometry height="44" width="150" x="40" y="776" as="geometry" />
         </mxCell>
         <mxCell id="web-login" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Login" vertex="1">
-          <mxGeometry height="44" width="160" x="260" y="135" as="geometry" />
+          <mxGeometry height="44" width="160" x="260" y="145" as="geometry" />
         </mxCell>
         <mxCell id="web-register" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Customer Registration" vertex="1">
           <mxGeometry height="38" width="210" x="520" y="30" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-reg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Partner Inspector Application" vertex="1">
-          <mxGeometry height="38" width="210" x="520" y="80" as="geometry" />
+          <mxGeometry height="38" width="210" x="520" y="86" as="geometry" />
         </mxCell>
         <mxCell id="web-forgot" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Forgot Password &amp;amp; OAuth2 Callback" vertex="1">
-          <mxGeometry height="38" width="210" x="520" y="130" as="geometry" />
+          <mxGeometry height="38" width="210" x="520" y="142" as="geometry" />
         </mxCell>
         <mxCell id="web-shared" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Authenticated Account" vertex="1">
-          <mxGeometry height="38" width="210" x="520" y="185" as="geometry" />
+          <mxGeometry height="38" width="210" x="520" y="200" as="geometry" />
         </mxCell>
         <mxCell id="web-notif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Notifications Center" vertex="1">
-          <mxGeometry height="38" width="230" x="820" y="160" as="geometry" />
+          <mxGeometry height="38" width="230" x="820" y="170" as="geometry" />
         </mxCell>
         <mxCell id="web-settings" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Account Settings &amp;amp; Security" vertex="1">
-          <mxGeometry height="38" width="230" x="820" y="210" as="geometry" />
+          <mxGeometry height="38" width="230" x="820" y="226" as="geometry" />
         </mxCell>
         <mxCell id="web-admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Admin Dashboard" vertex="1">
-          <mxGeometry height="44" width="210" x="520" y="370" as="geometry" />
+          <mxGeometry height="44" width="210" x="520" y="430" as="geometry" />
         </mxCell>
         <mxCell id="web-adm-accounts" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Platform Accounts" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="270" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="294" as="geometry" />
         </mxCell>
         <mxCell id="web-adm-catalog" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Building Asset Catalog" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="316" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="350" as="geometry" />
         </mxCell>
         <mxCell id="web-adm-dronecfg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="UAV Licence &amp;amp; Drone Config" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="362" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="406" as="geometry" />
         </mxCell>
         <mxCell id="web-adm-settings" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Finance, Ops, AI &amp;amp; Rating Settings" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="408" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="462" as="geometry" />
         </mxCell>
         <mxCell id="web-adm-oversight" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Onboarding, Requests &amp;amp; Buildings" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="454" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="518" as="geometry" />
         </mxCell>
         <mxCell id="web-adm-audit" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Inspections, Reports &amp;amp; Activity Log" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="500" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="574" as="geometry" />
         </mxCell>
         <mxCell id="web-adm-detail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Inspection Read-Only &amp;amp; Report Detail" vertex="1">
-          <mxGeometry height="38" width="250" x="1140" y="499" as="geometry" />
+          <mxGeometry height="38" width="250" x="1140" y="573" as="geometry" />
         </mxCell>
         <mxCell id="web-manager" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Manager Dashboard" vertex="1">
-          <mxGeometry height="44" width="210" x="520" y="670" as="geometry" />
+          <mxGeometry height="44" width="210" x="520" y="786" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-onboard" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Onboarding &amp;amp; Drone Reviews" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="560" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="650" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-partners" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Partner Inspectors &amp;amp; Buildings" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="606" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="706" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-req" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Service Requests &amp;amp; Messages" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="652" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="762" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-insp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Inspections" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="698" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="818" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-rep" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Reports Queue" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="744" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="874" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-fin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Revenue &amp;amp; Inspector Payouts" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="790" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="930" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-ws" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Manager Inspection Workspace&lt;br&gt;Audit · Review · Payout · Settlement" vertex="1">
-          <mxGeometry height="44" width="250" x="1140" y="694" as="geometry" />
+          <mxGeometry height="44" width="250" x="1140" y="814" as="geometry" />
         </mxCell>
         <mxCell id="web-mgr-repdet" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Report Detail" vertex="1">
-          <mxGeometry height="36" width="250" x="1140" y="744" as="geometry" />
+          <mxGeometry height="36" width="250" x="1140" y="874" as="geometry" />
         </mxCell>
         <mxCell id="web-customer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Customer Dashboard" vertex="1">
-          <mxGeometry height="44" width="210" x="520" y="930" as="geometry" />
+          <mxGeometry height="44" width="210" x="520" y="1114" as="geometry" />
         </mxCell>
         <mxCell id="web-cus-assets" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Building Assets &amp;amp; Airspace Map" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="850" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1006" as="geometry" />
         </mxCell>
         <mxCell id="web-cus-req" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Service Requests &amp;amp; Messages" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="896" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1062" as="geometry" />
         </mxCell>
         <mxCell id="web-cus-insp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Inspections" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="942" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1118" as="geometry" />
         </mxCell>
         <mxCell id="web-cus-rep" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Reports Archive" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="988" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1174" as="geometry" />
         </mxCell>
         <mxCell id="web-cus-fin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Payment History Ledger" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="1034" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1230" as="geometry" />
         </mxCell>
         <mxCell id="web-cus-ws" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Customer Inspection Workspace&lt;br&gt;Tracking · Report · Settlement &amp;amp; Rating" vertex="1">
-          <mxGeometry height="44" width="250" x="1140" y="938" as="geometry" />
+          <mxGeometry height="44" width="250" x="1140" y="1114" as="geometry" />
         </mxCell>
         <mxCell id="web-cus-repdet" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Report Detail" vertex="1">
-          <mxGeometry height="36" width="250" x="1140" y="988" as="geometry" />
+          <mxGeometry height="36" width="250" x="1140" y="1174" as="geometry" />
         </mxCell>
         <mxCell id="web-inspector" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Inspector Dashboard" vertex="1">
-          <mxGeometry height="44" width="210" x="520" y="1200" as="geometry" />
+          <mxGeometry height="44" width="210" x="520" y="1442" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-onboard" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Partner Onboarding &amp;amp; Qualification" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="1095" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1306" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-drones" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="My Drones" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="1141" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1362" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-msg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Messages" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="1187" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1418" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-insp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Assigned Inspections" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="1233" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1474" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-rep" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Reports" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="1279" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1530" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-fin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Payout History Ledger" vertex="1">
-          <mxGeometry height="36" width="240" x="820" y="1325" as="geometry" />
+          <mxGeometry height="36" width="240" x="820" y="1586" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-ws" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Inspector 7-Stage Workspace&lt;br&gt;Permit · Pre/Post-Flight · Session · Evidence · Findings · Report" vertex="1">
-          <mxGeometry height="44" width="320" x="1140" y="1229" as="geometry" />
+          <mxGeometry height="44" width="320" x="1140" y="1470" as="geometry" />
         </mxCell>
         <mxCell id="web-ins-repdet" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" value="Report Detail" vertex="1">
-          <mxGeometry height="36" width="250" x="1140" y="1279" as="geometry" />
+          <mxGeometry height="36" width="250" x="1140" y="1530" as="geometry" />
         </mxCell>
         <mxCell id="e-land-login" edge="1" parent="1" source="web-landing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-login" value="Sign In / Apply">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="220" y="662" />
-              <mxPoint x="220" y="157" />
+              <mxPoint x="220" y="798" />
+              <mxPoint x="220" y="167" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-log-reg" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-register" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="470" y="157" />
+              <mxPoint x="470" y="167" />
               <mxPoint x="470" y="49" />
             </Array>
           </mxGeometry>
@@ -149,116 +149,116 @@
         <mxCell id="e-log-insreg" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-ins-reg" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="470" y="157" />
-              <mxPoint x="470" y="99" />
+              <mxPoint x="470" y="167" />
+              <mxPoint x="470" y="105" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-log-forgot" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-forgot" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="470" y="157" />
-              <mxPoint x="470" y="149" />
+              <mxPoint x="470" y="167" />
+              <mxPoint x="470" y="161" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-log-shared" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-shared" value="Authenticated">
           <mxGeometry relative="1" x="0.3" as="geometry">
             <Array as="points">
-              <mxPoint x="470" y="157" />
-              <mxPoint x="470" y="204" />
+              <mxPoint x="470" y="167" />
+              <mxPoint x="470" y="219" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-sh-notif" edge="1" parent="1" source="web-shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-notif" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="204" />
-              <mxPoint x="775" y="179" />
+              <mxPoint x="775" y="219" />
+              <mxPoint x="775" y="189" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-sh-set" edge="1" parent="1" source="web-shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-settings" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="204" />
-              <mxPoint x="775" y="229" />
+              <mxPoint x="775" y="219" />
+              <mxPoint x="775" y="245" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-log-adm" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="web-admin" value="Role: Admin">
           <mxGeometry relative="1" x="0.6" as="geometry">
             <Array as="points">
-              <mxPoint x="340" y="392" />
+              <mxPoint x="340" y="452" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-log-mgr" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="web-manager" value="Role: Manager">
           <mxGeometry relative="1" x="0.72" as="geometry">
             <Array as="points">
-              <mxPoint x="340" y="692" />
+              <mxPoint x="340" y="808" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-log-cus" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="web-customer" value="Role: Customer">
           <mxGeometry relative="1" x="0.8" as="geometry">
             <Array as="points">
-              <mxPoint x="340" y="952" />
+              <mxPoint x="340" y="1136" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-log-ins" edge="1" parent="1" source="web-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="web-inspector" value="Role: Inspector">
           <mxGeometry relative="1" x="0.85" as="geometry">
             <Array as="points">
-              <mxPoint x="340" y="1222" />
+              <mxPoint x="340" y="1464" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-adm-1" edge="1" parent="1" source="web-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-adm-accounts" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="392" />
-              <mxPoint x="775" y="288" />
+              <mxPoint x="775" y="452" />
+              <mxPoint x="775" y="312" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-adm-2" edge="1" parent="1" source="web-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-adm-catalog" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="392" />
-              <mxPoint x="775" y="334" />
+              <mxPoint x="775" y="452" />
+              <mxPoint x="775" y="368" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-adm-3" edge="1" parent="1" source="web-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-adm-dronecfg" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="392" />
-              <mxPoint x="775" y="380" />
+              <mxPoint x="775" y="452" />
+              <mxPoint x="775" y="424" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-adm-4" edge="1" parent="1" source="web-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-adm-settings" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="392" />
-              <mxPoint x="775" y="426" />
+              <mxPoint x="775" y="452" />
+              <mxPoint x="775" y="480" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-adm-5" edge="1" parent="1" source="web-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-adm-oversight" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="392" />
-              <mxPoint x="775" y="472" />
+              <mxPoint x="775" y="452" />
+              <mxPoint x="775" y="536" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-adm-6" edge="1" parent="1" source="web-admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-adm-audit" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="392" />
-              <mxPoint x="775" y="518" />
+              <mxPoint x="775" y="452" />
+              <mxPoint x="775" y="592" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -268,48 +268,48 @@
         <mxCell id="e-mgr-1" edge="1" parent="1" source="web-manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-mgr-onboard" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="692" />
-              <mxPoint x="775" y="578" />
+              <mxPoint x="775" y="808" />
+              <mxPoint x="775" y="668" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-mgr-2" edge="1" parent="1" source="web-manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-mgr-partners" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="692" />
-              <mxPoint x="775" y="624" />
+              <mxPoint x="775" y="808" />
+              <mxPoint x="775" y="724" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-mgr-3" edge="1" parent="1" source="web-manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-mgr-req" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="692" />
-              <mxPoint x="775" y="670" />
+              <mxPoint x="775" y="808" />
+              <mxPoint x="775" y="780" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-mgr-4" edge="1" parent="1" source="web-manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-mgr-insp" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="692" />
-              <mxPoint x="775" y="716" />
+              <mxPoint x="775" y="808" />
+              <mxPoint x="775" y="836" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-mgr-5" edge="1" parent="1" source="web-manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-mgr-rep" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="692" />
-              <mxPoint x="775" y="762" />
+              <mxPoint x="775" y="808" />
+              <mxPoint x="775" y="892" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-mgr-6" edge="1" parent="1" source="web-manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-mgr-fin" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="692" />
               <mxPoint x="775" y="808" />
+              <mxPoint x="775" y="948" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -322,40 +322,40 @@
         <mxCell id="e-cus-1" edge="1" parent="1" source="web-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-cus-assets" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="952" />
-              <mxPoint x="775" y="868" />
+              <mxPoint x="775" y="1136" />
+              <mxPoint x="775" y="1024" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-cus-2" edge="1" parent="1" source="web-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-cus-req" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="952" />
-              <mxPoint x="775" y="914" />
+              <mxPoint x="775" y="1136" />
+              <mxPoint x="775" y="1080" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-cus-3" edge="1" parent="1" source="web-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-cus-insp" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="952" />
-              <mxPoint x="775" y="960" />
+              <mxPoint x="775" y="1136" />
+              <mxPoint x="775" y="1136" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-cus-4" edge="1" parent="1" source="web-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-cus-rep" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="952" />
-              <mxPoint x="775" y="1006" />
+              <mxPoint x="775" y="1136" />
+              <mxPoint x="775" y="1192" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-cus-5" edge="1" parent="1" source="web-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-cus-fin" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="952" />
-              <mxPoint x="775" y="1052" />
+              <mxPoint x="775" y="1136" />
+              <mxPoint x="775" y="1248" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -368,48 +368,48 @@
         <mxCell id="e-ins-1" edge="1" parent="1" source="web-inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-ins-onboard" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="1222" />
-              <mxPoint x="775" y="1113" />
+              <mxPoint x="775" y="1464" />
+              <mxPoint x="775" y="1324" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-ins-2" edge="1" parent="1" source="web-inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-ins-drones" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="1222" />
-              <mxPoint x="775" y="1159" />
+              <mxPoint x="775" y="1464" />
+              <mxPoint x="775" y="1380" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-ins-3" edge="1" parent="1" source="web-inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-ins-msg" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="1222" />
-              <mxPoint x="775" y="1205" />
+              <mxPoint x="775" y="1464" />
+              <mxPoint x="775" y="1436" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-ins-4" edge="1" parent="1" source="web-inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-ins-insp" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="1222" />
-              <mxPoint x="775" y="1251" />
+              <mxPoint x="775" y="1464" />
+              <mxPoint x="775" y="1492" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-ins-5" edge="1" parent="1" source="web-inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-ins-rep" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="1222" />
-              <mxPoint x="775" y="1297" />
+              <mxPoint x="775" y="1464" />
+              <mxPoint x="775" y="1548" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e-ins-6" edge="1" parent="1" source="web-inspector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="web-ins-fin" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="775" y="1222" />
-              <mxPoint x="775" y="1343" />
+              <mxPoint x="775" y="1464" />
+              <mxPoint x="775" y="1604" />
             </Array>
           </mxGeometry>
         </mxCell>

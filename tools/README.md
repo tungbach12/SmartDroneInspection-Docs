@@ -23,7 +23,7 @@ tools/
   export_report5_doc.py  Test Documentation Word report
   export_report5.py    Test Report workbook and three-round evidence (FE-01..FE-24)
   export_report5_unit.py  Unit Test workbook (14 functions / 202 JUnit 5 cases)
-  export_report6.py    Release Package & User Guides Word report (66 annotated screenshots)
+  export_report6.py    Release Package & User Guides Word report (71 annotated screenshots)
   export_report7.py    Final report assembled directly from Reports 1–6 sources
   export_weekly.py     Weekly tables, one workbook per week
   export_all.py        Calls exporters and collects the manifest only
@@ -65,7 +65,7 @@ avoids overwriting an Office workbook already open or edited by someone.
 | Report 5 Test Documentation | Two ordered sources in `report-5-test-documentation/` | Generated DOCX |
 | Report 5 Test Report (`Feature 1`–`Feature 24`) | Cover, history, case index, statistics and 24 feature sheets (`90` cases) | Generated XLSX |
 | Report 5 Unit Test (`Function 1`–`Function 14`) | `report-5-unit-test/unit-test-data.json` (`14` modules / `202` JUnit 5 cases) | Generated XLSX |
-| Report 6 User Guides | `report-6-software-user-guides/` (Cover, history, deliverable package, install, 66 annotated user-guide screenshots) | Generated DOCX |
+| Report 6 User Guides | `report-6-software-user-guides/` (Cover, history, deliverable package, install, 71 annotated user-guide screenshots) | Generated DOCX |
 | Report 7 Final Project Report | Assembled directly from Reports 1–6 sources, plus `report-7-final-project-report/00-record-of-changes.md` and `07-submission-index.md` | Generated DOCX |
 | Review 2 Submission Pack (`BM01`–`BM04`) | `review-2-registration/`, `review-2-design-brief/`, `review-2-self-review/` (`export_review2_pack.py`) | Generated DOCX |
 | Project Weekly Report | `weekly-project-reports/week-01.md` through `week-07.md` | One XLSX per week |

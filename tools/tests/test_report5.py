@@ -50,7 +50,7 @@ class Report5Tests(unittest.TestCase):
         cases, _, _, _ = validate_cases(REPORTS / "report-5-test-report")
         expected = (
             ("Feature 8", "TC-08-01", "11,000,000 VND"),
-            ("Feature 18", "TC-18-02", "without waiting for Inspector payout"),
+            ("Feature 18", "TC-18-02", "Approval publishes the official report directly"),
             ("Feature 20", "TC-20-02", "remaining balance"),
             ("Feature 21", "TC-21-02", "7,700,000 VND"),
             ("Feature 22", "TC-22-02", "Customer payment is outstanding"),
