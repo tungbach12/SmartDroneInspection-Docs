@@ -1,4 +1,5 @@
 import unittest
+from itertools import pairwise
 from pathlib import Path
 from support import OFFICIAL, REPORTS, assert_word_export
 import export_report3
@@ -14,6 +15,19 @@ class Report3Tests(unittest.TestCase):
     def test_section_order_is_explicit(self):
         headings = [b.text for b in export_report3.blocks(REPORTS) if b.kind == "heading"]
         self.assertLess(headings.index("I. Record of Changes"), headings.index("II. Software Requirement Specification"))
+
+    def test_activity_diagrams_stay_with_their_captions(self):
+        activity_pairs = [
+            (image, caption)
+            for image, caption in pairwise(export_report3.blocks(REPORTS))
+            if image.kind == "image" and Path(image.text).name.startswith("act-")
+        ]
+        self.assertEqual(len(activity_pairs), 5)
+        for image, caption in activity_pairs:
+            with self.subTest(image=image.text):
+                self.assertTrue(image.keep_with_next)
+                self.assertEqual(caption.kind, "paragraph")
+                self.assertTrue(caption.text.lstrip("*").startswith("Figure 3."))
 
     def test_all_tables_use_dxa_widths_and_balanced_columns(self):
         from tempfile import TemporaryDirectory

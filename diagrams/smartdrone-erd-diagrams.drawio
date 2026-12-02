@@ -8504,8 +8504,8 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="385" y="972" />
-              <mxPoint x="385" y="1400" />
-              <mxPoint x="1333" y="1400" />
+              <mxPoint x="385" y="1313" />
+              <mxPoint x="1333" y="1313" />
               <mxPoint x="1333" y="167" />
             </Array>
           </mxGeometry>

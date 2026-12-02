@@ -53,7 +53,9 @@
             <Array as="points">
               <mxPoint x="503" y="196" />
               <mxPoint x="259" y="196" />
-            </Array></mxGeometry>
+            </Array>
+            <mxPoint as="offset" x="12" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="e_not_insp" edge="1" parent="1" source="notifications" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=11;html=1;labelBackgroundColor=#ffffff;exitPerimeter=0;entryPerimeter=0;exitX=0.58;exitY=1;entryX=0.58;entryY=0.242;" target="inspections" value="«access»">
           <mxGeometry x="-0.45" relative="1" as="geometry"></mxGeometry>
@@ -70,7 +72,9 @@
             <Array as="points">
               <mxPoint x="820" y="220" />
               <mxPoint x="219" y="220" />
-            </Array></mxGeometry>
+            </Array>
+            <mxPoint as="offset" x="12" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="e_dash_usr" edge="1" parent="1" source="dashboard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=11;html=1;labelBackgroundColor=#ffffff;exitPerimeter=0;entryPerimeter=0;exitX=0;exitY=0.6;entryX=0;entryY=0.6;" target="users" value="«import»">
           <mxGeometry x="0.05" relative="1" as="geometry">
@@ -97,7 +101,9 @@
             <Array as="points">
               <mxPoint x="248" y="352" />
               <mxPoint x="860" y="352" />
-            </Array></mxGeometry>
+            </Array>
+            <mxPoint as="offset" x="-15" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="e_usr_bus" edge="1" parent="1" source="bj_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=11;html=1;labelBackgroundColor=#ffffff;exitPerimeter=0;entryPerimeter=0;entryX=0.5;entryY=0.242;" target="users" value="«import»">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
@@ -313,14 +319,18 @@
             <Array as="points">
               <mxPoint x="661" y="438" />
               <mxPoint x="207" y="438" />
-            </Array></mxGeometry>
+            </Array>
+            <mxPoint as="offset" x="12" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="we_rep_con" edge="1" parent="1" source="w_rep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=11;html=1;labelBackgroundColor=#ffffff;exitPerimeter=0;entryPerimeter=0;exitX=0.25;exitY=1;entryX=0.65;entryY=1;" target="w_con" value="«use»">
           <mxGeometry x="-0.2" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="901" y="456" />
               <mxPoint x="475" y="456" />
-            </Array></mxGeometry>
+            </Array>
+            <mxPoint as="offset" x="6" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="we_sh_bus" edge="1" parent="1" source="wj_sh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;strokeColor=#000000;fontColor=#000000;strokeWidth=1.2;fontSize=11;html=1;labelBackgroundColor=#ffffff;exitPerimeter=0;entryPerimeter=0;entryX=0.5;entryY=0.25;" target="w_shared" value="«import»">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
