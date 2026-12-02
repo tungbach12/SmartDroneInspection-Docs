@@ -7,7 +7,7 @@ weight: 10
 
 This folder is the editable source for the Report 5 workbook (`Report5_Test Report.xlsx`). The workbook
 template is kept unchanged under `template/`; the Markdown files are the
-working source for current test cases, execution rounds, and statistics across four login roles (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`) and twenty-four atomic features (`FE-01` to `FE-24`) spanning four main flows (`MF1` to `MF4`). Legacy maintenance tests are retired from active coverage.
+working source for current test cases, execution rounds, and statistics across four login roles (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`) and twenty-four atomic features (`FE-01` to `FE-24`) spanning four main flows (`MF1` to `MF4`).
 
 See [README.md](README.md) for the editing workflow.
 

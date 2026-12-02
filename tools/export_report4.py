@@ -40,6 +40,24 @@ def blocks(reports):
                 block.table_widths = (1150, 3350, 4850)
             elif header == "Date":
                 block.table_widths = (1175, 810, 1234, 5585)
+            elif header == "Design Invariant":
+                block.table_widths = (2450, 2650, 4250)
+            elif header == "Module Endpoint":
+                block.table_widths = (2650, 1100, 1950, 3650)
+            elif header == "Service Container":
+                block.table_widths = (1750, 2250, 2250, 3100)
+            elif header == "Control Layer":
+                block.table_widths = (2350, 2850, 4150)
+            elif header == "Pipeline Stage":
+                block.table_widths = (2350, 2750, 4250)
+            elif header == "Index Name":
+                block.table_widths = (2850, 2650, 3850)
+            elif header == "Snapshot / Constraint":
+                block.table_widths = (2450, 2350, 4550)
+            elif header == "Domain Event":
+                block.table_widths = (2750, 1450, 1850, 3300)
+            elif header == "Table & Column":
+                block.table_widths = (2850, 1650, 2450, 2400)
             previous = result[index - 1]
             if previous.kind in {"paragraph", "heading"}:
                 previous.keep_with_next = True

@@ -31,23 +31,23 @@ The system use cases are organized into five role- and capability-focused UML vi
 
 ![UC-1 Authentication and Public Access Use Case Diagram](assets/diagrams/uc-1-auth-public.png)
 
-Figure 2.1 Use Case Diagram — `UC-1` Authentication & Public Access.
+*Figure 2.1 — Use Case Diagram (`UC-1`: Authentication & Public Access).*
 
 ![UC-2 Assets, Drones and Partner Onboarding Use Case Diagram](assets/diagrams/uc-2-assets-drones-onboarding.png)
 
-Figure 2.2 Use Case Diagram — `UC-2` Assets, Drones & Partner Onboarding.
+*Figure 2.2 — Use Case Diagram (`UC-2`: Assets, Drones & Partner Onboarding).*
 
 ![UC-3 Contracting, Dispatch and Field Execution Use Case Diagram](assets/diagrams/uc-3-contracting-field.png)
 
-Figure 2.3 Use Case Diagram — `UC-3` Contracting, Dispatch & Field Execution.
+*Figure 2.3 — Use Case Diagram (`UC-3`: Contracting, Dispatch & Field Execution).*
 
 ![UC-4 AI Inspection, Reporting and Financial Settlement Use Case Diagram](assets/diagrams/uc-4-ai-reporting-settlement.png)
 
-Figure 2.4 Use Case Diagram — `UC-4` AI Inspection, Reporting & Financial Settlement.
+*Figure 2.4 — Use Case Diagram (`UC-4`: AI Inspection, Reporting & Financial Settlement).*
 
 ![UC-5 Platform Administration and Analytics Use Case Diagram](assets/diagrams/uc-5-platform-admin.png)
 
-Figure 2.5 Use Case Diagram — `UC-5` Platform Administration & Analytics.
+*Figure 2.5 — Use Case Diagram (`UC-5`: Platform Administration & Analytics).*
 
 #### 2.2.2 Descriptions
 
@@ -56,7 +56,7 @@ Figure 2.5 Use Case Diagram — `UC-5` Platform Administration & Analytics.
 | UC-01 | Sign In and Manage Account | All Roles | Users securely sign in by password, one-time code, or Google, manage their personal account information, and end their own active sessions. |
 | UC-02 | Govern Platform Accounts, Building Categories, and Finance | `ADMIN`, `MANAGER` | Authorized platform staff manage platform accounts and the building asset category catalogue; `ADMIN` maintains pilot-licence classes, required drone-document configuration, Inspector rating criteria, finance settings, and AI inference settings. |
 | UC-03 | Register Customer Account and Initial Building | `CUSTOMER`, public | A prospective Customer registers a Customer account with an initial building. The service screens the location: prohibited airspace prevents registration, restricted airspace attaches an amber flight-permit advisory warning while activating the account and initial building immediately, and clear locations proceed normally. Screening does not grant governmental clearance. |
-| UC-04 | Manage Buildings and Reference Documents | `CUSTOMER` | Customers register and maintain their buildings and reference documents, and may retire buildings no longer in service. Building locations are screened for prohibited airspace. |
+| UC-04 | Manage Buildings and Reference Documents | `CUSTOMER` | Customers register and maintain their buildings and reference documents, and may retire buildings permanently from future scheduling while preserving historical records. Building locations are screened for prohibited airspace. |
 | UC-05 | Submit and Review Partner Inspector Application | Public, `INSPECTOR`, `MANAGER`, `ADMIN` (read-only) | A prospective partner Inspector submits a public application with identity, pilot-licence details, and a licence scan. `MANAGER` reviews it, approves it or rejects it with reasons, and records the signed partner contract (`ADMIN` has read-only oversight). An account is created only after approval; approval does not require drone ownership. |
 | UC-06 | Register and Review Inspector-Owned Drones | `INSPECTOR`, `MANAGER`, `ADMIN` (configuration &amp; read-only) | An Inspector registers an owned drone with photographs, outdoor flight capabilities, safety checklist items, and the registration, ownership, and technical-inspection documents configured by `ADMIN`. `MANAGER` reviews and approves or rejects the application before the drone becomes eligible for assignment. |
 | UC-07 | Request Inspection, Negotiate, and Accept a Quotation | `CUSTOMER`, `MANAGER` | A Customer submits a one-time or recurring service request for a building, exchanges messages with the assigned `MANAGER`, reviews a VND quotation, and accepts the current active quotation. Changes to commercial terms require a revised quotation. |
@@ -204,7 +204,7 @@ The specifications below detail preconditions, main flows, alternative and excep
 | **Actors** | Non-author `MANAGER` (independent reviewer and publisher); `INSPECTOR` (report author); `ADMIN` (read-only oversight); `SYSTEM` |
 | **Trigger** | Assigned `INSPECTOR` explicitly submits a compiled report version (`Submitted`), and another `MANAGER` opens Workspace Review. |
 | **Preconditions** | Findings baseline is confirmed; report version is `Submitted`; reviewing `MANAGER` is not the report author. |
-| **Main Success Flow** | 1. The independent Manager reviews confirmed findings, evidence, and the report.<br>2. The Manager approves and publishes the official report directly without waiting for Inspector payout, completing the inspection.<br>3. The Customer can open the published report and download its PDF. |
+| **Main Success Flow** | 1. The independent Manager reviews confirmed findings, evidence, and the report.<br>2. The Manager approves and publishes the official report directly upon approval, completing the inspection.<br>3. The Customer can open the published report and download its PDF. |
 | **Alternative & Exception Flows** | - **Self-review or Admin decision attempt:** Author self-approval or any `ADMIN` review or publication attempt is refused.<br>- **Return for revision:** `MANAGER` returns the report with mandatory written reasons (`Returned`, `MSG15`, `MSG30`), reverting the occurrence to `Field Completed`.<br>- **Superseding version:** Publishing a revised report marks the prior published version `Superseded` while preserving it. |
 | **Postconditions** | Immutable `Published` report and cached A4 PDF become visible to the owning `CUSTOMER` from publication onward. |
 | **Related Rules & Messages** | `BR-37`, `BR-38`, `BR-39`, `BR-40`, `BR-42`, `BR-43`, `BR-46`, `BR-55`; `MSG15`, `MSG20`, `MSG22`, `MSG30`. |
@@ -218,6 +218,6 @@ The specifications below detail preconditions, main flows, alternative and excep
 | **Trigger** | Assigned `INSPECTOR` submits a compiled inspection report (`Submitted`). |
 | **Preconditions** | Findings baseline is confirmed; any `Resolved` re-inspection verdicts remain within their `90`-day validity window. |
 | **Main Success Flow** | 1. An independent Manager approves and publishes the report.<br>2. The Customer reviews the published report and selects **Accept report**, starting the payment deadline.<br>3. The Customer pays the outstanding balance via Sepay VietQR or VNPay, or the Manager confirms a manual transfer. The Customer can download the receipt and the Inspector payout becomes eligible.<br>4. The Manager settles the net Inspector payout and verifies that its status is `Paid`. |
-| **Alternative & Exception Flows** | - **Returned report:** Reviewer returns the report with mandatory reasons (`Returned`, `MSG15`, `MSG30`), reverting the inspection for Inspector revision.<br>- **Payout gate and hold:** Inspector payout cannot be made before confirmed Customer payment; active pending refunds place a hold on unpaid payouts.<br>- **Evidence-backed refund:** `MANAGER` initiates a refund (`Initiated`), completes external transfer, and records exact 5-part allocation (`Completed`), creating a separate Inspector receivable if payout was already `Paid`. |
+| **Alternative & Exception Flows** | - **Returned report:** Reviewer returns the report with mandatory reasons (`Returned`, `MSG15`, `MSG30`), reverting the inspection for Inspector revision.<br>- **Payout gate and hold:** Inspector payout cannot be made before confirmed Customer payment; active pending refunds place a hold on unpaid payouts.<br>- **Evidence-backed refund:** `MANAGER` initiates a refund (`Initiated`), completes external transfer, and records an exact three-bucket commission-only allocation (`Completed`), creating a separate Inspector receivable if payout was already `Paid`. |
 | **Postconditions** | Official versioned deliverable, verified payment ledger, payout and receivable records, and `DroneKnowledgeAI` indexed findings are preserved. |
 | **Related Rules & Messages** | `BR-37`–`BR-51`; `MSG07`, `MSG15`, `MSG20`, `MSG22`, `MSG30`, `MSG46`–`MSG50`. |
