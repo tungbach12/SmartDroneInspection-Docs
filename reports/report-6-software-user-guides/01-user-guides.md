@@ -602,11 +602,11 @@ After completing the field session, open **Field Evidence** with the inspection 
 
 ❶ Turn on **Show detected regions** to compare the marked region with the evidence photo.
 
-❷ Choose a decision for the finding: select **Confirm** when supported by the evidence, **Edit / Change defect** to adjust the label or severity, or **Remove** if the suggestion is not supported.
+❷ Select **Confirm**, **Edit**, or **Remove** on the finding.
 
-*Optional:* Before confirming, use **Draft note with AI** to prepare a suggested note and open **References** if sources are available. Review the text and source evidence before saving.
+*Optional:* Select **Draft note with AI** and review the note and any **References** before saving.
 
-If AI misses a defect, open **Add manual finding** on the capture. Choose or enter the **Defect label**, select **Severity**, and write a **Note**. Mark the affected region if useful, then select **Save manual finding** and check the resulting entry.
+To add a missed defect, select **Add manual finding** on its capture. Enter the **Defect label**, **Severity**, and **Note**, then select **Save manual finding**. To change its linked capture, select **Edit**, choose the file in **Evidence**, and select **Save correction**.
 
 ![Evidence, suggested note and finding decision](assets/manual/wf5-03-ins-findings-card.png)
 
@@ -614,13 +614,13 @@ If AI misses a defect, open **Add manual finding** on the capture. Choose or ent
 
 **Step 15 — Confirm the findings baseline and proceed to report.**
 
-❶ Review confirmed findings marked **Included in report** under **Inspector findings** (use **Edit** or **Remove** if adjustments are needed while unsubmitted). Resolve or remove any **Unconfirmed** suggestions before continuing.
+❶ Check the **Confirmed** findings under each capture. Resolve any **Unconfirmed** suggestions.
 
 ❷ Once field work is complete and evidence is available, select **Continue to Report** to confirm the findings and open **Review & Submit**. If there are no findings, review the confirmation and select **Confirm and continue**.
 
-![Confirmed findings baseline and navigation to Review & Submit](assets/manual/wf5-04-ins-findings-confirm.png)
+![Confirmed finding on its evidence capture and the Continue to Report button](assets/manual/wf5-04-ins-findings-confirm.png)
 
-*Figure 6.36 — Confirmed findings baseline and navigation to Review & Submit.*
+*Figure 6.36 — Confirmed finding on its evidence capture and the Continue to Report button.*
 
 ### 3.5 Flow 4: Report Publication, Customer Settlement, Payout, Refunds and Re-Inspection
 
