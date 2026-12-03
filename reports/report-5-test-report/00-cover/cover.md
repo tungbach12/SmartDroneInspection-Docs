@@ -6,6 +6,6 @@
 | Project Code | GFA26SE139 |
 | Creator | FA26SE112 (Trần Hoàng Trung Hiếu, Phùng Trung Quốc, Trương Thái Như, Trần Tùng Bách) |
 | Reviewer/Approver | Phạm Minh Trí |
-| Issue Date | 2026-12-02 |
-| Document Code | GFA26SE139_Test_Report_v3.31 |
-| Version | 3.31 |
+| Issue Date | 2026-12-03 |
+| Document Code | GFA26SE139_Test_Report_v3.32 |
+| Version | 3.32 |
