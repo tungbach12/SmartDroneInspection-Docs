@@ -16,4 +16,4 @@ weight: 70
 | Test cases and round results | V references the companion workbook | Report 5 Test Report workbook v3.31 |
 | Installation and operating instructions | VI | Report 6 Software User Guides |
 
-Use the feature ID in Chapter III to find its design entry and verification cases in Chapter IV. Chapter V explains the execution status of those cases. Chapter VI covers web portal workflows by role and includes the Customer mobile app setup instructions.
+Use the feature ID in Chapter III to find its design in Chapter IV. Chapter V explains test coverage and execution status, and the companion workbook contains the detailed test cases. Chapter VI covers web portal workflows by role and includes the Customer mobile app setup instructions.
