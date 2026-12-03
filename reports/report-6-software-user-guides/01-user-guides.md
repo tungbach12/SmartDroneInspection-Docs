@@ -188,9 +188,9 @@ Enter a **Description**, **Structure height (m)** and **Footprint area (m²)** i
 
 ❶ Check the airspace result for the pin.
 
-❷ Select **Xác nhận vị trí này** (Confirm this location). Back in **New Asset**, check the location and select **Create Asset**. Confirm the asset appears in **Assets**.
+❷ Select **Confirm this location**. Back in **New Asset**, check the location and select **Create Asset**. Confirm the asset appears in **Assets**.
 
-If the app blocks confirmation for a no-fly zone, review the pin. The **Restricted airspace** result allows you to save the location. Verify applicable flight permissions separately before field work.
+If the app blocks confirmation for a no-fly zone (**Invalid (Inside no-fly zone)**), review the pin. Locations inside a restricted zone can still be confirmed and saved. Verify applicable flight permissions separately before field work.
 
 ![Building location and airspace result](assets/manual/wf1-03-airspace-map.png)
 
@@ -224,9 +224,9 @@ Have your email address, clear photos of the front and back of your citizen ID c
 
 ❶ Enter your full name, email, password and password confirmation. Enter a phone number if you want to include one.
 
-❷ Select **Tiếp tục** (Continue).
+❷ Select **Continue**.
 
-On the identity and licence page, upload both citizen ID photos, verify the citizen ID or passport number, enter the UAV licence number and select the licence class. Upload the licence scan. Add the expiry date and address or operating area if available, then select **Tiếp tục** (Continue). On the verification page, enter the six-digit email code and select **Xác thực & Nộp hồ sơ xét duyệt** (Verify and submit for review). Check for **Nộp Hồ sơ Thành công** (Application submitted).
+On the identity and licence page, upload both citizen ID photos (**Front side** and **Back side**), verify the citizen ID or passport number, enter the UAV licence number and select the licence class. Upload the licence scan. Add the expiry date and residential address or operating area if available, then select **Continue**. On the verification page, enter the six-digit email code and select **Verify & submit for review**. Check for **Application Submitted**.
 
 ![Partner Inspector application stages](assets/manual/wf2-01-inspector-apply.png)
 
@@ -842,7 +842,7 @@ Open **Dashboard** in the Administrator portal to verify platform KPIs and servi
 
 Open **Platform accounts** in the Governance section.
 
-❶ Select **+ New account** to provision new internal operator accounts (**ADMIN** or **MANAGER**) or customer accounts.
+❶ Select **+ New account** to provision platform accounts (**ADMIN**, **MANAGER**, **CUSTOMER**, or **INSPECTOR**).
 
 ❷ Search by name or email, filter by role or account status, and select **Manage** on any directory row to inspect details or adjust account access.
 
@@ -914,9 +914,9 @@ Open **Asset catalog** in the Administrator portal.
 
 #### System audit verification
 
-**Step 8 — Review administrative and operational Audit Logs.**
+**Step 8 — Review administrative and operational activity logs.**
 
-Open **Audit logs** in the Administrator portal to verify account provisioning, policy changes, and partner approvals.
+Open **Activity log** in the Administrator Governance section (or follow **Audit logs** from **Dashboard**) to review **Platform activity log** for account provisioning, policy changes, and partner approvals.
 
 ❶ Filter logs by actor or target query, **Action**, **Outcome**, or **Time range**.
 

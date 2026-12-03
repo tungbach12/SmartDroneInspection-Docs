@@ -9,7 +9,7 @@ Read this alongside [README.md](README.md) before editing any report or tool.
 
 - Never commit directly to `main`. Create or switch to a dedicated branch (`docs/<scope>-<short-description>` or `fix/<scope>`).
 - Never modify original template binaries (`tools/templates/`, `reports/report-5-test-report/template/Report5_Test Report.xlsx`) or hand-edit exported files under `reports/generated/`.
-- **Record of Changes row budget:** Keep **1–3 consolidated content rows** for **Reports 1–5** and **1 consolidated content row** for **Reports 6–7**, leaving the remaining rows blank to preserve the official table shell (merge incremental updates into the latest milestone row instead of adding a new row per minor edit).
+- **Record of Changes row budget:** Keep **1–3 consolidated content rows** for **Reports 1–5**, **0–1 consolidated content rows** for **Report 6**, and **1 consolidated content row** for **Report 7**, leaving the remaining rows blank to preserve the official table shell (merge incremental updates into the latest milestone row instead of adding a new row per minor edit).
 - **Automatic Index & TOC sync:** Keep `w:updateFields w:val="true"` and `doNotAutoCompressPictures="true"` enabled in exported Word packages (`tools/report_ooxml.py`), synchronize `report-7-final-project-report/07-submission-index.md`, `report-5-test-report/` index/statistics, and `_index.md` metadata whenever versions or sections change, and refresh Word fields before final handover.
 - Scope edits strictly to the requested report or feature owner slice (`FE-01`–`FE-24`); do not alter or renumber another owner's feature sections or test rows without coordination.
 
