@@ -11,7 +11,7 @@ source_docx: report2-project-management-plan.docx
 | --- | --- | --- | --- |
 | 08 Oct 2026 | A | Project Team | Initial Project Management Plan covering Agile Scrum process, WBS estimation, milestones, and team allocation. |
 | 27 Nov 2026 | M | Project Team | Final release update synchronizing 24-feature scope, deliverables, risks, and test milestones. |
-|  |  |  |  |
+| 02 Dec 2026 | M | Project Team | Aligned WBS flow grouping (`MF1`: `FE-01`–`FE-04`, `FE-06`–`FE-07`; `MF2`: `FE-08`–`FE-12`; `MF3`: `FE-13`–`FE-17`; `MF4`: `FE-05`, `FE-18`–`FE-24`). |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
@@ -35,10 +35,10 @@ The estimate covers 24 features across `MF1`–`MF4` and totals 208 man-days. Si
 
 | # | WBS Item | Complexity | Est. Effort (man-days) |
 | --- | --- | --- | --- |
-| 1 | Onboarding, Airspace Map & Financial Ledger (`MF1`, `FE-01`–`FE-05`) | Complex | 43 |
-| 2 | Buildings, Commercial Service, Chat & Notifications (`MF2`, `FE-06`–`FE-12`) | Complex | 45 |
-| 3 | Field Execution, AI Inference, RAG & Report Publication (`MF3`, `FE-13`–`FE-18`) | Complex | 48 |
-| 4 | Acceptance, Payment Settlement, Payouts & Re-inspection (`MF4`, `FE-19`–`FE-24`) | Complex | 42 |
+| 1 | Identity, Partner, Drone & Building Onboarding and Airspace Screening (`MF1`, `FE-01`–`FE-04`, `FE-06`–`FE-07`) | Complex | 49 |
+| 2 | Commercial Service, Dispatch, Messaging & Notifications (`MF2`, `FE-08`–`FE-12`) | Complex | 32 |
+| 3 | Flight Permits, Field Execution, Evidence & AI Analysis (`MF3`, `FE-13`–`FE-17`) | Complex | 40 |
+| 4 | Report Publication, Acceptance, Settlement, Ledger & Re-inspection (`MF4`, `FE-05`, `FE-18`–`FE-24`) | Complex | 57 |
 | 5 | Cross-cutting foundation | Complex | 18 |
 | 6 | Verification, coordination & documentation | Medium | 12 |
 | | **Total** | | **208** |
@@ -97,7 +97,7 @@ The SmartDroneInspection project adopted the Agile Scrum methodology as its prim
 
 - The project scope evolved based on supervisor feedback, domain regulations, and academic milestone requirements across the twenty-four atomic product features (`FE-01`–`FE-24`).
 - The team size is small, consisting of 4 members, making Scrum lightweight, transparent, and effective.
-- Incremental delivery allowed early end-to-end validation of core building-inspection workflows (`MF1` onboarding and airspace screening, `MF2` service requests and dispatch, `MF3` field execution and AI defect detection, and `MF4` report publication and online payment settlement).
+- Incremental delivery allowed early end-to-end validation of core building-inspection workflows (`MF1` onboarding, building registry, and airspace screening, `MF2` commercial service and dispatch, `MF3` field execution and AI defect detection, and `MF4` report publication, financial ledger, and online payment settlement).
 - Frequent sprint reviews and supervisor checkpoints reduced late-stage integration and API-contract rework across the web, mobile, and backend repositories.
 
 The project was divided into short sprints aligned with the five delivery milestones (`M1`–`M5`), with each sprint focusing on a prioritized vertical slice of features, automated tests, and matching documentation updates.
@@ -148,7 +148,7 @@ Work was sliced vertically: a feature counted as complete only when its backend 
 | D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 53-table application schema (55 `public` tables including history and outbox), and detailed design per feature. |
 | D3 | Working platform across four repositories | 2026-11-15 | Integrated backend service, four-portal web application, Customer mobile client, and documentation tooling. |
 | D4 | Automated test suites | 2026-11-17 | Backend, frontend, and mobile suites verified. |
-| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Twenty-four feature sheets (`Feature 1`–`Feature 24`) covering `80` verified active test cases (`80/80 Passed`) plus the compiled Report 5 test workbook and unit-test matrix. |
+| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Twenty-four feature sheets (`Feature 1`–`Feature 24`) covering `83` verified active test cases (`83/83 Passed`) plus the compiled Report 5 test workbook and unit-test matrix. |
 | D6 | Release package and user guides (Report 6) | 2026-11-19 | Installation guide and illustrated role workflows mapped to `FE-01`–`FE-24`. |
 | D7 | Project introduction and management plan (Reports 1 and 2) | 2026-11-19 | Scope, comparators, weighted WBS estimation (`208` md), and process. |
 | D8 | Final project report (Report 7) | 2026-11-25 | Consolidated defence document covering all twenty-four product features across Chapters I–VI. |

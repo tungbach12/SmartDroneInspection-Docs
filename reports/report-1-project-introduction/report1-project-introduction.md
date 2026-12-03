@@ -11,7 +11,7 @@ source_docx: report1-project-introduction.docx
 | --- | --- | --- | --- |
 | 05 Oct 2026 | A | Project Team | Initial Project Introduction covering problem context, scope, stakeholders, and product overview. |
 | 27 Nov 2026 | M | Project Team | Final release alignment covering MF1–MF4, four human roles, major features, and operational overview. |
-|  |  |  |  |
+| 02 Dec 2026 | M | Project Team | Aligned FE-06 and FE-07 under MF1, updated MF2 scope (FE-08–FE-12), and synchronized MF1–MF4 feature grouping. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
@@ -102,17 +102,17 @@ The scope of SmartDroneInspection covers the end-to-end coordination platform ac
 
 Twenty-four atomic product features define the delivered scope across the four main operational flows (`MF1`–`MF4`):
 
-**Main Flow 1 (`MF1`) — Identity, Partner and Drone Onboarding & Airspace Screening (`FE-01`–`FE-04`)**
+**Main Flow 1 (`MF1`) — Identity, Partner, Drone & Building Onboarding and Airspace Screening (`FE-01`–`FE-04`, `FE-06`–`FE-07`)**
 
 1. **`FE-01` — Account Authentication, OTP & 4-Role Access Control.** Customer account and initial building onboarding, password sign-in with lockout and email one-time-code verification, Customer mobile Google sign-in, session refresh management, self-service profile updates, bilingual UI, and strict four-role access boundaries across Administrators, Managers, Customers, and Inspectors.
 2. **`FE-02` — Partner Inspector Application & Qualification Management.** Public partner application with mandatory front and back citizen ID (CCCD) photos and pilot-licence scan, safe duplicate-email handling, platform review and account creation upon approval, pilot-licence qualification profiles, flight history logs, and automated expiry readiness checks.
 3. **`FE-03` — Inspector-Owned Drone Registration & Fleet Management.** Administrator-configurable document and capability requirements, Inspector drone submission or renewal with required documents, at least one real photograph, weight classification, and active, maintenance, or retired serviceability states.
 4. **`FE-04` — Interactive Location Map & No-Fly Zone Airspace Screening.** Interactive Vietnam map coordinate picker across web and customer mobile, coordinate validation, and airspace zone screening refusing prohibited locations while displaying advisory restricted-zone permit warnings.
-
-**Main Flow 2 (`MF2`) — Buildings, Airspace Screening, Commercial Service, Messaging & Notifications (`FE-06`–`FE-12`)**
-
 5. **`FE-06` — Building Asset Registry & Reference Documents.** Building registry across six supported structural categories with structural specifications, plain-text ownership details, duplicate-free engineering reference documents, and permanent retirement locking.
 6. **`FE-07` — Restricted Airspace Advisory Warning & Immediate Onboarding.** Customers can save buildings in clear and restricted zones. The restricted-zone advisory explains the permit requirement and links to official airspace rules. No-fly zones block building registration.
+
+**Main Flow 2 (`MF2`) — Commercial Service, Dispatch, Messaging & Notifications (`FE-08`–`FE-12`)**
+
 7. **`FE-08` — Service Requests, Inspection Checkpoints & VND Quotations.** Commercial request, checkpoint, and quotation workflow covering Administrator category-standard checkpoints, building default checkpoint seeding (locked once inspected), per-request checkpoint configuration, one-time or monthly recurring cadences (2–100 occurrences, 20-day lead time), single-Manager claim, and VND quotation negotiation.
 8. **`FE-09` — Offline Signed Contract & Occurrence Dispatch Scheduling.** Signed paper agreement recording, Admin-configurable online contract deposit via `Sepay VietQR` or `VNPay` with official PDF deposit receipt proof before dispatch, automatic creation of recurring inspection occurrences, cross-customer schedule-conflict and qualification checks before dispatch, bulk crew assignment, abort recovery, and mobile tracking parity.
 9. **`FE-10` — Messaging (Order Chat, Partner Chat & Inspection Chat).** Separated Customer–Manager commercial order chat, Manager–Partner Inspector pre-dispatch coordination chat, and private Customer–Inspector per-inspection coordination chat supporting up to five verified attachments (`10 MiB` per file, `20 MiB` per message), Administrator exclusion, and read-only Manager contact cards.
