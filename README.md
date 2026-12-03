@@ -201,15 +201,15 @@ Mỗi loại sơ đồ gom các biến thể/tính năng thành nhiều tab `<di
 | File `.drawio` | Số tab | Nội dung các tab | Dùng chính cho Report |
 | --- | :---: | --- | --- |
 | `diagrams/smartdrone-context-diagram.drawio` | 1 | `Context Diagram` | Report 3 §1, Report 7 §III.1 |
-| `diagrams/smartdrone-architecture-diagram.drawio` | 1 | `System Architecture` | Report 4 §1.1, Report 7 §IV.1.1 |
+| `diagrams/smartdrone-architecture-diagram.drawio` | 4 | Kiến trúc tổng thể, triển khai, phân quyền media và xử lý nền | Report 4 §1.1, Report 7 §IV.1.1 |
 | `diagrams/smartdrone-use-case-diagrams.drawio` | 5 | `UC-1` .. `UC-5` theo cụm nghiệp vụ | Report 3 §2.2, Report 7 §III.2 |
 | `diagrams/smartdrone-package-diagrams.drawio` | 3 | `Backend`, `Web Portal`, `Mobile App` | Report 4 §1.2, Report 7 §IV.1.2 |
 | `diagrams/smartdrone-erd-diagrams.drawio` | 6 | `Conceptual Overview (Chen)` + `Logical 1`..`5` | Report 3 §3.1.5, Report 4 §2, Report 7 |
-| `diagrams/smartdrone-state-diagrams.drawio` | 7 | `ServiceRequest`, `Occurrence`, `Inspection`, `FieldSession`, `InspectionReport`, `ServicePayment`, `InspectorPayout` | Report 4 §2/3, Report 7 §IV |
+| `diagrams/smartdrone-state-diagrams.drawio` | 9 | `ServiceRequest`, `Occurrence`, `Inspection`, `FieldSession`, `InspectionReport`, `ServicePayment`, `InspectorPayout`, `EvidenceUploadSession`, `ServiceRefund` | Report 4 §2/3, Report 7 §IV |
 | `diagrams/smartdrone-activity-diagrams.drawio` | 5 | `MF1A`, `MF1B`, `MF2`, `MF3`, `MF4` | Report 3, Report 4, Report 7 |
 | `diagrams/smartdrone-screen-flow-diagrams.drawio` | 2 | `Web Application Screen Flow`, `Mobile Application Screen Flow` | Report 3 §3.1.1, Report 7 §III.3.1.1 |
-| `diagrams/smartdrone-class-diagrams.drawio` | 9 | `FE-01`, `FE-02`, `FE-03`, `FE-09`, `FE-14`, `FE-16`, `FE-17`, `FE-18`, `FE-24` | Report 4 §3, Report 7 §IV.3 |
-| `diagrams/smartdrone-sequence-diagrams.drawio` | 68 | Luồng chính và luồng bổ sung của `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
+| `diagrams/smartdrone-class-diagrams.drawio` | 24 | Class Diagram theo `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
+| `diagrams/smartdrone-sequence-diagrams.drawio` | 84 | Luồng chính và luồng bổ sung của `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
 | `diagrams/smartdrone-process-diagrams.drawio` | 1 | `Agile Scrum Process` | Report 2 §2.1, Report 7 §II.2.1 |
 
 *(Xem thêm tiến độ đồng bộ và thay thế Mermaid bằng ảnh PNG xuất từ `.drawio` trong [development/diagram-synchronization-plan.md](development/diagram-synchronization-plan.md).)*
