@@ -309,7 +309,7 @@ class Report6ManualStructureTests(unittest.TestCase):
 
         # 1. Sequential Figure 6.1 .. 6.N captions with zero gaps or duplicates
         fig_nums = [int(n) for n in re.findall(r"^\*Figure 6\.(\d+)\s+[—-]", text, re.MULTILINE)]
-        self.assertGreaterEqual(len(fig_nums), 70)
+        self.assertTrue(fig_nums)
         self.assertEqual(fig_nums, list(range(1, len(fig_nums) + 1)))
 
         # 2. Every manual image reference resolves cleanly and no orphan PNG remains
@@ -322,10 +322,14 @@ class Report6ManualStructureTests(unittest.TestCase):
         # 3. Every Step block under ## 3. User Manual declares sequential ❶..❸ markers without skipping
         marker_map = {"❶": 1, "❷": 2, "❸": 3}
         user_manual = text.split("## 3. User Manual", 1)[1]
+        self.assertEqual(re.findall(r"^### 3\.[2-5] Flow ([1-4]):", user_manual, re.MULTILINE), list("1234"))
+        self.assertNotRegex(user_manual, r"(?i)\bmobile\b|assets/manual/mob-")
         steps = re.split(r"(?=^\*\*Step \d+\s+—)", user_manual, flags=re.MULTILINE)
         step_blocks = [s for s in steps if s.startswith("**Step ")]
         self.assertEqual(len(step_blocks), len(fig_nums))
         for block in step_blocks:
+            self.assertEqual(len(re.findall(r"!\[[^\]]*\]\(assets/manual/[^)]+\.png\)", block)), 1)
+            self.assertEqual(len(re.findall(r"^\*Figure 6\.\d+\s+[—-]", block, re.MULTILINE)), 1)
             found = [marker_map[m] for m in re.findall(r"^[❶❷❸]", block, re.MULTILINE)]
             self.assertTrue(found, f"Missing numbered callout marker in step: {block.splitlines()[0]}")
             self.assertEqual(found, list(range(1, len(found) + 1)), f"Non-sequential callout markers in {block.splitlines()[0]}: {found}")
