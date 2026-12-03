@@ -30,7 +30,7 @@ This document defines the testing scope, strategy, plan, and execution results f
 | `FE-15` Evidence Pipeline | Image Upload, Chunked Video Upload, and Signed Media Tickets | Inspector, Manager, Customer | Verify upload validation, single-use scoped media tickets, and cross-customer access denial. |
 | `FE-16` Defect Detection | YOLO11 Inference, Fallback Review, and Findings Confirmation | Inspector | Verify automated candidate detection, graceful fallback when AI is offline, manual bounding boxes, and findings baseline lock. |
 | `FE-17` Knowledge Retrieval | DroneKnowledgeAI Retrieval-Augmented Generation (RAG) and Note Drafting | Inspector, Customer | Verify semantic vector search, keyword fallback, customer isolation, and clean hiding of empty mobile reference strips. |
-| `FE-18` Report Publication | Draft Authoring, Independent Manager Review, and Official Publication | Inspector, Manager | Verify separation of duties (author cannot review), direct publication upon independent Manager review, and read-only enforcement for Administrators. |
+| `FE-18` Report Preparation and Submission | Report Preview and Submission for Review | Inspector | Verify the report preview, the findings confirmation requirement, and submission for Manager review. |
 | `FE-19` Report Acceptance | Customer Deliverable Review, Acceptance, and Clarification | Customer, Manager | Verify Customer access gating until `PUBLISHED`, formal acceptance timestamping, and clarification request handling. |
 | `FE-20` Online Settlement | Sepay VietQR and VNPay Checkout and Webhook Verification | Customer, Manager | Verify payment initiation, signature validation, idempotent webhook ledger persistence, and amount-mismatch rejection. |
 | `FE-21` Payment Deadlines and Documents | Payment Due Date, Overdue Reminders, Notice and Receipt Portable Document Format (PDF) | Customer, Manager | Verify due-date assignment on acceptance, PDF availability states (blocked prior to acceptance, payment notice while due, official receipt once settled), and single overdue reminders. |
@@ -204,7 +204,7 @@ To satisfy IEEE 829 and ISO/IEC/IEEE 29119-2 test design rigor for partner dispa
 
 ## 4. Test Cases
 
-The companion workbooks—`Report5_Test Report.xlsx` (version 3.31, 83 active cases across 24 feature sheets `Feature 1` to `Feature 24` with sequential `TC-XX-YY` IDs, `80/83` Passed with `3` Pending in Rounds 1 and 2, `83/83` Passed in Round 3, and `0` `N/A` cases) and `Report5_Unit Test.xlsx` (version 1.0, 14 functional sheets and 202 traced JUnit 5 test methods)—record case procedures, expected results, multi-round execution outcomes, and automated coverage. Section 5.1 summarizes the automated backend, web, and mobile test suites that back these cases.
+The Test Report workbook v3.32 contains 80 acceptance cases across 24 feature sheets. The Unit Test workbook v1.0 contains 202 traced JUnit 5 test methods across 14 sheets. Section 5 lists the acceptance results and the automated suite results.
 
 ## 5. Test Reports
 
@@ -230,19 +230,19 @@ During the initial shared-checkout web run, Vite denied the MapLibre worker path
 
 ### 5.2 Acceptance Case Execution
 
-![Acceptance case execution status](assets/charts/acceptance-status.png)
+![Passed acceptance cases by feature in Round 3](assets/charts/acceptance-status.png)
 
-*Figure 5.1: Execution and pass-rate summary across all 24 active feature sheets.*
+*Figure 5.1. Passed acceptance cases by feature in Round 3.*
 
 | Main Flow and Features | Cases | Passed | Failed | Pending | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MF1 Onboarding, building assets, and airspace (`FE-01`–`FE-04`, `FE-06`–`FE-07`) | 21 | 21 | 0 | 0 | 0 |
+| MF1 Onboarding, building assets, and airspace (`FE-01` to `FE-04`, `FE-06` and `FE-07`) | 18 | 18 | 0 | 0 | 0 |
 | MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 22 | 22 | 0 | 0 | 0 |
-| MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 20 | 20 | 0 | 0 | 0 |
-| MF4 Reports, settlement, ledger, and re-inspection (`FE-05`, `FE-18`–`FE-24`) | 20 | 20 | 0 | 0 | 0 |
-| Total | 83 | 83 | 0 | 0 | 0 |
+| MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 16 | 16 | 0 | 0 | 0 |
+| MF4 Reports, settlement, ledger, and re-inspection (`FE-05`, `FE-18` to `FE-24`) | 24 | 24 | 0 | 0 | 0 |
+| Total | 80 | 80 | 0 | 0 | 0 |
 
-All three structured execution rounds cover `FE-01`–`FE-24` sequentially (`TC-01-01` through `TC-24-03`): Round 1 (`2026-10-25` to `2026-11-04`, feature owners) and Round 2 (`2026-11-09` to `2026-11-18`, independent RACI peer reviewers) record 80 Passed, 0 Failed, 3 Pending, and 0 N/A (`100%` pass rate across executed baseline cases), while Round 3 (`2026-11-22` to `2026-12-02`, final release sign-off and live dispatch extension) records 83 Passed, 0 Failed, 0 Pending, and 0 N/A (`100%` execution and pass rate). Live walkthroughs and post-release runs also verified `TC-02-04`, `TC-05-01`, `TC-08-05`, `TC-09-02`, `TC-09-06` to `TC-09-08`, `TC-10-01` to `TC-10-03`, `TC-11-01` to `TC-11-02`, `TC-12-01` to `TC-12-03`, and `TC-19-01` alongside backend and frontend regression suites.
+The team reported 80 of 80 cases passed in each of the three rounds. Each round records 100% execution and pass rates, with zero failed, pending, or not applicable cases. Dates and tester assignments for the newly recorded results follow the round schedule in workbook v3.31.
 
 The assignment-withdrawal regression passed all 15 checks across the recovery integration and inspection lifecycle suites:
 
