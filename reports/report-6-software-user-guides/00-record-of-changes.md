@@ -9,7 +9,7 @@ source: "Report6_Software User Guides.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 03 Dec 2026 | M | Project Team | Organized the web user manual into four operational flows and a platform administration reference. Expanded the deposit, schedule and crew recovery, field exceptions, refund, payout, and re-inspection procedures. Updated installation instructions and the reference to the Report 5 v3.31 workbook. |
+| 03 Dec 2026 | M | Project Team | Organized the web user manual into four operational flows and a platform administration reference. Expanded the deposit, schedule and crew recovery, flight recording and post-flight checks, refund, payout, and re-inspection procedures. Updated installation instructions and the reference to the Report 5 v3.31 workbook. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

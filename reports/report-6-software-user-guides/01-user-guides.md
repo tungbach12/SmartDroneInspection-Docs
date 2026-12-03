@@ -522,7 +522,7 @@ Open **Inspections** in the Manager portal, select the scheduled inspection, and
 
 #### Field session checklists, telemetry execution and Manager audit
 
-**Step 8 — Start the field session.**
+**Step 8 — Complete pre-flight checks and start the session.**
 
 Confirm the permit is saved for the assigned drone and scheduled window. Open **Pre-flight Check**, verify each **Required checks** item, and review any applicable optional checks. Use **Check all** only after verifying the items it will mark. Record any site observations under **Pre-flight note**.
 
@@ -532,29 +532,35 @@ Confirm the permit is saved for the assigned drone and scheduled window. Open **
 
 *Figure 6.29 — Start action at the end of pre-flight checks.*
 
-**Step 9 — Complete post-flight checks and close the field session.**
+**Step 9 — Complete Flight Operation and record the flight.**
 
-During the flight workflow, use **Flight Operation**. If SmartDroneHub is recording telemetry, select **Complete flight** for the sortie, then **Confirm complete flight** in the dialog. Follow the workspace action to **Post-flight & Items** when the field activity is complete.
+Open **Flight Operation** in the active session. If you fly with Mission Planner and SmartDroneHub receives telemetry, select **Complete flight** after the sortie. Select **Confirm complete flight** to save the flight report.
+
+❶ If live telemetry is unavailable, select **Choose log** to import a flight log from the completed sortie. Use an SRT, CSV, KML, or GPX file up to 15 MB. Check that the flight report appears.
+
+If a supported log is unavailable, select **No supported log? Declare flight manually**. Choose **Reason for no telemetry**, enter **Estimated flight duration (minutes)** and **Field note**, and add the estimated maximum altitude if known. Tick the declaration confirmation and select **Save manual declaration**.
+
+Once the workspace has a flight record, select **Continue to Post-flight & Items**. For a re-inspection, select **Continue to Post-flight Check**.
+
+![Flight log import and manual declaration options](assets/manual/wf4-06-ins-flightsession.png)
+
+*Figure 6.30 — Flight log import and manual declaration controls. In this example, the controls are shown after session closure.*
+
+**Step 10 — Complete the post-flight checklist and close the session.**
 
 ❶ Verify that **Post-flight & Items** is the active workspace step.
 
 ❷ Complete the **Post-flight completion checklist** and mark the **Target Building Inspection Items** you verified.
 
-Select **Complete session & Continue to Evidence** on an open session. The figure shows the saved checklist view, where **Save changes & Continue to Evidence** is available for updates. Supply a reason if the app prompts for an explanation of remaining items. If field work cannot continue, use **Abort session** and record the reason. If the inspection now needs a new schedule or crew, contact the Manager and use the schedule or crew change procedure above.
+If a building item or required check is unchecked, explain why in **Session notes**. Select **Complete session & Continue to Evidence** to close the session. For a re-inspection, select **Complete session & Continue to Defect Verification**.
+
+If field work cannot continue, open **Abort session**, enter the reason and confirm with **Abort session**. Contact the Manager if the inspection needs a new schedule or crew.
 
 ![Post-flight stage and building inspection items](assets/manual/wf4-07-ins-postflight.png)
 
-*Figure 6.30 — Post-flight stage and building inspection items.*
+*Figure 6.31 — Post-flight checklist and building inspection items in the saved checklist view.*
 
-**Step 10 — Import a flight log or declare the flight.**
-
-❶ When fallback import is available, select **Choose log**, then choose an SRT, CSV, KML, or GPX file up to 15 MB. Check that the flight report appears. The figure shows fallback import after session closure.
-
-If you have neither telemetry nor a supported log, select **No supported log? Declare flight manually**. Choose **Reason for no telemetry**, enter **Estimated flight duration (minutes)** and **Field note**, and add the estimated maximum altitude if known. Tick the declaration confirmation, select **Save manual declaration**, and verify the saved declaration.
-
-![Flight log import and manual declaration options](assets/manual/wf4-06-ins-flightsession.png)
-
-*Figure 6.31 — Fallback flight log import and manual declaration on a completed field session.*
+When the workspace allows updates to a completed session, use **Save changes & Continue to Evidence** on **Post-flight & Items**. To add a flight log while the inspection is still at **Field Completed**, return to **Flight Operation**.
 
 **Step 11 — Audit the permit and flight record as Manager.**
 
