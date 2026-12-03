@@ -9,7 +9,7 @@ source: "Report6_Software User Guides.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| 03 Dec 2026 | A | Trần Tùng Bách | Initial software user guides covering installation and user manuals for Web and Mobile. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

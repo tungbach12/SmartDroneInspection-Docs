@@ -9,9 +9,9 @@ source_docx: report1-project-introduction.docx
 
 | Date | A* / M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 05 Oct 2026 | A | Project Team | Initial Project Introduction covering problem context, scope, stakeholders, and product overview. |
-| 27 Nov 2026 | M | Project Team | Final release alignment covering MF1–MF4, four human roles, major features, and operational overview. |
-| 02 Dec 2026 | M | Project Team | Aligned FE-06 and FE-07 under MF1, updated MF2 scope (FE-08–FE-12), and synchronized MF1–MF4 feature grouping. |
+| 05 Oct 2026 | A | Phùng Trung Quốc | Initial project introduction covering background, scope, and product overview. |
+| 27 Nov 2026 | M | Phùng Trung Quốc | Updated workflows, user roles, and feature list for final release. |
+| 02 Dec 2026 | M | Phùng Trung Quốc | Aligned feature grouping across onboarding, service requests, field work, and settlement. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

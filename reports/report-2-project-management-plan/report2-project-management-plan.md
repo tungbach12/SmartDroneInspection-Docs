@@ -9,9 +9,9 @@ source_docx: report2-project-management-plan.docx
 
 | Date | A* / M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 08 Oct 2026 | A | Project Team | Initial Project Management Plan covering Agile Scrum process, WBS estimation, milestones, and team allocation. |
-| 27 Nov 2026 | M | Project Team | Final release update synchronizing 24-feature scope, deliverables, risks, and test milestones. |
-| 02 Dec 2026 | M | Project Team | Aligned WBS flow grouping (`MF1`: `FE-01`–`FE-04`, `FE-06`–`FE-07`; `MF2`: `FE-08`–`FE-12`; `MF3`: `FE-13`–`FE-17`; `MF4`: `FE-05`, `FE-18`–`FE-24`). |
+| 08 Oct 2026 | A | Phùng Trung Quốc | Initial project management plan covering Scrum process, WBS, and milestones. |
+| 27 Nov 2026 | M | Phùng Trung Quốc | Updated 24-feature scope, deliverables, risks, and milestones for final release. |
+| 02 Dec 2026 | M | Phùng Trung Quốc | Aligned WBS feature grouping and effort totals across all four workflows. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
