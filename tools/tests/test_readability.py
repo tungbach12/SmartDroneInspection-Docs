@@ -216,10 +216,24 @@ class DiagramTests(unittest.TestCase):
         assembled = export_report7.blocks(REPORTS)
         for title, exporter in export_report7.CHAPTERS:
             start = next(i for i, b in enumerate(assembled) if b.kind == "heading" and b.text == title)
+            self.assertFalse(assembled[start].page_break_before, title)
             source = exporter.blocks(REPORTS)
             main = next(i for i, b in enumerate(source)
                         if b.kind == "heading" and b.level == 1 and b.text.startswith("II. "))
             self.assertEqual(assembled[start + 1:start + len(source) - main], source[main + 1:])
+
+    def test_report7_attaches_the_toc_page_break_to_the_first_heading(self):
+        from export_common import original
+
+        document = WordDocument(original(OFFICIAL, export_report7.TEMPLATE_NAME))
+        document.fill_cover("SmartDroneInspection", "")
+        document.append(export_report7.blocks(REPORTS)[:1])
+
+        body = children(document.body)
+        first_heading = next(i for i, node in enumerate(body)
+                             if WordDocument.text(node) == "Record of Changes")
+        self.assertEqual(body[first_heading - 1].localName, "sdt")
+        self.assertTrue(descendants(body[first_heading], "pageBreakBefore"))
 
     def test_mermaid_keeps_line_structure_and_is_marked_as_source(self):
         body = exported_document()

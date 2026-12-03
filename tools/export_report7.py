@@ -35,12 +35,13 @@ SOURCES = [HISTORY, FRONT_MATTER, *(path for _, exporter in CHAPTERS for path in
 def blocks(reports):
     result = parse_markdown(reports / HISTORY)
     result.extend(parse_markdown(reports / FRONT_MATTER))
-    for number, (title, exporter) in enumerate(CHAPTERS, 1):
+    for title, exporter in CHAPTERS:
         chapter = exporter.blocks(reports)
         start = next(i for i, block in enumerate(chapter)
                      if block.kind == "heading" and block.level == 1 and block.text.startswith("II. "))
         chapter[start].text = title
-        chapter[start].page_break_before = True
+        chapter[start].page_break_before = False
+        chapter[start].keep_with_next = True
         result.extend(chapter[start:])
     result.extend(parse_markdown(reports / INDEX))
     return result

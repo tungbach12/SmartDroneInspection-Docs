@@ -8,7 +8,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from export_common import render_word
-from report_ooxml import descendants, parse_markdown
+from report_ooxml import parse_markdown
 
 TEMPLATE_NAME = "Report4_Software Design Document.docx"
 SOURCES = ["report-4-software-design-document/" + name + ".md" for name in (
@@ -71,18 +71,9 @@ def blocks(reports):
     return result
 
 
-def prepare_cover(document, _metadata):
-    # The first heading starts its own page. A separate break paragraph
-    # can overflow a full table of contents and create a blank page.
-    separator = document.cover[-1]
-    if (separator.localName == "p" and not document.text(separator).strip()
-            and [br.getAttribute("w:type") for br in descendants(separator, "br")] == ["page"]):
-        document.body.removeChild(document.cover.pop())
-
-
 def export(template, reports, output):
     warnings = ["Historical change rows with extra reference cells are retained in the final description cell"]
-    return render_word(template, reports, output, blocks(reports), warnings, prepare_cover=prepare_cover)
+    return render_word(template, reports, output, blocks(reports), warnings)
 
 
 if __name__ == "__main__":
