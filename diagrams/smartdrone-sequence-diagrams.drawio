@@ -7962,9 +7962,6 @@
             <mxPoint y="-13" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="range_guard" value="For a valid single range. A full response is 200 and an unsatisfiable range returns 416." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontFamily=Helvetica;fontSize=15;fontStyle=2;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=14;" vertex="1" parent="1">
-          <mxGeometry x="156" y="588" width="624" height="35" as="geometry" />
-        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
