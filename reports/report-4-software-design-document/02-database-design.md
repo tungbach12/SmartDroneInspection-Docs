@@ -11,31 +11,31 @@ PostgreSQL stores 53 application tables. MinIO stores private contracts, permits
 
 ![Conceptual Entity Relationship Overview](assets/diagrams/erd-conceptual-overview.png)
 
-*Figure 4.8 Conceptual Entity Relationships*
+*Figure 4.7 Conceptual Entity Relationships*
 
 ![Logical ERD 1: Users, Onboarding & Governance](assets/diagrams/erd-logical-1-users-governance.png)
 
-*Figure 4.9 Accounts and Governance*
+*Figure 4.8 Accounts and Governance*
 
 ![Logical ERD 2: Assets, Drones & Platform Configuration](assets/diagrams/erd-logical-2-assets-drones-config.png)
 
-*Figure 4.10 Buildings, Drones, and Settings*
+*Figure 4.9 Buildings, Drones, and Settings*
 
 ![Logical ERD 3: Service Requests, Dispatch & Field Operations](assets/diagrams/erd-logical-3-requests-field-ops.png)
 
-*Figure 4.11 Requests, Dispatch, and Field Work*
+*Figure 4.10 Requests, Dispatch, and Field Work*
 
 ![Logical ERD 4: Evidence, AI & Inspection Reports](assets/diagrams/erd-logical-4-evidence-ai-reports.png)
 
-*Figure 4.12 Evidence, Findings, and Reports*
+*Figure 4.11 Evidence, Findings, and Reports*
 
 ![Logical ERD 5: Finance, Refunds & Receivables](assets/diagrams/erd-logical-5-finance-refunds.png)
 
-*Figure 4.13 Payments, Payouts, and Refunds*
+*Figure 4.12 Payments, Payouts, and Refunds*
 
 ![Complete SmartDroneInspection physical ERD in Compact layout](assets/diagrams/smartdrone-physical-erd-compact.png)
 
-*Figure 4.14 Physical Database Schema*
+*Figure 4.13 Physical Database Schema*
 
 **Table Descriptions**
 
