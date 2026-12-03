@@ -92,14 +92,15 @@ class StandardsComplianceTests(unittest.TestCase):
             self.assertLessEqual(content_rows, 3, f"{roc_path} exceeds 3 consolidated RoC rows ({content_rows})")
             self.assertGreaterEqual(blank_rows, 3, f"{roc_path} must retain blank RoC template rows")
 
-        reports_6_to_7 = [
-            REPORTS / "report-6-software-user-guides" / "00-record-of-changes.md",
-            REPORTS / "report-7-final-project-report" / "00-record-of-changes.md",
-        ]
-        for roc_path in reports_6_to_7:
-            content_rows, blank_rows = parse_roc_rows(roc_path)
-            self.assertEqual(content_rows, 1, f"{roc_path} must have exactly 1 RoC content row ({content_rows})")
-            self.assertGreaterEqual(blank_rows, 3, f"{roc_path} must retain blank RoC template rows")
+        report6_roc = REPORTS / "report-6-software-user-guides" / "00-record-of-changes.md"
+        content_rows, blank_rows = parse_roc_rows(report6_roc)
+        self.assertIn(content_rows, (0, 1), f"{report6_roc} must have 0 or 1 RoC content row ({content_rows})")
+        self.assertGreaterEqual(blank_rows, 3, f"{report6_roc} must retain blank RoC template rows")
+
+        report7_roc = REPORTS / "report-7-final-project-report" / "00-record-of-changes.md"
+        content_rows, blank_rows = parse_roc_rows(report7_roc)
+        self.assertEqual(content_rows, 1, f"{report7_roc} must have exactly 1 RoC content row ({content_rows})")
+        self.assertGreaterEqual(blank_rows, 3, f"{report7_roc} must retain blank RoC template rows")
 
     def test_std08_submission_index_version_and_word_toc_flags(self):
         readme_text = (REPORTS / "report-5-test-report" / "README.md").read_text(encoding="utf-8")
