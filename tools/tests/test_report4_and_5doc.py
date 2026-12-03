@@ -12,8 +12,9 @@ from report_ooxml import Package, Spreadsheet, WordDocument, children, descendan
 class Report4And5DocTests(unittest.TestCase):
     def test_report4_sdd_exports_with_embedded_diagrams_and_tables(self):
         result = assert_word_export(self, export_report4)
-        self.assertGreaterEqual(result["tables"], 10)
-        self.assertEqual(result["source_images"], 124)
+        blocks = export_report4.blocks(REPORTS)
+        self.assertEqual(result["tables"], sum(block.kind == "table" for block in blocks))
+        self.assertEqual(result["source_images"], sum(block.kind == "image" for block in blocks))
         self.assertFalse(any("Mermaid" in w for w in result["warnings"]))
 
     def test_report4_tables_follow_architecture_figures_and_use_school_format(self):
@@ -41,7 +42,8 @@ class Report4And5DocTests(unittest.TestCase):
         ]
         self.assertEqual(mid_body_breaks, [])
         tables = [node for node in body if node.localName == "tbl"]
-        self.assertEqual(len(tables), 98)
+        blocks = export_report4.blocks(REPORTS)
+        self.assertEqual(len(tables), sum(block.kind == "table" for block in blocks))
         for table in tables:
             header, *data = children(table, "tr")
             fills = [cell.getAttribute("w:fill") for cell in descendants(header, "shd")]
@@ -55,10 +57,14 @@ class Report4And5DocTests(unittest.TestCase):
                                                  for s in descendants(paragraph, "pStyle")])
 
         captions = [(i, node) for i, node in enumerate(body) if node.localName == "p"
-                    and WordDocument.text(node).startswith("Figure 4.")
-                    and descendants(body[i - 1], "drawing")]
-        self.assertEqual(len(captions), 124)
-        for i, caption in captions:
+                    and WordDocument.text(node).startswith("Figure 4.")]
+        source_images = sum(block.kind == "image" for block in blocks)
+        self.assertEqual(len(captions), source_images)
+        self.assertEqual(sum(len(descendants(node, "drawing")) for node in body[history:]),
+                         source_images)
+        for number, (i, caption) in enumerate(captions, 1):
+            self.assertTrue(WordDocument.text(caption).startswith(f"Figure 4.{number} "))
+            self.assertEqual(len(descendants(body[i - 1], "drawing")), 1)
             self.assertFalse(WordDocument.text(caption).endswith("*"))
             self.assertEqual(descendants(caption, "jc")[0].getAttribute("w:val"), "center")
             self.assertTrue(descendants(body[i - 1], "keepNext"))
@@ -75,6 +81,10 @@ class Report4And5DocTests(unittest.TestCase):
             [b.text for b in blocks if b.kind == "heading" and b.level == 2],
             ["1. System Design", "2. Database Design", "3. Detailed Design"],
         )
+        detailed = next(i for i, b in enumerate(blocks) if b.kind == "heading"
+                        and b.text == "3. Detailed Design")
+        self.assertTrue(any(b.kind == "paragraph" and "Report 5 Test Report workbook" in b.text
+                            for b in blocks[detailed + 1:]))
         feature_starts = [i for i, b in enumerate(blocks) if b.kind == "heading"
                           and b.level == 3 and " FE-" in b.text]
         self.assertEqual(len(feature_starts), 24)
@@ -85,14 +95,15 @@ class Report4And5DocTests(unittest.TestCase):
                         if b.kind == "heading" and b.text.startswith(prefix)]
             self.assertEqual(headings[0], "1 Class Diagram")
             self.assertTrue(headings[1].startswith("2 ") and "Sequence" in headings[1])
-            self.assertEqual(headings[-1].split(" ", 1)[1], "Design Rules and Test References")
-            self.assertTrue(any(b.kind == "paragraph" and b.text == "**Class Specifications**"
-                                for b in design))
-            alternative, = [i for i, b in enumerate(design)
-                            if b.kind == "image" and b.text.endswith("-alternate.png")]
-            self.assertEqual(design[alternative - 1].kind, "heading")
-            self.assertTrue(design[alternative + 1].text.endswith(
-                design[alternative - 1].text.split(" ", 1)[1] + "*"))
+            self.assertFalse(any(block.kind == "table" for block in design))
+            self.assertTrue(design[0].text.startswith(f"3.{feature} FE-{feature:02d} "))
+            self.assertEqual([heading.split(" ", 1)[0] for heading in headings],
+                             [str(index) for index in range(1, len(headings) + 1)])
+            for image, block in enumerate(design):
+                if block.kind != "image":
+                    continue
+                self.assertEqual(design[image - 1].kind, "heading")
+                self.assertEqual(design[image + 1].kind, "caption")
 
     def test_report5_documentation_preserves_merged_header_table_and_styles(self):
         result = assert_word_export(self, export_report5_doc)

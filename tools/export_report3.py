@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Assemble seven Report 3 sources into the official SRS document format."""
+from itertools import pairwise
 from pathlib import Path
 import sys
 
@@ -40,6 +41,10 @@ def blocks(reports):
             key = (block.rows[0][0], len(block.rows[0]))
             if key in TABLE_WIDTHS:
                 block.table_widths = TABLE_WIDTHS[key]
+    for image, caption in pairwise(result):
+        if (image.kind == "image" and Path(image.text).name.startswith("act-")
+                and caption.kind == "paragraph" and caption.text.lstrip("*").startswith("Figure 3.")):
+            image.keep_with_next = True
     return result
 
 
