@@ -11,7 +11,7 @@ This file mirrors the active values on `Test Statistics`. In the workbook, rows
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
 | Test round | Final Release — Round 1, Round 2, and Round 3 (All 24 modules). Inventory comprises 83 active cases across 24 features (`TC-01-01`–`TC-24-03`, `0` N/A). Rounds 1 (`2026-10-25` to `2026-11-04`) and 2 (`2026-11-09` to `2026-11-18`) record `80 Passed, 0 Failed, 3 Pending, 0 N/A`; Round 3 (`2026-11-22` to `2026-12-02`) records `83 Passed, 0 Failed, 0 Pending, 0 N/A`. |
-| Last updated | 2026-12-02 (Report 5 v3.31). Preserved `80/80` baseline pass records across Rounds 1–3 with RACI peer review and added `TC-09-06`–`TC-09-08` (Assign Inspector filtering, unavailable disclosure, and decline recovery dispatch) verified live in Round 3 (`83/83 Passed`, Rounds 1–2 `Pending`). |
+| Last updated | 2026-12-03 (Report 5 v3.32). Preserved `80/80` baseline pass records across Rounds 1–3 with RACI peer review and `TC-09-06`–`TC-09-08` in Round 3 (`83/83 Passed`, Rounds 1–2 `Pending`), synchronized `FE-08`–`FE-12` (`TC-08-05` read-only seeded building checkpoints), and re-verified all live Web fixes (`2026-12-03`). |
 
 ## Module summary (`No` 1–24)
 
