@@ -9,35 +9,33 @@ source: "report4-software-design-document.docx"
 
 PostgreSQL stores 53 application tables. MinIO stores private contracts, permits, inspection evidence, and report PDFs. The backend authorizes file access through the associated record.
 
-**Database Relationships**
-
 ![Conceptual Entity Relationship Overview](assets/diagrams/erd-conceptual-overview.png)
 
-*Figure 4.5 Conceptual Entity Relationships*
+*Figure 4.8 Conceptual Entity Relationships*
 
 ![Logical ERD 1: Users, Onboarding & Governance](assets/diagrams/erd-logical-1-users-governance.png)
 
-*Figure 4.6 Accounts and Governance*
+*Figure 4.9 Accounts and Governance*
 
 ![Logical ERD 2: Assets, Drones & Platform Configuration](assets/diagrams/erd-logical-2-assets-drones-config.png)
 
-*Figure 4.7 Buildings, Drones, and Settings*
+*Figure 4.10 Buildings, Drones, and Settings*
 
 ![Logical ERD 3: Service Requests, Dispatch & Field Operations](assets/diagrams/erd-logical-3-requests-field-ops.png)
 
-*Figure 4.8 Requests, Dispatch, and Field Work*
+*Figure 4.11 Requests, Dispatch, and Field Work*
 
 ![Logical ERD 4: Evidence, AI & Inspection Reports](assets/diagrams/erd-logical-4-evidence-ai-reports.png)
 
-*Figure 4.9 Evidence, Findings, and Reports*
+*Figure 4.12 Evidence, Findings, and Reports*
 
 ![Logical ERD 5: Finance, Refunds & Receivables](assets/diagrams/erd-logical-5-finance-refunds.png)
 
-*Figure 4.10 Payments, Payouts, and Refunds*
+*Figure 4.13 Payments, Payouts, and Refunds*
 
 ![Complete SmartDroneInspection physical ERD in Compact layout](assets/diagrams/smartdrone-physical-erd-compact.png)
 
-*Figure 4.11 Physical Database Schema*
+*Figure 4.14 Physical Database Schema*
 
 **Table Descriptions**
 
@@ -102,3 +100,13 @@ PostgreSQL stores 53 application tables. MinIO stores private contracts, permits
 PostgreSQL also stores the Spring Modulith event outbox and Flyway schema history. The physical diagram includes the outbox.
 
 Accepted quotations and issued invoices retain the terms and rates applied to the visit. Gateway transaction references support duplicate detection, and report version numbers are unique within an inspection.
+
+**Selected integrity rules**
+
+| Record or operation | Enforcement | Design rule |
+| :--- | :--- | :--- |
+| Report version | Database uniqueness and report service | The inspection ID and version number identify a single report version. The report service checks the author, review state, and publication rules. |
+| Incoming gateway transaction | Database uniqueness and payment service | The gateway and external transaction ID identify the recorded event. The payment service verifies the active order, amount, and recorded outcome before applying a payment. |
+| Accepted quotation | Contract service and persisted snapshot | Accepting the active quote freezes the commercial terms and creates the visit schedule. Dispatch uses the saved checkpoints for the visit. |
+| Dispatch recovery | Inspection and settlement services | The inspection lifecycle, open sessions, report review, and linked settlement determine which Manager actions can proceed. |
+| Linked re-inspection | Inspection and contract services | Each entry path checks the source inspection and existing active follow-up records before creating another one. |

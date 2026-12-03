@@ -11,7 +11,7 @@ source: "report4-software-design-document.docx"
 | --- | --- | --- | --- |
 | 22 Oct 2026 | A | Project Team | Initial Software Design Document covering modular architecture, database design, and per-feature detailed design. |
 | 27 Nov 2026 | M | Project Team | Final release design update aligning 53 application tables, UML class and sequence diagrams, and cross-module workflows. |
-| 02 Dec 2026 | M | Project Team | Organized the design around figures and updated the account recovery, dispatch, field evidence, report review, and settlement views. |
+| 03 Dec 2026 | M | Project Team | Refined the design views for partner onboarding, dispatch recovery, WebSocket updates, report authoring, settlement, and linked re-inspection. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

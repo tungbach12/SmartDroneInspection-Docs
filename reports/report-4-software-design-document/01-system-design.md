@@ -36,7 +36,7 @@ Nginx serves the public portal and routes API requests to the backend. PostgreSQ
 
 Domain events drive workflow notifications in FE-12. Video processing runs after the evidence transaction commits, and published findings support the reference retrieval in FE-17.
 
-### 1.2 Package Diagram
+### 1.2 Package and Runtime Views
 
 #### 1.2.1 Backend Package Diagram
 
@@ -100,3 +100,38 @@ Domain events drive workflow notifications in FE-12. Video processing runs after
 | 08 | `features/contracts` | Lets Customers submit service requests, view details, and send order messages. |
 | 09 | `features/inspections` | Shows inspection progress, chat, findings, and published reports. |
 | 10 | `shared` and `l10n` | Provide reusable interface components and English and Vietnamese translations. |
+
+#### 1.2.4 Deployment and Service Boundaries
+
+![Deployment and Service Boundaries](assets/diagrams/arch-deployment-containers.png)
+
+*Figure 4.5 Deployment and Service Boundaries*
+
+The web and Customer mobile clients reach the application through Nginx. The backend coordinates the inspection lifecycle and calls private storage, the database, and provider adapters. SmartDroneHub supplies flight telemetry and media to the field workflow. Application services own the inspection and payment decisions, while adapters translate each provider's protocol.
+
+#### 1.2.5 Record Access and Private Media
+
+![Record Access and Private Media](assets/diagrams/arch-access-and-media.png)
+
+*Figure 4.6 Record Access and Private Media*
+
+The API validates the caller and checks access to the target record. Customer ownership, Inspector assignment, and the Manager's scope have separate checks. The media ticket binds the viewer, evidence item, and variant. The stream endpoint checks the ticket and the viewer's current scope before serving the requested byte range.
+
+#### 1.2.6 Background Events and Processing
+
+![Background Events and Processing](assets/diagrams/arch-background-processing.png)
+
+*Figure 4.7 Background Events and Processing*
+
+Committed workflow changes can trigger notification delivery and related background work. Video upload records the evidence before the worker transcodes it. The worker records success or failure so the source can support a retry. Notification listeners use the recipient and event identity to deduplicate delivery. Published findings support the retrieval view in FE-17.
+
+#### 1.2.7 Platform Governance and Analytics
+
+| Workspace | Backend responsibility | Design rule |
+| :--- | :--- | :--- |
+| Platform Users | Manages accounts, roles, account status, and password resets. | Account operations enforce the caller's role and target account scope. |
+| Audit Logs | Lists and searches recorded audit events. | The Admin interface reads events for traceability. |
+| Operations Settings | Stores assignment acceptance time, request lead time, and API timeout settings. | Request and assignment flows use the relevant operations policy. |
+| Finance and Commission | Stores platform finance policy and available payment gateways. | Accepted terms retain the rates that apply to the visit. |
+| AI and Model Performance | Stores the detection confirmation threshold and exposes model analytics. | The findings service applies the saved policy when it processes candidates. |
+| Role Dashboards | Queries and summarizes data for the signed-in role. | Each dashboard query applies the caller's record scope before aggregating metrics. |
