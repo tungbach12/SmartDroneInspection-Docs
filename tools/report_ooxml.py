@@ -719,7 +719,15 @@ class WordDocument:
         # and Word refuses to open a package whose media have no content type.
         self.ensure_png_content_type()
         p = self.picture_prototype.cloneNode(True)
-        size_x = 5_500_000
+        ppr = (children(p, "pPr") or [None])[0]
+        if ppr is None:
+            ppr = element(self.doc, W, "w:pPr")
+            p.insertBefore(ppr, p.firstChild)
+        remove_children(ppr)
+        ppr.appendChild(element(self.doc, W, "w:spacing", {
+            "w:before": "0", "w:after": "0", "w:line": "240", "w:lineRule": "auto"}))
+        ppr.appendChild(element(self.doc, W, "w:jc", {"w:val": "center"}))
+        size_x = 5_050_000 if path.parent.name == "manual" else 5_500_000
         size_y = round(size_x * height / width)
         # Keep portrait phone screenshots and tall vertical diagrams compact enough
         # to share a page with their heading, step prose, and caption cleanly.
@@ -772,15 +780,24 @@ class WordDocument:
         toc_entries = []
         current_page = 3
         page_lines = 0
+        separator = self.cover[-1] if self.cover else None
+        separate_toc = (
+            self.toc_content is not None and blocks and blocks[0].kind == "heading"
+            and separator is not None and separator.localName == "p" and not self.text(separator).strip()
+            and not descendants(separator, "drawing") and not descendants(separator, "sectPr")
+            and [br.getAttribute("w:type") for br in descendants(separator, "br")] == ["page"]
+        )
+        if separate_toc:
+            # Apply the break directly to the heading so a full TOC cannot
+            # strand the template's empty break paragraph on its own page.
+            self.body.removeChild(self.cover.pop())
 
-        for block in blocks:
-            if block.page_break_before and page_lines > 0:
+        for index, block in enumerate(blocks):
+            page_break_before = block.page_break_before or (separate_toc and index == 0)
+            if page_break_before and page_lines > 0:
                 current_page += 1
                 page_lines = 0
             if block.kind == "heading":
-                if block.level == 1 and current_page > 3 and not block.page_break_before:
-                    current_page += 1
-                    page_lines = 0
                 hp = self.paragraph(block.text, block.level)
                 if block.level in (1, 2, 3):
                     bm_id = str(900000 + len(toc_entries) + 1)
@@ -855,7 +872,14 @@ class WordDocument:
                 self.list_count += 1
                 page_lines += 1
             else:
-                self.body.appendChild(self.paragraph(block.text))
+                paragraph = self.paragraph(block.text)
+                if (index > 0 and blocks[index - 1].kind == "image"
+                        and block.text.lstrip("*").startswith("Figure ")):
+                    for spacing in descendants(paragraph, "spacing"):
+                        spacing.setAttributeNS(W, "w:before", "20")
+                        spacing.setAttributeNS(W, "w:after", "80")
+                        spacing.setAttributeNS(W, "w:line", "240")
+                self.body.appendChild(paragraph)
                 page_lines += max(1, len(block.text) // 80)
 
             if block.keep_with_next:
@@ -869,7 +893,7 @@ class WordDocument:
                                       if child.localName != "pStyle"), None)
                     properties.insertBefore(element(self.doc, W, "w:keepNext"), following)
 
-            if block.page_break_before:
+            if page_break_before:
                 paragraph = self.body.lastChild
                 properties = (children(paragraph, "pPr") or [None])[0]
                 if properties is None:
@@ -908,6 +932,9 @@ class WordDocument:
                     tabs = element(self.doc, W, "w:tabs")
                     tabs.appendChild(element(self.doc, W, "w:tab", {"w:val": "right", "w:leader": "dot", "w:pos": "9040"}))
                     pPr.appendChild(tabs)
+                    if len(toc_entries) >= 38:
+                        pPr.appendChild(element(self.doc, W, "w:spacing", {
+                            "w:before": "0", "w:after": "0", "w:line": "240", "w:lineRule": "auto"}))
                     p_rpr = element(self.doc, W, "w:rPr")
                     p_rpr.appendChild(element(self.doc, W, "w:rFonts", {"w:eastAsiaTheme": "minorEastAsia"}))
                     p_rpr.appendChild(element(self.doc, W, "w:noProof"))

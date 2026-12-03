@@ -11,7 +11,7 @@ source: "Report5_Test Documentation.docx"
 | --- | --- | --- | --- |
 | 08 Oct 2026 | A | Trương Thái Như | v1.0: Initial test documentation covering scope, strategy, and test environment. |
 | 27 Nov 2026 | M | Trương Thái Như | v3.9: Updated system test results and unit test summary across 24 features. |
-| 02 Dec 2026 | M | Trương Thái Như | v3.13: Synced final Round 3 test results (83 passed) and dispatch test plan. |
+| 03 Dec 2026 | M | Trương Thái Như | v3.14. Consolidated dispatch verification and aligned the acceptance summary with the 80 cases in Test Report v3.32. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

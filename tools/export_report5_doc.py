@@ -18,6 +18,10 @@ def blocks(reports):
     result = []
     for relative in SOURCES:
         result.extend(parse_markdown(reports / relative, strict_tables=False))
+    for block in result:
+        if block.kind == "table" and block.rows[0] == ["Suite", "Command", "Scope", "Result"]:
+            block.table_widths = (1700, 1900, 2300, 2904)
+            break
     return result
 
 

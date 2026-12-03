@@ -148,7 +148,7 @@ Work was sliced vertically: a feature counted as complete only when its backend 
 | D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 53-table application schema (55 `public` tables including history and outbox), and detailed design per feature. |
 | D3 | Working platform across four repositories | 2026-11-15 | Integrated backend service, four-portal web application, Customer mobile client, and documentation tooling. |
 | D4 | Automated test suites | 2026-11-17 | Backend, frontend, and mobile suites verified. |
-| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Twenty-four feature sheets (`Feature 1`–`Feature 24`) covering `83` verified active test cases (`83/83 Passed`) plus the compiled Report 5 test workbook and unit-test matrix. |
+| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Test Documentation, a Test Report workbook with 80 acceptance cases across 24 feature sheets, and a Unit Test workbook. |
 | D6 | Release package and user guides (Report 6) | 2026-11-19 | Installation guide and illustrated role workflows mapped to `FE-01`–`FE-24`. |
 | D7 | Project introduction and management plan (Reports 1 and 2) | 2026-11-19 | Scope, comparators, weighted WBS estimation (`208` md), and process. |
 | D8 | Final project report (Report 7) | 2026-11-25 | Consolidated defence document covering all twenty-four product features across Chapters I–VI. |
