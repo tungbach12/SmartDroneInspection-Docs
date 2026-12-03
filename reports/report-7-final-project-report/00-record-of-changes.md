@@ -9,7 +9,7 @@ source: "Report7_Final Project Report.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 02 Dec 2026 | A | Project Team | Consolidated Final Capstone Project Report synthesizing standalone Reports 1–6 (project introduction, management plan, steady-state SRS and SDD across `FE-01`–`FE-24`, verified test documentation and `v3.31` workbook, and live-verified user guides). |
+| 03 Dec 2026 | A | Trần Hoàng Trung Hiếu<br>Phùng Trung Quốc<br>Trần Tùng Bách<br>Trương Thái Như | Consolidated Final Project Report synthesizing Reports 1–6 across introduction, plan, SRS, SDD, testing, and user guides. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
