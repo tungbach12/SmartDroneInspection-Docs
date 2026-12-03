@@ -126,4 +126,6 @@ Committed workflow changes can trigger notification delivery and related backgro
 | Operations Settings | Stores assignment acceptance time, request lead time, and API timeout settings. | Request and assignment flows use the relevant operations policy. |
 | Finance and Commission | Stores platform finance policy and available payment gateways. | Accepted terms retain the rates that apply to the visit. |
 | AI and Model Performance | Stores the detection confirmation threshold and exposes model analytics. | The findings service applies the saved policy when it processes candidates. |
-| Role Dashboards | Queries and summarizes data for the signed-in role. | Each dashboard query applies the caller's record scope before aggregating metrics. |
+| Admin and Manager Dashboards | Aggregate platform and operational metrics for the staff role. | The dashboard service selects an analytics view from the caller's assigned roles. |
+| Customer Dashboard | Summarizes buildings, inspections, findings, and payments for the owning Customer. | Queries are scoped by Customer ownership. |
+| Inspector Dashboard | Summarizes assigned inspections, related evidence, and findings. | Queries use the signed-in Inspector's assignment. |
