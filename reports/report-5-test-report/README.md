@@ -4,7 +4,7 @@ This folder separates the contents of the supplied `Report5_Test Report.xlsx`
 template so the team can update test cases without repeatedly rebuilding the
 whole workbook.
 
-Version 3.32 lists 80 cases across 24 features. The team confirmed 80 Passed in each round. Dates and tester assignments for newly recorded results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) and [historical regression evidence](regression-evidence-2026-11-26.md).
+Version 3.34 lists 81 cases across 24 features. The 19 revised FE-19 to FE-24 Web cases passed in Round 3. For those cases, Rounds 1 and 2 remain Pending. See the [test statistics](02-test-statistics/test-statistics.md) and [Round 3 evidence](mf4-web-round-3-evidence-2026-12-03.md).
 
 The original workbook template remains unchanged; generated copies contain twenty-four active feature sheets (`Feature 1`–`Feature 24`).
 
@@ -38,12 +38,12 @@ current Report 3 feature (`FE-01`–`FE-24`). Sheet `Feature N` contains SRS fea
 | Folder/file | Workbook area | Purpose |
 | --- | --- | --- |
 | `00-cover/` | `Cover` | Project metadata and record of changes. |
-| `01-test-cases/` | `Test Cases` | Complete index of all 80 active test cases (`TC-01-01`–`TC-24-03`, 0 N/A) across `Feature 1`–`Feature 24`. |
+| `01-test-cases/` | `Test Cases` | Complete index of all 81 active test cases (`TC-01-01`–`TC-24-03`, 0 N/A) across `Feature 1`–`Feature 24`. |
 | `02-test-statistics/` | `Test Statistics` | Module totals, coverage, and execution summary across active `Feature 1`–`Feature 24`. |
-| `03-features/fe-01-*.md` – `fe-07-*.md` | `Feature 1`–`7` sheets | Owner: Trần Hoàng Trung Hiếu (`FE-01`–`FE-07`, 23 cases). |
+| `03-features/fe-01-*.md` – `fe-07-*.md` | `Feature 1`–`7` sheets | Owner: Trần Hoàng Trung Hiếu (`FE-01`–`FE-07`, 21 cases). |
 | `03-features/fe-08-*.md` – `fe-12-*.md` | `Feature 8`–`12` sheets | Owner: Phùng Trung Quốc (`FE-08`–`FE-12`, 22 cases). |
-| `03-features/fe-13-*.md` – `fe-18-*.md` | `Feature 13`–`18` sheets | Owner: Trần Tùng Bách (`FE-13`–`FE-18`, 24 cases). |
-| `03-features/fe-19-*.md` – `fe-24-*.md` | `Feature 19`–`24` sheets | Owner: Trương Thái Như (`FE-19`–`FE-24`, 14 cases). |
+| `03-features/fe-13-*.md` – `fe-18-*.md` | `Feature 13`–`18` sheets | Owner: Trần Tùng Bách (`FE-13`–`FE-18`, 19 cases). |
+| `03-features/fe-19-*.md` – `fe-24-*.md` | `Feature 19`–`24` sheets | Owner: Trương Thái Như (`FE-19`–`FE-24`, 19 cases). |
 | `template-layout.md` | All sheets | Exact sheet, column, and section reference. |
 | `template/Report5_Test Report.xlsx` | All sheets | Original-format workbook copy. |
 
@@ -73,7 +73,7 @@ The `FE-01`–`FE-24` codes and their Report 3 sections are:
 | `FE-20` | `3.21` | Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | Trương Thái Như (`SE180082`) | 3 |
 | `FE-21` | `3.22` | Payment Deadlines, Invoices & Payment Document Management | Trương Thái Như (`SE180082`) | 3 |
 | `FE-22` | `3.23` | Partner Inspector Payout Reconciliation | Trương Thái Như (`SE180082`) | 3 |
-| `FE-23` | `3.24` | Evidence-Backed Refunds & Receivable Recovery | Trương Thái Như (`SE180082`) | 3 |
+| `FE-23` | `3.24` | Evidence-Backed Refunds & Receivable Recovery | Trương Thái Như (`SE180082`) | 4 |
 | `FE-24` | `3.25` | Post-Remediation Re-inspection & Defect Verification | Trương Thái Như (`SE180082`) | 3 |
 
 Each feature sheet retains its Report 3 title. The FE-18 cases in this workbook cover Inspector report preparation and submission.
@@ -88,8 +88,7 @@ Each feature sheet retains its Report 3 title. The FE-18 cases in this workbook 
 5. Update the corresponding module row and totals in
    `02-test-statistics/test-statistics.md`. `Module code` must match the
    feature sheet's `Feature` name (`B2`).
-6. Keep the current Round 1 subtotal, historical Round 1 subtotal, Round 3
-   executed subtotal, and V29 subset distinct in `test-statistics.md`; separately identify later schema cases such as V33–V35 that remain Pending.
+6. Keep the three round subtotals separate in `test-statistics.md`. Count only Passed and Failed in the executed totals. Keep Pending and N/A in the case inventory.
 7. Before exporting, check that the number of cases, IDs, statuses, dates, and
    testers agree across all Markdown files and the workbook.
 

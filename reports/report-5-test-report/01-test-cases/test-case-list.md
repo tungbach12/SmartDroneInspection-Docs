@@ -10,11 +10,11 @@ fixed: `No`, `Function Name`, `Sheet Name`, `Description`, `Pre-Condition`.
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Test environment | Cloud Staging (https://smartdroneinspection.duckdns.org) and local Docker/Testcontainers environment with PostgreSQL 17, MinIO Object Storage, FFmpeg/FFprobe media transcoding runtime, FastAPI Ultralytics YOLO11 (MBDD2025) + OpenAI-Compatible Vision Inference Fallback, SmartDroneHub Telemetry Service, Sepay VietQR & VNPay v2.1.0, Spring Boot 4.1.0 (Java 21), React 19.2.8, and Flutter 3.13.2. |
-| Baseline | Version 3.32 lists 80 cases across 24 features. The team confirmed 80 Passed in each round. Dates and tester assignments for newly recorded results follow the v3.31 round schedule. |
+| Baseline | Version 3.34 lists 81 cases across 24 features and records the 3 December 2026 Round 3 Web run for FE-19 to FE-24. See [Round 3 evidence](mf4-web-round-3-evidence-2026-12-03.md). |
 
 ## Case index
 
-The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
+The index follows `Feature 1` through `Feature 24` (81 active cases, 0 N/A).
 
 | No | Function Name | Sheet Name | Description | Pre-Condition |
 | ---: | --- | --- | --- | --- |
@@ -80,21 +80,22 @@ The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
 | 60 | [TC-18-01] FE-18 ? Preview the findings report | Feature 18 | The preview displays the confirmed findings. | Assigned Inspector has completed field work and confirmed a nonempty findings list. |
 | 61 | [TC-18-02] FE-18 ? Keep the report step locked | Feature 18 | The report step is unavailable. | Assigned Inspector has completed field work and has an unconfirmed findings list. |
 | 62 | [TC-18-03] FE-18 ? Submit the first report | Feature 18 | The inspection report is marked Submitted. | Assigned Inspector has a ready report preview and no previously submitted report for this inspection. |
-| 63 | [TC-19-01] FE-19 ? Download the published report | Feature 19 | The PDF downloads for the selected report. | Customer owns an inspection with a published official report. |
-| 64 | [TC-19-02] FE-19 ? Request clarification | Feature 19 | The report displays confirmation that the clarification request was submitted. | Customer owns a published report that is awaiting acceptance. |
-| 65 | [TC-19-03] FE-19 ? Accept the published report | Feature 19 | The report is marked Accepted. | Customer owns an unaccepted published report with no unresolved clarification request. |
-| 66 | [TC-20-01] FE-20 ? Pay with Sepay VietQR | Feature 20 | The invoice is marked Paid after payment is confirmed. | Customer has accepted the published report. Sepay test payment is enabled and the invoice is due. |
-| 67 | [TC-20-02] FE-20 ? Pay with VNPay | Feature 20 | The invoice is marked Paid after payment is confirmed. | Customer has accepted the published report. VNPay sandbox checkout is enabled and the invoice is due. |
-| 68 | [TC-20-03] FE-20 ? Show the balance after deposit | Feature 20 | The checkout shows 7,700,000 VND due. | Accepted report with an 11,000,000 VND fee and a confirmed deposit of 3,300,000 VND. |
-| 69 | [TC-21-01] FE-21 ? Set a payment deadline | Feature 21 | The due date is 15 days after acceptance. | Customer owns an unaccepted published report. Payment due term is configured as 15 days. |
-| 70 | [TC-21-02] FE-21 ? Download the payment notice | Feature 21 | The payment notice shows 7,700,000 VND due. | Customer owns an accepted report with 7,700,000 VND outstanding. |
-| 71 | [TC-21-03] FE-21 ? Download the payment receipt | Feature 21 | The PDF receipt downloads for the settled payment. | Customer owns an invoice with a verified payment. |
-| 72 | [TC-22-01] FE-22 ? Block payout before Customer payment | Feature 22 | The payout step stays locked until the Customer pays. | Manager has a published inspection report with an outstanding Customer payment. |
-| 73 | [TC-22-02] FE-22 ? Require payout bank details | Feature 22 | The payout QR action is disabled. | The Customer payment is confirmed and the assigned Inspector has no bank details on file. |
-| 74 | [TC-22-03] FE-22 ? Settle an Inspector payout | Feature 22 | The payout is marked Paid. | Manager has an eligible payout with complete Inspector bank details and a configured test payout gateway. |
-| 75 | [TC-23-01] FE-23 ? Hold payout when a refund starts | Feature 23 | The Inspector payout shows a hold. | Manager has a paid Customer invoice, an unpaid Inspector payout and a valid refund amount. |
-| 76 | [TC-23-02] FE-23 ? Reject an amount above the balance | Feature 23 | Initiate refund is disabled. | Manager has access to an occurrence with a remaining refundable balance of 500,000 VND. |
-| 77 | [TC-23-03] FE-23 ? Record a completed refund | Feature 23 | The refund is marked Completed. | An initiated refund is awaiting a transfer. The Manager has a valid test transfer reference for the exact refund amount. |
-| 78 | [TC-24-01] FE-24 ? Open a linked re-inspection request | Feature 24 | The request form opens with a link to the source inspection. | Owning Customer has a completed inspection with a published report and no open follow-up. |
-| 79 | [TC-24-02] FE-24 ? Save a resolved verdict with fresh evidence | Feature 24 | The verdict is saved as Resolved. | Inspector has a completed re-inspection session and an eligible fresh photo for the target defect. |
-| 80 | [TC-24-03] FE-24 ? Require fresh evidence for Resolved | Feature 24 | The system prompts for fresh re-inspection evidence and leaves the verdict unsaved. | Inspector is verifying a target defect in a re-inspection. |
+| 63 | [TC-19-01] FE-19 — Download the published report | Feature 19 | The report downloads as a PDF. | The Customer has a published report to accept. |
+| 64 | [TC-19-02] FE-19 — Request clarification | Feature 19 | A message says the report was returned for revision. | The Customer has a published report to accept and has asked for clarification fewer than twice. |
+| 65 | [TC-19-03] FE-19 — Accept the published report | Feature 19 | Inspection Report shows Accepted. | The Customer has a published report to accept. |
+| 66 | [TC-20-01] FE-20 — Pay with Sepay VietQR | Feature 20 | Service Payment shows Paid & Fulfilled after Sepay confirms payment. | The Customer has accepted the report but still owes the balance. The QA setup can confirm a Sepay test transfer. |
+| 67 | [TC-20-02] FE-20 — Pay with VNPay | Feature 20 | Service Payment shows Paid & Fulfilled after VNPay confirms payment. | The Customer has accepted the report. Use a fresh or reset unpaid QA invoice and enable VNPay sandbox checkout. |
+| 68 | [TC-20-03] FE-20 — Show the balance after deposit | Feature 20 | Amount to pay shows 7,700,000 VND in the Sepay dialog. | One inspection costs 11,000,000 VND. The Customer accepted the report and paid a 3,300,000 VND deposit. The balance is unpaid and Sepay is enabled. |
+| 69 | [TC-21-01] FE-21 — Set a payment deadline | Feature 21 | Pay by shows the date 15 days after acceptance. | The Customer has a published report to accept. The QA payment term is 15 days. |
+| 70 | [TC-21-02] FE-21 — Download the payment notice | Feature 21 | The Payment notice PDF shows 7,700,000 VND due. | The Customer accepted the report and still owes 7,700,000 VND. |
+| 71 | [TC-21-03] FE-21 — Download the payment receipt | Feature 21 | The Payment receipt PDF shows the amount paid and the payment time. | The Customer has a paid invoice. The test amount and payment time are known. |
+| 72 | [TC-22-01] FE-22 — Block payout before Customer payment | Feature 22 | The page says Customer settlement required before Inspector payout. The Sepay payout button is not shown. | The assigned Manager has a published inspection. The Customer has not paid the balance. |
+| 73 | [TC-22-02] FE-22 — Require payout bank details | Feature 22 | The page warns that bank details are missing. Pay Inspector via SePay (VietQR) is disabled. | The Customer has paid. The Inspector has not been paid, has no bank details on file, and has no refund hold. |
+| 74 | [TC-22-03] FE-22 — Settle an Inspector payout through Sepay | Feature 22 | The page shows Inspector payout settled after SePay confirms the outgoing transfer. | The assigned Manager has an eligible VND payout. The Inspector has bank details on file. QA can confirm an outgoing Sepay test transfer. |
+| 75 | [TC-23-01] FE-23 — Hold payout when a refund starts | Feature 23 | Refunds & adjustments shows a hold on the Inspector payout. | The Customer has paid. The Inspector payout is unpaid and has no hold. At least 100,000 VND is refundable. Have valid refund details and evidence ready. |
+| 76 | [TC-23-02] FE-23 — Reject an amount above the balance | Feature 23 | The form shows a refund amount error and disables Initiate refund. | The assigned Manager has 500,000 VND left to refund and an unpaid Inspector payout. Fill the other fields with valid values. |
+| 77 | [TC-23-03] FE-23 — Record a completed refund | Feature 23 | The refund row shows COMPLETED. | The assigned Manager has started a 100,000 VND refund before paying the Inspector. Have a unique reference for the completed test transfer. |
+| 78 | [TC-23-04] FE-23 — Record recovery of an Inspector balance | Feature 23 | The outstanding balance drops to 60,000 VND. | The assigned Manager has a completed refund made after payout. The Inspector owes 100,000 VND. Have a reference for a 40,000 VND test collection. |
+| 79 | [TC-24-01] FE-24 — Open a linked re-inspection request | Feature 24 | Create inspection request opens and shows Re-inspection linked to source inspection. | The Customer has a completed original inspection linked to a building. Its report is published and paid, with a confirmed defect and no active follow-up. |
+| 80 | [TC-24-02] FE-24 — Save a resolved verdict with a new photo | Feature 24 | The defect shows RESOLVED. | The assigned Inspector completed the re-inspection field session and has a new photo from that session. The report is not submitted. |
+| 81 | [TC-24-03] FE-24 — Require a new photo to mark a defect resolved | Feature 24 | The page asks for a new re-inspection photo. The saved status does not change. | The assigned Inspector completed the re-inspection field session. The defect can still be edited and has no photo or saved RESOLVED status. |

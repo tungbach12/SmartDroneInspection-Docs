@@ -204,7 +204,7 @@ To satisfy IEEE 829 and ISO/IEC/IEEE 29119-2 test design rigor for partner dispa
 
 ## 4. Test Cases
 
-The Test Report workbook v3.32 contains 80 acceptance cases across 24 feature sheets. The Unit Test workbook v1.0 contains 202 traced JUnit 5 test methods across 14 sheets. Section 5 lists the acceptance results and the automated suite results.
+The Test Report workbook v3.34 contains 81 acceptance cases across 24 feature sheets. The Unit Test workbook v1.0 contains 202 traced JUnit 5 test methods across 14 sheets. Section 5 lists the acceptance results and the automated suite results.
 
 ## 5. Test Reports
 
@@ -230,19 +230,17 @@ During the initial shared-checkout web run, Vite denied the MapLibre worker path
 
 ### 5.2 Acceptance Case Execution
 
-![Passed acceptance cases by feature in Round 3](assets/charts/acceptance-status.png)
-
-*Figure 5.1. Passed acceptance cases by feature in Round 3.*
+The table shows Round 3 results for Test Report v3.34.
 
 | Main Flow and Features | Cases | Passed | Failed | Pending | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | MF1 Onboarding, building assets, and airspace (`FE-01` to `FE-04`, `FE-06` and `FE-07`) | 18 | 18 | 0 | 0 | 0 |
 | MF2 Commercial workflow and dispatch (`FE-08` to `FE-12`) | 22 | 22 | 0 | 0 | 0 |
 | MF3 Permits, field operations, evidence, and findings (`FE-13` to `FE-17`) | 16 | 16 | 0 | 0 | 0 |
-| MF4 Reports, settlement, ledger, and re-inspection (`FE-05`, `FE-18` to `FE-24`) | 24 | 24 | 0 | 0 | 0 |
-| Total | 80 | 80 | 0 | 0 | 0 |
+| MF4 Reports, settlement, ledger, and re-inspection (`FE-05`, `FE-18` to `FE-24`) | 25 | 25 | 0 | 0 | 0 |
+| Total | 81 | 81 | 0 | 0 | 0 |
 
-The team reported 80 of 80 cases passed in each of the three rounds. Each round records 100% execution and pass rates, with zero failed, pending, or not applicable cases. Dates and tester assignments for the newly recorded results follow the round schedule in workbook v3.31.
+Round 3 records 100% execution coverage (81 of 81 cases). The 19 Web cases in `FE-19` to `FE-24` passed in the 3 December 2026 run; Rounds 1 and 2 retain 76.54% execution coverage (62 of 81 cases each). The Web run used simulated Sepay confirmations and the official VNPay sandbox. It did not move real money.
 
 The assignment-withdrawal regression passed all 15 checks across the recovery integration and inspection lifecycle suites:
 

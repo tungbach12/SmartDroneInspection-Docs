@@ -70,29 +70,21 @@ In the supplied template, module rows 11–12 contain formulas that point to
 to rows 11–34, pointing row N+10 at sheet `Feature N`:
 
 - Column `C` references the sheet's `B2` Feature name.
-- Columns `D:G` reference `B6:E6`, the Round 1 status counts.
+- Columns `D:G` reference `B8:E8`, the Round 3 status counts.
 - Column `H` references `B4`, the number of test cases.
 
 So `Module code` reports the SRS feature name in the sheet's `Feature` cell
 (`B2`), not the workbook sheet name. The generated workbook has twenty-four active module
-rows (`11–34`). `Sub total` moves to row `35`; historical and Round 3 summaries follow, with
-coverage below them:
+rows (`11–34`). Row `35` holds the Round 3 subtotal. Rows `36–38` show the executed cases for Rounds 1, 2, and 3, counting only Passed and Failed. Row `39` is a spacer. Rows `40–41` show Round 3 coverage:
 
 - `Test coverage` = `(Passed + Failed) * 100 / (Number of TCs - N/A)`
 - `Test successful coverage` = `Passed * 100 / (Number of TCs - N/A)`
 
-With the active 73-case inventory (`64` historical cases + `3` unexecuted standalone cases `TC-05-01`, `TC-11-01`, `TC-22-01` + `6` executed MF2 manager-flow cases `TC-08-04`–`TC-10-02`), Round 1 has `51 Passed`, `0 Failed`, `9 Pending`, and `13 N/A` (`51 / 60 = 85.00%`). Retired maintenance cases are excluded from active counts. Keep workbook formulas and change underlying statuses in the feature Markdown files.
-
-The generated statistics sheet places twenty-four module rows at `11–34`, current Round 1
-subtotal at row `35`, historical active-scope Round 1 at row `36` (`45 Passed, 0 Failed, 8 Pending, 3 N/A, 56 Total`), Round 3 executed
-cases at row `37` (`13 of 13`), the V29 Round 3 subset at row `38` (`2 of 2`), spacer at row `39`, and coverage
-at rows `40–41` (`83.33%`). Round 3 executed totals include only Passed and Failed cases
-(`13` cases: `TC-18-01`, `TC-18-02`, `TC-18-03`, `TC-18-04`, `TC-20-01`, `TC-20-02`, `TC-23-01`, `TC-21-01`–`TC-24-02`). The V29 subset covers `TC-20-01` and `TC-20-02`, both Round 3 `Passed`.
+Update statuses in the feature Markdown files and reconcile the [test statistics](02-test-statistics/test-statistics.md). Keep the workbook formulas intact.
 
 ## Feature sheets (supplied template and generated workbook)
 
-The supplied template's `Feature 1` and `Feature 2`, and the six cloned sheets
-in generated outputs, use the same test execution columns:
+The supplied template's `Feature 1` and `Feature 2` and all 24 generated feature sheets use the same test execution columns:
 
 `Test Case ID` · `Test Case Description` · `Test Case Procedure` ·
 `Expected Results` · `Pre-conditions` · `Round 1` · `Test date` · `Tester` ·
@@ -158,12 +150,12 @@ the `Feature sheet summary` table in each matching `fe-0N-…md` file. Populate
 | `FE-16` AI Defect Detection (`YOLO11` + Vision Fallback) & Findings Confirmation (`§3.17`) | `Feature 16` | `TC-16-01`, `TC-16-02`, `TC-16-03`, `TC-16-04`, `TC-16-05`, `TC-16-06`, `TC-16-07` (7 cases) |
 | `FE-17` AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary (`§3.18`) | `Feature 17` | `TC-17-01`, `TC-17-02` (2 cases) |
 | `FE-18` Inspection Report Compilation, Independent Review & Official Publication (`§3.19`) | `Feature 18` | `TC-18-01`, `TC-18-02`, `TC-18-03`, `TC-18-04` (4 cases) |
-| `FE-19` Customer Report Acceptance & Clarification Workflow (`§3.20`) | `Feature 19` | `TC-19-01` (1 case) |
-| `FE-20` Online Service Fee Payment (`Sepay` VietQR & `VNPay`) (`§3.21`) | `Feature 20` | `TC-20-01`, `TC-20-02` (2 cases) |
-| `FE-21` Payment Deadlines, Invoices & Payment Document Management (`§3.22`) | `Feature 21` | `TC-21-01`, `TC-21-02` (2 cases) |
-| `FE-22` Partner Inspector Payout Reconciliation (`§3.23`) | `Feature 22` | `TC-22-01` (1 case; `N/A / Pending / Pending`) |
-| `FE-23` Evidence-Backed Refunds & Receivable Recovery (`§3.24`) | `Feature 23` | `TC-23-01` (1 case) |
-| `FE-24` Post-Remediation Re-inspection & Defect Verification (`§3.25`) | `Feature 24` | `TC-24-01`, `TC-24-02` (2 cases) |
+| `FE-19` Customer Report Acceptance & Clarification Workflow (`§3.20`) | `Feature 19` | `TC-19-01`–`TC-19-03` (3 cases) |
+| `FE-20` Online Service Fee Payment (`Sepay` VietQR & `VNPay`) (`§3.21`) | `Feature 20` | `TC-20-01`–`TC-20-03` (3 cases) |
+| `FE-21` Payment Deadlines, Invoices & Payment Document Management (`§3.22`) | `Feature 21` | `TC-21-01`–`TC-21-03` (3 cases) |
+| `FE-22` Partner Inspector Payout Reconciliation (`§3.23`) | `Feature 22` | `TC-22-01`–`TC-22-03` (3 cases) |
+| `FE-23` Evidence-Backed Refunds & Receivable Recovery (`§3.24`) | `Feature 23` | `TC-23-01`–`TC-23-04` (4 cases) |
+| `FE-24` Post-Remediation Re-inspection & Defect Verification (`§3.25`) | `Feature 24` | `TC-24-01`–`TC-24-03` (3 cases) |
 
 ## Visual and status rules
 

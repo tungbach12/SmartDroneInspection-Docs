@@ -9,8 +9,8 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
-| Test round | The team confirmed 80 Passed in each round. Newly recorded dates and tester assignments follow the v3.31 round schedule. |
-| Last updated | 2026-12-03 (Report 5 v3.32). |
+| Test round | Round 3: 81 Passed. Rounds 1 and 2: 62 Passed and 19 Pending each. FE-19 to FE-24 ran in Round 3 only. |
+| Last updated | 2026-12-03 (Report 5 v3.34). |
 
 ## Module summary
 
@@ -38,19 +38,20 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | 20 | Online Service Fee Payment (Sepay VietQR & VNPay) | 3 | 0 | 0 | 0 | 3 |
 | 21 | Payment Deadlines, Invoices & Payment Document Management | 3 | 0 | 0 | 0 | 3 |
 | 22 | Partner Inspector Payout Reconciliation | 3 | 0 | 0 | 0 | 3 |
-| 23 | Evidence-Backed Refunds & Receivable Recovery | 3 | 0 | 0 | 0 | 3 |
+| 23 | Evidence-Backed Refunds & Receivable Recovery | 4 | 0 | 0 | 0 | 4 |
 | 24 | Post-Remediation Re-inspection & Defect Verification | 3 | 0 | 0 | 0 | 3 |
-| **Current Round 3 subtotal** |  | **80** | **0** | **0** | **0** | **80** |
-| **Current Round 2 subtotal** |  | **80** | **0** | **0** | **0** | **80** |
-| **Current Round 1 subtotal** |  | **80** | **0** | **0** | **0** | **80** |
-| **Round 1 executed cases** |  | **80** | **0** | **0** | **0** | **80** |
-| **Round 2 executed cases** |  | **80** | **0** | **0** | **0** | **80** |
-| **Round 3 executed cases** |  | **80** | **0** | **0** | **0** | **80** |
-| **Current inventory** |  |  |  |  |  | **80** |
+| **Current Round 3 subtotal** |  | **81** | **0** | **0** | **0** | **81** |
+| **Current Round 2 subtotal** |  | **62** | **0** | **19** | **0** | **81** |
+| **Current Round 1 subtotal** |  | **62** | **0** | **19** | **0** | **81** |
+| **Round 1 executed cases** |  | **62** | **0** | **0** | **0** | **62** |
+| **Round 2 executed cases** |  | **62** | **0** | **0** | **0** | **62** |
+| **Round 3 executed cases** |  | **81** | **0** | **0** | **0** | **81** |
+| **Current inventory** |  |  |  |  |  | **81** |
 
 ## Coverage metrics
 
-- Round 1 and Round 2 execution coverage is **100.00%** (80 of 80).
-- Round 3 execution coverage is **100.00%** (80 of 80).
+- Execution coverage `(Passed + Failed) / (Total - N/A)`: **76.54%** (62 of 81) in Rounds 1 and 2 and **100.00%** (81 of 81) in Round 3.
+- Successful coverage `Passed / (Total - N/A)`: **76.54%** in Rounds 1 and 2 and **100.00%** in Round 3.
+- See [Round 3 evidence](mf4-web-round-3-evidence-2026-12-03.md) for the 19 Web cases and their payment test conditions.
 
-All executed cases passed. Version 3.31 is the historical release baseline with 83 Round 3 passes. Its results refer to the procedures in that version.
+Version 3.32 retains the earlier execution records. Those results apply to the procedures in that version.
