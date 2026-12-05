@@ -112,7 +112,9 @@ The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
 
 ## Supplemental automated verification
 
-See the [FE-05 financial summary checks](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) for full VND amounts on the Manager dashboard, currency formatting, and responsive summary cards in MF4.
+See the [FE-02 application label checks](../03-features/fe-02-partner-inspector-application-qualification.md#supplemental-automated-verification) for the Admin dashboard in MF1, covering Inspector applications (`TC-02-01`, `Feature 2`) and drone registrations (`FE-03`, `Feature 3`).
+
+See the [FE-05 financial summary checks](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) for full VND amounts on the Manager and Admin dashboards, currency formatting, and responsive summary cards in MF4.
 
 See the [FE-08 Inspector photo checks](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) for the MF2 Request Summary covered by `TC-08-04` in `Feature 8`.
 

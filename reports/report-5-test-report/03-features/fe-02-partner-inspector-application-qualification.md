@@ -19,6 +19,12 @@ Values for the `Feature 2` summary block (`A2:E8` in the workbook).
 | TC-02-02 | Require both sides of the ID card | 1. Leave the back of the identity card empty.<br>2. Attempt to continue from the identity step. | The application identifies the missing scan and blocks progression. | Applicant has entered all required application details and attached the front of the identity card. | Passed | 2026-10-26 | Trần Hoàng Trung Hiếu | Passed | 2026-11-10 | Trương Thái Như | Passed | 2026-11-23 | Trần Hoàng Trung Hiếu | Team confirmed. |
 | TC-02-03 | Approve a partner application | 1. Open the pending application in Inspector Applications.<br>2. Approve the application. | The application shows an approved status. | Manager account and a pending application with valid documents. | Passed | 2026-10-26 | Trần Hoàng Trung Hiếu | Passed | 2026-11-10 | Trương Thái Như | Passed | 2026-11-23 | Trần Hoàng Trung Hiếu | Team confirmed. |
 
+## Supplemental automated verification
+
+| Check | Pre-condition | Procedure | Expected result | Status | Date | Tester | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Admin application labels | A partner inspector application and a drone registration application are awaiting review. | 1. Open the Admin dashboard in English.<br>2. Switch to Vietnamese and read the application list. | The heading and application types use the selected language. Both application types show the same pending-review status. | Passed | 2026-12-05 | Codex | Dashboard UI and service checks in both languages. |
+
 ## Supporting verification
 
 | Case ID | Description | Procedure | Expected results | Pre-conditions | Verification status | Test date | Tester | Note |

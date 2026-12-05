@@ -69,7 +69,9 @@ Supporting execution coverage is **100.00%** (6 of 6). The module summary record
 
 ## Supplemental automated verification
 
-The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records automated currency checks for the finance cards and Manager dashboard and eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
+The [FE-02 supplemental verification](../03-features/fe-02-partner-inspector-application-qualification.md#supplemental-automated-verification) records passing checks for the Admin application labels in English and Vietnamese.
+
+The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records automated currency checks for the finance cards and Manager and Admin dashboards, plus eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
 
 The [FE-08 supplemental verification](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) records passing checks for the Inspector profile photo and initial in Request Summary.
 

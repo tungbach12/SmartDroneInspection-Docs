@@ -40,7 +40,7 @@ The screens below are the implemented application surfaces. Screenshots were cap
 | 3 | FE-02 | Partner Inspector application | Public form collecting Inspector identity, mandatory front and back citizen ID (CCCD) photos (with automatic field pre-fill assistance and private document storage), pilot-licence details, and a licence scan for platform review. Accounts are created only after approval. |
 | 4 | FE-01 | Sign-in | Credential sign-in with an email one-time-code path (Google sign-in button omitted from Web authentication forms); routes the user to the portal for their role. |
 | 5 | FE-01 | Password reset | Sends a one-time code and sets a new password. |
-| 6 | FE-01 | Admin dashboard | Platform-wide counts of accounts, applications, buildings, and inspections, with recent activity. |
+| 6 | FE-01 | Admin dashboard | Platform-wide counts and recent activity. Applications awaiting review identifies partner inspector and drone registration applications by type. |
 | 7 | FE-02, FE-03 | Onboarding reviews | Queue of partner Inspector applications and drone registration applications (`MANAGER` decides approve or reject; `ADMIN` read-only oversight view). |
 | 8 | FE-01 | Platform accounts | Administrator-managed account list with activation, deactivation, and forced-password-change actions. |
 | 9 | FE-06, FE-08 | Building asset catalogue | Maintains the six building categories (`FE-06`) and default inspection checkpoints per category (`FE-08`). |
@@ -545,7 +545,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
   - Customer **Payment history** lists only occurrences belonging to the signed-in Customer account, displaying agreed VND totals, confirmed upfront contract deposits (`Sepay VietQR`, `VNPay`, or waived `0%`) in `Contract deposits (upfront)` alongside `Flight settlements`, payment due dates and statuses, gateway transaction references, and inline PDF deposit and settlement receipt preview and download actions, while hiding internal partner payout and receivable figures.
   - Inspector **Payment history** lists only occurrences assigned to the signed-in Inspector, displaying receiving VietQR bank account details, mission gross fee, platform commission (`15%`), hold status, net disbursed payout amount, and transfer reference.
   - Manager **Revenue & payments** aggregates platform collected cash, earned commission revenue, and total net payout, with search, **Type** filter across `All types`, `Contract deposits (30%)`, and `Remaining settlements`, status filter, method filter, and sort controls across managed occurrences.
-  - The Manager dashboard's **Monthly revenue** card shows the full amount in Vietnamese đồng using the selected language's number separators.
+  - The Manager dashboard's **Monthly revenue** card and the Admin dashboard's **Platform volume** card show full amounts in Vietnamese đồng using the selected language's number separators.
   - Unauthenticated users or callers attempting to read another Customer's or unassigned occurrence's financial record are refused.
 - **Normal cases**: Customer audits deposits, flight settlements, and PDF receipts, Inspector verifies net earnings and payout status, and Manager filters transactions by payment type and reconciles collected cash and commission totals.
 - **Abnormal cases**: Cross-role or cross-customer ledger queries (such as a Customer opening Manager revenue totals or an Inspector inspecting a colleague's occurrence) are rejected.
