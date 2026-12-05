@@ -14,7 +14,7 @@ from export_common import run_single
 from report_ooxml import Spreadsheet, descendants
 
 TEMPLATE_NAME = "Report5_Unit Test.xls"
-OUTPUT_NAME = "Report5_Unit Test.xlsx"
+OUTPUT_NAME = "Report5UnitTest.xlsx"
 TEMPLATE_SHELL = Path(__file__).resolve().parent / "templates" / "Report5_Unit Test.template.xlsx"
 DATA_PATH = Path("report-5-unit-test/unit-test-data.json")
 SOURCES = [str(DATA_PATH)]

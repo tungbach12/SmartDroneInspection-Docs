@@ -323,17 +323,17 @@ Hoặc chạy lẻ từng exporter (tự xuất vào `reports/generated/<timesta
 
 | Lệnh | Artifact đầu ra | Nguồn Markdown |
 | --- | --- | --- |
-| `python -I tools/export_report1.py` | `Report1_Project Introduction.docx` | `reports/report-1-project-introduction/report1-project-introduction.md` |
-| `python -I tools/export_report2.py` | `Report2_Project Management Plan.docx` | `reports/report-2-project-management-plan/report2-project-management-plan.md` |
-| `python -I tools/export_report3.py` | `Report3_Software Requirement Specification.docx` | 6 file `00`–`05` trong `reports/report-3-software-requirement-specification/` |
-| `python -I tools/export_report4.py` | `Report4_Software Design Document.docx` | 4 file `00`–`03` trong `reports/report-4-software-design-document/` |
-| `python -I tools/export_report5_doc.py` | `Report5_Test Documentation.docx` | 2 file `00`–`01` trong `reports/report-5-test-documentation/` |
-| `python -I tools/export_report5.py` | `Report5_Test Report.xlsx` (clone đủ 24 sheet `Feature 1`–`Feature 24`, `90` dòng case) | `reports/report-5-test-report/` (`00-cover`, `01-test-cases`, `02-test-statistics`, `fe-01`..`fe-24`) |
-| `python -I tools/export_report5_unit.py` | `Report5_Unit Test.xlsx` (`14` sheet `Function 1`–`Function 14`, `202` JUnit 5 cases + Pie Charts) | `reports/report-5-unit-test/unit-test-data.json` + `tools/templates/Report5_Unit Test.template.xlsx` |
-| `python -I tools/export_report6.py` | `Report6_Software User Guides.docx` (`66` ảnh gắn callout đỏ) | `reports/report-6-software-user-guides/` (`00-record-of-changes.md`, `01-user-guides.md`, `assets/manual/`) |
-| `python -I tools/export_report7.py` | `Report7_Final Project Report.docx` | Ghép tự động 6 chương từ Reports 1–6 kèm `report-7-final-project-report/00-record-of-changes.md` và `07-submission-index.md` |
-| `python -I tools/export_project_tracking.py` | `Report3_Project Tracking.xlsx` | `reports/project-tracking/project-tracking.md` (4 bảng: WBS, Issues, Defects, Q&A) |
-| `python -I tools/export_weekly.py [--week week-05]` | `Project Weekly Report_<group>_week-XX.xlsx` | `reports/weekly-project-reports/week-*.md` |
+| `python -I tools/export_report1.py` | `Report1ProjectIntroduction.docx` | `reports/report-1-project-introduction/report1-project-introduction.md` |
+| `python -I tools/export_report2.py` | `Report2ProjectManagementPlan.docx` | `reports/report-2-project-management-plan/report2-project-management-plan.md` |
+| `python -I tools/export_report3.py` | `Report3SoftwareRequirementSpecification.docx` | 6 file `00`–`05` trong `reports/report-3-software-requirement-specification/` |
+| `python -I tools/export_report4.py` | `Report4SoftwareDesignDocument.docx` | 4 file `00`–`03` trong `reports/report-4-software-design-document/` |
+| `python -I tools/export_report5_doc.py` | `Report5TestDocumentation.docx` | 2 file `00`–`01` trong `reports/report-5-test-documentation/` |
+| `python -I tools/export_report5.py` | `Report5TestReport.xlsx` (clone đủ 24 sheet `Feature 1`–`Feature 24`, `90` dòng case) | `reports/report-5-test-report/` (`00-cover`, `01-test-cases`, `02-test-statistics`, `fe-01`..`fe-24`) |
+| `python -I tools/export_report5_unit.py` | `Report5UnitTest.xlsx` (`14` sheet `Function 1`–`Function 14`, `202` JUnit 5 cases + Pie Charts) | `reports/report-5-unit-test/unit-test-data.json` + `tools/templates/Report5_Unit Test.template.xlsx` |
+| `python -I tools/export_report6.py` | `Report6SoftwareUserGuides.docx` (`66` ảnh gắn callout đỏ) | `reports/report-6-software-user-guides/` (`00-record-of-changes.md`, `01-user-guides.md`, `assets/manual/`) |
+| `python -I tools/export_report7.py` | `Report7FinalProjectReport.docx` | Ghép tự động 6 chương từ Reports 1–6 kèm `report-7-final-project-report/00-record-of-changes.md` và `07-submission-index.md` |
+| `python -I tools/export_project_tracking.py` | `Report3ProjectTracking.xlsx` | `reports/project-tracking/project-tracking.md` (4 bảng: WBS, Issues, Defects, Q&A) |
+| `python -I tools/export_weekly.py [--week week-05]` | `ProjectWeeklyReport<group>WeekXX.xlsx` | `reports/weekly-project-reports/week-*.md` |
 
 **Các công cụ phụ trợ khác trong `tools/`:**
 

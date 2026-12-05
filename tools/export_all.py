@@ -19,8 +19,9 @@ import export_report6
 import export_report7
 import export_weekly
 from export_common import (METADATA_SOURCE, input_hashes, original, parser,
-                           project_metadata, validate_output_directory,
-                           verify_inputs, write_manifest)
+                           project_metadata, sanitize_filename,
+                           validate_output_directory, verify_inputs,
+                           weekly_output_name, write_manifest)
 
 EXPORTERS = {
     "report1": export_report1,
@@ -54,12 +55,12 @@ def build(reports, official, output_dir, selected=None):
             if not weekly_sources:
                 raise ValueError("No weekly report sources")
             for source in weekly_sources:
-                output = output_dir / f"Project Weekly Report_{metadata['group']}_{source.stem}.xlsx"
+                output = output_dir / weekly_output_name(metadata["group"], source.stem)
                 result = module.export(template, source, output)
                 artifacts.append({"report": source.stem, "status": "generated", "output": str(output),
                                   "sources": [str(source)], **result})
         else:
-            output = output_dir / getattr(module, "OUTPUT_NAME", module.TEMPLATE_NAME)
+            output = output_dir / getattr(module, "OUTPUT_NAME", sanitize_filename(module.TEMPLATE_NAME))
             result = module.export(template, reports, output)
             artifacts.append({"report": key, "status": "generated", "output": str(output),
                               "sources": [str(path) for path in sources], **result})

@@ -60,6 +60,21 @@ def render_word(template, reports, output, blocks, warnings=(), *,
     return {**audit, "source_blocks": len(blocks), "content_complete": True}
 
 
+def sanitize_filename(name: str) -> str:
+    """Return a portal-safe filename containing only ASCII alphanumeric characters in the stem."""
+    path = Path(name)
+    parts = re.findall(r"[A-Za-z0-9]+", path.stem)
+    stem = "".join(part[0].upper() + part[1:] for part in parts)
+    if not stem:
+        raise ValueError(f"Filename has no ASCII alphanumeric characters: {name!r}")
+    return f"{stem}{path.suffix}"
+
+
+def weekly_output_name(group: str, stem: str) -> str:
+    """Build the portal-safe weekly workbook filename from group name and source stem."""
+    return sanitize_filename(f"Project Weekly Report_{group}_{stem}.xlsx")
+
+
 def number(value):
     cleaned = plain(value)
     return int(cleaned) if cleaned.isdigit() else cleaned
@@ -144,12 +159,12 @@ def run_single(report, template_name, sources, exporter, output_name=None):
                 raise ValueError("No matching weekly report source")
             metadata = project_metadata(args.sources)
             for source in weekly_sources:
-                target = output / f"Project Weekly Report_{metadata['group']}_{source.stem}.xlsx"
+                target = output / weekly_output_name(metadata["group"], source.stem)
                 result = exporter(template, source, target)
                 artifacts.append({"report": source.stem, "status": "generated", "output": str(target),
                                   "sources": [str(source)], **result})
         else:
-            target = output / (output_name or template_name)
+            target = output / (output_name or sanitize_filename(template_name))
             result = exporter(template, args.sources, target)
             artifacts.append({"report": report, "status": "generated", "output": str(target),
                               "sources": [str(p) for p in source_paths], **result})
