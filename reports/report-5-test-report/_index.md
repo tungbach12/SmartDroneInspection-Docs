@@ -11,4 +11,4 @@ working source for current test cases, execution rounds, and statistics across f
 
 See [README.md](README.md) for the editing workflow.
 
-Current scope revision **3.33** (2026-12-05) records 80 workbook cases across 24 features and five supporting checks for Inspector onboarding and drone registration. See the [test statistics](02-test-statistics/test-statistics.md) for results.
+Current scope revision: **3.35** (2026-12-05). Version 3.35 lists 80 workbook cases across 24 features, five supporting verification checks (`WF1-022` to `WF1-026` for Inspector onboarding and drone registration), and supplemental automated verification for FE-05, FE-08, and FE-12. The team confirmed 80 Passed in each workbook round. Dates and tester assignments for those results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) for round totals.
