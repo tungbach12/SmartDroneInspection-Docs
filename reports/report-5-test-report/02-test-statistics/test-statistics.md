@@ -10,7 +10,7 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
 | Test round | The team confirmed 80 Passed in each round. Newly recorded dates and tester assignments follow the v3.31 round schedule. |
-| Last updated | 2026-12-05 (Report 5 v3.35). |
+| Last updated | 2026-12-05 (Report 5 v3.36). |
 
 ## Module summary
 
@@ -68,7 +68,7 @@ Supporting execution coverage is **100.00%** (5 of 5). The module summary record
 
 ## Supplemental automated verification
 
-The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records three automated currency checks and eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
+The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records automated currency checks for the finance cards and Manager dashboard and eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
 
 The [FE-08 supplemental verification](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) records passing checks for the Inspector profile photo and initial in Request Summary.
 
