@@ -12,6 +12,7 @@ from export_common import number
 from report_ooxml import Spreadsheet, descendants, find_table, key_values, parse_markdown, plain, tables
 
 TEMPLATE_NAME = "Report5_Test Report.xlsx"
+OUTPUT_NAME = "Report5TestReport.xlsx"
 SOURCES = ["report-5-test-report"]
 STATUS = {"Passed", "Failed", "Pending", "N/A"}
 # Report 3 defines twenty-four atomic product features (FE-01..FE-24, sections 3.2-3.25)
@@ -454,4 +455,4 @@ def export(template, reports, output):
 
 if __name__ == "__main__":
     from export_common import run_single
-    run_single("report5", TEMPLATE_NAME, SOURCES, export)
+    run_single("report5", TEMPLATE_NAME, SOURCES, export, output_name=OUTPUT_NAME)

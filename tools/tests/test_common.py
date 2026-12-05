@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 import tempfile
@@ -6,7 +7,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from support import OFFICIAL, REPORTS, original
-from export_all import build
+from export_all import EXPORTERS, build
+from export_common import sanitize_filename, weekly_output_name
 from report_ooxml import Package, plain, split_row
 
 TOOLS = Path(__file__).resolve().parent.parent
@@ -54,7 +56,22 @@ class CommonTests(unittest.TestCase):
             output = Path(temp) / "output"
             result = build(REPORTS, OFFICIAL, output, {"report5-unit"})
             self.assertEqual(result["artifacts"][0]["status"], "generated")
-            self.assertTrue((output / "Report5_Unit Test.xlsx").is_file())
+            self.assertTrue((output / "Report5UnitTest.xlsx").is_file())
+
+    def test_all_exporter_output_names_are_portal_safe(self):
+        for key, module in EXPORTERS.items():
+            if key == "weekly":
+                name = weekly_output_name("FA26SE112", "week-01")
+            else:
+                name = module.OUTPUT_NAME
+            with self.subTest(exporter=key, name=name):
+                path = Path(name)
+                self.assertIn(path.suffix, {".docx", ".xlsx"})
+                self.assertRegex(path.stem, r"^[A-Za-z0-9]+$")
+        self.assertEqual(
+            sanitize_filename("Project Weekly Report_FA26SE112_week-13.xlsx"),
+            "ProjectWeeklyReportFA26SE112Week13.xlsx",
+        )
 
     def test_each_independent_exporter_runs_in_isolated_python(self):
         for name in ("report1", "report2", "report3", "report5", "report6", "report7", "weekly"):
@@ -67,7 +84,11 @@ class CommonTests(unittest.TestCase):
                 result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", timeout=60)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertTrue((output / "manifest.json").is_file())
-                self.assertEqual(len(list(output.glob("*.docx"))) + len(list(output.glob("*.xlsx"))), 1)
+                exported = list(output.glob("*.docx")) + list(output.glob("*.xlsx"))
+                self.assertEqual(len(exported), 1)
+                self.assertRegex(exported[0].stem, r"^[A-Za-z0-9]+$")
+                if name == "weekly":
+                    self.assertEqual(exported[0].name, "ProjectWeeklyReportFA26SE112Week05.xlsx")
 
 
 if __name__ == "__main__":

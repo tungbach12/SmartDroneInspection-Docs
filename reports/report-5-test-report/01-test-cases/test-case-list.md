@@ -108,8 +108,11 @@ The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
 | WF1-024 | FE-02 | Feature 2 | Verify identity scan feedback and confirm the applicant controls the address field. | Signed-out Inspector application at the identity step with readable and unreadable scan fixtures. |
 | WF1-025 | FE-02 | Feature 2 | Reject missing and expired pilot licence dates before OTP verification. | Public Inspector application with the other required details and evidence. |
 | WF1-026 | FE-03 | Feature 3 | Reject an expired drone registration date extracted from a document and accept a future correction. | Inspector registration form open with an expired registration document fixture. |
+| WF1-032 | FE-02 | Feature 2 | Verify decision controls and confirm rejection of a pending application with a written reason. | Pending and approved Inspector application fixtures with Manager and Admin accounts. |
 
 ## Supplemental automated verification
+
+See the [FE-02 application label checks](../03-features/fe-02-partner-inspector-application-qualification.md#supplemental-automated-verification) for the Admin dashboard in MF1, covering Inspector applications (`TC-02-01`, `Feature 2`) and drone registrations (`FE-03`, `Feature 3`).
 
 See the [FE-10 chat separation checks](../03-features/fe-10-three-channel-messaging.md#supplemental-automated-verification) for MF2 cases `TC-10-01` and `TC-10-02` in `Feature 10`. Preconditions are a signed request awaiting deposit and a dispatched occurrence with an assigned Manager and Inspector.
 
@@ -117,7 +120,7 @@ See the [FE-11 assignment recovery checks](../03-features/fe-11-assignment-accep
 
 See the [FE-09 quote deposit preview checks](../03-features/fe-09-offline-signed-contract-occurrence-dispatch.md#supplemental-automated-verification) for the MF2 behavior covered by `TC-09-02` in `Feature 9`.
 
-See the [FE-05 financial summary checks](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) for full VND amounts on the Manager dashboard, currency formatting, and responsive summary cards in MF4.
+See the [FE-05 financial summary checks](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) for full VND amounts on the Manager and Admin dashboards, currency formatting, and responsive summary cards in MF4.
 
 See the [FE-08 Inspector photo checks](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) for the MF2 Request Summary covered by `TC-08-04` in `Feature 8`.
 

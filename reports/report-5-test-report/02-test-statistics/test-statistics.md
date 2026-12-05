@@ -10,7 +10,7 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
 | Test round | The team confirmed 80 Passed in each round. Newly recorded dates and tester assignments follow the v3.31 round schedule. |
-| Last updated | 2026-12-05 (Report 5 v3.39). |
+| Last updated | 2026-12-05 (Report 5 v3.41). |
 
 ## Module summary
 
@@ -63,8 +63,9 @@ All executed cases passed. Version 3.31 is the historical release baseline with 
 | Partner Inspector application document layout | 1 | 0 | 0 | 0 | 1 |
 | Partner Inspector identity scan feedback and manual address | 1 | 0 | 0 | 0 | 1 |
 | Inspector licence and drone registration expiry | 2 | 0 | 0 | 0 | 2 |
+| Inspector decision controls and rejection confirmation | 1 | 0 | 0 | 0 | 1 |
 
-Supporting execution coverage is **100.00%** (5 of 5). The module summary records workbook rounds.
+Supporting execution coverage is **100.00%** (6 of 6). The module summary records workbook rounds.
 
 ## Supplemental automated verification
 
@@ -76,9 +77,11 @@ The December 5 local rerun and assignment retest covered four checkpoints. All f
 | [FE-11 assignment recovery](../03-features/fe-11-assignment-acceptance-timeout-escalation.md#supplemental-automated-verification) | 2 | 0 | 0 | 0 | 2 |
 | **December 5 latest results** | **4** | **0** | **0** | **0** | **4** |
 
+The [FE-02 supplemental verification](../03-features/fe-02-partner-inspector-application-qualification.md#supplemental-automated-verification) records passing checks for the Admin application labels in English and Vietnamese.
+
 The [FE-09 supplemental verification](../03-features/fe-09-offline-signed-contract-occurrence-dispatch.md#supplemental-automated-verification) records three passing checks for the Customer web quote deposit description. The workbook round totals retain their existing scope.
 
-The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records automated currency checks for the finance cards and Manager dashboard and eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
+The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records automated currency checks for the finance cards and Manager and Admin dashboards, plus eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
 
 The [FE-08 supplemental verification](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) records passing checks for the Inspector profile photo and initial in Request Summary.
 

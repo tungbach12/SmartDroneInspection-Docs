@@ -238,7 +238,9 @@ In the Manager portal, open **Inspector applications**, locate the applicant, an
 
 ❶ Select **Upload signed contract** to attach the signed partner agreement.
 
-❷ Confirm **Signed contract uploaded**, then choose **Approve**. If the application should be declined, enter the **Rejection reason** in the same modal and select **Reject**.
+❷ Confirm **Signed contract uploaded**, then choose **Approve**.
+
+To decline a pending application, select **Reject**, enter the **Rejection reason**, and select **Confirm rejection**. Select **Cancel** to return to the review.
 
 ![Signed partner contract upload in the Inspector application](assets/manual/wf2-inspector-contract.png)
 

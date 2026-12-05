@@ -10,6 +10,7 @@ from export_common import render_word
 from report_ooxml import parse_markdown
 
 TEMPLATE_NAME = "Report2_Project Management Plan.docx"
+OUTPUT_NAME = "Report2ProjectManagementPlan.docx"
 SOURCES = ["report-2-project-management-plan/report2-project-management-plan.md"]
 
 
@@ -26,4 +27,4 @@ def export(template, reports, output):
 
 if __name__ == "__main__":
     from export_common import run_single
-    run_single("report2", TEMPLATE_NAME, SOURCES, export)
+    run_single("report2", TEMPLATE_NAME, SOURCES, export, output_name=OUTPUT_NAME)
