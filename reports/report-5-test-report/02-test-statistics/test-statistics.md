@@ -55,6 +55,19 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 
 All executed cases passed. Version 3.31 is the historical release baseline with 83 Round 3 passes. Its results refer to the procedures in that version.
 
+## Supporting verification
+
+| Feature | Passed | Failed | Pending | N/A | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Partner Inspector landing section and Customer sign-up | 1 | 0 | 0 | 0 | 1 |
+| Partner Inspector application document layout | 1 | 0 | 0 | 0 | 1 |
+| Partner Inspector identity scan feedback and manual address | 1 | 0 | 0 | 0 | 1 |
+| Inspector licence and drone registration expiry | 2 | 0 | 0 | 0 | 2 |
+
+Supporting execution coverage is **100.00%** (5 of 5). The module summary records workbook rounds.
+
+## Supplemental automated verification
+
 The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records three automated currency checks and eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
 
 The [FE-08 supplemental verification](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) records passing checks for the Inspector profile photo and initial in Request Summary.
