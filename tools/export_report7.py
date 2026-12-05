@@ -18,6 +18,7 @@ import export_report5_doc
 import export_report6
 
 TEMPLATE_NAME = "Report7_Final Project Report.docx"
+OUTPUT_NAME = "Report7FinalProjectReport.docx"
 HISTORY = "report-7-final-project-report/00-record-of-changes.md"
 FRONT_MATTER = "report-7-final-project-report/01-acknowledgement-and-acronyms.md"
 INDEX = "report-7-final-project-report/07-submission-index.md"
@@ -114,4 +115,4 @@ def export(template, reports, output):
 
 if __name__ == "__main__":
     from export_common import run_single
-    run_single("report7", TEMPLATE_NAME, SOURCES, export)
+    run_single("report7", TEMPLATE_NAME, SOURCES, export, output_name=OUTPUT_NAME)

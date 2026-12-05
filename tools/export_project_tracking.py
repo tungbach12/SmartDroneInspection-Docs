@@ -11,6 +11,7 @@ from export_report5 import discard_stale_calculation_chain
 from report_ooxml import Spreadsheet, plain, tables
 
 TEMPLATE_NAME = "Report3_Project Tracking.xlsx"
+OUTPUT_NAME = "Report3ProjectTracking.xlsx"
 SOURCES = ["project-tracking/project-tracking.md"]
 
 
@@ -75,4 +76,4 @@ def export(template, reports, output):
 
 if __name__ == "__main__":
     from export_common import run_single
-    run_single("project-tracking", TEMPLATE_NAME, SOURCES, export)
+    run_single("project-tracking", TEMPLATE_NAME, SOURCES, export, output_name=OUTPUT_NAME)
