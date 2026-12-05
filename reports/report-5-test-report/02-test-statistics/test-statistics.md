@@ -61,5 +61,6 @@ All executed cases passed. Version 3.31 is the historical release baseline with 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Partner Inspector landing section and Customer sign-up | 1 | 0 | 0 | 0 | 1 |
 | Partner Inspector application document layout | 1 | 0 | 0 | 0 | 1 |
+| Partner Inspector identity scan feedback | 1 | 0 | 0 | 0 | 1 |
 
-Supporting execution coverage is **100.00%** (2 of 2). The module summary records workbook rounds.
+Supporting execution coverage is **100.00%** (3 of 3). The module summary records workbook rounds.
