@@ -10,7 +10,7 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
 | Test round | The team confirmed 80 Passed in each round. Newly recorded dates and tester assignments follow the v3.31 round schedule. |
-| Last updated | 2026-12-05 (Report 5 v3.37). |
+| Last updated | 2026-12-05 (Report 5 v3.41). |
 
 ## Module summary
 
@@ -63,8 +63,9 @@ All executed cases passed. Version 3.31 is the historical release baseline with 
 | Partner Inspector application document layout | 1 | 0 | 0 | 0 | 1 |
 | Partner Inspector identity scan feedback and manual address | 1 | 0 | 0 | 0 | 1 |
 | Inspector licence and drone registration expiry | 2 | 0 | 0 | 0 | 2 |
+| Inspector decision controls and rejection confirmation | 1 | 0 | 0 | 0 | 1 |
 
-Supporting execution coverage is **100.00%** (5 of 5). The module summary records workbook rounds.
+Supporting execution coverage is **100.00%** (6 of 6). The module summary records workbook rounds.
 
 ## Supplemental automated verification
 
