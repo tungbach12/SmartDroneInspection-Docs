@@ -4,7 +4,7 @@ This folder separates the contents of the supplied `Report5_Test Report.xlsx`
 template so the team can update test cases without repeatedly rebuilding the
 whole workbook.
 
-Version 3.32 lists 80 cases across 24 features. The team confirmed 80 Passed in each round. Dates and tester assignments for newly recorded results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) and [historical regression evidence](regression-evidence-2026-11-26.md).
+Version 3.35 lists 80 workbook cases across 24 features and records supplemental automated verification for FE-05, FE-08, and FE-12. The team confirmed 80 Passed in each workbook round. Dates and tester assignments for those results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) and [historical regression evidence](regression-evidence-2026-11-26.md).
 
 The original workbook template remains unchanged; generated copies contain twenty-four active feature sheets (`Feature 1`–`Feature 24`).
 

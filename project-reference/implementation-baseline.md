@@ -227,6 +227,11 @@ Data-scope rule: role never implies record access. `ADMIN`/`MANAGER` see platfor
 `Query All Data` is limited to `ADMIN` and `MANAGER`; `Query Own Data` is the norm for `CUSTOMER`
 and `INSPECTOR`.
 
+Unread chat previews and counts follow the signed-in account and active workspace. Customer sees
+Order Chat and Inspection Chat, Manager sees Order Chat and Partner Chat, and Inspector sees
+Inspection Chat and Partner Chat. Opening a chat alert selects the conversation identified by its
+channel and record, with access checked by the chat service.
+
 ### Navigation groups
 MAIN MENU (dashboard) · OPERATIONS (service requests, messages, assets, assignments, schedule,
 inspections, my drones) · GOVERNANCE (onboarding reviews, platform accounts, asset catalog, UAV

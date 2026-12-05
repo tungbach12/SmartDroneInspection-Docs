@@ -98,3 +98,11 @@ The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
 | 78 | [TC-24-01] FE-24 ? Open a linked re-inspection request | Feature 24 | The request form opens with a link to the source inspection. | Owning Customer has a completed inspection with a published report and no open follow-up. |
 | 79 | [TC-24-02] FE-24 ? Save a resolved verdict with fresh evidence | Feature 24 | The verdict is saved as Resolved. | Inspector has a completed re-inspection session and an eligible fresh photo for the target defect. |
 | 80 | [TC-24-03] FE-24 ? Require fresh evidence for Resolved | Feature 24 | The system prompts for fresh re-inspection evidence and leaves the verdict unsaved. | Inspector is verifying a target defect in a re-inspection. |
+
+## Supplemental automated verification
+
+See the [FE-05 financial summary checks](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) for currency formatting and responsive Manager summary cards in MF4.
+
+See the [FE-08 Inspector photo checks](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) for the MF2 Request Summary covered by `TC-08-04` in `Feature 8`.
+
+See the [FE-12 chat notification checks](../03-features/fe-12-system-notifications-alert-center.md#supplemental-automated-verification) for the MF2 role scope and conversation links covered by `TC-12-02` in `Feature 12`.
