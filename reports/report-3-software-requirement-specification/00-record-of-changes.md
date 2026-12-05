@@ -11,7 +11,7 @@ source: "report3-software-requirement-specification.docx"
 | --- | --- | --- | --- |
 | 15 Oct 2026 | A | Phùng Trung Quốc | Initial SRS covering user roles, 24 features, business rules, and NFRs. |
 | 27 Nov 2026 | M | Phùng Trung Quốc | Updated flight permits, re-inspection flow, use cases, and mobile parity. |
-| 03 Dec 2026 | M | Phùng Trung Quốc | Finalized dispatch, payment, publication rules, read-only building checkpoints (`FE-08`), `Pending reassignment` visibility, context diagram, and screen flows. |
+| 05 Dec 2026 | M | Phùng Trung Quốc | Finalized dispatch, payment, publication rules, read-only building checkpoints (`FE-08`), `Pending reassignment` visibility, context diagram, and screen flows. Documented sign-up navigation, responsive application layout, identity photo feedback, manual address entry and expiry-date validation (`FE-01` to `FE-03`). |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

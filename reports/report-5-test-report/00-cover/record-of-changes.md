@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 2026-10-26 | 1.0 | Initial Release | A | Created test case list, statistics, and 24 feature sheets (`FE-01`–`FE-24`). | Report 3 & Report 5 |
 | 2026-11-27 | 3.22 | Final Round Consolidation | M | Consolidated Round 3 results across 24 features and added Unit Test workbook. | `FE-01`–`FE-24` & Unit Test |
-| 2026-12-03 | 3.32 | Acceptance case revision | M | Updated case descriptions and recorded the team's confirmation for 80 cases across three rounds. | Report 5 feature sheets |
+| 2026-12-05 | 3.33 | Acceptance and supporting verification | M | Recorded the team's confirmation for 80 workbook cases and local verification of sign-up navigation, Inspector layout, identity scans, manual address entry and expiry dates. | Report 5 feature sheets, WF1-022 to WF1-026 |
 |  |  |  |  |  |  |
 |  |  |  |  |  |  |
 |  |  |  |  |  |  |
