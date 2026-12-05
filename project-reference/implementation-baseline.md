@@ -202,6 +202,7 @@ a configuration-gated feature, not a missing one. Deliverable release is gated b
 | ~Pages | ~40 routed page components |
 | Inspection workspace | Nested routes: `tracking`, `evidence`, `findings`, `report`, `audit`, `review`, `settlement`, `permit`, `pre-flight`, `field-session`, `post-flight` |
 | Bilingual | English and Vietnamese via `LocaleProvider` |
+| Partner Inspector landing section | The public landing page shows **Become a Partner Inspector** below **About us**. **Create an account** opens the Customer sign-up form at `/register`. Prospective Inspectors can open the reviewed application at `/inspector/register` via **Register as Inspector** on the Inspector sign-in screen. |
 
 ### Screen authorization matrix (derived from `accessPolicy.ts`)
 

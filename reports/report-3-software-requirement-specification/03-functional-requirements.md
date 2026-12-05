@@ -35,7 +35,7 @@ The screens below are the implemented application surfaces. Screenshots were cap
 
 | # | Feature | Screen | Description |
 | --- | --- | --- | --- |
-| 1 | — | Public landing page | Introduces the service, its workflows, and the entry points to sign-in and registration. |
+| 1 | — | Public landing page | Introduces the service and its workflows. The Partner Inspector section below About us includes a link to the public sign-up screen. |
 | 2 | FE-01, FE-04 | Customer account registration | Two-step public form collecting the Customer's account details, contact information, and initial building with interactive map coordinates for airspace screening. |
 | 3 | FE-02 | Partner Inspector application | Public form collecting Inspector identity, mandatory front and back citizen ID (CCCD) photos (with automatic field pre-fill assistance and private document storage), pilot-licence details, and a licence scan for platform review. Accounts are created only after approval. |
 | 4 | FE-01 | Sign-in | Credential sign-in with an email one-time-code path (Google sign-in button omitted from Web authentication forms); routes the user to the portal for their role. |
@@ -469,6 +469,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function description**: Authenticate users securely across web and mobile portals, maintain active session controls and lockout protection, and enforce strict four-role access and scope separation across every role workspace and service action.
 - **Screen layout (mock-up)**: Public landing, customer registration, credential and email OTP sign-in, password reset, Admin platform accounts console, and Account settings (`Profile`, `Security`, and `Notification` tabs). See Figure 3.4 and Figure 3.6.
 - **Requirements**:
+  - **Create an account** in the landing page's Partner Inspector section opens the same Customer sign-up screen as the main landing page's **Sign up** link.
   - Recognized human login roles are `ADMIN`, `MANAGER`, `CUSTOMER`, and `INSPECTOR`. Every user holds exactly one role.
   - Password sign-in locks an account for fifteen minutes after five consecutive failed attempts; sign-in and one-time-code actions enforce request rate limiting.
   - Consolidated OTP challenges (registration, sign-in, password reset) expire after their window, enforce attempt caps, and reject reuse after consumption; Web registration delivers OTP via email only.
@@ -485,7 +486,7 @@ The table below lists the quantitative validation rules, capacity caps, and conf
 - **Function trigger**: A prospective partner Inspector submits a public application, or `MANAGER` reviews it, records the signed partner contract, or updates qualification records (`ADMIN` retains read-only visibility).
 - **Actors**: Public applicant, `MANAGER`, `INSPECTOR`, `ADMIN` (read-only view).
 - **Function description**: Admit qualified partner drone pilots through a platform-reviewed self-service application (requiring identity verification and pilot licence credentials prior to account approval) and maintain pilot licence classes, expiry dates, scans, signed partner contracts, and flight logs.
-- **Screen layout (mock-up)**: Multi-step public Inspector application form, Onboarding Reviews queue (`Inspector Applications` tab), Partner Inspectors roster, Admin UAV Licence Classes screen, and Inspector profile security and qualification panel. See Figure 3.5 and Figure 3.8.
+- **Screen layout (mock-up)**: Multi-step public Inspector application form, Onboarding Reviews queue (`Inspector Applications` tab), Partner Inspectors roster, Admin UAV Licence Classes screen, and Inspector profile security and qualification panel. The application keeps the illustration visible as the form scrolls on desktop and presents the form in a single column on mobile. See Figure 3.5 and Figure 3.8.
 - **Requirements**:
   - Public application collects identity, contact details, mandatory front and back citizen ID (CCCD) images (`PNG`, `JPEG`, or `WEBP` up to `10 MB` with automatic field pre-fill assistance stored in private document storage), Email OTP verification, pilot-licence number, recognized licence class, future expiry date, and a verified licence scan stored in private document storage.
   - Submission creates no login account immediately. Only an attributable approval decision by `MANAGER` provisions an active `INSPECTOR` account and qualification profile together while carrying both citizen ID images onto the approved Inspector profile; rejection requires a written reason, notifies the applicant, and deletes the rejected licence and citizen ID scans, while `ADMIN` has read-only oversight visibility (`MANAGER`, `ADMIN`, and the owning `INSPECTOR` may view the active Inspector's stored ID scans).

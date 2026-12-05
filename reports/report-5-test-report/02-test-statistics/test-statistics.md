@@ -10,7 +10,7 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
 | Test round | The team confirmed 80 Passed in each round. Newly recorded dates and tester assignments follow the v3.31 round schedule. |
-| Last updated | 2026-12-03 (Report 5 v3.32). |
+| Last updated | 2026-12-05 (Report 5 source v3.33). |
 
 ## Module summary
 
@@ -54,3 +54,12 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 - Round 3 execution coverage is **100.00%** (80 of 80).
 
 All executed cases passed. Version 3.31 is the historical release baseline with 83 Round 3 passes. Its results refer to the procedures in that version.
+
+## Supporting verification
+
+| Feature | Passed | Failed | Pending | N/A | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Partner Inspector landing section and Customer sign-up | 1 | 0 | 0 | 0 | 1 |
+| Partner Inspector application document layout | 1 | 0 | 0 | 0 | 1 |
+
+Supporting execution coverage is **100.00%** (2 of 2). The module summary records workbook rounds.

@@ -11,4 +11,4 @@ working source for current test cases, execution rounds, and statistics across f
 
 See [README.md](README.md) for the editing workflow.
 
-Current scope revision: **3.32** (2026-12-03). Version 3.32 lists 80 cases across 24 features. The team confirmed 80 Passed in each round. Dates and tester assignments for newly recorded results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) for round totals.
+Current scope revision **3.33** (2026-12-05) records 80 workbook cases across 24 features and two supporting browser verifications for the Partner Inspector landing section and application. See the [test statistics](02-test-statistics/test-statistics.md) for results.

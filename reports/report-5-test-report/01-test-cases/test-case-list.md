@@ -98,3 +98,10 @@ The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
 | 78 | [TC-24-01] FE-24 ? Open a linked re-inspection request | Feature 24 | The request form opens with a link to the source inspection. | Owning Customer has a completed inspection with a published report and no open follow-up. |
 | 79 | [TC-24-02] FE-24 ? Save a resolved verdict with fresh evidence | Feature 24 | The verdict is saved as Resolved. | Inspector has a completed re-inspection session and an eligible fresh photo for the target defect. |
 | 80 | [TC-24-03] FE-24 ? Require fresh evidence for Resolved | Feature 24 | The system prompts for fresh re-inspection evidence and leaves the verdict unsaved. | Inspector is verifying a target defect in a re-inspection. |
+
+## Supporting verification
+
+| Case ID | Feature | Related sheet | Description | Pre-condition |
+| --- | --- | --- | --- | --- |
+| WF1-022 | FE-02 and FE-01 | Feature 2 | Open the existing Customer sign-up from the bilingual Partner Inspector section and follow its login link. | Local web preview open in a signed-out browser. |
+| WF1-023 | FE-02 | Feature 2 | Check the Inspector application document step on desktop and mobile. | Local web preview open in a signed-out browser. |
