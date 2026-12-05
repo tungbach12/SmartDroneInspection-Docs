@@ -4,7 +4,7 @@ This folder separates the contents of the supplied `Report5_Test Report.xlsx`
 template so the team can update test cases without repeatedly rebuilding the
 whole workbook.
 
-Version 3.36 lists 80 workbook cases across 24 features and records both supporting verification (`WF1-022` to `WF1-026` for Partner Inspector sign-up, application layout, identity scan feedback, and expiry-date validation) and supplemental automated verification for FE-05, FE-08, and FE-12. The team confirmed 80 Passed in each workbook round. Dates and tester assignments for those results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) and [historical regression evidence](regression-evidence-2026-11-26.md).
+Version 3.39 lists 80 workbook cases across 24 features and records both supporting verification (`WF1-022` to `WF1-026` for Partner Inspector sign-up, application layout, identity scan feedback, and expiry-date validation) and supplemental automated verification for FE-05 and FE-08 through FE-12. The team confirmed 80 Passed in each workbook round. Dates and tester assignments for those results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) and [historical regression evidence](regression-evidence-2026-11-26.md).
 
 The original workbook template remains unchanged; generated copies contain twenty-four active feature sheets (`Feature 1`–`Feature 24`).
 
