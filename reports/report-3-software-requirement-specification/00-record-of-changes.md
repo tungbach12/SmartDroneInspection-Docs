@@ -11,7 +11,7 @@ source: "report3-software-requirement-specification.docx"
 | --- | --- | --- | --- |
 | 15 Oct 2026 | A | Phùng Trung Quốc | Initial SRS covering user roles, 24 features, business rules, and NFRs. |
 | 27 Nov 2026 | M | Phùng Trung Quốc | Updated flight permits, re-inspection flow, use cases, and mobile parity. |
-| 05 Dec 2026 | M | Phùng Trung Quốc | Finalized dispatch, payment, publication rules, Manager dashboard revenue display (`FE-05`), read-only building checkpoints and Inspector summary (`FE-08`), `Pending reassignment` visibility, context diagram, screen flows, chat notification scope (`FE-12`), and public sign-up navigation, responsive Inspector layout, identity scan feedback, manual address entry, and expiry-date validation (`FE-01` to `FE-03`). |
+| 05 Dec 2026 | M | Phùng Trung Quốc | Finalized dispatch, payment, publication rules, Manager dashboard revenue display (`FE-05`), read-only building checkpoints and Inspector summary (`FE-08`), `Pending reassignment` visibility, context diagram, screen flows, chat notification scope (`FE-12`), and public sign-up navigation, responsive Inspector layout, identity scan feedback, manual address entry, and expiry-date validation (`FE-01` to `FE-03`). Specified Inspector decision controls and rejection confirmation in UC-05 and FE-02. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

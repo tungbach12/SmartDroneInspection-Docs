@@ -108,6 +108,7 @@ The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
 | WF1-024 | FE-02 | Feature 2 | Verify identity scan feedback and confirm the applicant controls the address field. | Signed-out Inspector application at the identity step with readable and unreadable scan fixtures. |
 | WF1-025 | FE-02 | Feature 2 | Reject missing and expired pilot licence dates before OTP verification. | Public Inspector application with the other required details and evidence. |
 | WF1-026 | FE-03 | Feature 3 | Reject an expired drone registration date extracted from a document and accept a future correction. | Inspector registration form open with an expired registration document fixture. |
+| WF1-032 | FE-02 | Feature 2 | Verify decision controls and confirm rejection of a pending application with a written reason. | Pending and approved Inspector application fixtures with Manager and Admin accounts. |
 
 ## Supplemental automated verification
 
