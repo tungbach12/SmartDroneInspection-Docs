@@ -105,6 +105,6 @@ The index follows `Feature 1` through `Feature 24` (80 active cases, 0 N/A).
 | --- | --- | --- | --- | --- |
 | WF1-022 | FE-02 and FE-01 | Feature 2 | Open the existing Customer sign-up from the bilingual Partner Inspector section and follow its login link. | Local web preview open in a signed-out browser. |
 | WF1-023 | FE-02 | Feature 2 | Check the Inspector application document step on desktop and mobile. | Local web preview open in a signed-out browser. |
-| WF1-024 | FE-02 | Feature 2 | Verify identity photo status, recognized field values and the manual entry prompt. | Signed-out Inspector application at the identity step with readable and unreadable scan fixtures. |
+| WF1-024 | FE-02 | Feature 2 | Verify identity scan feedback and confirm the applicant controls the address field. | Signed-out Inspector application at the identity step with readable and unreadable scan fixtures. |
 | WF1-025 | FE-02 | Feature 2 | Reject missing and expired pilot licence dates before OTP verification. | Public Inspector application with the other required details and evidence. |
 | WF1-026 | FE-03 | Feature 3 | Reject an expired drone registration date extracted from a document and accept a future correction. | Inspector registration form open with an expired registration document fixture. |
