@@ -6,7 +6,7 @@ whole workbook.
 
 Version 3.32 lists 80 cases across 24 features. The team confirmed 80 Passed in each round. Dates and tester assignments for newly recorded results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md) and [historical regression evidence](regression-evidence-2026-11-26.md).
 
-Source revision 3.33 records the Partner Inspector sign-up link, application layout and identity scan feedback under supporting verification in the case index, feature record and statistics.
+Source revision 3.33 records the Partner Inspector sign-up link, application layout, identity scan feedback and expiry-date validation under supporting verification in the case index, feature records and statistics.
 
 The original workbook template remains unchanged; generated copies contain twenty-four active feature sheets (`Feature 1`–`Feature 24`).
 
