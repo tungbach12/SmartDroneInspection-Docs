@@ -69,10 +69,22 @@ Supporting execution coverage is **100.00%** (6 of 6). The module summary record
 
 ## Supplemental automated verification
 
+The December 5 local rerun and assignment retest covered four checkpoints. All four passed on their latest execution. The FE-11 evidence retains the initial failure alongside the passing retest.
+
+| Feature | Passed | Failed | Pending | N/A | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [FE-10 chat separation](../03-features/fe-10-three-channel-messaging.md#supplemental-automated-verification) | 2 | 0 | 0 | 0 | 2 |
+| [FE-11 assignment recovery](../03-features/fe-11-assignment-acceptance-timeout-escalation.md#supplemental-automated-verification) | 2 | 0 | 0 | 0 | 2 |
+| **December 5 latest results** | **4** | **0** | **0** | **0** | **4** |
+
 The [FE-02 supplemental verification](../03-features/fe-02-partner-inspector-application-qualification.md#supplemental-automated-verification) records passing checks for the Admin application labels in English and Vietnamese.
+
+The [FE-09 supplemental verification](../03-features/fe-09-offline-signed-contract-occurrence-dispatch.md#supplemental-automated-verification) records three passing checks for the Customer web quote deposit description. The workbook round totals retain their existing scope.
 
 The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records automated currency checks for the finance cards and Manager and Admin dashboards, plus eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
 
 The [FE-08 supplemental verification](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) records passing checks for the Inspector profile photo and initial in Request Summary.
 
 The [FE-12 supplemental verification](../03-features/fe-12-system-notifications-alert-center.md#supplemental-automated-verification) records passing checks for channel visibility, account switching, and exact conversation links. These checks are tracked apart from the workbook acceptance rounds.
+
+The December 5 Chrome retest passed three local checks. [FE-09](../03-features/fe-09-offline-signed-contract-occurrence-dispatch.md#browser-retest) verified the Customer quote description at 0% and 5%. [FE-11](../03-features/fe-11-assignment-acceptance-timeout-escalation.md#browser-retest) verified assignment of the released crew and drone to a second request in the same window.
