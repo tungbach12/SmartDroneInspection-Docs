@@ -87,4 +87,6 @@ The [FE-08 supplemental verification](../03-features/fe-08-service-requests-vnd-
 
 The [FE-12 supplemental verification](../03-features/fe-12-system-notifications-alert-center.md#supplemental-automated-verification) records passing checks for channel visibility, account switching, and exact conversation links. These checks are tracked apart from the workbook acceptance rounds.
 
+The [December MF4 regression record](../mf4-december-regression.md) documents Web report revision checks and Backend rejection of simulated Sepay confirmations when the default configuration is active. These checks are separate from the historical workbook rounds.
+
 The December 5 Chrome retest passed three local checks. [FE-09](../03-features/fe-09-offline-signed-contract-occurrence-dispatch.md#browser-retest) verified the Customer quote description at 0% and 5%. [FE-11](../03-features/fe-11-assignment-acceptance-timeout-escalation.md#browser-retest) verified assignment of the released crew and drone to a second request in the same window.
