@@ -13,18 +13,18 @@ This section defines the external boundary interfaces through which human actors
 
 #### 4.1.1 User Interfaces
 
-- **Responsive Web Portals (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`).** The service operates through four role-dedicated web portals supporting desktop (`1600×1000` reference layout) and mobile browser viewports across current Chromium, Firefox, Safari, and Edge releases.
+- **Responsive Web Portals (Admin, Manager, Customer, Inspector).** The service operates through four role-dedicated web portals supporting desktop (`1600×1000` reference layout) and mobile browser viewports across current Chromium, Firefox, Safari, and Edge releases.
 - **Role-Isolated Navigation & Bilingual Presentation.** Navigation routes are filtered strictly by the authenticated user's single role; unauthorized routes are absent rather than merely visually hidden. All user-facing labels, validation hints, toast messages (`MSG01`–`MSG50`), and notifications support English (`en`) and Vietnamese (`vi`) without altering authorization or route identifiers.
-- **Customer Native Mobile Interface (`CUSTOMER` only).** A mobile application on Android and iOS provides Customer self-registration, sign-in, OTP, and Google sign-in, building registration with airspace screening, service request creation and quotation acceptance, Order and Inspection chat, inspection tracking, published report viewing, Inspector rating, VietQR and VNPay checkout (including contract deposits and deposit receipt viewing), downloadable payment-notice and receipt PDFs, and collapsible `DroneKnowledgeAI` references. Field-session control, evidence upload, and staff workflows execute on the dedicated Web portals.
+- **Customer Native Mobile Interface (Customer only).** A mobile application on Android and iOS provides Customer self-registration, sign-in, OTP, and Google sign-in, building registration with airspace screening, service request creation and quotation acceptance, Order and Inspection chat, inspection tracking, published report viewing, Inspector rating, VietQR and VNPay checkout (including contract deposits and deposit receipt viewing), downloadable payment-notice and receipt PDFs, and collapsible `DroneKnowledgeAI` references. Field-session control, evidence upload, and staff workflows execute on the dedicated Web portals.
 - **Advisory vs. Official Visual Separation.** AI-generated defect bounding boxes, drafted finding notes, report executive summaries, and airspace screening banners are visually badged as advisory, separating them from human-confirmed findings, published reports, and statutory aviation permits.
 
 | Portal / Client Interface | Authorized Roles | Supported Media & Layout Constraints | Localization & Theme Controls |
 | --- | --- | --- | --- |
-| **Customer Web Portal** | `CUSTOMER` | Responsive desktop & tablet workspace, interactive airspace map pin and footprint overlay, 3-step inspection stepper, inline PDF preview | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
-| **Operations Web Portal** | `INSPECTOR` | 7-step mission workspace, resumable drag-and-drop media intake, AI bounding-box canvas toggle, VietQR bank account profile editor | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
-| **Management Web Portal** | `MANAGER` | Partner & drone review queues, 4-step request, contract, and dispatch board, Partner eligibility filters, revenue ledger & refund console | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
-| **Governance Web Portal** | `ADMIN` | Platform overview telemetry, asset category & flight configuration catalogs, commission, deposit, lead-time, AI, and rating settings, audit log viewer | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
-| **Customer Mobile Application** | `CUSTOMER` | Portrait navigation across Home, Assets, Requests, Inspections, and Account tabs, VietQR QR presentation, VNPay deep-link return | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
+| **Customer Web Portal** | Customer | Responsive desktop & tablet workspace, interactive airspace map pin and footprint overlay, 3-step inspection stepper, inline PDF preview | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
+| **Operations Web Portal** | Inspector | 7-step mission workspace, resumable drag-and-drop media intake, AI bounding-box canvas toggle, VietQR bank account profile editor | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
+| **Management Web Portal** | Manager | Partner & drone review queues, 4-step request, contract, and dispatch board, Partner eligibility filters, revenue ledger & refund console | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
+| **Governance Web Portal** | Admin | Platform overview telemetry, asset category & flight configuration catalogs, commission, deposit, lead-time, AI, and rating settings, audit log viewer | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
+| **Customer Mobile Application** | Customer | Portrait navigation across Home, Assets, Requests, Inspections, and Account tabs, VietQR QR presentation, VNPay deep-link return | Dynamic English & Vietnamese switcher; Light & Dark theme persistence |
 
 #### 4.1.2 Hardware and Telemetry Interfaces
 
@@ -44,7 +44,7 @@ This section defines the external boundary interfaces through which human actors
 | External Interface | Role in Lifecycle | Contract & Degraded-Mode Behaviour |
 | --- | --- | --- |
 | **Primary AI Defect Detection Service** | Candidate defect inference | Accepts inspection imagery and returns bounding boxes, labels across the five building defect classes (`crack`, `leakage`, `abscission`, `corrosion`, `bulge`), and confidence scores. Failures degrade gracefully to secondary fallback or manual finding entry. |
-| **OpenAI-Compatible Vision & Narrative LLM** | Secondary detection fallback & advisory drafting | Invoked for secondary detection only when the primary detector returns empty or unavailable and the acting user enables AI assistance in Account Settings; drafts bilingual finding notes and single-shot report summaries strictly marked advisory. |
+| **Secondary Vision & Narrative Language Model** | Secondary detection fallback & advisory drafting | Invoked for secondary detection only when the primary detector returns empty or unavailable and the acting user enables AI assistance in Account Settings; drafts bilingual finding notes and single-shot report summaries strictly marked advisory. |
 | **Semantic Vector Retrieval (`DroneKnowledgeAI`)** | Historical case & engineering standard retrieval | Indexes confirmed findings at report publication and performs customer-isolated similarity lookup over prior cases and seeded standards; automatically falls back to keyword matching when vector search is unavailable. |
 | **Sepay VietQR & VNPay Gateways** | Online Customer settlement & Inspector VietQR payout | Configuration-gated online gateways. Generates VietQR or hosted checkout payloads, verifies cryptographic signatures or authenticated transfer notifications before marking `Paid`, records redundant or late callbacks idempotently, and supports authorized manual settlement when disabled. |
 | **Google OAuth2 Identity Service** | Federated sign-in | Authenticates verified active accounts for Web and Customer Mobile while enforcing platform role assignment, account status checks, and session-rotation controls. |
@@ -52,7 +52,7 @@ This section defines the external boundary interfaces through which human actors
 
 #### 4.1.4 Communications and Data Exchange Interfaces
 
-- **Transport & API Boundary.** Client-to-server traffic runs over HTTPS with TLS using typed JSON payloads and standardized, localized validation and problem messages (`MSG01`–`MSG50`).
+- **Transport & Data-Exchange Boundary.** Client-to-server traffic runs over HTTPS with TLS using structured data payloads and standardized, localized validation and problem messages (`MSG01`–`MSG50`).
 - **Webhook & Callback Integrity.** Payment gateway notifications (`Sepay` and `VNPay`) are accepted only after cryptographic signature or credential verification, receiving-account validation, exact whole-VND amount verification, and idempotent order-reference matching (`BR-45`, `BR-47`).
 - **Large-Media Transfer & Streaming.** Video uploads up to `2 GiB` use resumable `10 MiB` chunked transfers that resume from confirmed offsets after network interruption; playback uses HTTP byte-range streaming authorized by `5-minute` evidence-scoped signed tickets (`NFR-06`).
 - **Asynchronous Processing Decoupling.** Video transcoding, semantic knowledge indexing, scheduled expiry and timeout sweeps, and transactional notification fan-out execute asynchronously outside interactive request threads so heavy background jobs remain non-blocking.
@@ -61,8 +61,8 @@ This section defines the external boundary interfaces through which human actors
 
 | Artifact Category | Allowed Formats | Maximum Size | Retention & Access Policy |
 | --- | --- | --- | --- |
-| **Citizen ID (CCCD) & Pilot Licence Scans** | `PNG`, `JPEG`, `WEBP` (`CCCD`); PDF or image (licence) | `10 MB` per file | Private storage restricted to owning `INSPECTOR`, `MANAGER`, and `ADMIN`; purged automatically upon applicant rejection |
-| **Signed Paper Contracts & Replacement Scans** | `PDF`, `DOCX`, `JPEG`, `PNG` | `25 MB` per document | Restricted to owning `CUSTOMER`, assigned `MANAGER`, and `ADMIN`; replacement before dispatch purges prior scan best-effort |
+| **Citizen ID (CCCD) & Pilot Licence Scans** | `PNG`, `JPEG`, `WEBP` (`CCCD`); PDF or image (licence) | `10 MB` per file | Private storage restricted to owning Inspector, Manager, and Admin; purged automatically upon applicant rejection |
+| **Signed Paper Contracts & Replacement Scans** | `PDF`, `DOCX`, `JPEG`, `PNG` | `25 MB` per document | Restricted to owning Customer, assigned Manager, and Admin; replacement before dispatch purges prior scan best-effort |
 | **Self-Attested Mission Flight Permits** | `PDF`, `PNG`, `JPEG`, `WEBP` | `25 MB` per file | Restricted to mission stakeholders; resets permit readiness and requires Inspector re-upload if aircraft changes or window extends outside validity |
 | **Official Inspection & Financial PDFs** | Generated A4 `PDF` | Generated dynamically | Report PDFs cached immutably on publication; non-tax Payment Notice & Receipt PDFs respect role and acceptance gates |
 
@@ -106,7 +106,7 @@ This section defines the external boundary interfaces through which human actors
 
 - **Module boundaries.** The application service is organised into modules with enforced boundaries; a change that introduces a cross-module dependency outside the declared interface fails verification.
 - **Schema discipline.** Database evolution is forward-only, and automated migration checks verify the applied schema sequence so accidental changes fail before release.
-- **Deployment portability.** The service runs from container images orchestrated by a compose stack, with the database, object storage, detection service, and application as separate services.
+- **Deployment portability.** The service runs from container images orchestrated as an isolated service stack, with the database, object storage, detection service, and application as separate services.
 - **Bilingual content separation.** Display labels are separated from route identifiers and access rules, so copy changes and locale changes do not alter authorization.
 
 **Summary of Quantified Non-Functional Requirements (`NFR-01` to `NFR-08`)**
@@ -128,8 +128,8 @@ The thresholds below are requirements and acceptance targets. They are not evide
 
 The following operational constraints and system-level assumptions govern how requirements in §3 and §4 are delivered and verified:
 
-- **Single Canonical Role & Direct Customer Ownership.** Every human account holds exactly one of the four login roles (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`), and building ownership attaches directly to a `CUSTOMER` account without intermediate organizational hierarchies.
+- **Single Canonical Role & Direct Customer Ownership.** Every human account holds exactly one of the four login roles (Admin, Manager, Customer, Inspector), and building ownership attaches directly to a Customer account without intermediate organizational hierarchies.
 - **Single-Currency VND Accounting.** All commercial quotations, invoices, contract deposits, platform commissions, payouts, refunds, and receivable recoveries are denominated and rounded in Vietnamese Dong (`VND`).
-- **Vietnam Time-Zone Business Anchoring.** Commercial lead times (`ADMIN`-configurable `0–365` calendar days, default `20`), recurring month-end clamping, permit validity windows, and daily expiry and overdue scans evaluate business dates in `Asia/Ho_Chi_Minh` (`UTC+07:00`).
+- **Vietnam Time-Zone Business Anchoring.** Commercial lead times (Admin-configurable `0–365` calendar days, default `20`), recurring month-end clamping, permit validity windows, and daily expiry and overdue scans evaluate business dates in `Asia/Ho_Chi_Minh` (`UTC+07:00`).
 - **Client Token Storage Boundaries.** Web clients keep short-lived access tokens strictly in memory and rely on HTTP-only cookies for refresh rotation; the Customer Mobile client stores session credentials exclusively in platform-encrypted secure storage (`NFR-04`).
 - **Regulatory & Professional Non-Substitution.** Platform onboarding approvals, airspace classifications, self-attested permit records, AI defect suggestions, and published inspection reports constitute internal operational records only and never substitute for statutory civil-aviation permits or licensed structural-engineering certification (`BR-26`, `BR-40`).

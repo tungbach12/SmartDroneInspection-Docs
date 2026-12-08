@@ -159,7 +159,7 @@ Table header cells keep the template's `HeadingLv1` style. That style has no
 `outlineLvl`, so header text stays out of the table of contents; changing it
 would alter the official formatting.
 
-`apply_role_wording.py` applies configured human-readable role wording to Report 3 prose while leaving the enum inside backticks, the actor table and diagram source unchanged.
+`apply_role_wording.py` normalizes both bare and backticked uppercase role enums (`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`, `SYSTEM`) in Report 3 prose to readable Title Case (`Admin`, `Manager`, `Customer`, `Inspector`, `System`), while leaving `§2.1 Actors`, `§3.1.3 Screen Authorization`, `00-record-of-changes.md`, and fenced diagram blocks unchanged.
 It is a one-off editorial pass, not part of generation:
 
 ```powershell

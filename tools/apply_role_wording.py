@@ -1,18 +1,20 @@
-"""Rewrite bare role enum tokens in Report 3 prose to readable role names.
+"""Rewrite bare and backticked uppercase role enum tokens in Report 3 prose to readable Title Case.
 
-The SRS already defines the role vocabulary in section 2.1 using the pattern
-``Organization Admin (`ORG_ADMIN`)``. This applies the same naming to prose so
-the document reads as English rather than as code, while keeping the literal
-enum in backticks wherever it is a technical identifier.
+Under SRS-06 (Option 1), Report 3 defines the canonical uppercase role codes
+(`ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`, `SYSTEM`) only in section 2.1
+(Actors) and section 3.1.3 (Screen Authorization). Everywhere else in Report 3
+prose, tables, use cases, NFRs, and business rules, roles appear in readable
+Title Case (`Admin`, `Manager`, `Customer`, `Inspector`, `System`) so exported
+Word documents never read like raw code.
 
 Skipped, deliberately:
-  * text inside backticks        - a technical identifier, keep the enum
-  * fenced code blocks           - Mermaid/diagram source, keep the enum
-  * table cells that *are* the actor definition (section 2.1) - already correct
-  * record-of-changes history    - it quotes what earlier revisions literally said
+  * fenced code blocks             - Mermaid/diagram source
+  * section 2.1 Actor table        - defines canonical role code pairs
+  * section 3.1.3 Auth matrix      - defines role authorization columns
+  * record-of-changes history      - historical change log
 
-Run once, then review the diff. It refuses to touch anything outside the
-Report 3 source folder.
+Run with --apply after dry-run review, then manually check articles/grammar
+(e.g., "a Manager" vs "the system").
 """
 from pathlib import Path
 import argparse
@@ -22,21 +24,18 @@ import sys
 REPORTS = Path(__file__).resolve().parent.parent / "reports" / \
     "report-3-software-requirement-specification"
 
-# Longest first: ORG_ADMIN must not be matched as the ADMIN inside it.
 ROLES = [
-    ("MAINTENANCE_ENGINEER", "Maintenance Engineer"),
-    ("ORG_ADMIN", "Organization Admin"),
+    ("ADMIN", "Admin"),
+    ("MANAGER", "Manager"),
+    ("CUSTOMER", "Customer"),
     ("INSPECTOR", "Inspector"),
-    ("ADMIN", "Platform Admin"),
+    ("SYSTEM", "System"),
 ]
-
-# The actor table in section 2.1 already pairs name and enum; leave it alone.
-SKIP_MARKERS = ("document_type:", "weight:", "source:", "title:")
 
 
 def split_protected(text):
-    """Return (segment, is_protected) pairs covering the whole text."""
-    pattern = re.compile(r"`[^`]*`|```.*?```", re.S)
+    """Return (segment, is_protected) pairs covering fenced blocks and protected tables."""
+    pattern = re.compile(r"```.*?```", re.S)
     out, index = [], 0
     for match in pattern.finditer(text):
         if match.start() > index:
@@ -48,23 +47,45 @@ def split_protected(text):
     return out
 
 
-def rewrite(text, actor_table):
+def is_protected_line(line: str, in_actor_table: bool, in_auth_table: bool) -> bool:
+    return in_actor_table or in_auth_table
+
+
+def rewrite(text: str, filename: str):
     changed = 0
-    result = []
-    for segment, protected in split_protected(text):
-        if protected:
-            result.append(segment)
+    out_lines = []
+    in_code = False
+    in_actor_table = False
+    in_auth_table = False
+    for line in text.splitlines(keepends=True):
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_code = not in_code
+            out_lines.append(line)
             continue
-        if any(marker in segment for marker in actor_table):
-            result.append(segment)
+        if in_code:
+            out_lines.append(line)
             continue
+        if filename.startswith("02-") and stripped.startswith("| # | Actor |"):
+            in_actor_table = True
+        elif in_actor_table and not stripped.startswith("|"):
+            in_actor_table = False
+        if filename.startswith("03-") and stripped.startswith("| Screen |"):
+            in_auth_table = True
+        elif in_auth_table and not stripped.startswith("|"):
+            in_auth_table = False
+
+        if is_protected_line(line, in_actor_table, in_auth_table):
+            out_lines.append(line)
+            continue
+
+        updated = line
         for enum, name in ROLES:
-            # A bare token: not part of a longer identifier, not already backticked.
-            pattern = re.compile(r"(?<![A-Za-z0-9_`])" + enum + r"(?![A-Za-z0-9_`])")
-            segment, hits = pattern.subn(name, segment)
+            pattern = re.compile(r"\x60?" + enum + r"\x60?(?![A-Za-z0-9_])")
+            updated, hits = pattern.subn(name, updated)
             changed += hits
-        result.append(segment)
-    return "".join(result), changed
+        out_lines.append(updated)
+    return "".join(out_lines), changed
 
 
 def main():
@@ -83,10 +104,8 @@ def main():
         if path.name.startswith("00-record-of-changes") and not args.include_history:
             print(f"  skip (history): {path.name}")
             continue
-        # Section 2.1 of 02-user-requirements.md is the actor definition table.
-        actor_table = ("# Actor |",) if path.name.startswith("02-") else ()
         original = path.read_text(encoding="utf-8-sig")
-        updated, changed = rewrite(original, actor_table)
+        updated, changed = rewrite(original, path.name)
         if changed:
             total += changed
             print(f"  {path.name}: {changed} replacement(s)")
