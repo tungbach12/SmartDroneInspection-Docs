@@ -56,8 +56,8 @@
       "requirement_name": "FE-01 OAuth2 Callback & Customer Registration",
       "class_name": "OAuth2Controller / OrganizationRegistrationService",
       "function_name": "authorizeAndRegisterCustomer",
-      "description": "Verify OAuth2 Google authorization/callback redirects and Customer registration retry/duplicate-email guards.",
-      "precondition": "OAuth2 properties and mocked user/prospect repositories configured.",
+      "description": "Verify OAuth2 Google authorization/callback redirects and Customer registration airspace screening and duplicate-email guards.",
+      "precondition": "OAuth2 properties and mocked user, building, and airspace dependencies configured.",
       "created_by": "Trần Tùng Bách",
       "executed_by": "Trần Tùng Bách",
       "loc": 499,
@@ -69,10 +69,10 @@
         {"method": "callbackWebRedirectsToFrontendWithToken", "input": "Valid web OAuth2 callback code", "expected": "Redirect to web portal w/ token", "type": "N", "result": "P"},
         {"method": "callbackMobileRedirectsToDeepLink", "input": "Valid mobile OAuth2 callback state", "expected": "Redirect to sdi:// deep link", "type": "N", "result": "P"},
         {"method": "callbackWithOAuthErrorRedirectsToFailureUrl", "input": "error=access_denied", "expected": "Redirect to failure URL", "type": "A", "result": "P"},
-        {"method": "rejectedProspectOrRestrictedZoneActivatesCustomerImmediatelyWithWarning", "input": "Direct customer in restricted zone", "expected": "Active customer + advisory flag", "type": "N", "result": "P"},
-        {"method": "rejectedProspectCanReRegisterIntoClearZoneAndBecomeActiveCustomer", "input": "Re-register email from rejected row", "expected": "Active customer", "type": "N", "result": "P"},
-        {"method": "pendingProspectAndActiveUserStillRejectDuplicateEmail", "input": "Duplicate active email", "expected": "Duplicate email exception", "type": "A", "result": "P"},
-        {"method": "registrationOtpAllowsRejectedProspectEmailAndBlocksPending", "input": "OTP check for rejected vs pending", "expected": "Allowed for rejected, blocked for pending", "type": "B", "result": "P"}
+        {"method": "restrictedZoneActivatesCustomerImmediatelyWithWarning", "input": "Customer signup in restricted zone", "expected": "Active customer + advisory warning", "type": "N", "result": "P"},
+        {"method": "clearZoneActivatesCustomerImmediately", "input": "Customer signup in clear zone", "expected": "Active customer account & building", "type": "N", "result": "P"},
+        {"method": "existingUserRejectsDuplicateEmail", "input": "Duplicate active email", "expected": "Duplicate email exception", "type": "A", "result": "P"},
+        {"method": "registrationOtpIssuesForFreshEmailAndBlocksExistingEmail", "input": "OTP check for fresh vs existing email", "expected": "Issued for fresh, blocked for existing", "type": "B", "result": "P"}
       ]
     },
     {
@@ -214,7 +214,7 @@
         {"method": "rejectsMovingTheFirstInspectionEarlierThanTheCustomerRequestedDate", "input": "Quote sets earlier date", "expected": "Rejected", "type": "A", "result": "P"},
         {"method": "rejectsCancellingAcceptedRequestBeforeContractIsSigned", "input": "Cancel mid-signing", "expected": "Rejected", "type": "A", "result": "P"},
         {"method": "rejectsEndDateRecurringQuoteThatLeavesFewerThanTwoOccurrences", "input": "Quoted window shrinks to 1 occ", "expected": "Rejected", "type": "B", "result": "P"},
-        {"method": "rejectsAcceptingRecurringQuoteIfPilotLicenseExpiresBeforeLastOccurrence", "input": "Pilot license check across term", "expected": "Validation rule enforced", "type": "B", "result": "P"},
+        {"method": "rejectsOccurrenceAssignmentIfPilotLicenseExpiresBeforeScheduledWindow", "input": "Pilot license expires before visit window", "expected": "Assignment validation rejected", "type": "B", "result": "P"},
         {"method": "managerCreatesSingleQuoteForOpenRequest", "input": "Single quote versioning flow", "expected": "v1 QUOTED issued", "type": "N", "result": "P"},
         {"method": "allowsRecurringQuoteToMoveTheFirstDateLaterThanTheCustomerRequestedDate", "input": "Recurring 1st date shifted later", "expected": "Allowed & schedule shifted", "type": "N", "result": "P"},
         {"method": "customerCannotAcceptWhenQuoteChangedSinceItWasViewed", "input": "Stale quote version on accept", "expected": "Optimistic concurrency conflict", "type": "A", "result": "P"}
@@ -331,7 +331,7 @@
       "executed_date": "2026-11-26",
       "source_tests": ["ImageNormalizerTest", "FfmpegVideoTranscoderTest", "MediaTicketServiceTest"],
       "cases": [
-        {"method": "resizesOversizedJpegTo2048AndCreates480Thumbnail", "input": "4000x3000 JPEG buffer", "expected": "Primary <=2048px + 480px thumb", "type": "N", "result": "P"},
+        {"method": "resizesOversizedJpegTo1920AndCreates480Thumbnail", "input": "4000x3000 JPEG buffer", "expected": "Primary <=1920px + 480px thumb", "type": "N", "result": "P"},
         {"method": "appliesExifOrientationAndResetsDimensionOrderingForRotatedCapture", "input": "Rotated EXIF-6 JPEG", "expected": "Auto-oriented dimensions swapped", "type": "N", "result": "P"},
         {"method": "preservesPngAlphaWhenNormalizingOversizedPng", "input": "Oversized RGBA PNG", "expected": "Alpha channel retained", "type": "N", "result": "P"},
         {"method": "keepsSmallImagePrimaryBytesIntactWhileCreatingThumbnail", "input": "Small 800x600 JPEG", "expected": "Primary untouched + thumb created", "type": "B", "result": "P"},
@@ -380,7 +380,7 @@
         {"method": "backfillMissingEmbeddingsPopulatesBothGuidelinesAndHistoricalCases", "input": "Rows w/ null embedding", "expected": "Both tables embedded", "type": "N", "result": "P"},
         {"method": "absentInspectionIsANoOpForIndexingAndReferences", "input": "Non-existent inspection ID", "expected": "Clean no-op", "type": "B", "result": "P"},
         {"method": "indexPublishedFindingsUpsertsOfficialFindingsAndPropagatesReinspectionOutcomes", "input": "Published findings + reinspection", "expected": "Official cases upserted", "type": "N", "result": "P"},
-        {"method": "deterministicNoteIsCompactGroundedAndCitesTheTopReferences", "input": "Findings + top RAG hits", "expected": "Grounded note citing references", "type": "N", "result": "P"},
+        {"method": "deterministicNoteUsesGroundedGuidanceWithoutCitations", "input": "Findings + top RAG hits", "expected": "Grounded note without inline citations", "type": "N", "result": "P"},
         {"method": "deterministicNoteSupportsVietnameseAndPreservesAnExistingDraft", "input": "vi locale + existing draft", "expected": "Vietnamese note preserving draft", "type": "N", "result": "P"},
         {"method": "deterministicNoteWithoutReferencesOrExistingNoteStaysTwoSentences", "input": "Empty RAG + empty draft", "expected": "Concise 2-sentence fallback", "type": "B", "result": "P"}
       ]

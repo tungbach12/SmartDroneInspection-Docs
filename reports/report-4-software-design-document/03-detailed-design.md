@@ -545,7 +545,7 @@ The assigned Inspector can revise the completed checklist while the inspection i
 
 *Figure 4.89 Video Processing Retry Sequence*
 
-The upload transaction commits before video processing. A failed job retains its source for retry, and the workspace polls for the processing result.
+The upload transaction commits before video processing. A failed job retains its source for retry, and the workspace polls for the processing result. Each evidence item and upload session accepts an optional building inspection category (`inspection_item`), and assigned Inspectors can reassign a capture's category through `PUT /api/v1/inspections/{inspectionId}/evidence/{evidenceId}/category` (`InspectionController` to `EvidenceService`) while preserving linked findings.
 
 #### 3.15.4 Signed Media Playback Sequence
 
