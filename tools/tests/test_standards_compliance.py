@@ -232,7 +232,9 @@ class StandardsComplianceTests(unittest.TestCase):
         retired_re = re.compile(
             r"(?:\bPayOS\b|\bMAINTENANCE_ENGINEER\b|\bVAT_RATE\b|\bTNCN\b|Pre-VAT|five-part|five-way|"
             r"historical_note|requiresPayoutBeforePublish|\bno longer\b|\bused to be\b|instead of VAT|"
-            r"without waiting for Inspector payout|\bdropped from\b|\bremoved legacy\b)",
+            r"without waiting for Inspector payout|\bdropped from\b|\bremoved legacy\b|"
+            r"\bchanged from\b|\bmoved from\b|\bsplit (?:out )?from\b|\breplaced the former\b|\bswitched to\b|"
+            r"đã thay đổi theo hướng|không còn .* nữa mà đổi thành|trước đây .* nay chuyển sang)",
             re.IGNORECASE,
         )
         violations: list[str] = []

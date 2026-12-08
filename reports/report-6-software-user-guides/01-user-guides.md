@@ -578,21 +578,23 @@ Check the permit details under **Flight Permit**.
 
 #### Field evidence upload, AI defect detection and findings confirmation
 
-**Step 12 — Upload inspection photo and video captures.**
+**Step 12 — Upload and organize inspection photo and video captures.**
 
 After completing the field session, open **Field Evidence** with the inspection captures ready.
 
-❶ In **Field Evidence**, select **Choose files** and then **Upload**. Images and PDFs may be up to 10 MB and MP4 videos up to 2 GB.
+❶ In **Field Evidence**, choose an **Upload category** (or keep **Others (Uncategorized)**), select **Choose files**, and then select **Upload**. Images and PDFs may be up to 10 MB and MP4 videos up to 2 GB.
 
-❷ Verify that the files appear in the evidence register. Wait for video processing before checking playback. If processing fails, select **Retry processing** on the affected item and check its status again.
+❷ Review uploaded items in the **Evidence register** using the category scope tabs, search field, or type and status filters. Open a capture to inspect it, update its category with **Move to category**, check its map pin with **View on map**, or wait for video processing and select **Retry processing** if needed.
 
-![Evidence upload and registered captures](assets/manual/wf5-01-ins-evidence.png)
+![Evidence upload and categorized captures register](assets/manual/wf5-01-ins-evidence.png)
 
-*Figure 6.33 — Evidence upload and registered captures.*
+*Figure 6.33 — Evidence upload and categorized captures register.*
 
-**Step 13 — Run batch AI defect detection on uploaded images.**
+**Step 13 — Filter captures and run batch AI defect detection.**
 
-❶ In **Defect Findings**, select **Analyze all images** to run detection on eligible photos.
+In **Defect Findings**, use the category tabs, **Search captures & findings**, and status pills (**All active**, **Unconfirmed**, **Confirmed**, or **Removed**) to focus the workspace.
+
+❶ Select **Analyze all images** to run detection on eligible photos.
 
 *Optional:* When findings are present, select **Draft all notes** if you want suggested technical notes for them. Review the evidence yourself before accepting a detection or an AI-drafted note.
 
@@ -606,7 +608,7 @@ After completing the field session, open **Field Evidence** with the inspection 
 
 ❷ Select **Confirm**, **Edit**, or **Remove** on the finding.
 
-*Optional:* Select **Draft note with AI** and review the note and any **References** before saving.
+*Optional:* Select **Draft note with AI** and review the note and any **References** before saving. Use **Move to category** or **+ Location** on the capture header to update its category or coordinates.
 
 To add a missed defect, select **Add manual finding** on its capture. Enter the **Defect label**, **Severity**, and **Note**, then select **Save manual finding**. To change its linked capture, select **Edit**, choose the file in **Evidence**, and select **Save correction**.
 

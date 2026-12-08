@@ -52,7 +52,7 @@ The overall objective was to deliver a working, defensible platform covering the
 - All twenty-four atomic product features (`FE-01`–`FE-24`) accepted against their Report 3 acceptance criteria.
 - `0` unauthorized or cross-scope data disclosures, verified by role, ownership, and assignment probing across all four portals.
 - `0` architectural module-boundary violations across backend domain modules, enforced by automated architecture checks.
-- A verified database schema baseline of 53 application tables (55 tables in `public` including Flyway migration history and the event outbox) enforced by automated migration and persistence checks.
+- A verified database schema baseline of 57 application tables (59 tables in `public` including Flyway migration history and the event outbox) enforced by automated migration and persistence checks.
 - `0` open Critical or High severity defects at handover, with all identified scope defects resolved and regression-verified.
 
 **Quality**
