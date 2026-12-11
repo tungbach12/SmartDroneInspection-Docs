@@ -232,7 +232,9 @@ class StandardsComplianceTests(unittest.TestCase):
         retired_re = re.compile(
             r"(?:\bPayOS\b|\bMAINTENANCE_ENGINEER\b|\bVAT_RATE\b|\bTNCN\b|Pre-VAT|five-part|five-way|"
             r"historical_note|requiresPayoutBeforePublish|\bno longer\b|\bused to be\b|instead of VAT|"
-            r"without waiting for Inspector payout|\bdropped from\b|\bremoved legacy\b)",
+            r"without waiting for Inspector payout|\bdropped from\b|\bremoved legacy\b|"
+            r"\bchanged from\b|\bmoved from\b|\bsplit (?:out )?from\b|\breplaced the former\b|\bswitched to\b|"
+            r"đã thay đổi theo hướng|không còn .* nữa mà đổi thành|trước đây .* nay chuyển sang)",
             re.IGNORECASE,
         )
         violations: list[str] = []
@@ -300,6 +302,83 @@ class StandardsComplianceTests(unittest.TestCase):
                     method = case["method"]
                     if f"{method}(" not in test_sources:
                         violations.append(f"Unit test method missing in backend suite: {fn['code']}::{method}")
+
+        self.assertEqual(violations, [], "\n".join(violations))
+
+    def test_srs06_report3_plain_role_and_enum_hygiene(self):
+        """Enforce SRS-01/SRS-04/SRS-06: no ALL-CAPS role/status enums or code leaks in Report 3 prose & diagrams."""
+        r3_dir = REPORTS / "report-3-software-requirement-specification"
+        role_re = re.compile(r"\x60?\b(?:ADMIN|MANAGER|CUSTOMER|INSPECTOR|SYSTEM)\b\x60?")
+        leaked_re = re.compile(
+            r"(?:\x60?\b(?:OPEN|APPROVED|PAID)\b\x60?"
+            r"|\b(?:commissionRate|maxLength|suggestedName|backend|endpoint|FYI|Flutter|OpenAI)\b)"
+        )
+        violations: list[str] = []
+
+        for md_path in sorted(r3_dir.glob("0*.md")):
+            if md_path.name == "00-record-of-changes.md":
+                continue
+            lines = md_path.read_text(encoding="utf-8").splitlines()
+            in_fm = False
+            in_code = False
+            in_actor_table = False
+            in_auth_table = False
+            for line_no, raw in enumerate(lines, 1):
+                stripped = raw.strip()
+                if line_no == 1 and stripped == "---":
+                    in_fm = True
+                    continue
+                if in_fm:
+                    if stripped == "---":
+                        in_fm = False
+                    continue
+                if stripped.startswith("```"):
+                    in_code = not in_code
+                    continue
+                if in_code:
+                    continue
+                if md_path.name == "02-user-requirements.md" and stripped.startswith("| # | Actor |"):
+                    in_actor_table = True
+                elif in_actor_table and not stripped.startswith("|"):
+                    in_actor_table = False
+                if md_path.name == "03-functional-requirements.md" and stripped.startswith("| Screen |"):
+                    in_auth_table = True
+                elif in_auth_table and not stripped.startswith("|"):
+                    in_auth_table = False
+
+                cleaned = INLINE_LINK_RE.sub("", URL_RE.sub("", raw))
+                if not (in_actor_table or in_auth_table):
+                    for m in role_re.finditer(cleaned):
+                        violations.append(
+                            f"SRS-06 uppercase role '{m.group(0)}' in {md_path.name}:{line_no}: {stripped[:100]}"
+                        )
+                for m in SNAKE_ENUM_RE.finditer(cleaned):
+                    violations.append(
+                        f"SRS-04 snake-case enum '{m.group(0)}' in {md_path.name}:{line_no}: {stripped[:100]}"
+                    )
+                for m in leaked_re.finditer(cleaned):
+                    violations.append(
+                        f"SRS-01/SRS-04 leaked token '{m.group(0)}' in {md_path.name}:{line_no}: {stripped[:100]}"
+                    )
+
+        diagrams_dir = REPORTS.parent / "diagrams"
+        r3_diagrams = (
+            "smartdrone-context-diagram.drawio",
+            "smartdrone-use-case-diagrams.drawio",
+            "smartdrone-activity-diagrams.drawio",
+            "smartdrone-screen-flow-diagrams.drawio",
+            "smartdrone-erd-diagrams.drawio",
+        )
+        diag_leak_re = re.compile(r"\b(?:PAYMENT_DUE|APPROVED|PAID|OPEN|IPN|RAG|LLM)\b")
+        for diag_name in r3_diagrams:
+            root = ET.parse(diagrams_dir / diag_name).getroot()
+            for diagram in root.findall(".//diagram"):
+                tab_name = diagram.attrib.get("name", "?")
+                raw_text = html.unescape(re.sub(r"<[^>]+>", " ", ET.tostring(diagram, encoding="unicode")))
+                for m in diag_leak_re.finditer(raw_text):
+                    violations.append(f"Diagram {diag_name} [{tab_name}] retains code term '{m.group(0)}'")
+                for m in SNAKE_ENUM_RE.finditer(raw_text):
+                    violations.append(f"Diagram {diag_name} [{tab_name}] retains snake enum '{m.group(0)}'")
 
         self.assertEqual(violations, [], "\n".join(violations))
 

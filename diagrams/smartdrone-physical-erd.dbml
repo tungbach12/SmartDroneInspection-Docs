@@ -1,5 +1,5 @@
 // SmartDroneInspection Physical Database Schema (PostgreSQL 17)
-// Synced from Flyway migrations V1 - V80 (53 application tables + event_publication)
+// Synced from Flyway migrations V1 - V104 (57 application tables + event_publication)
 
 Table users {
   id uuid [pk]
@@ -17,7 +17,7 @@ Table users {
   vision_fallback_enabled boolean [not null]
   phone_number varchar(32)
   avatar_url text
-  roles varchar(255) [not null]
+  role varchar(32)
   otp_verified boolean [not null]
 }
 
@@ -50,30 +50,6 @@ Table otp_challenges {
   last_sent_at timestamptz
   created_at timestamptz [not null]
   row_version bigint [not null]
-}
-
-Table prospective_customer_registrations {
-  id uuid [pk]
-  user_id uuid [unique, not null]
-  organization_name varchar(200) [not null]
-  organization_code varchar(64) [not null, note: 'partial unique WHERE status = PENDING']
-  asset_category_id uuid [not null]
-  asset_code varchar(64) [not null]
-  asset_name varchar(200) [not null]
-  asset_description varchar(2000)
-  asset_location varchar(500) [not null]
-  latitude "numeric(9,6)" [not null]
-  longitude "numeric(9,6)" [not null]
-  ownership_information varchar(1000)
-  status varchar(24) [not null]
-  airspace_classification varchar(32) [not null]
-  review_note varchar(2000)
-  reviewed_by_user_id uuid
-  reviewed_at timestamptz
-  created_at timestamptz [not null]
-  row_version bigint [not null]
-  structure_height_meters "numeric(8,2)"
-  footprint_area_square_meters "numeric(12,2)"
 }
 
 Table inspector_applications {
@@ -177,7 +153,9 @@ Table asset_categories {
   id uuid [pk]
   code varchar(64) [unique, not null]
   name varchar(160) [not null]
+  name_vi varchar(160)
   description varchar(2000)
+  description_vi varchar(2000)
   active boolean [not null]
   row_version bigint [not null]
 }
@@ -186,11 +164,33 @@ Table inspection_items {
   id uuid [pk]
   category_id uuid [not null]
   label varchar(300) [not null]
+  label_vi varchar(300)
   sort_order integer [not null]
   active boolean [not null]
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
   row_version bigint [not null]
+  default_unit_price_vnd "numeric(15,2)"
+}
+
+Table airspace_zones {
+  id uuid [pk]
+  code varchar(64) [unique, not null]
+  name varchar(255) [not null]
+  region varchar(128) [not null]
+  zone_type varchar(24) [not null]
+  geometry_type varchar(16) [not null]
+  polygon_coordinates jsonb [not null]
+  center_latitude "numeric(9,6)" [not null]
+  center_longitude "numeric(9,6)" [not null]
+  radius_meters integer [not null]
+  max_altitude_meters_agl integer [not null]
+  authority varchar(255) [not null]
+  legal_basis varchar(500) [not null]
+  description varchar(2000)
+  is_active boolean [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
 }
 
 Table assets {
@@ -205,8 +205,8 @@ Table assets {
   updated_at timestamptz [not null]
   row_version bigint [not null]
   asset_code varchar(64) [not null]
-  location jsonb
-  technical_profile jsonb
+  location_label varchar(500) [not null]
+  boundary_polygon jsonb [not null]
   inspection_items jsonb [not null]
   structure_height_meters "numeric(8,2)"
   footprint_area_square_meters "numeric(12,2)"
@@ -237,7 +237,6 @@ Table drones {
   serviceability varchar(24) [not null]
   notes varchar(2000)
   registration_number varchar(100)
-  registration_file_key varchar(1000)
   registration_expires_at timestamptz
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
@@ -262,7 +261,6 @@ Table drone_registration_applications {
   model varchar(1000)
   manufacturer varchar(200)
   registration_number varchar(100) [not null]
-  registration_file_key varchar(1000) [not null]
   registration_expires_at timestamptz [not null]
   status varchar(24) [not null]
   review_note varchar(2000)
@@ -313,7 +311,6 @@ Table drone_feature_configs {
 Table service_requests {
   id uuid [pk]
   asset_id uuid [not null]
-  created_by_user_id uuid [not null]
   description varchar(4000) [not null]
   requested_from date [not null]
   requested_until date [not null]
@@ -341,33 +338,29 @@ Table service_requests {
   manager_assigned_at timestamptz
   manager_assigned_by_user_id uuid
   inspection_items jsonb [not null]
+}
+
+Table service_request_deposits {
+  request_id uuid [pk]
   deposit_rate "numeric(5,2)" [not null]
   deposit_status varchar(24) [not null]
   deposit_amount "numeric(15,2)"
   deposit_method varchar(30)
-  deposit_order_code bigint
+  deposit_order_code bigint [unique]
   deposit_reference varchar(255)
   deposit_note varchar(500)
-  deposit_receipt_object_key varchar(1000)
-  deposit_receipt_file_name varchar(255)
-  deposit_receipt_content_type varchar(128)
-  deposit_receipt_size_bytes bigint
-  deposit_receipt_checksum varchar(128)
   deposit_confirmed_at timestamptz
-  deposit_confirmed_by_user_id uuid
-  deposit_remittance_status varchar(32) [not null]
-  deposit_remittance_reference varchar(255)
-  deposit_remittance_note varchar(500)
-  deposit_remittance_object_key varchar(1000)
-  deposit_remittance_file_name varchar(255)
-  deposit_remittance_content_type varchar(128)
-  deposit_remittance_size_bytes bigint
-  deposit_remittance_checksum varchar(128)
-  deposit_remittance_submitted_at timestamptz
-  deposit_remittance_submitted_by_user_id uuid
-  deposit_remittance_reviewed_at timestamptz
-  deposit_remittance_reviewed_by_user_id uuid
-  deposit_remittance_rejection_reason varchar(500)
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  row_version bigint [not null]
+}
+
+Table service_request_assets {
+  id uuid [pk]
+  request_id uuid [not null]
+  asset_id uuid [not null]
+  sort_order integer [not null]
+  created_at timestamptz [not null]
 }
 
 Table service_request_messages {
@@ -396,7 +389,6 @@ Table service_request_partner_messages {
   inspector_id uuid [not null]
   author_user_id uuid [not null]
   body varchar(4000) [not null]
-  has_attachments boolean [not null]
   read_at timestamptz
   created_at timestamptz [not null]
 }
@@ -408,7 +400,7 @@ Table service_request_partner_message_attachments {
   content_type varchar(120) [not null]
   size_bytes bigint [not null]
   checksum_sha256 varchar(64) [not null]
-  object_key varchar(512) [not null]
+  object_key varchar(512) [unique, not null]
   created_at timestamptz [not null]
 }
 
@@ -418,8 +410,6 @@ Table service_request_quotes {
   scope_snapshot varchar(4000) [not null]
   first_occurrence_start_at timestamptz [not null]
   first_occurrence_end_at timestamptz [not null]
-  inspector_id uuid
-  drone_id uuid
   issued_by_user_id uuid [not null]
   created_at timestamptz [not null]
   price_per_occurrence_vnd "numeric(15,2)" [not null]
@@ -433,9 +423,19 @@ Table service_request_quotes {
   }
 }
 
+Table service_request_quote_items {
+  id uuid [pk]
+  quote_id uuid [not null]
+  item_label varchar(200) [not null]
+  unit_price_vnd "numeric(15,2)" [not null]
+  quantity integer [not null]
+  sort_order integer [not null]
+}
+
 Table service_request_occurrences {
   id uuid [pk]
   request_id uuid [not null]
+  asset_id uuid
   occurrence_index integer [not null]
   planned_start_at timestamptz [not null]
   planned_end_at timestamptz [not null]
@@ -521,20 +521,6 @@ Table field_sessions {
   post_flight_checklist_snapshot jsonb [not null]
 }
 
-Table field_session_telemetry {
-  field_session_id uuid [pk]
-  telemetry_source varchar(64)
-  flight_duration_seconds integer
-  distance_flown_meters "numeric(10,2)"
-  max_altitude_meters "numeric(8,2)"
-  start_battery_percent integer
-  end_battery_percent integer
-  flight_final_state varchar(32)
-  flight_report_note varchar(1000)
-  flight_trace_json text
-  flight_video_evidence_id uuid
-}
-
 Table field_session_flights {
   id uuid [pk]
   field_session_id uuid [not null]
@@ -553,9 +539,31 @@ Table field_session_flights {
   flight_final_state varchar(32)
   flight_report_note varchar(1000)
   flight_trace_json text
+  debug_log_json text
   flight_video_evidence_id uuid
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
+}
+
+Table flight_airspace_violations {
+  id uuid [pk]
+  inspection_id uuid [not null]
+  field_session_id uuid [not null]
+  flight_id uuid
+  inspector_id uuid [not null]
+  drone_id uuid
+  zone_code varchar(64) [not null]
+  zone_name varchar(255) [not null]
+  zone_type varchar(24) [not null]
+  violation_severity varchar(24) [not null]
+  distance_to_zone_meters "numeric(8,2)" [not null]
+  latitude "numeric(9,6)" [not null]
+  longitude "numeric(9,6)" [not null]
+  altitude_meters "numeric(8,2)"
+  detection_source varchar(24) [not null]
+  detected_at timestamptz [not null]
+  acknowledged_at timestamptz
+  acknowledged_by_user_id uuid
 }
 
 Table evidence {
@@ -570,6 +578,7 @@ Table evidence {
   latitude "numeric(9,6)"
   longitude "numeric(9,6)"
   location_description varchar(1000)
+  inspection_item varchar(300)
   is_deleted boolean [not null]
   created_at timestamptz [not null]
   original_size_bytes bigint
@@ -606,6 +615,7 @@ Table evidence_upload_sessions {
   latitude "numeric(9,6)"
   longitude "numeric(9,6)"
   location_description varchar(1000)
+  inspection_item varchar(300)
   uploaded_parts_json text [not null]
   error_message text
   expires_at timestamptz [not null]
@@ -676,7 +686,6 @@ Table inspection_messages {
   inspection_id uuid [not null]
   author_user_id uuid [not null]
   body varchar(4000) [not null]
-  has_attachments boolean [not null]
   read_at timestamptz
   created_at timestamptz [not null]
 }
@@ -688,7 +697,7 @@ Table inspection_message_attachments {
   content_type varchar(120) [not null]
   size_bytes bigint [not null]
   checksum_sha256 varchar(64) [not null]
-  object_key varchar(512) [not null]
+  object_key varchar(512) [unique, not null]
   created_at timestamptz [not null]
 }
 
@@ -709,7 +718,7 @@ Table historical_finding_cases {
   id uuid [pk]
   source_finding_id uuid [unique]
   source_inspection_id uuid
-  organization_id uuid
+  owner_customer_id uuid
   asset_id uuid
   asset_category_code varchar(64) [not null]
   asset_label varchar(255) [not null]
@@ -735,7 +744,7 @@ Table service_invoices {
 Table service_payments {
   occurrence_id uuid [pk]
   payment_status varchar(24) [not null]
-  payos_order_code bigint [unique]
+  gateway_order_code bigint [unique]
   payment_method varchar(30)
   gateway_order_created_at timestamptz
   payment_reference varchar(255)
@@ -747,14 +756,6 @@ Table service_payments {
   refund_status varchar(24) [not null]
   payment_due_at timestamptz
   payment_overdue_notified_at timestamptz
-  deposit_rate "numeric(5,2)" [not null]
-  deposit_amount "numeric(15,2)"
-  balance_amount "numeric(15,2)"
-  deposit_status varchar(24) [not null]
-  deposit_order_code bigint
-  deposit_payment_method varchar(30)
-  deposit_payment_reference varchar(255)
-  deposit_paid_at timestamptz
 }
 
 Table gateway_inbound_transactions {
@@ -847,9 +848,6 @@ Table checklist_templates {
   required boolean [not null]
   category varchar(64) [not null]
   label_vi varchar(300)
-  details varchar(1000)
-  details_vi varchar(1000)
-  reference_threshold varchar(120)
   safety_critical boolean [not null]
 }
 
@@ -881,7 +879,7 @@ Table platform_ai_settings {
   auto_confirm_threshold "numeric(5,2)" [not null]
   rejected_pending_count bigint [not null]
   updated_at timestamptz [not null]
-  updated_by uuid
+  updated_by_user_id uuid
 }
 
 Table platform_operations_settings {
@@ -891,6 +889,28 @@ Table platform_operations_settings {
   updated_at timestamptz [not null]
   service_request_lead_days integer [not null]
   api_request_timeout_seconds integer [not null]
+  geofence_proximity_buffer_meters integer [not null]
+  pre_flight_validity_hours integer [not null]
+}
+
+Table platform_media_settings {
+  id uuid [pk]
+  image_compression_enabled boolean [not null]
+  image_max_long_edge integer [not null]
+  image_jpeg_quality integer [not null]
+  image_reencode_threshold_kb integer [not null]
+  thumbnail_long_edge integer [not null]
+  thumbnail_jpeg_quality integer [not null]
+  pdf_image_max_long_edge integer [not null]
+  pdf_image_jpeg_quality integer [not null]
+  video_compression_enabled boolean [not null]
+  video_max_width integer [not null]
+  video_max_height integer [not null]
+  video_crf integer [not null]
+  video_preset varchar(20) [not null]
+  video_audio_bitrate_kbps integer [not null]
+  updated_by_user_id uuid
+  updated_at timestamptz [not null]
 }
 
 Table notifications {
@@ -936,9 +956,6 @@ Table event_publication {
 
 Ref: auth_sessions.user_id > users.id
 Ref: otp_challenges.user_id >? users.id
-Ref: prospective_customer_registrations.user_id - users.id
-Ref: prospective_customer_registrations.asset_category_id > asset_categories.id
-Ref: prospective_customer_registrations.reviewed_by_user_id >? users.id
 Ref: inspector_applications.reviewed_by_user_id >? users.id
 Ref: inspector_applications.approved_user_id >? users.id
 Ref: inspector_profiles.user_id - users.id
@@ -962,9 +979,9 @@ Ref: service_requests.source_inspection_id >? inspections.id
 Ref: service_requests.assigned_manager_id >? users.id
 Ref: service_requests.accepted_by_user_id >? users.id
 Ref: service_requests.manager_assigned_by_user_id >? users.id
-Ref: service_requests.deposit_confirmed_by_user_id >? users.id
-Ref: service_requests.deposit_remittance_submitted_by_user_id >? users.id
-Ref: service_requests.deposit_remittance_reviewed_by_user_id >? users.id
+Ref: service_request_deposits.request_id - service_requests.id
+Ref: service_request_assets.request_id > service_requests.id
+Ref: service_request_assets.asset_id > assets.id
 Ref: service_request_messages.request_id > service_requests.id
 Ref: service_request_messages.author_user_id > users.id
 Ref: service_request_message_attachments.message_id > service_request_messages.id
@@ -973,11 +990,11 @@ Ref: service_request_partner_messages.inspector_id > users.id
 Ref: service_request_partner_messages.author_user_id > users.id
 Ref: service_request_partner_message_attachments.message_id > service_request_partner_messages.id
 Ref: service_request_quotes.request_id - service_requests.id
-Ref: service_request_quotes.inspector_id >? users.id
-Ref: service_request_quotes.drone_id >? drones.id
 Ref: service_request_quotes.issued_by_user_id > users.id
 Ref: service_request_quotes.updated_by_user_id > users.id
+Ref: service_request_quote_items.quote_id > service_request_quotes.id
 Ref: service_request_occurrences.request_id > service_requests.id
+Ref: service_request_occurrences.asset_id >? assets.id
 Ref: service_request_occurrences.inspector_id >? users.id
 Ref: service_request_occurrences.drone_id >? drones.id
 Ref: service_request_occurrences.inspection_id - inspections.id
@@ -993,11 +1010,15 @@ Ref: inspection_flight_permits.uploaded_by >? users.id
 Ref: inspection_flight_permits.verified_by >? users.id
 Ref: field_sessions.inspection_id > inspections.id
 Ref: field_sessions.aborted_by_user_id >? users.id
-Ref: field_session_telemetry.field_session_id - field_sessions.id
-Ref: field_session_telemetry.flight_video_evidence_id >? evidence.id
 Ref: field_session_flights.field_session_id > field_sessions.id
 Ref: field_session_flights.inspection_id > inspections.id
 Ref: field_session_flights.flight_video_evidence_id >? evidence.id
+Ref: flight_airspace_violations.inspection_id > inspections.id
+Ref: flight_airspace_violations.field_session_id > field_sessions.id
+Ref: flight_airspace_violations.flight_id >? field_session_flights.id
+Ref: flight_airspace_violations.inspector_id > users.id
+Ref: flight_airspace_violations.drone_id >? drones.id
+Ref: flight_airspace_violations.acknowledged_by_user_id >? users.id
 Ref: evidence.inspection_id > inspections.id
 Ref: evidence.field_session_id >? field_sessions.id
 Ref: evidence.source_video_evidence_id >? evidence.id
@@ -1040,7 +1061,8 @@ Ref: inspector_reliability_events.field_session_id >? field_sessions.id
 Ref: notifications.recipient_user_id > users.id
 Ref: audit_events.actor_user_id >? users.id
 Ref: inspection_finance_settings.updated_by_user_id >? users.id
-Ref: platform_ai_settings.updated_by >? users.id
+Ref: platform_ai_settings.updated_by_user_id >? users.id
 Ref: platform_operations_settings.updated_by_user_id >? users.id
+Ref: platform_media_settings.updated_by_user_id >? users.id
 Ref: historical_finding_cases.source_finding_id - findings.id
 Ref: historical_finding_cases.source_inspection_id >? inspections.id

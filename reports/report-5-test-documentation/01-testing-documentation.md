@@ -104,14 +104,14 @@ UAT executes role-scoped walkthroughs across the four web portals (`ADMIN`, `MAN
 | `inspections` | Inspector, Manager, Customer, Admin | Permits, multi-flight sessions, evidence tickets, AI findings, RAG notes, reports, re-inspection verifications | Re-inspection, abort recovery, lifecycle, independent review, and Web report suites |
 | `notifications` | All Roles | Bilingual in-app notifications, read-all guard, critical email alerts | Notification workflow integration and Web notification feed suites |
 | `dashboard` | All Roles | Role-scoped analytics, queues, revenue charts | Dashboard analytics service and Web dashboard suites |
-| `shared` and `database` | System | Module boundaries, forward schema migrations, 55-table inventory | Module architecture, schema migration, and persistence inventory suites |
+| `shared` and `database` | System | Module boundaries, forward schema migrations, 59-table inventory | Module architecture, schema migration, and persistence inventory suites |
 | `mobile` | Customer | Customer-only sign-in, building list, requests, chat, report view, payment PDFs, verdict expiry chips | Mobile unit and widget suite (`74` tests, `0` analyzer issues) |
 
 ### 1.5 Non-Screen System Functions
 
 | No. | Non-Screen System Function |
 | --- | --- |
-| 1 | Automated schema migration maintaining the 53 application tables (55 total tables). |
+| 1 | Automated schema migration maintaining the 57 application tables (59 total tables). |
 | 2 | Transactional event outbox delivery between domain modules. |
 | 3 | Scheduled drone registration and pilot licence expiry scanner triggering 30-, 7-, 1-, and 0-day reminders. |
 | 4 | Scheduled pending-acceptance timeout monitor flagging expired Inspector assignments for Manager reassignment. |
@@ -253,7 +253,7 @@ The assignment-withdrawal regression passed all 15 checks across the recovery in
 
 | Assertion | Test | What It Verifies |
 | --- | --- | --- |
-| Database schema matches the release | Schema migration inventory suite | Automated migration checks apply all release scripts cleanly and confirm all 53 application tables (55 tables in `public` including the event outbox and migration history). |
+| Database schema matches the release | Schema migration inventory suite | Automated migration checks apply all release scripts cleanly and confirm all 57 application tables (59 tables in `public` including the event outbox and migration history). |
 | Module boundaries hold | Module architecture suite | No module accesses another outside its declared module boundaries. |
 | Lifecycle is connected | End-to-end connected main-flow suite | Building and drone setup, request and quotation, dispatch, field evidence, findings, Manager review and publication, Customer settlement, and partner payout execute in one connected run. |
 | A report author cannot publish | Reviewer scope test suite | Publication requires a `MANAGER` reviewer who is not the author, while `ADMIN` remains read-only. |
@@ -272,7 +272,7 @@ The connected end-to-end integration suite runs one complete inspection across `
 
 #### MF1: Onboarding and Readiness
 
-The connected test provisions distinct Customer, Manager, and Inspector accounts, registers the Inspector's drone, and creates the Customer's building with inspection items. Schema checks separately verify all 53 application tables (55 tables in `public` including Flyway migration history and event outbox) after applying forward migrations.
+The connected test provisions distinct Customer, Manager, and Inspector accounts, registers the Inspector's drone, and creates the Customer's building with inspection items. Schema checks separately verify all 57 application tables (59 tables in `public` including Flyway migration history and event outbox) after applying forward migrations.
 
 #### MF2: Quotation and Dispatch
 

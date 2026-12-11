@@ -169,7 +169,7 @@ Copy this template into the GitHub PR description and remove sections that truly
 
 - **GIT-11 MUST** describe the problem, solution, verification, impact, and remaining risk in the PR body.
 - **GIT-12 MUST** update documentation and API contracts when behavior visible to another repository changes.
-- **GIT-13 MUST** pass the repository's required formatting, build, tests, coverage, and architecture checks before merge.
+- **GIT-13 MUST** pass the repository's required formatting, build, lint, architecture/schema, and **affected-scope** test checks (run sequentially per repository rather than running full suites concurrently) before merge; reserve full-repo Backend `./mvnw verify` runs for `shared/`, security, core schema, or milestone releases.
 - **GIT-14 SHOULD** keep a PR small enough to review as one coherent change. Split unrelated cleanup into another PR.
 - **GIT-15 MUST** obtain at least one review approval unless the repository owner explicitly allows a self-merge.
 - **GIT-16 SHOULD** use squash merge so the target branch receives one coherent Conventional Commit.
@@ -187,11 +187,13 @@ Before merging, the author and reviewer should be able to answer “yes” to al
 
 ## 7. Repository verification commands
 
-| Repository | Required checks |
-| --- | --- |
-| Backend | `.\mvnw.cmd verify` on Windows, or `./mvnw verify` on Unix |
-| Frontend | `npm run lint` and `npm run build` |
-| Mobile | `dart format --set-exit-if-changed .`, `flutter analyze`, and `flutter test` |
-| Docs | `git diff --check`, local link review, and Hugo build when Hugo is available |
+To keep local memory usage manageable (especially Testcontainers PostgreSQL containers in Backend and multiple worker processes in Vitest), verify **sequentially one repository at a time** at two tiers:
 
-If a check cannot run, record the exact command, the blocker, and the next action in `Failed or blocked`; never label a skipped check as passed.
+| Repository | Commit checks (targeted) | PR / pre-merge checks (affected scope, sequential) | Full / milestone only |
+| --- | --- | --- | --- |
+| Backend | `.\mvnw.cmd spotless:apply` and `.\mvnw.cmd test "-Dtest=<UnitTests>"` | `.\mvnw.cmd spotless:check` and `.\mvnw.cmd test "-Dtest=<AffectedTests>,FullDatabaseSchemaMigrationTest,ModulithArchitectureTest"` | `.\mvnw.cmd verify` (when changing `shared/`, security/auth, or release milestones) |
+| Frontend | `npx vitest run <edited-spec>` and `npm run lint` | Affected `npx vitest run <specs>`, `npm run lint`, and `npm run build` | `npm test && npm run lint && npm run build` |
+| Mobile | `dart format <touched-files>` and `flutter test <edited-spec>` | `dart format --output=none --set-exit-if-changed <touched-files>`, `flutter analyze`, and affected `flutter test` | `flutter analyze && flutter test` |
+| Docs | `git diff --check` and targeted `python -I tools/export_report<N>.py` / `test_<scope>.py` | `git diff --check` and `python -I -m unittest discover -s tools/tests -p "test_*.py" -v` | Same + `.\tools\verify_office_reports.ps1` / Hugo check when installed |
+
+If a check cannot run or was scoped intentionally, record the exact command/filter cleanly in `Verification` without claiming unexecuted full-suite passes.

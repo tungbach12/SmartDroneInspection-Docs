@@ -9,7 +9,7 @@ source: "Report6_Software User Guides.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 05 Dec 2026 | A | Trần Tùng Bách | Initial software user guides covering installation and user manuals for Web and Mobile, including Inspector rejection confirmation. |
+| 08 Dec 2026 | M | Trần Tùng Bách | Align Step 5–6 field evidence categorization, defect review controls, and live manual screenshots with the current Web and Mobile platform workflows. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
