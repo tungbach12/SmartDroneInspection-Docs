@@ -153,7 +153,9 @@ Table asset_categories {
   id uuid [pk]
   code varchar(64) [unique, not null]
   name varchar(160) [not null]
+  name_vi varchar(160)
   description varchar(2000)
+  description_vi varchar(2000)
   active boolean [not null]
   row_version bigint [not null]
 }
@@ -162,6 +164,7 @@ Table inspection_items {
   id uuid [pk]
   category_id uuid [not null]
   label varchar(300) [not null]
+  label_vi varchar(300)
   sort_order integer [not null]
   active boolean [not null]
   created_at timestamptz [not null]
@@ -536,6 +539,7 @@ Table field_session_flights {
   flight_final_state varchar(32)
   flight_report_note varchar(1000)
   flight_trace_json text
+  debug_log_json text
   flight_video_evidence_id uuid
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
@@ -886,6 +890,7 @@ Table platform_operations_settings {
   service_request_lead_days integer [not null]
   api_request_timeout_seconds integer [not null]
   geofence_proximity_buffer_meters integer [not null]
+  pre_flight_validity_hours integer [not null]
 }
 
 Table platform_media_settings {
