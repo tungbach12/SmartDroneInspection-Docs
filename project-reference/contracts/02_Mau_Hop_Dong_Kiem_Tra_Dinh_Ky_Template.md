@@ -1,5 +1,5 @@
 ---
-title: "Hợp đồng Định kỳ (HĐ-ĐK) — Mẫu điền biến"
+title: "Hợp đồng Định kỳ (HĐ-ĐK) — Mẫu hợp đồng (Template)"
 weight: 30
 ---
 
@@ -9,34 +9,34 @@ weight: 30
 
 # HỢP ĐỒNG CUNG CẤP DỊCH VỤ KHẢO SÁT VÀ KIỂM TRA ĐỊNH KỲ HIỆN TRẠNG CÔNG TRÌNH BẰNG THIẾT BỊ BAY KHÔNG NGƯỜI LÁI
 
-**Số: `{{SO_HOP_DONG}}`**
+**Số:** ........................
 
 *Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24 tháng 11 năm 2015;*
 *Căn cứ Luật Thương mại số 36/2005/QH11 ngày 14 tháng 06 năm 2005;*
 *Căn cứ các quy định pháp luật hiện hành về quản lý tàu bay không người lái, an toàn hàng không, xây dựng, giao dịch điện tử, thuế và bảo vệ dữ liệu cá nhân;*
 *Căn cứ nhu cầu sử dụng dịch vụ kiểm tra định kỳ của Bên A và năng lực cung cấp dịch vụ của Bên B.*
 
-Hôm nay, ngày `{{NGAY_KY}}` tháng `{{THANG_KY}}` năm `{{NAM_KY}}`, tại `{{DIA_DIEM_KY}}`, chúng tôi gồm có:
+Hôm nay, ngày ...... tháng ...... năm .........., tại ...................................................., chúng tôi gồm có:
 
 **BÊN THUÊ DỊCH VỤ (Sau đây gọi là "Bên A"):**
-- **Tên doanh nghiệp, tổ chức:** `{{TEN_PHAP_NHAN_BEN_A}}`
-- **Địa chỉ trụ sở chính:** `{{DIA_CHI_TRU_SO_BEN_A}}`
-- **Mã số thuế / Giấy chứng nhận ĐKDN:** `{{MA_SO_THUE_BEN_A}}`
-- **Mã tài khoản khách hàng trên Hệ thống:** `{{MA_TO_CHUC_BEN_A}}`
-- **Người đại diện ký kết:** `{{NGUOI_DAI_DIEN_BEN_A}}` — Chức vụ: `{{CHUC_VU_BEN_A}}`
-- **Văn bản ủy quyền:** `{{VAN_BAN_UY_QUYEN_BEN_A}}`
-- **Điện thoại:** `{{SO_DIEN_THOAI_BEN_A}}` — **Thư điện tử:** `{{EMAIL_BEN_A}}`
-- **Tài khoản ngân hàng (dùng đối soát và hoàn trả nếu phát sinh):** Số `{{SO_TAI_KHOAN_BEN_A}}` mở tại `{{NGAN_HANG_BEN_A}}`
+- **Tên doanh nghiệp, tổ chức:** ...........................................................................
+- **Địa chỉ trụ sở chính:** ......................................................................................
+- **Mã số thuế / Giấy chứng nhận ĐKDN:** .......................................................
+- **Mã tài khoản khách hàng trên Hệ thống:** ...................................................
+- **Người đại diện ký kết:** ............................................ — Chức vụ: ................................
+- **Văn bản ủy quyền:** ..........................................................................................
+- **Điện thoại:** ................................ — **Thư điện tử:** ...........................................
+- **Tài khoản ngân hàng (dùng đối soát và hoàn trả nếu phát sinh):** Số .............................. mở tại .......................................................
 
 **BÊN CUNG CẤP DỊCH VỤ (Sau đây gọi là "Bên B"):**
-- **Tên doanh nghiệp, tổ chức:** `{{TEN_PHAP_NHAN_BEN_B}}`
-- **Địa chỉ trụ sở chính:** `{{DIA_CHI_TRU_SO_BEN_B}}`
-- **Mã số thuế / Giấy chứng nhận ĐKDN:** `{{MA_SO_THUE_BEN_B}}`
-- **Người đại diện ký kết:** `{{NGUOI_DAI_DIEN_BEN_B}}` — Chức vụ: `{{CHUC_VU_BEN_B}}`
-- **Văn bản ủy quyền:** `{{VAN_BAN_UY_QUYEN_BEN_B}}`
-- **Điện thoại:** `{{SO_DIEN_THOAI_BEN_B}}` — **Thư điện tử:** `{{EMAIL_BEN_B}}`
-- **Tài khoản ngân hàng:** Số `{{SO_TAI_KHOAN_BEN_B}}` mở tại `{{NGAN_HANG_BEN_B}}` (hoặc thanh toán trực tuyến qua cổng **Sepay VietQR**, **VNPay** tích hợp trên Hệ thống)
-- **Bảo hiểm trách nhiệm dân sự thiết bị bay:** Hợp đồng bảo hiểm số `{{SO_HOP_DONG_BAO_HIEM}}` tại `{{DON_VI_BAO_HIEM}}` với hạn mức bồi thường `{{HAN_MUC_BAO_HIEM}}`
+- **Tên doanh nghiệp, tổ chức:** ...........................................................................
+- **Địa chỉ trụ sở chính:** ......................................................................................
+- **Mã số thuế / Giấy chứng nhận ĐKDN:** .......................................................
+- **Người đại diện ký kết:** ............................................ — Chức vụ: ................................
+- **Văn bản ủy quyền:** ..........................................................................................
+- **Điện thoại:** ................................ — **Thư điện tử:** ...........................................
+- **Tài khoản ngân hàng:** Số .............................. mở tại .................................................. (hoặc thanh toán trực tuyến qua cổng **Sepay VietQR**, **VNPay** tích hợp trên Hệ thống)
+- **Bảo hiểm trách nhiệm dân sự thiết bị bay:** Hợp đồng bảo hiểm số .......................... tại .................................... với hạn mức bồi thường ..............................
 
 Sau khi bàn bạc và thống nhất, hai Bên đồng ý ký kết Hợp đồng cung cấp dịch vụ khảo sát và kiểm tra hiện trạng công trình bằng thiết bị bay không người lái (`UAV`/`Drone`) theo hình thức **Định kỳ nhiều đợt** với các điều khoản và điều kiện sau đây:
 
@@ -44,11 +44,11 @@ Sau khi bàn bạc và thống nhất, hai Bên đồng ý ký kết Hợp đồ
 
 Trong phạm vi Hợp đồng này, các từ ngữ dưới đây được hiểu thống nhất như sau:
 
-1.1. **Hệ thống SmartDroneInspection (gọi tắt là "Hệ thống"):** Là nền tảng quản lý dịch vụ trực tuyến do Bên B vận hành để tiếp nhận yêu cầu, lập báo giá, lưu trữ hồ sơ hợp đồng, theo dõi điều phối bay từng đợt, kiểm duyệt báo cáo và đối soát thanh toán giữa Bên A và Bên B (Mã yêu cầu dịch vụ: `{{MA_YEU_CAU_DICH_VU}}`).
+1.1. **Hệ thống SmartDroneInspection (gọi tắt là "Hệ thống"):** Là nền tảng quản lý dịch vụ trực tuyến do Bên B vận hành để tiếp nhận yêu cầu, lập báo giá, lưu trữ hồ sơ hợp đồng, theo dõi điều phối bay từng đợt, kiểm duyệt báo cáo và đối soát thanh toán giữa Bên A và Bên B (Mã yêu cầu dịch vụ: ..............................).
 
 1.2. **Dịch vụ kiểm tra định kỳ bằng UAV/Drone:** Là hoạt động sử dụng thiết bị bay không người lái chuyên dụng khảo sát lặp lại theo chu kỳ thỏa thuận nhằm thu thập hình ảnh, đoạn phim và dữ liệu cảm biến bề mặt công trình, kết hợp công cụ trí tuệ nhân tạo hỗ trợ sàng lọc sơ bộ và kiểm duyệt chuyên môn của con người để phát hành Báo cáo chính thức riêng cho từng đợt.
 
-1.3. **Đợt kiểm tra định kỳ:** Là một chu kỳ dịch vụ độc lập trong tổng số `{{SO_DOT_KIEM_TRA}}` đợt thuộc Hợp đồng này, gồm công tác xin phép bay riêng cho đợt đó, khảo sát thực địa, đối chiếu diễn tiến khuyết tật với kỳ trước và phát hành báo cáo nghiệm thu từng đợt.
+1.3. **Đợt kiểm tra định kỳ:** Là một chu kỳ dịch vụ độc lập trong tổng số ........ đợt thuộc Hợp đồng này, gồm công tác xin phép bay riêng cho đợt đó, khảo sát thực địa, đối chiếu diễn tiến khuyết tật với kỳ trước và phát hành báo cáo nghiệm thu từng đợt.
 
 1.4. **Báo cáo chính thức:** Là tệp báo cáo kỹ thuật định dạng `PDF` phát hành riêng cho từng Đợt kiểm tra, gồm 06 (sáu) mục nội dung chuẩn cùng khối phê duyệt bởi Kiểm duyệt viên độc lập của Bên B trên Hệ thống.
 
@@ -58,7 +58,7 @@ Trong phạm vi Hợp đồng này, các từ ngữ dưới đây được hiể
 
 ## ĐIỀU 2. PHẠM VI DỊCH VỤ, CHU KỲ ĐỊNH KỲ VÀ GIỚI HẠN CHUYÊN MÔN
 
-2.1. **Phạm vi công trình và chu kỳ thực hiện:** Bên B thực hiện dịch vụ khảo sát định kỳ cho `{{SO_LUONG_CONG_TRINH}}` công trình của Bên A tại địa chỉ `{{DIA_CHI_CONG_TRINH}}` trong thời hạn `{{THOI_HAN_HOP_DONG_THANG}}` tháng theo chu kỳ `{{TAN_SUAT_DINH_KY}}` (tổng cộng `{{SO_DOT_KIEM_TRA}}` đợt), áp dụng đồng nhất cho `{{SO_LUONG_HANG_MUC}}` hạng mục giám sát. Toàn bộ thông số kích thước, tọa độ `GPS`, ranh giới vùng bay, phân loại vùng trời và bảng chiết tính giá từng công trình được quy định chi tiết tại **Phụ lục 01**.
+2.1. **Phạm vi công trình và chu kỳ thực hiện:** Bên B thực hiện dịch vụ khảo sát định kỳ cho ........ công trình của Bên A tại địa chỉ ............................................................ trong thời hạn ........ tháng theo chu kỳ ........................ (tổng cộng ........ đợt), áp dụng đồng nhất cho ........ hạng mục giám sát. Toàn bộ thông số kích thước, tọa độ `GPS`, ranh giới vùng bay, phân loại vùng trời và bảng chiết tính giá từng công trình được quy định chi tiết tại **Phụ lục 01**.
 
 2.2. **Giới hạn chuyên môn xây dựng:** Theo quy định pháp luật hiện hành về quản lý chất lượng và bảo trì công trình xây dựng, dịch vụ của Bên B là hoạt động khảo sát trực quan bề mặt công trình bằng phương tiện bay không xâm lấn. Hợp đồng này không thay thế công tác thí nghiệm phá hủy vật liệu, kiểm định khả năng chịu lực kết cấu hoặc chứng nhận an toàn chịu lực công trình của tổ chức kiểm định xây dựng chuyên ngành, trừ khi hai Bên ký kết thỏa thuận bổ sung riêng biệt.
 
@@ -68,12 +68,12 @@ Trong phạm vi Hợp đồng này, các từ ngữ dưới đây được hiể
 
 3.2. **Tiêu chuẩn thiết bị bay và hồ sơ pháp lý:**
 a) Thiết bị UAV sử dụng phải có Giấy chứng nhận đăng ký phương tiện bay, mã số định danh và thiết bị quản lý hoạt động bay theo Thông tư số 78/2026/TT-BCA và Nghị định số 288/2025/NĐ-CP; có hồ sơ chứng minh quyền sở hữu hợp pháp và tình trạng kiểm định an toàn kỹ thuật đạt chuẩn trước mỗi đợt bay.
-b) Thiết bị phải tích hợp đầy đủ tính năng kỹ thuật chuyên dụng theo yêu cầu của công trình (nếu có trong báo giá): `{{TINH_NANG_UAV_YEU_CAU}}`.
+b) Thiết bị phải tích hợp đầy đủ tính năng kỹ thuật chuyên dụng theo yêu cầu của công trình (nếu có trong báo giá): ..................................................................................
 c) Nếu Bên B thay thế thiết bị dự phòng khác số sê-ri dự kiến giữa các đợt hoặc trong cùng đợt, thiết bị thay thế phải có cấu hình tương đương hoặc cao hơn và được cập nhật bổ sung giấy phép bay hợp lệ trước giờ cất cánh.
 
 3.3. **Tiêu chuẩn nhân sự vận hành và thông báo trước mỗi đợt bay:**
 a) Người điều khiển thiết bị bay do Bên B cử phải đủ 18 tuổi trở lên, không có nồng độ cồn hoặc chất cấm khi làm nhiệm vụ, có Giấy phép điều khiển phương tiện bay còn hiệu lực phù hợp hạng trọng lượng cất cánh tối đa (`MTOW`): Hạng A đối với thiết bị từ 0,25 kg đến dưới 2 kg bay trong tầm nhìn trực quan (`VLOS`), hoặc Hạng B đối với thiết bị từ 2 kg trở lên, bay ngoài tầm nhìn trực quan (`BVLOS`) hoặc điều khiển qua bộ điều khiển trung tâm.
-b) Trước mỗi Đợt kiểm tra định kỳ chậm nhất `{{SO_GIO_BAO_TRUOC_NHAN_SU}}` giờ so với thời điểm cất cánh dự kiến, Bên B gửi Thông báo danh tính nhân sự, giấy phép điều khiển, mã số thiết bị UAV và giấy phép bay đã được cấp qua Hệ thống (hoặc văn bản) để Bên A làm thủ tục kiểm soát an ninh ra vào khu vực công trình.
+b) Trước mỗi Đợt kiểm tra định kỳ chậm nhất ........ giờ so với thời điểm cất cánh dự kiến, Bên B gửi Thông báo danh tính nhân sự, giấy phép điều khiển, mã số thiết bị UAV và giấy phép bay đã được cấp qua Hệ thống (hoặc văn bản) để Bên A làm thủ tục kiểm soát an ninh ra vào khu vực công trình.
 
 3.4. **Quyền quyết định an toàn bay tối hậu và ngưỡng thời tiết an toàn:**
 a) Người chỉ huy bay do Bên B cử giữ quyền quyết định tối hậu về việc hoãn, tạm dừng hoặc hủy bỏ phiên bay của bất kỳ đợt nào nếu nhận thấy rủi ro mất an toàn về thời tiết, không phận, chướng ngại vật, nhiễu sóng hoặc con người. Việc tạm hoãn bay vì lý do an toàn không bị xem là vi phạm tiến độ từ phía Bên B.
@@ -81,27 +81,27 @@ b) Phiên bay thực địa chỉ được cất cánh khi đáp ứng đồng t
 
 ## ĐIỀU 4. THỜI GIAN THỰC HIỆN, XIN PHÉP BAY TỪNG ĐỢT VÀ ĐỐI CHIẾU LŨY TIẾN
 
-4.1. **Thủ tục xin phép bay riêng từng Đợt:** Giấy phép bay được chuẩn bị và nộp riêng theo lịch của từng Đợt trước ngày bay dự kiến tối thiểu 07 (bảy) ngày làm việc đối với khu vực bay thông thường, hoặc tối thiểu 12 (mười hai) ngày đối với khu vực bay cần phát điện văn thông báo hàng không (`NOTAM`) theo Điều 22 Nghị định số 288/2025/NĐ-CP. Trên Hệ thống, mốc thời gian chuẩn bị hồ sơ và điều phối tiêu chuẩn giữa các đợt là `{{SO_NGAY_CHUAN_BI_PHEP_BAY}}` ngày.
+4.1. **Thủ tục xin phép bay riêng từng Đợt:** Giấy phép bay được chuẩn bị và nộp riêng theo lịch của từng Đợt trước ngày bay dự kiến tối thiểu 07 (bảy) ngày làm việc đối với khu vực bay thông thường, hoặc tối thiểu 12 (mười hai) ngày đối với khu vực bay cần phát điện văn thông báo hàng không (`NOTAM`) theo Điều 22 Nghị định số 288/2025/NĐ-CP. Trên Hệ thống, mốc thời gian chuẩn bị hồ sơ và điều phối tiêu chuẩn giữa các đợt là ........ ngày.
 
 4.2. **Lịch trình bay dự kiến các đợt:**
-- Toàn bộ lịch bay chính thức (`{{SO_DOT_KIEM_TRA}}` đợt, từ `{{NGAY_BAY_DOT_1}}` đến `{{NGAY_BAY_DOT_CUOI}}`) và ngày dự phòng thời tiết từng đợt được xác lập tại **Phụ lục 02**.
+- Toàn bộ lịch bay chính thức (........ đợt, từ ........................ đến ........................) và ngày dự phòng thời tiết từng đợt được xác lập tại **Phụ lục 02**.
 - Nếu Bên A ký hợp đồng hoặc thanh toán tiền đặt cọc chậm khiến quỹ thời gian cho Đợt 1 không đủ nộp hồ sơ phép bay đúng hạn luật định, ngày bay Đợt 1 tự động được lùi sang cửa sổ bay hợp lệ gần nhất và Bên B được miễn trừ trách nhiệm chậm tiến độ.
 
-4.3. **Thời hạn bàn giao Báo cáo chính thức và so sánh diễn tiến:** Trong vòng `{{SO_NGAY_GIAO_BAO_CAO}}` ngày làm việc kể từ ngày kết thúc phiên bay thu thập đủ dữ liệu của mỗi Đợt, Bên B bàn giao Báo cáo chính thức của Đợt đó. Từ Đợt 2 trở đi, báo cáo kèm phần so sánh diễn tiến các khiếm khuyết đã ghi nhận ở kỳ trước trên cùng tọa độ hạng mục.
+4.3. **Thời hạn bàn giao Báo cáo chính thức và so sánh diễn tiến:** Trong vòng ........ ngày làm việc kể từ ngày kết thúc phiên bay thu thập đủ dữ liệu của mỗi Đợt, Bên B bàn giao Báo cáo chính thức của Đợt đó. Từ Đợt 2 trở đi, báo cáo kèm phần so sánh diễn tiến các khiếm khuyết đã ghi nhận ở kỳ trước trên cùng tọa độ hạng mục.
 
 4.4. **Kiểm tra lại sau khắc phục (nếu phát sinh ngoài lịch định kỳ):** Nếu Bên A sửa chữa khuyết tật công trình và cần xác minh trước kỳ bay kế tiếp, hai Bên xác lập Yêu cầu kiểm tra lại độc lập trên Hệ thống; mọi phiên bay kiểm tra lại phải xin phép bay riêng và sử dụng 100% hình ảnh chụp mới.
 
 ## ĐIỀU 5. GIÁ DỊCH VỤ, ĐẶT CỌC TOÀN HỢP ĐỒNG, THANH TOÁN TỪNG ĐỢT VÀ THUẾ GTGT
 
-5.1. **Giá trị Hợp đồng và cơ cấu chiết tính từng đợt:** Giá trị dịch vụ chuẩn trên Hệ thống cho 01 (một) Đợt là **`{{GIA_MOI_DOT_VND}}` đồng** *(Bằng chữ: `{{GIA_MOI_DOT_BANG_CHU}}`)* và tổng giá trị toàn Hợp đồng cho `{{SO_DOT_KIEM_TRA}}` đợt là **`{{TONG_GIA_HE_THONG_VND}}` đồng** *(Bằng chữ: `{{TONG_GIA_HE_THONG_BANG_CHU}}`)*, chưa bao gồm thuế giá trị gia tăng (thuế GTGT). Cơ cấu từng hạng mục và phân bổ **Phí dùng chung toàn hợp đồng** theo tỷ lệ từng công trình được quy định chi tiết tại Phụ lục 01 và Phụ lục 02.
+5.1. **Giá trị Hợp đồng và cơ cấu chiết tính từng đợt:** Giá trị dịch vụ chuẩn trên Hệ thống cho 01 (một) Đợt là ........................ đồng *(Bằng chữ: ........................................................)* và tổng giá trị toàn Hợp đồng cho ........ đợt là ........................ đồng *(Bằng chữ: ........................................................)*, chưa bao gồm thuế giá trị gia tăng (thuế GTGT). Cơ cấu từng hạng mục và phân bổ **Phí dùng chung toàn hợp đồng** theo tỷ lệ từng công trình được quy định chi tiết tại Phụ lục 01 và Phụ lục 02.
 
-5.2. **Tiền đặt cọc toàn hợp đồng (`{{TY_LE_DAT_COC}}`%) và phân bổ đều theo đợt:** Bên A thanh toán một lần tiền đặt cọc **`{{SO_TIEN_DAT_COC_VND}}` đồng** *(Bằng chữ: `{{SO_TIEN_DAT_COC_BANG_CHU}}`)* trong vòng `{{HAN_DONG_COC_NGAY}}` ngày làm việc kể từ ngày tải hợp đồng đã ký lên Hệ thống. Khoản cọc được phân bổ đều **`{{COC_PHAN_BO_MOI_DOT_VND}}` đồng cho mỗi đợt** theo Điều 328 Bộ luật Dân sự năm 2015 và xử lý khi chấm dứt sớm theo Điều 11 và Điều 13.
+5.2. **Tiền đặt cọc toàn hợp đồng (......%) và phân bổ đều theo đợt:** Bên A thanh toán một lần tiền đặt cọc ........................ đồng *(Bằng chữ: ........................................................)* trong vòng ........ ngày làm việc kể từ ngày tải hợp đồng đã ký lên Hệ thống. Khoản cọc được phân bổ đều ........................ đồng cho mỗi đợt theo Điều 328 Bộ luật Dân sự năm 2015 và xử lý khi chấm dứt sớm theo Điều 11 và Điều 13.
 
-5.3. **Thanh toán phần còn lại (`{{TY_LE_CON_LAI}}`% giá trị từng đợt) sau mỗi Đợt nghiệm thu:** Sau khi nghiệm thu Báo cáo chính thức của từng Đợt, Bên A thanh toán phần còn lại của Đợt đó là **`{{CON_LAI_MOI_DOT_VND}}` đồng** *(Bằng chữ: `{{CON_LAI_MOI_DOT_BANG_CHU}}`)* cùng tiền thuế GTGT hóa đơn của Đợt trong vòng `{{HAN_THANH_TOAN_NGAY}}` ngày kể từ ngày nghiệm thu Đợt.
+5.3. **Thanh toán phần còn lại (......% giá trị từng đợt) sau mỗi Đợt nghiệm thu:** Sau khi nghiệm thu Báo cáo chính thức của từng Đợt, Bên A thanh toán phần còn lại của Đợt đó là ........................ đồng *(Bằng chữ: ........................................................)* cùng tiền thuế GTGT hóa đơn của Đợt trong vòng ........ ngày kể từ ngày nghiệm thu Đợt.
 
 5.4. **Hóa đơn GTGT điện tử từng đợt và điều khoản thuế suất giai đoạn 2026–2027:**
 a) Chứng từ thanh toán trên Hệ thống chỉ phục vụ đối soát giao dịch điện tử, không thay thế hóa đơn thuế. Khi hoàn thành nghiệm thu từng Đợt, Bên B xuất Hóa đơn GTGT điện tử hợp pháp riêng cho Đợt đó theo Mã số thuế đã đăng ký.
-b) Theo Nghị quyết số 204/2025/QH15 và Nghị định số 174/2025/NĐ-CP, các Đợt hoàn thành nghiệm thu và lập hóa đơn đến hết ngày 31/12/2026 áp dụng thuế suất GTGT giảm 8%; các Đợt nghiệm thu từ ngày 01/01/2027 trở đi áp dụng thuế suất phổ thông 10% nếu chưa có văn bản gia hạn mới. Hai Bên thanh toán đúng tiền thuế trên hóa đơn từng Đợt (tổng giá trị thanh toán dự kiến gồm thuế cho toàn bộ `{{SO_DOT_KIEM_TRA}}` đợt là **`{{TONG_THANH_TOAN_SAU_THUE_VND}}` đồng** tại Phụ lục 02).
+b) Theo Nghị quyết số 204/2025/QH15 và Nghị định số 174/2025/NĐ-CP, các Đợt hoàn thành nghiệm thu và lập hóa đơn đến hết ngày 31/12/2026 áp dụng thuế suất GTGT giảm 8%; các Đợt nghiệm thu từ ngày 01/01/2027 trở đi áp dụng thuế suất phổ thông 10% nếu chưa có văn bản gia hạn mới. Hai Bên thanh toán đúng tiền thuế trên hóa đơn từng Đợt (tổng giá trị thanh toán dự kiến gồm thuế cho toàn bộ ........ đợt là ........................ đồng tại Phụ lục 02).
 
 5.5. **Phương thức thanh toán không dùng tiền mặt:** Theo Điều 26 Nghị định số 181/2025/NĐ-CP, mọi khoản thanh toán (tiền cọc ban đầu và từng lần tất toán Đợt) có giá trị từ 5.000.000 đồng trở lên (gồm thuế GTGT) hoặc nhiều lần thanh toán trong cùng ngày từ 5.000.000 đồng trở lên bắt buộc thực hiện bằng phương thức không dùng tiền mặt qua cổng **Sepay VietQR**, **VNPay** hoặc chuyển khoản trực tiếp giữa tài khoản ngân hàng đã đăng ký của hai Bên.
 
@@ -168,9 +168,9 @@ b) **Chấm dứt do lỗi nghiêm trọng của Bên B:** Nếu Bên B quá h�
 
 ## ĐIỀU 14. GIẢI QUYẾT TRANH CHẤP, HIỆU LỰC VÀ ĐIỀU KHOẢN CHUNG
 
-14.1. **Giải quyết tranh chấp:** Hợp đồng này được điều chỉnh theo pháp luật Việt Nam. Mọi tranh chấp ưu tiên thương lượng trực tiếp trong thời hạn 15 (mười lăm) ngày kể từ ngày phát sinh thông báo bằng văn bản; quá thời hạn trên, mỗi Bên có quyền khởi kiện tại Tòa án nhân dân có thẩm quyền tại `{{DIA_DIEM_TOA_AN}}`.
+14.1. **Giải quyết tranh chấp:** Hợp đồng này được điều chỉnh theo pháp luật Việt Nam. Mọi tranh chấp ưu tiên thương lượng trực tiếp trong thời hạn 15 (mười lăm) ngày kể từ ngày phát sinh thông báo bằng văn bản; quá thời hạn trên, mỗi Bên có quyền khởi kiện tại Tòa án nhân dân có thẩm quyền tại .....................................................
 
-14.2. **Hiệu lực và hình thức ký kết:** Hợp đồng có hiệu lực từ ngày ký cho đến khi hai Bên hoàn thành nghĩa vụ của tất cả `{{SO_DOT_KIEM_TRA}}` đợt kiểm tra, xuất đủ hóa đơn và tất toán hết công nợ. Hợp đồng lập thành 02 (hai) bản gốc tiếng Việt có giá trị pháp lý như nhau, mỗi Bên giữ 01 (một) bản giấy và lưu trữ bản điện tử rõ nét (hoặc ký chữ ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP) trên Hệ thống **SmartDroneInspection** và khóa tệp hợp đồng khi bắt đầu điều phối thực địa.
+14.2. **Hiệu lực và hình thức ký kết:** Hợp đồng có hiệu lực từ ngày ký cho đến khi hai Bên hoàn thành nghĩa vụ của tất cả ........ đợt kiểm tra, xuất đủ hóa đơn và tất toán hết công nợ. Hợp đồng lập thành 02 (hai) bản gốc tiếng Việt có giá trị pháp lý như nhau, mỗi Bên giữ 01 (một) bản giấy và lưu trữ bản điện tử rõ nét (hoặc ký chữ ký số hợp lệ theo Luật Giao dịch điện tử số 20/2023/QH15 và Nghị định số 23/2025/NĐ-CP) trên Hệ thống **SmartDroneInspection** và khóa tệp hợp đồng khi bắt đầu điều phối thực địa.
 
 14.3. Đính kèm và là bộ phận không tách rời của Hợp đồng này gồm 04 (bốn) Phụ lục:
 - **Phụ lục 01:** Thông số công trình, ranh giới bay và Bảng chiết tính chi tiết hạng mục – đơn giá mỗi đợt;
@@ -182,55 +182,55 @@ b) **Chấm dứt do lỗi nghiêm trọng của Bên B:** Nếu Bên B quá h�
 | :---: | :---: |
 | *(Ký, ghi rõ họ tên và đóng dấu nếu có)* | *(Ký, ghi rõ họ tên và đóng dấu)* |
 | | |
-| **`{{NGUOI_DAI_DIEN_BEN_A}}`** | **`{{NGUOI_DAI_DIEN_BEN_B}}`** |
-| *`{{CHUC_VU_BEN_A}}`* | *`{{CHUC_VU_BEN_B}}`* |
+| Họ tên: ................................. | Họ tên: ................................. |
+| Chức vụ: ............................... | Chức vụ: ............................... |
 
 # PHỤ LỤC 01: THÔNG SỐ CÔNG TRÌNH, RANH GIỚI BAY VÀ CHIẾT TÍNH GIÁ MỖI ĐỢT
-*(Đính kèm Hợp đồng số `{{SO_HOP_DONG}}` — Đơn vị tiền tệ: Đồng Việt Nam / VND)*
+*(Đính kèm Hợp đồng số ........................... — Đơn vị tiền tệ: Đồng Việt Nam / VND)*
 
 ### 1. Danh sách Công trình và Ranh giới Vùng bay Định kỳ
 
 | STT | Mã công trình | Tên công trình & Địa chỉ | Nhóm công trình | Cao (m) | Diện tích (m²) | Tọa độ GPS & Ranh giới | Tình trạng vùng trời |
 | :-: | :--- | :--- | :--- | :-: | :-: | :--- | :--- |
-| 1 | `{{MA_CONG_TRINH_1}}` | `{{TEN_VA_DIA_CHI_CONG_TRINH_1}}` | `{{NHOM_CONG_TRINH_1}}` | `{{CHIEU_CAO_1}}` | `{{DIEN_TICH_1}}` | `{{TOA_DO_VA_RANH_GIOI_1}}` | `{{VUNG_TROI_1}}` |
-| 2 | `{{MA_CONG_TRINH_2}}` | `{{TEN_VA_DIA_CHI_CONG_TRINH_2}}` | `{{NHOM_CONG_TRINH_2}}` | `{{CHIEU_CAO_2}}` | `{{DIEN_TICH_2}}` | `{{TOA_DO_VA_RANH_GIOI_2}}` | `{{VUNG_TROI_2}}` |
+| 1 | .................. | .............................. | .................... | .......... | ............ | .............................. | ................... |
+| 2 | .................. | .............................. | .................... | .......... | ............ | .............................. | ................... |
 
 ### 2. Danh mục Hạng mục Giám sát, Phương pháp Kỹ thuật và Đơn giá Chuẩn cho 01 Đợt
 
 | STT | Công trình | Hạng mục giám sát & Yêu cầu kỹ thuật, cảm biến | Cơ sở tính | SL | Đơn giá | Thành tiền |
 | :-: | :--- | :--- | :--- | :-: | --: | --: |
-| 1 | `{{MA_CONG_TRINH_1}}` | `{{HANG_MUC_VA_KY_THUAT_1}}` | `{{CO_SO_TINH_1}}` | `{{SL_1}}` | `{{DON_GIA_1}}` | `{{THANH_TIEN_1}}` |
-| 2 | `{{MA_CONG_TRINH_2}}` | `{{HANG_MUC_VA_KY_THUAT_2}}` | `{{CO_SO_TINH_2}}` | `{{SL_2}}` | `{{DON_GIA_2}}` | `{{THANH_TIEN_2}}` |
-| 3 | Dùng chung | **Phí dùng chung toàn hợp đồng** (`{{MO_TA_PHI_DUNG_CHUNG}}`, phân bổ theo tỷ lệ vào từng công trình) | Trọn gói/đợt | `{{SL_PHI_DUNG_CHUNG}}` | `{{DON_GIA_PHI_DUNG_CHUNG}}` | `{{THANH_TIEN_PHI_DUNG_CHUNG}}` |
-| **TỔNG GIÁ TRỊ MỘT ĐỢT KIỂM TRA (Chưa bao gồm thuế GTGT):** | | | | | | **`{{GIA_MOI_DOT_VND}}`** |
+| 1 | ..................... | ............................................. | ................... | ........ | ..................... | ...................... |
+| 2 | ..................... | ............................................. | ................... | ........ | ..................... | ...................... |
+| 3 | Dùng chung | **Phí dùng chung toàn hợp đồng** (........................................, phân bổ theo tỷ lệ vào từng công trình) | Trọn gói/đợt | ........ | ..................... | ...................... |
+| **TỔNG GIÁ TRỊ MỘT ĐỢT KIỂM TRA (Chưa bao gồm thuế GTGT):** | | | | | | ...................... |
 
 *(Ghi chú điền mẫu: Nhân bản hoặc điều chỉnh số dòng tại Mục 1 và Mục 2 tương ứng danh sách công trình và hạng mục của Yêu cầu dịch vụ trên Hệ thống).*
 
 # PHỤ LỤC 02: PHÂN BỔ PHÍ DÙNG CHUNG VÀ LỊCH THANH TOÁN TỪNG ĐỢT
-*(Đính kèm Hợp đồng số `{{SO_HOP_DONG}}` — Đơn vị tiền tệ: Đồng Việt Nam / VND)*
+*(Đính kèm Hợp đồng số ........................... — Đơn vị tiền tệ: Đồng Việt Nam / VND)*
 
 ### 1. Bảng Phân bổ Phí Dùng chung theo Tỷ lệ Công trình (Tính cho 01 Đợt)
 
 | Công trình | Tổng giá hạng mục trực tiếp | Tỷ lệ phân bổ | Phí dùng chung phân bổ | Tổng giá công trình/đợt (chưa GTGT) |
 | :--- | --: | :-: | --: | --: |
-| `{{MA_CONG_TRINH_1}}` | `{{TRUC_TIEP_CT_1}}` | `{{TY_LE_PB_1}}` | `{{PHI_PB_1}}` | `{{TONG_CT_1}}` |
-| `{{MA_CONG_TRINH_2}}` | `{{TRUC_TIEP_CT_2}}` | `{{TY_LE_PB_2}}` | `{{PHI_PB_2}}` | `{{TONG_CT_2}}` |
-| **CỘNG MỘT ĐỢT:** | **`{{TONG_TRUC_TIEP_VND}}`** | **100%** | **`{{THANH_TIEN_PHI_DUNG_CHUNG}}`** | **`{{GIA_MOI_DOT_VND}}`** |
+| .............................. | ........................ | ......% | ........................ | ........................ |
+| .............................. | ........................ | ......% | ........................ | ........................ |
+| **CỘNG MỘT ĐỢT:** | ........................ | **100%** | ........................ | ........................ |
 
 ### 2. Lịch Kiểm tra Định kỳ và Nghĩa vụ Thanh toán Từng Đợt
 
-| Đợt | Ngày bay (Dự phòng) | Nghiệm thu dự kiến | Giá Đợt (chưa GTGT) | Cọc phân bổ (`{{TY_LE_DAT_COC}}`%) | Thuế GTGT dự kiến | Thanh toán còn lại (gồm thuế) |
+| Đợt | Ngày bay (Dự phòng) | Nghiệm thu dự kiến | Giá Đợt (chưa GTGT) | Cọc phân bổ (......%) | Thuế GTGT dự kiến | Thanh toán còn lại (gồm thuế) |
 | :-: | :--- | :-: | --: | --: | --: | --: |
-| Đợt 1 | `{{NGAY_BAY_D1}}` (`{{NGAY_DP_D1}}`) | `{{NGAY_NT_D1}}` | `{{GIA_MOI_DOT_VND}}` | `{{COC_PHAN_BO_MOI_DOT_VND}}` | `{{GTGT_D1}}` | `{{CON_LAI_GOM_THUE_D1}}` |
-| Đợt 2 | `{{NGAY_BAY_D2}}` (`{{NGAY_DP_D2}}`) | `{{NGAY_NT_D2}}` | `{{GIA_MOI_DOT_VND}}` | `{{COC_PHAN_BO_MOI_DOT_VND}}` | `{{GTGT_D2}}` | `{{CON_LAI_GOM_THUE_D2}}` |
-| Đợt 3 | `{{NGAY_BAY_D3}}` (`{{NGAY_DP_D3}}`) | `{{NGAY_NT_D3}}` | `{{GIA_MOI_DOT_VND}}` | `{{COC_PHAN_BO_MOI_DOT_VND}}` | `{{GTGT_D3}}` | `{{CON_LAI_GOM_THUE_D3}}` |
-| Đợt 4 | `{{NGAY_BAY_D4}}` (`{{NGAY_DP_D4}}`) | `{{NGAY_NT_D4}}` | `{{GIA_MOI_DOT_VND}}` | `{{COC_PHAN_BO_MOI_DOT_VND}}` | `{{GTGT_D4}}` | `{{CON_LAI_GOM_THUE_D4}}` |
-| **TỔNG CỘNG `{{SO_DOT_KIEM_TRA}}` ĐỢT:** | | | **`{{TONG_GIA_HE_THONG_VND}}`** | **`{{SO_TIEN_DAT_COC_VND}}`** | **`{{TONG_GTGT_DU_KIEN_VND}}`** | **`{{TONG_CON_LAI_GOM_THUE_VND}}`** |
+| Đợt 1 | ............ (............) | ................ | ...................... | ...................... | ...................... | ...................... |
+| Đợt 2 | ............ (............) | ................ | ...................... | ...................... | ...................... | ...................... |
+| Đợt 3 | ............ (............) | ................ | ...................... | ...................... | ...................... | ...................... |
+| Đợt 4 | ............ (............) | ................ | ...................... | ...................... | ...................... | ...................... |
+| **TỔNG CỘNG ........ ĐỢT:** | | | ...................... | ...................... | ...................... | ...................... |
 
-*Ghi chú thanh toán & mở rộng đợt:* Điều chỉnh số dòng tương ứng `{{SO_DOT_KIEM_TRA}}` thực tế. Bên A nộp đủ tiền cọc **`{{SO_TIEN_DAT_COC_VND}}` đồng** trong `{{HAN_DONG_COC_NGAY}}` ngày làm việc từ ngày ký. Sau nghiệm thu mỗi Đợt, Bên A tất toán phần còn lại kèm thuế GTGT hóa đơn Đợt đó trong `{{HAN_THANH_TOAN_NGAY}}` ngày bằng phương thức không dùng tiền mặt qua Sepay VietQR, VNPay hoặc chuyển khoản ngân hàng. Tổng giá trị thanh toán dự kiến toàn Hợp đồng (gồm tiền cọc ban đầu và các đợt tất toán sau thuế GTGT) là **`{{TONG_THANH_TOAN_SAU_THUE_VND}}` đồng**.
+*Ghi chú thanh toán & mở rộng đợt:* Điều chỉnh số dòng tương ứng ........ đợt thực tế. Bên A nộp đủ tiền cọc ........................ đồng trong ........ ngày làm việc từ ngày ký. Sau nghiệm thu mỗi Đợt, Bên A tất toán phần còn lại kèm thuế GTGT hóa đơn Đợt đó trong ........ ngày bằng phương thức không dùng tiền mặt qua Sepay VietQR, VNPay hoặc chuyển khoản ngân hàng. Tổng giá trị thanh toán dự kiến toàn Hợp đồng (gồm tiền cọc ban đầu và các đợt tất toán sau thuế GTGT) là ........................ đồng.
 
 # PHỤ LỤC 03: TIÊU CHUẨN NGHIỆM THU KỸ THUẬT 3 TẦNG VÀ QUY ĐỊNH KIỂM TRA LẠI
-*(Đính kèm Hợp đồng số `{{SO_HOP_DONG}}`)*
+*(Đính kèm Hợp đồng số ...........................)*
 
 1. **Tầng 1 — Đủ phạm vi và bằng chứng từng Đợt:** Toàn bộ 100% các hạng mục giám sát của tất cả công trình tại Phụ lục 01 phải có tệp ảnh hoặc đoạn phim gắn đúng Phiên bay thực địa của Đợt đang nghiệm thu; thông số thời gian chụp và tọa độ `GPS` khớp ranh giới đa giác từng công trình; tuyệt đối không tái sử dụng ảnh của các đợt trước.
 2. **Tầng 2 — Chuẩn kỹ thuật hình ảnh, đoạn phim và đo lường:**
@@ -242,7 +242,7 @@ b) **Chấm dứt do lỗi nghiêm trọng của Bên B:** Nếu Bên B quá h�
 5. **Quy chuẩn Kiểm tra lại (nếu phát sinh ngoài lịch định kỳ):** Mọi khiếm khuyết cũ phải được phân loại trạng thái (*Đã khắc phục*, *Chưa khắc phục* hoặc *Chưa đủ kết luận*); trạng thái *Đã khắc phục* bắt buộc đính kèm hình ảnh chụp mới ngay tại phiên bay kiểm tra lại.
 
 # PHỤ LỤC 04: BẢNG QUY TRÌNH XỬ LÝ 24 KỊCH BẢN SỰ CỐ CHI TIẾT
-*(Đính kèm Hợp đồng số `{{SO_HOP_DONG}}`)*
+*(Đính kèm Hợp đồng số ...........................)*
 
 | Mã | Kịch bản Sự cố | Căn cứ Áp dụng | Phương án Xử lý Kỹ thuật & Vận hành | Phân định Trách nhiệm Tài chính |
 | :-: | :--- | :--- | :--- | :--- |

@@ -11,9 +11,9 @@ Thư mục này lưu giữ **02 bộ Hợp đồng Dịch vụ Thương mại** 
 
 | Loại hợp đồng | Phiên bản | Bản Markdown | Bản Word (`.docx`) |
 | :--- | :--- | :--- | :--- |
-| **Một lần (`HĐ-1L`)** | Mẫu điền biến (`Template`) | [01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.md](01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.md) | [01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.docx](01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.docx) |
+| **Một lần (`HĐ-1L`)** | Mẫu hợp đồng (`Template`) | [01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.md](01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.md) | [01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.docx](01_Mau_Hop_Dong_Kiem_Tra_Mot_Lan_Template.docx) |
 | **Một lần (`HĐ-1L`)** | Bản mẫu hoàn chỉnh (`HĐ-1L-2026-0142`) | [01_Hop_Dong_Kiem_Tra_Mot_Lan_Mau_Hoan_Chinh.md](01_Hop_Dong_Kiem_Tra_Mot_Lan_Mau_Hoan_Chinh.md) | [01_Hop_Dong_Kiem_Tra_Mot_Lan_Mau_Hoan_Chinh.docx](01_Hop_Dong_Kiem_Tra_Mot_Lan_Mau_Hoan_Chinh.docx) |
-| **Định kỳ (`HĐ-ĐK`)** | Mẫu điền biến (`Template`) | [02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.md](02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.md) | [02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.docx](02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.docx) |
+| **Định kỳ (`HĐ-ĐK`)** | Mẫu hợp đồng (`Template`) | [02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.md](02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.md) | [02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.docx](02_Mau_Hop_Dong_Kiem_Tra_Dinh_Ky_Template.docx) |
 | **Định kỳ (`HĐ-ĐK`)** | Bản mẫu hoàn chỉnh (`HĐ-ĐK-2026-0088`) | [02_Hop_Dong_Kiem_Tra_Dinh_Ky_Mau_Hoan_Chinh.md](02_Hop_Dong_Kiem_Tra_Dinh_Ky_Mau_Hoan_Chinh.md) | [02_Hop_Dong_Kiem_Tra_Dinh_Ky_Mau_Hoan_Chinh.docx](02_Hop_Dong_Kiem_Tra_Dinh_Ky_Mau_Hoan_Chinh.docx) |
 
 ## Phạm vi & Quy chuẩn áp dụng
