@@ -160,8 +160,10 @@ Per-class metrics are also recorded in `ai-inference/models/training/test_metric
 | VNPay | API 2.1.0, HMAC-SHA512 | `GET /webhooks/vnpay/ipn`, `/return` | disabled (`VNPAY_ENABLED=false`) |
 
 Both run behind a `Disabled*Gateway` fallback so the application boots with payments off. Payment is
-a configuration-gated feature, not a missing one. Deliverable release is gated by
-`shared/api/InspectionPaymentGate` (`isPaymentDue`, `isAcceptedOrPaid`).
+configuration-gated. A Customer who owns the inspection can download the official PDF when the
+report is published. Report acceptance starts the payment window; a confirmed settlement enables
+receipt access and can make the Inspector payout eligible. The official report PDF and the payment
+notice or receipt are separate documents.
 
 ---
 
