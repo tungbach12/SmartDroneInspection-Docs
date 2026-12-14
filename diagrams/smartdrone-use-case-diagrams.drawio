@@ -533,7 +533,7 @@
         <mxCell id="uc_dash" parent="1" vertex="1" value="View Dashboard Analytics" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
           <mxGeometry x="225" y="65" width="210" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="uc_audit" parent="1" vertex="1" value="View Admin Audit Logs" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
+        <mxCell id="uc_audit" parent="1" vertex="1" value="View Audit and Flight Logs" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
           <mxGeometry x="225" y="130" width="210" height="44" as="geometry" />
         </mxCell>
         <mxCell id="pkg_users" parent="1" vertex="1" value="«package» User Administration" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748B;strokeWidth=1.1;dashed=1;dashPattern=5 4;verticalAlign=top;align=left;spacingTop=6;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#334155;fontFamily=Helvetica;">
@@ -557,7 +557,7 @@
         <mxCell id="uc_cat" parent="1" vertex="1" value="Manage Asset Categories" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
           <mxGeometry x="515" y="98" width="220" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="uc_tmpl" parent="1" vertex="1" value="Manage Checklist Templates" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
+        <mxCell id="uc_tmpl" parent="1" vertex="1" value="Manage Checklists and&lt;br&gt;Contract Templates" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
           <mxGeometry x="515" y="156" width="220" height="42" as="geometry" />
         </mxCell>
         <mxCell id="uc_liccls" parent="1" vertex="1" value="Manage Pilot License Classes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
@@ -581,7 +581,7 @@
         <mxCell id="uc_fin" parent="1" vertex="1" value="Configure Finance Settings" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
           <mxGeometry x="515" y="566" width="220" height="42" as="geometry" />
         </mxCell>
-        <mxCell id="uc_ai" parent="1" vertex="1" value="Configure Platform AI Settings" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
+        <mxCell id="uc_ai" parent="1" vertex="1" value="Configure AI and&lt;br&gt;Media Settings" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontFamily=Helvetica;fontSize=12;">
           <mxGeometry x="515" y="624" width="220" height="42" as="geometry" />
         </mxCell>
         <mxCell id="ea_uc_dash" parent="1" edge="1" source="a_admin" target="uc_dash" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.1;endArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">

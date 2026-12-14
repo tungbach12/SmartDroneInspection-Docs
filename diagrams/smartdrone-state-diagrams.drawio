@@ -491,9 +491,9 @@
             <mxPoint x="0" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge_6" value="Customer requests clarification&lt;br/&gt;[report awaiting acceptance]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.3;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=16;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1.0;entryX=1.0;entryY=0.5;" edge="1" parent="1" source="ir_pub" target="ir_ret">
+        <mxCell id="edge_6" value="Customer requests clarification&lt;br/&gt;[awaiting acceptance, fewer than two requests]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.3;endArrow=open;endFill=0;endSize=8;fontFamily=Helvetica;fontSize=16;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1.0;entryX=1.0;entryY=0.5;" edge="1" parent="1" source="ir_pub" target="ir_ret">
           <mxGeometry relative="1" as="geometry" x="0.15">
-            <mxPoint x="0" y="-16" as="offset" />
+            <mxPoint x="0" y="32" as="offset" />
             <Array as="points">
               <mxPoint x="820" y="302" />
             </Array>

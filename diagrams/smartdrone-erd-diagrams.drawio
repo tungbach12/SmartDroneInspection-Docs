@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" pages="6">
+<mxfile host="app.diagrams.net" pages="8">
   <diagram id="sdi-chen-overview" name="Conceptual Overview (Chen)">
     <mxGraphModel adaptiveColors="none" dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1560" math="0" shadow="0">
       <root>
@@ -12904,6 +12904,803 @@
               <mxPoint x="1645" y="385" />
             </Array>
           </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sdi-log-c6" name="Logical 6 - Contract Templates and Request Drafts">
+    <mxGraphModel adaptiveColors="none" dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sdi-log-c6_users" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="users" vertex="1">
+          <mxGeometry height="91" width="316" x="470" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r0" parent="sdi-log-c6_users" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r0_k" parent="sdi-log-c6_users_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r0_a" parent="sdi-log-c6_users_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r1" parent="sdi-log-c6_users" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r1_k" parent="sdi-log-c6_users_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r1_a" parent="sdi-log-c6_users_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="full_name" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r2" parent="sdi-log-c6_users" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r2_k" parent="sdi-log-c6_users_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_users_r2_a" parent="sdi-log-c6_users_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="role" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="contract_template_versions" vertex="1">
+          <mxGeometry height="322" width="316" x="40" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r0" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r0_k" parent="sdi-log-c6_contract_template_versions_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r0_a" parent="sdi-log-c6_contract_template_versions_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r1" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r1_k" parent="sdi-log-c6_contract_template_versions_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r1_a" parent="sdi-log-c6_contract_template_versions_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="contract_type" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r2" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r2_k" parent="sdi-log-c6_contract_template_versions_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r2_a" parent="sdi-log-c6_contract_template_versions_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="version_no" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r3" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r3_k" parent="sdi-log-c6_contract_template_versions_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r3_a" parent="sdi-log-c6_contract_template_versions_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="title" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r4" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r4_k" parent="sdi-log-c6_contract_template_versions_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r4_a" parent="sdi-log-c6_contract_template_versions_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="notes" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r5" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r5_k" parent="sdi-log-c6_contract_template_versions_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r5_a" parent="sdi-log-c6_contract_template_versions_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="file_name" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r6" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r6_k" parent="sdi-log-c6_contract_template_versions_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r6_a" parent="sdi-log-c6_contract_template_versions_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="content_type" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r7" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r7_k" parent="sdi-log-c6_contract_template_versions_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r7_a" parent="sdi-log-c6_contract_template_versions_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="size_bytes" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r8" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r8_k" parent="sdi-log-c6_contract_template_versions_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r8_a" parent="sdi-log-c6_contract_template_versions_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="object_key" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r9" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="217" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r9_k" parent="sdi-log-c6_contract_template_versions_r9" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r9_a" parent="sdi-log-c6_contract_template_versions_r9" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="active" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r10" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r10_k" parent="sdi-log-c6_contract_template_versions_r10" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r10_a" parent="sdi-log-c6_contract_template_versions_r10" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="created_by_user_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r11" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="259" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r11_k" parent="sdi-log-c6_contract_template_versions_r11" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r11_a" parent="sdi-log-c6_contract_template_versions_r11" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="created_at" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r12" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r12_k" parent="sdi-log-c6_contract_template_versions_r12" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r12_a" parent="sdi-log-c6_contract_template_versions_r12" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="deleted_at" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r13" parent="sdi-log-c6_contract_template_versions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r13_k" parent="sdi-log-c6_contract_template_versions_r13" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_contract_template_versions_r13_a" parent="sdi-log-c6_contract_template_versions_r13" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="deleted_by_user_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_request_contract_drafts" vertex="1">
+          <mxGeometry height="217" width="316" x="900" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r0" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r0_k" parent="sdi-log-c6_service_request_contract_drafts_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r0_a" parent="sdi-log-c6_service_request_contract_drafts_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r1" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r1_k" parent="sdi-log-c6_service_request_contract_drafts_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r1_a" parent="sdi-log-c6_service_request_contract_drafts_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="service_request_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r2" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r2_k" parent="sdi-log-c6_service_request_contract_drafts_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r2_a" parent="sdi-log-c6_service_request_contract_drafts_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="template_version_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r3" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r3_k" parent="sdi-log-c6_service_request_contract_drafts_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r3_a" parent="sdi-log-c6_service_request_contract_drafts_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="draft_version_no" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r4" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r4_k" parent="sdi-log-c6_service_request_contract_drafts_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r4_a" parent="sdi-log-c6_service_request_contract_drafts_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="file_name" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r5" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r5_k" parent="sdi-log-c6_service_request_contract_drafts_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r5_a" parent="sdi-log-c6_service_request_contract_drafts_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="size_bytes" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r6" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r6_k" parent="sdi-log-c6_service_request_contract_drafts_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r6_a" parent="sdi-log-c6_service_request_contract_drafts_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="object_key" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r7" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r7_k" parent="sdi-log-c6_service_request_contract_drafts_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r7_a" parent="sdi-log-c6_service_request_contract_drafts_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="created_by_user_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r8" parent="sdi-log-c6_service_request_contract_drafts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r8_k" parent="sdi-log-c6_service_request_contract_drafts_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_request_contract_drafts_r8_a" parent="sdi-log-c6_service_request_contract_drafts_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="created_at" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_requests" vertex="1">
+          <mxGeometry height="154" width="316" x="470" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r0" parent="sdi-log-c6_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r0_k" parent="sdi-log-c6_service_requests_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r0_a" parent="sdi-log-c6_service_requests_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r1" parent="sdi-log-c6_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r1_k" parent="sdi-log-c6_service_requests_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r1_a" parent="sdi-log-c6_service_requests_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="contract_template_version_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r2" parent="sdi-log-c6_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r2_k" parent="sdi-log-c6_service_requests_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r2_a" parent="sdi-log-c6_service_requests_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="contract_draft_version_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r3" parent="sdi-log-c6_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r3_k" parent="sdi-log-c6_service_requests_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r3_a" parent="sdi-log-c6_service_requests_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="contract_draft_file_name" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r4" parent="sdi-log-c6_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r4_k" parent="sdi-log-c6_service_requests_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r4_a" parent="sdi-log-c6_service_requests_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="contract_draft_object_key" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r5" parent="sdi-log-c6_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r5_k" parent="sdi-log-c6_service_requests_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_service_requests_r5_a" parent="sdi-log-c6_service_requests_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="contract_draft_updated_at" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c6_e0" edge="1" parent="1" source="sdi-log-c6_users" target="sdi-log-c6_contract_template_versions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0;exitY=0.35;entryX=0.25;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_e1" edge="1" parent="1" source="sdi-log-c6_users" target="sdi-log-c6_contract_template_versions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0;exitY=0.7;entryX=0.7;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_e2" edge="1" parent="1" source="sdi-log-c6_users" target="sdi-log-c6_service_request_contract_drafts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_e3" edge="1" parent="1" source="sdi-log-c6_contract_template_versions" target="sdi-log-c6_service_request_contract_drafts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.22;entryX=0;entryY=0.34;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_e4" edge="1" parent="1" source="sdi-log-c6_contract_template_versions" target="sdi-log-c6_service_requests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.9;entryX=0;entryY=0.23;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_e5" edge="1" parent="1" source="sdi-log-c6_service_requests" target="sdi-log-c6_service_request_contract_drafts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.7;entryX=0.8;entryY=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c6_e6" edge="1" parent="1" source="sdi-log-c6_service_request_contract_drafts" target="sdi-log-c6_service_requests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.25;exitY=1;entryX=1;entryY=0.45;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sdi-log-c7" name="Logical 7 - Quote Items and Inspection Requirements">
+    <mxGraphModel adaptiveColors="none" dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sdi-log-c7_assets" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="assets" vertex="1">
+          <mxGeometry height="70" width="316" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_assets_r0" parent="sdi-log-c7_assets" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_assets_r0_k" parent="sdi-log-c7_assets_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_assets_r0_a" parent="sdi-log-c7_assets_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_assets_r1" parent="sdi-log-c7_assets" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_assets_r1_k" parent="sdi-log-c7_assets_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_assets_r1_a" parent="sdi-log-c7_assets_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="owner_customer_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_requests" vertex="1">
+          <mxGeometry height="91" width="316" x="470" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r0" parent="sdi-log-c7_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r0_k" parent="sdi-log-c7_service_requests_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r0_a" parent="sdi-log-c7_service_requests_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r1" parent="sdi-log-c7_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r1_k" parent="sdi-log-c7_service_requests_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r1_a" parent="sdi-log-c7_service_requests_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="asset_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r2" parent="sdi-log-c7_service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r2_k" parent="sdi-log-c7_service_requests_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_requests_r2_a" parent="sdi-log-c7_service_requests_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="accepted_quote_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quotes" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_request_quotes" vertex="1">
+          <mxGeometry height="70" width="316" x="900" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quotes_r0" parent="sdi-log-c7_service_request_quotes" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quotes_r0_k" parent="sdi-log-c7_service_request_quotes_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quotes_r0_a" parent="sdi-log-c7_service_request_quotes_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quotes_r1" parent="sdi-log-c7_service_request_quotes" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quotes_r1_k" parent="sdi-log-c7_service_request_quotes_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quotes_r1_a" parent="sdi-log-c7_service_request_quotes_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="request_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_request_quote_items" vertex="1">
+          <mxGeometry height="217" width="316" x="900" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r0" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r0_k" parent="sdi-log-c7_service_request_quote_items_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r0_a" parent="sdi-log-c7_service_request_quote_items_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r1" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r1_k" parent="sdi-log-c7_service_request_quote_items_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r1_a" parent="sdi-log-c7_service_request_quote_items_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="quote_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r2" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r2_k" parent="sdi-log-c7_service_request_quote_items_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r2_a" parent="sdi-log-c7_service_request_quote_items_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="item_label" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r3" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r3_k" parent="sdi-log-c7_service_request_quote_items_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r3_a" parent="sdi-log-c7_service_request_quote_items_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="unit_price_vnd" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r4" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r4_k" parent="sdi-log-c7_service_request_quote_items_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r4_a" parent="sdi-log-c7_service_request_quote_items_r4" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="quantity" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r5" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r5_k" parent="sdi-log-c7_service_request_quote_items_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r5_a" parent="sdi-log-c7_service_request_quote_items_r5" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="sort_order" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r6" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r6_k" parent="sdi-log-c7_service_request_quote_items_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r6_a" parent="sdi-log-c7_service_request_quote_items_r6" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="asset_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r7" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r7_k" parent="sdi-log-c7_service_request_quote_items_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r7_a" parent="sdi-log-c7_service_request_quote_items_r7" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="min_photos" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r8" parent="sdi-log-c7_service_request_quote_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r8_k" parent="sdi-log-c7_service_request_quote_items_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_service_request_quote_items_r8_a" parent="sdi-log-c7_service_request_quote_items_r8" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="min_videos" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspection_items" vertex="1">
+          <mxGeometry height="112" width="316" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r0" parent="sdi-log-c7_inspection_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r0_k" parent="sdi-log-c7_inspection_items_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r0_a" parent="sdi-log-c7_inspection_items_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r1" parent="sdi-log-c7_inspection_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r1_k" parent="sdi-log-c7_inspection_items_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r1_a" parent="sdi-log-c7_inspection_items_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="category_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r2" parent="sdi-log-c7_inspection_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r2_k" parent="sdi-log-c7_inspection_items_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r2_a" parent="sdi-log-c7_inspection_items_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="default_min_photos" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r3" parent="sdi-log-c7_inspection_items" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r3_k" parent="sdi-log-c7_inspection_items_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspection_items_r3_a" parent="sdi-log-c7_inspection_items_r3" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="default_min_videos" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspections" vertex="1">
+          <mxGeometry height="91" width="316" x="470" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r0" parent="sdi-log-c7_inspections" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r0_k" parent="sdi-log-c7_inspections_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r0_a" parent="sdi-log-c7_inspections_r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r1" parent="sdi-log-c7_inspections" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r1_k" parent="sdi-log-c7_inspections_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r1_a" parent="sdi-log-c7_inspections_r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="asset_id" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r2" parent="sdi-log-c7_inspections" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="21" width="316" x="0" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r2_k" parent="sdi-log-c7_inspections_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry height="21" width="52" x="0" y="0" as="geometry">
+            <mxRectangle height="21" width="52" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_inspections_r2_a" parent="sdi-log-c7_inspections_r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=0;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="inspection_item_requirements" vertex="1">
+          <mxGeometry height="21" width="264" x="52" y="0" as="geometry">
+            <mxRectangle height="21" width="264" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_e0" edge="1" parent="1" source="sdi-log-c7_assets" target="sdi-log-c7_service_requests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.5;entryX=0;entryY=0.38;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_e1" edge="1" parent="1" source="sdi-log-c7_service_requests" target="sdi-log-c7_service_request_quotes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.4;entryX=0;entryY=0.55;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_e2" edge="1" parent="1" source="sdi-log-c7_service_request_quotes" target="sdi-log-c7_service_request_quote_items" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sdi-log-c7_e3" edge="1" parent="1" source="sdi-log-c7_assets" target="sdi-log-c7_inspections" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.35;exitY=1;entryX=0;entryY=0.4;" value="">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="151" y="235" /><mxPoint x="411" y="235" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="sdi-log-c7_e4" edge="1" parent="1" source="sdi-log-c7_assets" target="sdi-log-c7_service_request_quote_items" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.75;exitY=1;entryX=0.2;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
