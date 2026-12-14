@@ -9,7 +9,7 @@ source: "Report6_Software User Guides.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 08 Dec 2026 | M | Trần Tùng Bách | Align Step 5–6 field evidence categorization, defect review controls, and live manual screenshots with the current Web and Mobile platform workflows. |
+| 14 Dec 2026 | M | Trần Tùng Bách | Document the Customer mobile workflow and illustrate the web and mobile procedures with clean screenshots and numbered instructions. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

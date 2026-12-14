@@ -9,8 +9,9 @@ This section holds the stable references that implementation and formal reports 
 
 ## Start here
 
-- [Main workflow guide](mainflows-4-workflows-guideline-v3.md) covers partner drone registration, quotations and dispatch, field work, and report acceptance and settlement.
-- [Diagram Ownership Map](../phan-cong-ve-so-do.md): 35-diagram assignment across the 4 team members and 8 features.
+- [Implementation baseline](implementation-baseline.md) covers four roles, 24 product features and the database inventory.
+- [User workflows](../reports/report-6-software-user-guides/01-user-guides.md) describe partner onboarding, quotations, dispatch, field work, report acceptance and settlement.
+
 - [Error-prevention guide](error-prevention.md): practical documentation, testing, and demo checks.
 - [Service Contract Templates & Samples](contracts/): Vietnamese B2B service contract templates and completed samples (`HĐ-1L` one-time and `HĐ-ĐK` recurring) synchronized with live platform mechanics and December 2026 laws.
 

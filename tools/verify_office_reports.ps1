@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$OutputDirectory,
+    [switch]$SaveRefreshedWord,
+    [switch]$WordPdf,
     [switch]$ExportPdf
 )
 
@@ -9,11 +11,15 @@ $directory = (Resolve-Path -LiteralPath $OutputDirectory).Path
 $manifestPath = Join-Path $directory 'manifest.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $previewDirectory = Join-Path $directory 'pdf-previews'
-if ($ExportPdf) {
+if ($ExportPdf -or $WordPdf) {
     if (Test-Path -LiteralPath $previewDirectory) {
         throw 'Use a fresh preview directory; existing previews will not be overwritten.'
     }
     New-Item -Path $previewDirectory -ItemType Directory | Out-Null
+}
+if ($SaveRefreshedWord) {
+    $refreshed = Join-Path $directory 'word-refreshed'
+    New-Item -Path $refreshed -ItemType Directory | Out-Null
 }
 $results = @()
 $word = $null
@@ -38,8 +44,23 @@ try {
                 # ConfirmConversions=false, ReadOnly=true, AddToRecentFiles=false.
                 Write-Output ($artifact.report + ': opening in Word')
                 $document = $word.Documents.Open($path, $false, $true, $false)
+                if ($SaveRefreshedWord -or $WordPdf -or $ExportPdf) {
+                    $section = $document.Sections.Item(1)
+                    $section.PageSetup.DifferentFirstPageHeaderFooter = -1
+                    $footer = $section.Footers.Item(1)
+                    $footer.Range.Text = ''
+                    $numbers = $footer.PageNumbers
+                    $null = $numbers.Add(2, $false)
+                    $numbers.RestartNumberingAtSection = $true
+                    $numbers.StartingNumber = 0
+                    $footer.Range.Font.Name = 'Calibri'
+                    $footer.Range.Font.Size = 11
+                }
                 $document.Repaginate()
                 Write-Output ($artifact.report + ': updating table of contents')
+                for ($i = 1; $i -le $document.TablesOfFigures.Count; $i++) {
+                    $document.TablesOfFigures.Item($i).Update()
+                }
                 for ($tocIndex = 1; $tocIndex -le $document.TablesOfContents.Count; $tocIndex++) {
                     $toc = $document.TablesOfContents.Item($tocIndex)
                     $toc.Update()
@@ -47,8 +68,21 @@ try {
                 }
                 Write-Output ($artifact.report + ': reading page count')
                 $document.Repaginate()
+                for ($i = 1; $i -le $document.TablesOfFigures.Count; $i++) {
+                    $document.TablesOfFigures.Item($i).UpdatePageNumbers()
+                }
+                if ($SaveRefreshedWord) {
+                    for ($i = 1; $i -le $document.TablesOfContents.Count; $i++) {
+                        $document.TablesOfContents.Item($i).UpdatePageNumbers()
+                    }
+                    $copy = Join-Path $refreshed ([IO.Path]::GetFileName($path))
+                    $document.SaveAs2($copy, 12)
+                }
                 $pages = $document.ComputeStatistics(2)
-                if ($ExportPdf) {
+                if ($artifact.report -in @('report3', 'report4') -and $pages -lt 100) {
+                    throw "$($artifact.report) has $pages pages. At least 100 pages are required."
+                }
+                if ($ExportPdf -or $WordPdf) {
                     Write-Output ($artifact.report + ': exporting PDF')
                     $document.ExportAsFixedFormat($pdfPath, 17)
                 }
@@ -56,10 +90,10 @@ try {
                     report = $artifact.report
                     opened = $true
                     pages = $pages
-                    pdf = $(if ($ExportPdf) { $pdfPath } else { $null })
+                    pdf = $(if ($ExportPdf -or $WordPdf) { $pdfPath } else { $null })
                     tocCount = $document.TablesOfContents.Count
                 }
-                Write-Output ($artifact.report + ': Word opened; ' + $pages + ' pages; PDF requested=' + [bool]$ExportPdf)
+                Write-Output ($artifact.report + ': Word opened; ' + $pages + ' pages; PDF requested=' + [bool]($ExportPdf -or $WordPdf))
             }
             elseif ([IO.Path]::GetExtension($path) -eq '.xlsx') {
                 # Create Excel only when needed; a long Word pass can leave an
@@ -73,7 +107,16 @@ try {
                 }
                 Write-Output ($artifact.report + ': opening in Excel')
                 # UpdateLinks=0, ReadOnly=true. Do not fetch template external links.
-                $workbook = $excel.Workbooks.Open($path, 0, $true)
+                for ($attempt = 1; $attempt -le 5; $attempt++) {
+                    try {
+                        $workbook = $excel.Workbooks.Open($path, 0, $true)
+                        break
+                    }
+                    catch {
+                        if ($_.Exception.HResult -ne -2147418111 -or $attempt -eq 5) { throw }
+                        Start-Sleep -Seconds 2
+                    }
+                }
                 $excel.CalculateFullRebuild()
                 $sheetNames = @()
                 foreach ($sheet in $workbook.Worksheets) {
@@ -105,8 +148,8 @@ try {
                     $subtotalRow = 11 + $featureSheets.Count
                     $result['totalCases'] = [int]$statistics.Range("H$subtotalRow").Value2
                     $result['passed'] = [int]$statistics.Range("D$subtotalRow").Value2
-                    $result['coverage'] = $statistics.Range("E$($subtotalRow + 5)").Value2
-                    $result['successfulCoverage'] = $statistics.Range("E$($subtotalRow + 6)").Value2
+                    $result['coverage'] = $statistics.Range("E$($subtotalRow + 2)").Value2
+                    $result['successfulCoverage'] = $statistics.Range("E$($subtotalRow + 3)").Value2
                     $result['round1Passed'] = $result['passed']
                     $result['round2Pending'] = 0
                     $result['round3Pending'] = 0

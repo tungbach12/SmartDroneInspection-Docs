@@ -8,8 +8,8 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from export_common import render_word
-from report_ooxml import children, descendants, parse_markdown, plain
+from export_common import reference_layout, render_word
+from report_ooxml import Block, children, descendants, parse_markdown, plain
 import export_report1
 import export_report2
 import export_report3
@@ -19,9 +19,7 @@ import export_report6
 
 TEMPLATE_NAME = "Report7_Final Project Report.docx"
 OUTPUT_NAME = "Report7FinalProjectReport.docx"
-HISTORY = "report-7-final-project-report/00-record-of-changes.md"
 FRONT_MATTER = "report-7-final-project-report/01-acknowledgement-and-acronyms.md"
-INDEX = "report-7-final-project-report/07-submission-index.md"
 CHAPTERS = (
     ("I. Project Introduction", export_report1),
     ("II. Project Management Plan", export_report2),
@@ -30,21 +28,19 @@ CHAPTERS = (
     ("V. Software Testing Documentation", export_report5_doc),
     ("VI. Release Package & User Guides", export_report6),
 )
-SOURCES = [HISTORY, FRONT_MATTER, *(path for _, exporter in CHAPTERS for path in exporter.SOURCES), INDEX]
+SOURCES = [FRONT_MATTER, *(path for _, exporter in CHAPTERS for path in exporter.SOURCES)]
 
 
 def blocks(reports):
-    result = parse_markdown(reports / HISTORY)
-    result.extend(parse_markdown(reports / FRONT_MATTER))
+    result = parse_markdown(reports / FRONT_MATTER)
     for title, exporter in CHAPTERS:
         chapter = exporter.blocks(reports)
         start = next(i for i, block in enumerate(chapter)
                      if block.kind == "heading" and block.level == 1 and block.text.startswith("II. "))
         chapter[start].text = title
-        chapter[start].page_break_before = False
+        chapter[start].page_break_before = title.startswith(("I. ", "II. ", "V. "))
         chapter[start].keep_with_next = True
         result.extend(chapter[start:])
-    result.extend(parse_markdown(reports / INDEX))
     return result
 
 
@@ -58,12 +54,12 @@ def prepare_cover(chapter, document, metadata):
         if role in {"Leader", "Member"}:
             name_match = re.fullmatch(r"(.+) \((SE\d+)\)", plain(name))
             if name_match is not None:
-                members.append(f"{name_match[1]} ({name_match[2]})")
+                members.append(f"{name_match[1]} - Team {role} - {name_match[2]}")
                 continue
             email_match = re.search(r"(se\d+)@", plain(email), re.IGNORECASE)
             if email_match is None:
                 raise ValueError(f"Missing student ID on the Report 7 cover: {name}")
-            members.append(f"{plain(name)} ({email_match[1].upper()})")
+            members.append(f"{plain(name)} - Team {role} - {email_match[1].upper()}")
         elif "external" in plain(role).lower():
             ext_supervisors.append(plain(name))
         else:
@@ -88,7 +84,10 @@ def prepare_cover(chapter, document, metadata):
     }
     for placeholder, value in values.items():
         paragraph = next(p for p in cover_paragraphs if document.text(p) == placeholder)
-        descendants(paragraph, "t")[0].firstChild.data = value
+        if placeholder == "[Project name]":
+            document.fill_paragraph(paragraph, f"**{value}**", size=44)
+        else:
+            descendants(paragraph, "t")[0].firstChild.data = value
     for paragraph, name in zip(member_slots, members):
         first, *extra = descendants(paragraph, "t")
         first.firstChild.data = name
@@ -107,8 +106,12 @@ def prepare_cover(chapter, document, metadata):
         paragraph.appendChild(document.run(value))
 
 
+def numbered_body(reports):
+    yield from reference_layout(blocks(reports), compiled=True)
+
+
 def export(template, reports, output):
-    return render_word(template, reports, output, blocks(reports),
+    return render_word(template, reports, output, list(numbered_body(reports)),
                        prepare_cover=partial(prepare_cover, reports / export_report1.SOURCES[0]),
                        fallback_table_header_fill="FFE8E1")
 

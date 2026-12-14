@@ -8,7 +8,7 @@ if __package__ in (None, ""):
 
 from export_common import number
 from export_report5 import discard_stale_calculation_chain
-from report_ooxml import Spreadsheet, plain, tables
+from report_ooxml import Spreadsheet, children, descendants, element, plain, tables
 
 TEMPLATE_NAME = "Report3_Project Tracking.xlsx"
 OUTPUT_NAME = "Report3ProjectTracking.xlsx"
@@ -67,7 +67,33 @@ def export(template, reports, output):
         book.fit_height("Q&A", row_no, row, [14, 42, 24, 12, 12, 48])
     book.dimensions("Q&A", "F", len(qa_rows) + 2)
 
-    extra = discard_stale_calculation_chain(book)
+    styles = book.package.xml("xl/styles.xml")
+    xfs = children(descendants(styles, "cellXfs")[0], "xf")
+    workbook = book.package.xml("xl/workbook.xml")
+    for sheet, rows, header in (("WBS", wbs_rows, 7), ("Issues", issue_rows, 3),
+                                ("Defects", defect_rows, 3), ("Q&A", qa_rows, 3)):
+        doc = book.sheet(sheet)
+        last = header + len(rows) - 1
+        for validation in descendants(doc, "dataValidation"):
+            col = validation.getAttribute("sqref")[0]
+            validation.setAttribute("sqref", f"{col}{header + 1}:{col}{last}")
+        for flt in descendants(doc, "autoFilter"):
+            ref = flt.getAttribute("ref")
+            flt.setAttribute("ref", ref.rstrip("0123456789") + str(last))
+        for name in descendants(workbook, "definedName"):
+            if name.getAttribute("name") == "_xlnm._FilterDatabase" and name.firstChild.data.startswith(sheet + "!"):
+                name.firstChild.data = name.firstChild.data.rstrip("0123456789") + str(last)
+        for cell in descendants(doc, "c"):
+            if not cell.hasAttribute("s"):
+                continue
+            style = xfs[int(cell.getAttribute("s"))]
+            style.setAttribute("applyAlignment", "1")
+            if not children(style, "alignment"):
+                style.insertBefore(element(styles, style.namespaceURI, "alignment"), style.firstChild)
+            children(style, "alignment")[0].setAttribute("wrapText", "1")
+    book.package.set_xml("xl/workbook.xml", workbook)
+    book.package.set_xml("xl/styles.xml", styles)
+    extra = discard_stale_calculation_chain(book) | {"xl/styles.xml"}
     audit = book.save(output, extra)
     return {**audit, "wbs_items": len(wbs_rows) - 1, "issues": len(issue_rows) - 1,
             "defects": len(defect_rows) - 1, "qa_items": len(qa_rows) - 1,

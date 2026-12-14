@@ -18,10 +18,10 @@ The following rules govern the building-inspection service. Rule identifiers are
 | BR-03 | A Manager may view request details, messages, and commercial data only for requests they hold. An unassigned request is visible as a queue summary until claimed. |
 | BR-04 | An Inspector may act only on inspection occurrences assigned to them. |
 | BR-05 | A Manager assigned to a request cannot be acted on by another Manager. Reassignment and unassignment are Admin actions and are recorded in the audit trail. |
-| BR-06 | Customer onboarding and asset creation screen building locations against airspace information. Prohibited airspace locations are rejected; restricted airspace locations emit an amber `MSG28` flight-permit advisory warning while allowing immediate activation and saving. Screening does not grant governmental flight clearance. |
+| BR-06 | Building creation and location updates screen building locations against airspace information. Prohibited airspace locations are rejected; restricted airspace locations emit an amber `MSG28` flight-permit advisory warning while allowing immediate activation and saving. Screening does not grant governmental flight clearance. |
 | BR-07 | Only buildings are in scope. A registration for another infrastructure domain cannot be represented, because the category catalogue contains building categories only. |
 | BR-08 | Partner admission does not require drone ownership. An Inspector application requires a nonblank licence number, a recognized licence class, an uploaded licence scan, and a future expiry. |
-| BR-09 | An Inspector account is created only after a platform reviewer approves the application. A rejected application creates no account and records a reason. |
+| BR-09 | An Inspector account is created only after a Manager records the signed contract and approves the application. A rejected application creates no account and records a reason. |
 | BR-10 | Inspectors must hold current pilot credentials for flight assignment and field work. An expired credential prevents assignment and session start, and triggers a flag and notice rather than a silent expiry. |
 | BR-11 | An Inspector-owned drone requires at least one photograph, structured outdoor flight capabilities, and the documents configured by Admin. Registration and ownership documents are required by default; the technical-inspection document is enabled by administrator configuration. |
 | BR-12 | Drone weight is classified into the five categories of Article 4 of Decree 288/2025/ND-CP. An airframe at 2.0 kg or above requires a recognized Class B pilot licence. Unknown weight or unrecognized class fails eligibility, and Class A applies only to known airframes below 2.0 kg. |
@@ -29,7 +29,7 @@ The following rules govern the building-inspection service. Rule identifiers are
 | BR-14 | Service quotations are stated in VND per occurrence, capture inspection scope, per-request checkpoints, required drone capabilities, and schedule timing, while partner Inspector and drone assignment happen later at occurrence dispatch. |
 | BR-15 | A service request proceeds through request, quotation, Customer acceptance, signed agreement, non-refundable online contract deposit (`Sepay VietQR` or `VNPay`, or `0%` waived), and occurrence assignment. Dispatch requires both the signed agreement recorded by a Manager and the online contract deposit settled (`Paid` or waived). |
 | BR-16 | Acceptance of a quotation locks the agreed terms and stores an immutable snapshot. An accepted quotation cannot be revised; a change requires a new agreement. |
-| BR-17 | A recurring request uses a monthly interval of 1 to 120 months and must resolve to between 2 and 100 occurrences (either a fixed occurrence count or a fixed end date). During quotation, the Manager may shift the first occurrence to a later valid date (never earlier than requested): fixed-count engagements shift the contract term forward, while end-date engagements preserve the Customer's end date and still require 2 to 100 occurrences. |
+| BR-17 | A recurring request uses a daily, weekly or monthly interval and must resolve to between 2 and 100 occurrences (either a fixed occurrence count or a fixed end date). During quotation, the Manager may shift the first occurrence to a later valid date (never earlier than requested): fixed-count engagements shift the contract term forward, while end-date engagements preserve the Customer's end date and still require 2 to 100 occurrences. |
 | BR-18 | The first requested inspection date must be at least the Admin-configured minimum scheduling lead time (`0–365` calendar days, default `20`) ahead in `Asia/Ho_Chi_Minh` business time. This is an internal scheduling policy configured under Platform Operations Settings, not a statutory deadline. |
 | BR-19 | Before a recurring quotation is saved or accepted, the schedule must stay on or after the Customer-requested first date within the daily operational window and retain 2 to 100 occurrences under its recurring mode. Partner Inspector licence and owned-drone registration validity are evaluated for each planned occurrence start during dispatch and reassignment. |
 | BR-20 | A recurring agreement covers the occurrences within its stated term. Each occurrence still requires its own assignment, readiness review, inspection, reporting, and settlement. |
@@ -50,16 +50,16 @@ The following rules govern the building-inspection service. Rule identifiers are
 | BR-35 | Rejected and unconfirmed suggestions are excluded from the official findings and from inspection reports. |
 | BR-36 | An Inspector may record a manual finding supported by evidence. A model-produced confidence value is never invented for a manual finding, and manual review remains possible when automated analysis is unavailable. |
 | BR-37 | After confirming the findings baseline, the report author explicitly prepares and submits the report. Visiting a screen does not submit it. |
-| BR-38 | A Manager distinct from the report author independently reviews the report and either publishes it or returns it with reasons (Admin retains read-only access only). An Inspector cannot review or publish their own report. |
+| BR-38 | A Manager distinct from the report author independently reviews the report and either publishes it or returns it with reasons (Admin retains read-only access only). A returned report requires resubmission before publication. |
 | BR-39 | Customers may follow inspection progress but cannot access internal field records, unconfirmed findings, or unpublished reports as official deliverables. |
 | BR-40 | Published inspection reports are preserved. Corrections are issued as new versions and prior versions remain available. Publication is not governmental or professional certification. |
 | BR-41 | Commercial and reporting approvals require explicit, attributable human decisions. Silence or the passage of time is not approval. |
 | BR-42 | Returning a report requires review reasons, preserves the prior version, and returns it to its author for revision. |
 | BR-43 | The AI-drafted report summary is advisory and must remain visibly distinguished from confirmed findings. Official report sections are assembled deterministically from confirmed records rather than model-generated text. |
 | BR-44 | The owning Customer can open the official report after Manager publication. Customer acceptance makes the service fee due. Verified payment completes settlement and makes the receipt available. |
-| BR-45 | A payment is settled only after its gateway callback signature is verified or an authorised confirmation is recorded. An unsettled payment cannot be presented as settled. |
+| BR-45 | A payment is settled only after its payment service confirms the transfer or an authorised confirmation is recorded. An unsettled payment cannot be presented as settled. |
 | BR-46 | The Manager may publish the official report before Customer settlement or Inspector payout. Confirmed final Customer payment makes the Partner Inspector payout eligible. Payout is recorded separately after a verified outgoing transfer or attributable Manager confirmation. |
-| BR-47 | Unresolved manual wire payment orders cannot be overwritten when starting online checkout until resolved; unpaid online gateway orders (Sepay VietQR or VNPay) automatically release when switching gateways or retrying checkout, and any late or redundant gateway callbacks are recorded in an idempotent payment audit ledger for reconciliation without double-settling. |
+| BR-47 | Unresolved manual wire payment orders cannot be overwritten when starting online checkout until resolved; unpaid online gateway orders (Sepay VietQR or VNPay) automatically release when switching gateways or retrying checkout, and any late or repeated confirmations are recorded for reconciliation. Each payment settles once. |
 | BR-48 | A refund is initiated before any external transfer, holds the unpaid payout, and reserves the amount against the captured payment. Completion occurs only after the transfer, with an allocation that sums exactly to the transferred amount. |
 | BR-49 | Cumulative completed plus pending refunds cannot exceed the captured payment. A pending refund may be cancelled only if no transfer occurred, with a recorded reason. |
 | BR-50 | A refund against an already-disbursed payout leaves the historical payout immutable and creates a separately attributable Inspector receivable. The system never automatically offsets future payouts. |
@@ -74,7 +74,7 @@ The following rules govern the building-inspection service. Rule identifiers are
 - **Form validation.** Forms explain required information and reject incomplete, invalid, out-of-range, or inconsistent input.
 - **Role, ownership, and assignment checks.** Each action is limited by role, Customer ownership, partner relationship, and assignment. Screen visibility does not imply authority.
 - **Date, time, and timezone display.** Dates and times are clear in the relevant building's or schedule's timezone, and important decisions are attributable.
-- **Currency and financial precision.** Service quotations, applicable taxes, and fees state their currency and are calculated consistently. Quotations are stated in VND.
+- **Currency and financial precision.** Service quotations, contract deposits, and fees state their currency and are calculated consistently. Quotations are stated in VND.
 - **Evidence and document handling.** Inspection media, agreements, qualification records, and reports are validated and shown only to authorized users.
 - **Idempotent user actions.** Retries do not create duplicate occurrences, evidence records, payments, or lifecycle notices.
 - **Document integrity and version history.** Signed agreements and published inspection reports are protected from unauthorized alteration. Changes are attributable and preserve history.
@@ -86,7 +86,7 @@ The following rules govern the building-inspection service. Rule identifiers are
 | --- | --- | --- | --- | --- |
 | 1 | MSG01 | Inline | Search has no authorized records | No results found. |
 | 2 | MSG02 | Under field | Required field empty | This field is required. |
-| 3 | MSG03 | Under field | Configured length exceeded | Must not exceed <maximum length> characters. |
+| 3 | MSG03 | Under field | Configured length exceeded | The message shows the permitted character count. |
 | 4 | MSG04 | Under field | Invalid email | Enter a valid email address. |
 | 5 | MSG05 | Toast | Record created | Created successfully. |
 | 6 | MSG06 | Toast | Record updated | Updated successfully. |
@@ -100,7 +100,7 @@ The following rules govern the building-inspection service. Rule identifiers are
 | 14 | MSG14 | Toast | Quotation or assignment accepted | Accepted successfully. |
 | 15 | MSG15 | Under field | Rejection or abort lacks reason | Enter a reason before submitting. |
 | 16 | MSG16 | Inline | Invalid file | This file cannot be uploaded. Check its type and size. |
-| 17 | MSG17 | Inline | Duplicate evidence filename | This file name already exists in this inspection. It was saved as <numbered file name>. |
+| 17 | MSG17 | Inline | Duplicate evidence filename | The message identifies the duplicate and displays the new numbered filename. |
 | 18 | MSG18 | Toast | Evidence received | Evidence is available for review. |
 | 19 | MSG19 | Inline | Automated advisory unavailable | Automated guidance is unavailable. Continue with human review. |
 | 20 | MSG20 | Toast | Inspection report submitted | Inspection report submitted for independent review. |
@@ -111,7 +111,7 @@ The following rules govern the building-inspection service. Rule identifiers are
 | 25 | MSG25 | Toast | Inspector application decided | Application approved. The Inspector account has been created. |
 | 26 | MSG26 | Inline | Required qualification or document missing | Provide all required qualification and supporting documents. |
 | 27 | MSG27 | Toast | Compliance document recorded | Internal review does not replace statutory authorization. |
-| 28 | MSG28 | Inline | Airspace alert | Location is within a prohibited area or requires review. |
+| 28 | MSG28 | Inline | Airspace alert | Restricted airspace. You can use this location. Inspection flights require a permit. |
 | 29 | MSG29 | Toast | Request or quotation recorded | Service request or quotation saved. |
 | 30 | MSG30 | Toast | Report returned | Returned to the author with review reasons. |
 | 31 | MSG31 | Inline | Request already claimed | Another Manager has already claimed this request. |
@@ -153,12 +153,12 @@ This traceability matrix maps all twenty-four atomic product features (`FE-01` t
 | Product Feature | Feature Name | Main Flow | SRS § | Operational Responsibility | Supported Use Cases |
 | :---: | --- | :---: | :---: | --- | --- |
 | `FE-01` | Account Authentication, OTP & 4-Role Access Control | `MF1` | §3.2 | Registration and login OTP, password lockout & per-IP rate limit, Google Sign-In, session token refresh, profile settings, and 4-role portal and service access boundaries | UC-01, UC-02, UC-03, UC-21 |
-| `FE-02` | Partner Inspector Application & Qualification Management | `MF1` | §3.3 | Public partner Inspector application (mandatory front and back citizen ID photos + licence scan), Manager approval or rejection & provisioning, Manager signed partner contract upload, licence renewals, and flight logs (Admin read-only view) | UC-02, UC-05 |
+| `FE-02` | Partner Inspector Application & Qualification Management | `MF1` | §3.3 | Public partner Inspector application (mandatory front and back citizen ID photos + licence scan), signed partner contract before Manager approval, account creation or reasoned rejection, licence renewals, and flight logs (Admin read-only view) | UC-02, UC-05 |
 | `FE-03` | Inspector-Owned Drone Registration & Fleet Management | `MF1` | §3.4 | Admin-configurable drone document and feature rules, Inspector aircraft photos, capabilities, and 3-document submissions, Decree 288 class gates, Manager approval and rejection (Admin read-only view), renewal and serviceability retirement and reactivation | UC-02, UC-06 |
 | `FE-04` | Interactive Location Map & No-Fly Zone Airspace Screening | `MF1` | §3.5 | Interactive Vietnam map coordinate picker across web and mobile and distance-based airspace zone evaluation (`Clear`, `Restricted`, `No-Fly`) blocking prohibited areas and warning on restricted areas | UC-03, UC-13 |
 | `FE-05` | Financial History & Revenue and Payment Ledger | `MF4` | §3.6 | Role-scoped financial ledgers for Customer, Inspector, and Manager tracking payments, contract deposits, platform commissions, and net payouts | UC-18, UC-19, UC-20 |
-| `FE-06` | Building Asset Registry & Reference Documents | `MF1` | §3.7 | Six building-only categories, structural specifications, dedicated plain-text ownership details, duplicate-free reference documents, and terminal retirement | UC-02, UC-04 |
-| `FE-07` | Restricted Airspace Advisory Warning & Immediate Onboarding | `MF1` | §3.8 | `MSG28` amber permit advisory on restricted-airspace coordinates (map picker, service request, asset overview) with immediate registration activation | UC-03, UC-13 |
+| `FE-06` | Building Asset Registry & Reference Documents | `MF1` | §3.7 | Admin-configured building categories, structural specifications, dedicated plain-text ownership details, duplicate-free reference documents, and terminal retirement | UC-02, UC-04 |
+| `FE-07` | Restricted Airspace Advisory Warning & Immediate Onboarding | `MF1` | §3.8 | `MSG28` amber permit advisory on restricted-airspace coordinates (map picker, service request, asset overview) when saving a building | UC-04, UC-13 |
 | `FE-08` | Service Requests, Inspection Checkpoints & VND Quotations | `MF2` | §3.9 | Category-standard checkpoints, read-only building default checkpoint seeding, per-request checkpoints, one-time and recurring requests (`>= 20`d lead time, `1–120`mo, `2–100` occurrences), single Manager claim, Admin assignment oversight, and streamlined VND quotes | UC-07 |
 | `FE-09` | Offline Signed Contract & Occurrence Dispatch Scheduling | `MF2` | §3.10 | Immutable quote acceptance snapshot, month-end anchored occurrence materialization, offline signed contract upload, online contract deposit (`Sepay VietQR` or `VNPay`) with PDF deposit receipt proof, cross-customer partner dispatch, bulk crew assignment, and abort recovery | UC-08, UC-09 |
 | `FE-10` | Three-Channel Messaging (Order Chat, Partner Chat & Inspection Chat) | `MF2` | §3.11 | Separated Customer–Manager commercial order chat, Manager–Inspector partner coordination chat, and Customer–Inspector field inspection chat with up to 5 verified attachments | UC-07, UC-09, UC-11 |
@@ -169,13 +169,13 @@ This traceability matrix maps all twenty-four atomic product features (`FE-01` t
 | `FE-15` | Field Evidence Intake & Chunked Video Processing Pipeline | `MF3` | §3.16 | Category-grouped intake (`Others (Uncategorized)` & reassignment), photo metadata & normalization, resumable chunked MP4 uploads up to `2 GiB`, background playback transcoding, keyframe capture, duplicate filename numbering, and time-limited video playback | UC-14 |
 | `FE-16` | AI Defect Detection & Findings Confirmation | `MF3` | §3.17 | Automated building-defect detection with optional Vision fallback & user opt-out, `70%` default auto-confirm threshold, category scope tabs, unified capture & finding filters, bounding boxes, and official baseline confirmation | UC-15 |
 | `FE-17` | AI Case & Standard Retrieval, Note Drafting & Report Summary | `MF3` | §3.18 | Customer-isolated historical-case & standard retrieval with keyword fallback, historical backfill, `Draft note with AI` and batch `Draft all notes`, summary references, and collapsible Mobile references | UC-15, UC-16 |
-| `FE-18` | Inspection Report Compilation, Independent Review & Official Publication | `MF4` | §3.19 | Consistent fixed-section compilation from confirmed findings (`Submitted`, `Returned`, `Approved`, `Published`, `Superseded`), non-author Manager review and direct publication, and on-demand A4 PDF export | UC-16, UC-17 |
+| `FE-18` | Inspection Report Compilation, Independent Review & Official Publication | `MF4` | §3.19 | Consistent fixed-section compilation from confirmed findings (`Submitted`, `Returned`, `Published`, `Superseded`), non-author Manager review and direct publication, and on-demand A4 PDF export | UC-16, UC-17 |
 | `FE-19` | Customer Report Acceptance & Clarification Workflow | `MF4` | §3.20 | Owning-Customer deliverable review on Web and Mobile, explicit acceptance against published report version, Customer-only pre-acceptance clarification requests, and Customer and Manager Inspector rating against Admin-configured criteria | UC-18 |
-| `FE-20` | Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | `MF4` | §3.21 | Configuration-gated `Sepay` VietQR and `VNPay` checkout with verified payment gateway callbacks, unresolved order guards, and authorized manual settlement fallback | UC-18 |
+| `FE-20` | Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | `MF4` | §3.21 | Configuration-gated `Sepay` VietQR and `VNPay` checkout with verified payment confirmations, unresolved order guards, and authorized manual settlement fallback | UC-18 |
 | `FE-21` | Payment Deadlines, Invoices & Payment Document Management | `MF4` | §3.22 | Per-occurrence invoice rate snapshots, configurable payment due window (default 15 days), single overdue reminder without access revocation, and notice and receipt PDFs | UC-18, UC-20 |
 | `FE-22` | Partner Inspector Payout Reconciliation | `MF4` | §3.23 | Explicit separation of payout eligibility on customer settlement from Manager-recorded disbursement (reference and timestamp), role masking, and payout holds | UC-19 |
 | `FE-23` | Evidence-Backed Refunds & Receivable Recovery | `MF4` | §3.24 | Two-step refund lifecycle (hold unpaid payout, complete external transfer, record balanced three-bucket commission-only allocation), allocation reconciliation, and separate Inspector receivable recovery | UC-19 |
-| `FE-24` | Post-Remediation Re-inspection & Defect Verification | `MF4` | §3.25 | Source-linked re-inspection creation, 3-way defect outcomes (`Resolved`, `Unresolved`, `Inconclusive`), fresh in-session evidence rule, `Resolved` verdict validity expiry, and Web and Mobile warnings | UC-15, UC-18 |
+| `FE-24` | Post-Remediation Re-inspection & Defect Verification | `MF4` | §3.25 | Source-linked re-inspection creation, 3-way defect outcomes (`Resolved`, `Unresolved`, `Inconclusive`), fresh in-session evidence rule, `Resolved` verdict validity expiry, and verification before publication | UC-15, UC-18 |
 
 #### 5.4.3 Research Basis and References
 

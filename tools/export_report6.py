@@ -17,18 +17,18 @@ SOURCES = ["report-6-software-user-guides/" + name + ".md"
 
 def chapter_blocks(source):
     chapter = parse_markdown(source, strict_tables=False)
-    in_step = False
+    # Bind an illustration to its own instructions. A text-only step ends
+    # the group, so it cannot pull the next step onto a new page.
+    start = None
     for index, block in enumerate(chapter):
-        if block.kind == "paragraph":
-            if block.text.startswith("**Step "):
-                in_step = True
-            elif in_step:
-                chapter[index - 1].keep_with_next = True
-            continue
-        if in_step and block.kind == "image" and block.text.startswith("assets/manual/"):
-            chapter[index - 1].keep_with_next = True
-            block.keep_with_next = True
-        in_step = False
+        if block.kind == "paragraph" and block.text.startswith("**Step "):
+            start = index
+        elif block.kind == "heading":
+            start = None
+        elif block.kind == "image" and start is not None:
+            for item in chapter[start:index + 1]:
+                item.keep_with_next = True
+            start = None
     return chapter
 
 

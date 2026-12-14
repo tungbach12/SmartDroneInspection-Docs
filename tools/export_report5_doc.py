@@ -19,10 +19,17 @@ def blocks(reports):
     result = []
     for relative in SOURCES:
         result.extend(parse_markdown(reports / relative, strict_tables=False))
+    # Match the school template labels in both the standalone and compiled Word documents.
+    headers = {
+        "Vendor or in-house": "Vendor/In-house",
+        "Team member": "Worker/Doer",
+        "Responsibilities and comments": "Specific Responsibilities/Comments",
+    }
     for block in result:
-        if block.kind == "table" and block.rows[0] == ["Suite", "Command", "Scope", "Result"]:
-            block.table_widths = (1700, 1900, 2300, 2904)
-            break
+        if block.kind == "table":
+            block.rows[0] = [headers.get(cell, cell) for cell in block.rows[0]]
+            if block.rows[0][:2] == ["Purpose", "Tool"]:
+                block.table_widths = (1950, 2950, 2370, 1780)
     return result
 
 

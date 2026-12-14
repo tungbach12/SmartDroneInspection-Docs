@@ -18,6 +18,9 @@ def blocks(reports):
     source = parse_markdown(reports / SOURCES[0])
     start = next(i for i, block in enumerate(source)
                  if block.kind == "heading" and "Record of Changes" in block.text)
+    for block in source[start:]:
+        if block.kind == "table" and block.rows[0][0] == "Communication Item":
+            block.table_widths = (1840, 1690, 2180, 1580, 1760)
     return source[start:]
 
 

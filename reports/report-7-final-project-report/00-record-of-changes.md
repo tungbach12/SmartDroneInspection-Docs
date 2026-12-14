@@ -9,7 +9,7 @@ source: "Report7_Final Project Report.docx"
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
-| 03 Dec 2026 | A | Trần Hoàng Trung Hiếu<br>Phùng Trung Quốc<br>Trần Tùng Bách<br>Trương Thái Như | Consolidated Final Project Report synthesizing Reports 1–6 across introduction, plan, SRS, SDD, testing, and user guides. |
+| 15 Dec 2026 | A | Trần Hoàng Trung Hiếu<br>Phùng Trung Quốc<br>Trần Tùng Bách<br>Trương Thái Như | Consolidated Final Project Report synthesizing Reports 1–6 across introduction, plan, SRS, SDD, testing, and user guides. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

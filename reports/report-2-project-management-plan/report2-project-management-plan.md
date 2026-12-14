@@ -7,11 +7,11 @@ source_docx: report2-project-management-plan.docx
 
 # I. Record of Changes
 
-| Date | A* / M, D | In charge | Change Description |
+| Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
 | 08 Oct 2026 | A | Phùng Trung Quốc | Initial project management plan covering Scrum process, WBS, and milestones. |
 | 27 Nov 2026 | M | Phùng Trung Quốc | Updated 24-feature scope, deliverables, risks, and milestones for final release. |
-| 02 Dec 2026 | M | Phùng Trung Quốc | Aligned WBS feature grouping and effort totals across all four workflows. |
+| 14 Dec 2026 | M | Phùng Trung Quốc | Aligned effort estimates and responsibility assignments for 24 features. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
@@ -35,12 +35,34 @@ The estimate covers 24 features across `MF1`–`MF4` and totals 208 man-days. Si
 
 | # | WBS Item | Complexity | Est. Effort (man-days) |
 | --- | --- | --- | --- |
-| 1 | Identity, Partner, Drone & Building Onboarding and Airspace Screening (`MF1`, `FE-01`–`FE-04`, `FE-06`–`FE-07`) | Complex | 49 |
-| 2 | Commercial Service, Dispatch, Messaging & Notifications (`MF2`, `FE-08`–`FE-12`) | Complex | 32 |
-| 3 | Flight Permits, Field Execution, Evidence & AI Analysis (`MF3`, `FE-13`–`FE-17`) | Complex | 40 |
-| 4 | Report Publication, Acceptance, Settlement, Ledger & Re-inspection (`MF4`, `FE-05`, `FE-18`–`FE-24`) | Complex | 57 |
-| 5 | Cross-cutting foundation | Complex | 18 |
-| 6 | Verification, coordination & documentation | Medium | 12 |
+| 1 | FE-01 — Account Authentication, OTP & 4-Role Access Control | Complex | 9 |
+| 2 | FE-02 — Partner Inspector Application & Qualification Management | Complex | 9 |
+| 3 | FE-03 — Inspector-Owned Drone Registration & Fleet Management | Complex | 10 |
+| 4 | FE-04 — Interactive Location Map & No-Fly Zone Airspace Screening | Complex | 8 |
+| 5 | FE-05 — Financial History & Revenue and Payment Ledger | Medium | 6 |
+| 6 | FE-06 — Building Asset Registry & Reference Documents | Complex | 8 |
+| 7 | FE-07 — Restricted Airspace Advisory Warning & Immediate Onboarding | Medium | 5 |
+| 8 | FE-08 — Service Requests, Inspection Checkpoints & VND Quotations | Complex | 9 |
+| 9 | FE-09 — Offline Signed Contract & Occurrence Dispatch Scheduling | Complex | 10 |
+| 10 | FE-10 — Messaging (Order Chat, Partner Chat & Inspection Chat) | Medium | 5 |
+| 11 | FE-11 — Assignment Acceptance Timeout & Escalation Handling | Medium | 4 |
+| 12 | FE-12 — System Notifications & Alert Center | Medium | 4 |
+| 13 | FE-13 — Flight Permit Upload & Self-Attestation Gate | Medium | 6 |
+| 14 | FE-14 — On-Site Field Session & Flight Telemetry | Complex | 10 |
+| 15 | FE-15 — Field Evidence Intake & Chunked Video Processing Pipeline | Complex | 9 |
+| 16 | FE-16 — AI Defect Detection & Findings Confirmation | Complex | 9 |
+| 17 | FE-17 — AI Case & Standard Retrieval, Note Drafting & Report Summary | Medium | 6 |
+| 18 | FE-18 — Inspection Report Compilation, Independent Review & Official Publication | Complex | 10 |
+| 19 | FE-19 — Customer Report Acceptance & Clarification Workflow | Medium | 5 |
+| 20 | FE-20 — Online Service Fee Payment (`Sepay` VietQR & `VNPay`) | Complex | 8 |
+| 21 | FE-21 — Payment Deadlines, Invoices & Payment Document Management | Medium | 6 |
+| 22 | FE-22 — Partner Inspector Payout Reconciliation | Complex | 7 |
+| 23 | FE-23 — Evidence-Backed Refunds & Receivable Recovery | Complex | 8 |
+| 24 | FE-24 — Post-Remediation Re-inspection & Defect Verification | Complex | 7 |
+| 25 | CC-01 Shared platform services | Complex | 10 |
+| 26 | CC-02 Build and deployment | Complex | 8 |
+| 27 | CC-03 Quality verification | Medium | 6 |
+| 28 | CC-04 Coordination and documentation | Medium | 6 |
 | | **Total** | | **208** |
 
 Four members working 20 days a month for 3.75 months have a nominal capacity of 300 person-days. The estimate uses 208 man-days, about 69% of that capacity. Section 4 identifies the owners and reviewers for each feature.
@@ -52,7 +74,7 @@ The overall objective was to deliver a working, defensible platform covering the
 - All twenty-four atomic product features (`FE-01`–`FE-24`) accepted against their Report 3 acceptance criteria.
 - `0` unauthorized or cross-scope data disclosures, verified by role, ownership, and assignment probing across all four portals.
 - `0` architectural module-boundary violations across backend domain modules, enforced by automated architecture checks.
-- A verified database schema baseline of 57 application tables (59 tables in `public` including Flyway migration history and the event outbox) enforced by automated migration and persistence checks.
+- A verified database schema baseline of 59 application tables (61 including the migration history and event registry) enforced by automated migration and persistence checks.
 - `0` open Critical or High severity defects at handover, with all identified scope defects resolved and regression-verified.
 
 **Quality**
@@ -60,11 +82,10 @@ The overall objective was to deliver a working, defensible platform covering the
 | # | Testing Stage | Test Coverage | No. of Defects | % of Defect | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Reviewing | Requirement, design, and code review of every feature before merge | 6 | 25.0% | Defects caught in review before the code reached a test environment. |
-| 2 | Unit Test | Domain rules, services, components, and widgets | 8 | 33.3% | Backend `1,066` handover suite passed (`0` failures, module-boundary and migration gates met); frontend `913` passed (`4` pre-existing skipped, `0` failures); mobile `74` tests passed (`0` failures). |
+| 2 | Unit Test | Domain rules, services, components, and widgets | 8 | 33.3% | Each repository records automated results separately. The test documentation identifies the scope of the recorded runs. |
 | 3 | Integration Test | Controllers, repositories, migrations, storage, and outbox | 7 | 29.2% | Schema, authorization, and object-storage defects. |
 | 4 | System Test | Connected end-to-end lifecycle across roles and clients | 3 | 12.5% | Cross-module sequencing and recovery-path defects. |
 | 5 | Acceptance Test | Business rules and acceptance criteria per feature | 0 | 0.0% | No accepted-scope defect remained at handover. |
-| | **Total** | | **24** | **100%** | |
 
 Milestone Timeliness (%): 92%
 
@@ -87,11 +108,11 @@ Allocated Effort (man-days): 208
 
 ## 2. Management Approach
 
-### 2.1 Project Process
-
 ![Agile Scrum project management process](assets/diagrams/proc-agile-scrum.png)
 
 *Figure 2.1 — Agile Scrum project management process.*
+
+### 2.1 Project Process
 
 The SmartDroneInspection project adopted the Agile Scrum methodology as its primary project management approach. This methodology combines the structured framework of Scrum with the adaptability of Agile practices, enabling the team to maintain high delivery efficiency and responsiveness to changes across its four repositories — backend service, web portals, Customer mobile app, and documentation. Scrum was selected because:
 
@@ -108,7 +129,7 @@ To ensure project quality throughout development, the team continuously applied 
 
 - **Requirement Reviewing:** Every feature slice was reviewed against Report 3 functional requirements, role boundaries, and acceptance criteria before coding and during pull-request review.
 - **Code Review:** Every change required peer review by a non-author across the backend, web frontend, mobile, and documentation repositories before merge.
-- **Unit and Integration Testing:** Automated unit, architecture-boundary, schema-migration, and integration suites ran on every pull request — reaching `1,066` handover backend tests (`0` failures), `913` passed (`4` skipped) frontend tests, and `74` mobile tests (`0` failures) at release.
+- **Unit and Integration Testing:** Automated unit, architecture-boundary, schema-migration, and integration suites ran on every pull request — reaching `1,214` backend test declarations across `204` test classes (`1,247` parameterized invocations), `961` frontend Vitest cases across `152` spec files, `93` Flutter tests across `24` test files, and `13` SmartDroneHub pytest checks at handover.
 - **Daily Stand-ups:** Short daily syncs tracked sprint progress, coordinated cross-repository merge order, and kept automated vs. manual verification records strictly accurate.
 
 ### 2.3 Training Plan
@@ -122,33 +143,15 @@ To ensure project quality throughout development, the team continuously applied 
 | Aviation context: licences, permits, and airspace categories | All members | Week 1, 4 hours | None; mandatory for everyone because it underpins acceptance rules |
 | Testcontainers and containerized test environments | All members | Week 2, 4 hours | A locally green integration suite |
 
-### 2.4 Project Timeline and Sprint Breakdown
-
-Delivery ran as five gated increments between 15 September and 30 November 2026. Each gate required a demonstrable increment and a review before the next increment began, and the same five windows structure the test milestones in Section V.
-
-![Project timeline](assets/charts/project-timeline.png)
-
-*Figure 2.2 — Five delivery milestones from the foundation gate to the defence rehearsal.*
-
-| Milestone | Window | Increment delivered | Evidence at the gate |
-| --- | --- | --- | --- |
-| M1 Foundation | `2026-09-15` – `2026-10-08` | Four-repository skeleton, consolidated database schema baseline, identity and admission, building catalogue, and the four-role access policy. | Backend unit suite, migration inventory assertion, and the four-portal route policy tests. |
-| M2 Core delivery | `2026-10-09` – `2026-10-22` | Requests and quotations, occurrence dispatch, permit gate, field sessions, evidence intake, AI defect detection, and inspection report management. | Integration suites across controllers, storage, detection, and report workflows. |
-| M3 Review baseline | `2026-10-23` – `2026-10-27` | Independent report review, publication, acceptance, and core building-inspection scope verification. | Review-baseline and building-inspection scope walkthrough. |
-| M4 Consolidation | `2026-10-28` – `2026-11-04` | Twenty-four-feature consolidation across `MF1`–`MF4`, Sepay (VietQR) and VNPay settlement, partner payout and refund ledgers, and re-inspection verification. | Connected lifecycle run and the finance lifecycle cases. |
-| M5 Release | `2026-11-05` – `2026-11-30` | Final regression, workflow streamlining, staging walkthrough, documentation export, and defence rehearsal. | Full suites, workbook reconciliation, and the exported report set. |
-
-Work was sliced vertically: a feature counted as complete only when its backend contract, its role-scoped client surface, and its tests landed together. The five windows therefore overlap in feature content but not in gate criteria — a later feature could start while an earlier one was still in review, but it could not pass its own gate on an incomplete slice.
-
 ## 3. Project Deliverables
 
 | # | Deliverable | Due Date | Notes |
 | --- | --- | --- | --- |
 | D1 | Requirement specification (Report 3) | 2026-10-03 | Four roles, twenty-four atomic features (`FE-01`–`FE-24`), `BR-01`–`BR-55`, `MSG01`–`MSG50`. |
-| D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 53-table application schema (55 `public` tables including history and outbox), and detailed design per feature. |
+| D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 59 application tables (61 total including schema history and event records), and detailed design per feature. |
 | D3 | Working platform across four repositories | 2026-11-15 | Integrated backend service, four-portal web application, Customer mobile client, and documentation tooling. |
 | D4 | Automated test suites | 2026-11-17 | Backend, frontend, and mobile suites verified. |
-| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Test Documentation, a Test Report workbook with 80 acceptance cases across 24 feature sheets, and a Unit Test workbook. |
+| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Test Documentation, a Test Report workbook with 154 acceptance cases across 24 feature sheets, and a Unit Test workbook. |
 | D6 | Release package and user guides (Report 6) | 2026-11-19 | Installation guide and illustrated role workflows mapped to `FE-01`–`FE-24`. |
 | D7 | Project introduction and management plan (Reports 1 and 2) | 2026-11-19 | Scope, comparators, weighted WBS estimation (`208` md), and process. |
 | D8 | Final project report (Report 7) | 2026-11-25 | Consolidated defence document covering all twenty-four product features across Chapters I–VI. |
@@ -156,9 +159,9 @@ Work was sliced vertically: a feature counted as complete only when its backend 
 
 ## 4. Responsibility Assignments
 
-Members are identified by initials: **H** — Trần Hoàng Trung Hiếu (`SE184212`), **Q** — Phùng Trung Quốc (`SE170027`), **N** — Trương Thái Như (`SE180082`), **B** — Trần Tùng Bách (`SE180220`). The legend is `D`~Do; `R`~Review; `S`~Support; `I`~Informed.
+The assignment codes identify who performs (D), reviews (R), supports (S) or receives updates about (I) each task.
 
-| Responsibility | H | Q | N | B | Supervisors |
+| Responsibility | Trần Hoàng Trung Hiếu (SE184212) | Phùng Trung Quốc (SE170027) | Trương Thái Như (SE180082) | Trần Tùng Bách (SE180220) | Supervisors |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | `FE-01` Account Authentication, OTP & 4-Role Access Control | D | S | R | S | R |
 | `FE-02` Partner Inspector Application & Qualification Management | D | S | R | S | I |
@@ -190,6 +193,8 @@ Members are identified by initials: **H** — Trần Hoàng Trung Hiếu (`SE184
 | `CC-04` Automated test reconciliation, Report 5 workbook & docs standardization | R | S | D | R | R |
 
 ## 5. Project Communications
+
+### 5.1 Communication Plan
 
 | Communication Item | Who/ Target | Purpose | When, Frequency | Type, Tool, Method(s) |
 | --- | --- | --- | --- | --- |

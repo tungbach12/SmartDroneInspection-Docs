@@ -87,7 +87,8 @@ def export(template, source, output):
                 container.removeChild(merge)
     book.clear_rows("Wx", 4)
     row_no, warnings = 4, []
-    for block, prototypes_for_section, title in zip(blocks, prototypes, titles):
+    status_ranges = []
+    for section, (block, prototypes_for_section, title) in enumerate(zip(blocks, prototypes, titles)):
         bar, header, data = prototypes_for_section
         book.clone_row("Wx", row_no, bar)
         book.put("Wx", f"A{row_no}", title)
@@ -100,6 +101,8 @@ def export(template, source, output):
             book.put("Wx", f"{chr(64 + col)}{row_no}", plain(value))
         book.fit_height("Wx", row_no, block.rows[0], WEEKLY_FIT_WIDTHS)
         row_no += 1
+        if section < 2 and len(block.rows) > 1:
+            status_ranges.append(f"D{row_no}:D{row_no + len(block.rows) - 2}")
         for row in block.rows[1:]:
             book.clone_row("Wx", row_no, data)
             for col, value in enumerate(row, 1):
@@ -110,6 +113,8 @@ def export(template, source, output):
         row_no += 1
     if merges:
         container.setAttribute("count", str(len(children(container, "mergeCell"))))
+    for validation in descendants(book.sheet("Wx"), "dataValidation"):
+        validation.setAttribute("sqref", " ".join(status_ranges))
     book.dimensions("Wx", "E", row_no - 1)
     audit = book.save(output, ("xl/styles.xml",))
     return {**audit, "source_tables": 4,

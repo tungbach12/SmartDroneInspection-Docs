@@ -1,5 +1,5 @@
 // SmartDroneInspection Physical Database Schema (PostgreSQL 17)
-// Synced from Flyway migrations V1 - V104 (57 application tables + event_publication)
+// 59 application tables and the Spring Modulith event outbox
 
 Table users {
   id uuid [pk]
@@ -171,6 +171,8 @@ Table inspection_items {
   updated_at timestamptz [not null]
   row_version bigint [not null]
   default_unit_price_vnd "numeric(15,2)"
+  default_min_photos integer [not null]
+  default_min_videos integer [not null]
 }
 
 Table airspace_zones {
@@ -308,6 +310,43 @@ Table drone_feature_configs {
   updated_at timestamptz [not null]
 }
 
+Table contract_template_versions {
+  id uuid [pk]
+  contract_type varchar(16) [not null]
+  version_no integer [not null]
+  title varchar(200) [not null]
+  notes varchar(1000)
+  file_name varchar(255) [not null]
+  content_type varchar(150) [not null]
+  size_bytes bigint [not null]
+  object_key varchar(1000) [not null]
+  active boolean [not null, note: 'One active version per contract type. Deleted versions must be inactive.']
+  created_by_user_id uuid [not null]
+  created_at timestamptz [not null]
+  deleted_at timestamptz
+  deleted_by_user_id uuid
+
+  indexes {
+    (contract_type, version_no) [unique]
+  }
+}
+
+Table service_request_contract_drafts {
+  id uuid [pk]
+  service_request_id uuid [not null]
+  template_version_id uuid [not null]
+  draft_version_no integer [not null]
+  file_name varchar(255) [not null]
+  size_bytes bigint [not null]
+  object_key varchar(1000) [not null]
+  created_by_user_id uuid [not null]
+  created_at timestamptz [not null]
+
+  indexes {
+    (service_request_id, draft_version_no) [unique]
+  }
+}
+
 Table service_requests {
   id uuid [pk]
   asset_id uuid [not null]
@@ -338,6 +377,11 @@ Table service_requests {
   manager_assigned_at timestamptz
   manager_assigned_by_user_id uuid
   inspection_items jsonb [not null]
+  contract_template_version_id uuid
+  contract_draft_version_id uuid
+  contract_draft_file_name varchar(255)
+  contract_draft_object_key varchar(1000)
+  contract_draft_updated_at timestamptz
 }
 
 Table service_request_deposits {
@@ -430,6 +474,9 @@ Table service_request_quote_items {
   unit_price_vnd "numeric(15,2)" [not null]
   quantity integer [not null]
   sort_order integer [not null]
+  asset_id uuid
+  min_photos integer [not null]
+  min_videos integer [not null]
 }
 
 Table service_request_occurrences {
@@ -477,6 +524,7 @@ Table inspections {
   source_inspection_id uuid
   assignment_requested_at timestamptz
   inspection_items jsonb [not null]
+  inspection_item_requirements jsonb
 }
 
 Table inspection_flight_permits {
@@ -1064,5 +1112,11 @@ Ref: inspection_finance_settings.updated_by_user_id >? users.id
 Ref: platform_ai_settings.updated_by_user_id >? users.id
 Ref: platform_operations_settings.updated_by_user_id >? users.id
 Ref: platform_media_settings.updated_by_user_id >? users.id
-Ref: historical_finding_cases.source_finding_id - findings.id
-Ref: historical_finding_cases.source_inspection_id >? inspections.id
+Ref: service_request_quote_items.asset_id >? assets.id
+Ref: service_requests.contract_template_version_id >? contract_template_versions.id
+Ref: service_requests.contract_draft_version_id >? service_request_contract_drafts.id
+Ref: contract_template_versions.created_by_user_id > users.id
+Ref: contract_template_versions.deleted_by_user_id >? users.id
+Ref: service_request_contract_drafts.service_request_id > service_requests.id
+Ref: service_request_contract_drafts.template_version_id > contract_template_versions.id
+Ref: service_request_contract_drafts.created_by_user_id > users.id

@@ -6,6 +6,7 @@ source dumped as a single run-on paragraph.
 """
 import re
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 from support import OFFICIAL, REPORTS, assert_word_export
@@ -55,7 +56,7 @@ class CoverTests(unittest.TestCase):
         cover = "\n".join(document.text(node) for node in document.cover)
         for text in ("SmartDroneInspection", "FA26SE112", "GFA26SE139", "SE184212",
                      "SE170027", "SE180220", "SE180082", "Phạm Minh Trí",
-                     "Đặng Ngọc Minh Đức", "November 2026"):
+                     "Đặng Ngọc Minh Đức", datetime.now().strftime("%B %Y")):
             self.assertIn(text, cover)
         self.assertNotRegex(cover, r"\[Project name\]|<Group Name>|<Member name>|<month>")
 
@@ -136,7 +137,7 @@ class TableContinuityTests(unittest.TestCase):
 
         elements = children(body)
         start = next(i for i, node in enumerate(elements)
-                     if node.localName == "p" and WordDocument.text(node) == "Record of Changes")
+                     if node.localName == "p" and WordDocument.text(node) == "Acknowledgement")
         tables = [node for node in elements[start:] if node.localName == "tbl"]
         self.assertTrue(tables)
         for table in tables:
@@ -162,7 +163,7 @@ class TableContinuityTests(unittest.TestCase):
 
 
 class DiagramTests(unittest.TestCase):
-    def test_report7_manual_callouts_stay_with_their_figure(self):
+    def test_report7_manual_instructions_stay_with_their_figure(self):
         from export_common import original
 
         document = WordDocument(original(OFFICIAL, export_report7.TEMPLATE_NAME))
@@ -177,8 +178,7 @@ class DiagramTests(unittest.TestCase):
         active = None
         for node, prose in paragraphs(children(document.body)):
             if re.match(r"^Step \d+ — ", prose) and not style(node).startswith("Heading"):
-                self.assertTrue(descendants(node, "keepNext"))
-                active = [node]
+                active = [node] if descendants(node, "keepNext") else None
             elif active is not None:
                 if prose.startswith("Figure 6."):
                     self.assertTrue(descendants(active[-1], "drawing"))
@@ -216,7 +216,7 @@ class DiagramTests(unittest.TestCase):
         assembled = export_report7.blocks(REPORTS)
         for title, exporter in export_report7.CHAPTERS:
             start = next(i for i, b in enumerate(assembled) if b.kind == "heading" and b.text == title)
-            self.assertFalse(assembled[start].page_break_before, title)
+            self.assertEqual(assembled[start].page_break_before, title.startswith(("I. ", "II. ", "V. ")))
             source = exporter.blocks(REPORTS)
             main = next(i for i, b in enumerate(source)
                         if b.kind == "heading" and b.level == 1 and b.text.startswith("II. "))
@@ -231,7 +231,7 @@ class DiagramTests(unittest.TestCase):
 
         body = children(document.body)
         first_heading = next(i for i, node in enumerate(body)
-                             if WordDocument.text(node) == "Record of Changes")
+                             if WordDocument.text(node) == "Acknowledgement")
         self.assertEqual(body[first_heading - 1].localName, "sdt")
         self.assertTrue(descendants(body[first_heading], "pageBreakBefore"))
 
@@ -314,9 +314,9 @@ class OutlineTests(unittest.TestCase):
 
 
 class Report6ManualStructureTests(unittest.TestCase):
-    """Report 6 steps, callout markers, sequential Figure numbers, and manual assets stay 1:1."""
+    """Report 6 steps, instructions, sequential Figure numbers, and manual assets stay 1:1."""
 
-    def test_report6_steps_callouts_figures_and_assets_stay_aligned(self):
+    def test_report6_steps_instructions_figures_and_assets_stay_aligned(self):
         guide = REPORTS / "report-6-software-user-guides/01-user-guides.md"
         text = guide.read_text(encoding="utf-8")
         manual_dir = REPORTS / "report-6-software-user-guides/assets/manual"
@@ -328,25 +328,30 @@ class Report6ManualStructureTests(unittest.TestCase):
 
         # 2. Every manual image reference resolves cleanly and no orphan PNG remains
         referenced = re.findall(r"!\[[^\]]*\]\(assets/manual/([^)]+\.png)\)", text)
-        self.assertEqual(len(referenced), len(fig_nums))
+        setup = re.findall(r"!\[[^\]]*\]\(assets/setup/([^)]+\.png)\)", text)
+        self.assertEqual(setup, ["docker.png", "nodejs-org.png", "docs-flutter.png"])
+        self.assertEqual(set(setup), {p.name for p in (manual_dir.parent / "setup").glob("*.png")})
+        self.assertEqual(len(referenced) + len(setup), len(fig_nums))
         self.assertEqual(len(set(referenced)), len(referenced), "Duplicate screenshot references in Report 6")
         on_disk = {p.name for p in manual_dir.glob("*.png")}
         self.assertEqual(set(referenced), on_disk, "Referenced manual PNGs must match assets/manual cleanly")
 
-        # 3. Every Step block under ## 3. User Manual declares sequential ❶..❸ markers without skipping
-        marker_map = {"❶": 1, "❷": 2, "❸": 3}
+        # Keep control references in prose and use clean screenshots.
         user_manual = text.split("## 3. User Manual", 1)[1]
-        self.assertEqual(re.findall(r"^### 3\.[2-5] Flow ([1-4]):", user_manual, re.MULTILINE), list("1234"))
-        self.assertNotRegex(user_manual, r"(?i)\bmobile\b|assets/manual/mob-")
+        self.assertEqual(re.findall(r"^### 3\.[2-5] Workflow ([1-4]):", user_manual, re.MULTILINE), list("1234"))
+        self.assertNotRegex(user_manual, r"[❶-❿①-⑳]")
         steps = re.split(r"(?=^\*\*Step \d+\s+—)", user_manual, flags=re.MULTILINE)
         step_blocks = [s for s in steps if s.startswith("**Step ")]
-        self.assertEqual(len(step_blocks), len(fig_nums))
+        self.assertGreaterEqual(len(step_blocks), len(referenced))
+        self.assertIn("### 3.7 Customer Mobile Workflow", user_manual)
+        self.assertEqual(sum(name.startswith("mob-") for name in referenced), 5)
         for block in step_blocks:
+            self.assertRegex(block, r"(?m)^1\. \S")
+            if "assets/manual/" not in block:
+                self.assertNotIn("*Figure 6.", block)
+                continue
             self.assertEqual(len(re.findall(r"!\[[^\]]*\]\(assets/manual/[^)]+\.png\)", block)), 1)
             self.assertEqual(len(re.findall(r"^\*Figure 6\.\d+\s+[—-]", block, re.MULTILINE)), 1)
-            found = [marker_map[m] for m in re.findall(r"^[❶❷❸]", block, re.MULTILINE)]
-            self.assertTrue(found, f"Missing numbered callout marker in step: {block.splitlines()[0]}")
-            self.assertEqual(found, list(range(1, len(found) + 1)), f"Non-sequential callout markers in {block.splitlines()[0]}: {found}")
 
 
 if __name__ == "__main__":
