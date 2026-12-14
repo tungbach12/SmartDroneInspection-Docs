@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from support import OFFICIAL, REPORTS, assert_word_export, original
@@ -57,20 +58,24 @@ class Report4And5DocTests(unittest.TestCase):
                                                  for s in descendants(paragraph, "pStyle")])
 
         captions = [(i, node) for i, node in enumerate(body) if node.localName == "p"
-                    and WordDocument.text(node).startswith("Figure 4.")]
+                    and WordDocument.text(node).startswith("Figure ")]
         source_images = sum(block.kind == "image" for block in blocks)
         self.assertEqual(len(captions), source_images)
         self.assertEqual(sum(len(descendants(node, "drawing")) for node in body[history:]),
                          source_images)
         for number, (i, caption) in enumerate(captions, 1):
-            self.assertTrue(WordDocument.text(caption).startswith(f"Figure 4.{number} "))
+            self.assertTrue(WordDocument.text(caption).startswith(f"Figure {number}: "))
             self.assertEqual(len(descendants(body[i - 1], "drawing")), 1)
             self.assertFalse(WordDocument.text(caption).endswith("*"))
             self.assertEqual(descendants(caption, "jc")[0].getAttribute("w:val"), "center")
             self.assertTrue(descendants(body[i - 1], "keepNext"))
-        for i, caption in captions[:4]:
+        for index, (i, caption) in enumerate(captions[:4]):
             table = body[i + 2]
             self.assertEqual(table.localName, "tbl", WordDocument.text(caption))
+            header = [WordDocument.text(cell) for cell in children(children(table, "tr")[0], "tc")]
+            expected = (["No", "Package", "Description"] if index else
+                        ["Component", "Technology", "Primary Responsibility"])
+            self.assertEqual(header, expected)
             widths = [int(col.getAttribute("w:w")) for col in descendants(table, "gridCol")]
             self.assertEqual(sum(widths), 9350)
             self.assertEqual(max(widths), widths[-1])
@@ -88,17 +93,46 @@ class Report4And5DocTests(unittest.TestCase):
         feature_starts = [i for i, b in enumerate(blocks) if b.kind == "heading"
                           and b.level == 3 and " FE-" in b.text]
         self.assertEqual(len(feature_starts), 24)
+        diagrams = ET.parse(REPORTS.parent / "diagrams/smartdrone-class-diagrams.drawio")
+        pages = {page.get("name")[:5]: page for page in diagrams.getroot()}
         for feature, (start, end) in enumerate(zip(feature_starts, feature_starts[1:] + [len(blocks)]), 1):
             design = blocks[start:end]
-            prefix = f"3.{feature}."
-            headings = [b.text.removeprefix(prefix) for b in design
-                        if b.kind == "heading" and b.text.startswith(prefix)]
-            self.assertEqual(headings[0], "1 Class Diagram")
-            self.assertTrue(headings[1].startswith("2 ") and "Sequence" in headings[1])
-            self.assertFalse(any(block.kind == "table" for block in design))
+            prefix = f"3.{feature}.1"
             self.assertTrue(design[0].text.startswith(f"3.{feature} FE-{feature:02d} "))
-            self.assertEqual([heading.split(" ", 1)[0] for heading in headings],
-                             [str(index) for index in range(1, len(headings) + 1)])
+            self.assertEqual((design[1].kind, design[1].level), ("heading", 4))
+            self.assertTrue(design[1].text.startswith(prefix + " "))
+            views = [i for i, b in enumerate(design) if b.kind == "heading" and b.level == 5]
+            self.assertEqual([design[i].text for i in views], [
+                f"{prefix}.1 Class Diagram", f"{prefix}.2 Sequence Diagrams",
+                f"{prefix}.3 Class Specifications",
+            ])
+            classes, sequences, specs = views
+            self.assertEqual([b.kind for b in design[classes + 1:sequences]], ["image", "caption"])
+            sequence_images = [i for i in range(sequences, specs) if design[i].kind == "image"]
+            self.assertTrue(sequence_images)
+            for index, pos in enumerate(sequence_images, 1):
+                self.assertTrue(design[pos - 1].text.startswith(f"{prefix}.2.{index} "))
+            self.assertFalse(any(b.kind == "image" for b in design[specs:]))
+            self.assertFalse(any(b.kind == "table" for b in design[:specs]))
+            cells = list(pages[f"FE-{feature:02d}"].iter("mxCell"))
+            class_ids = {c.get("value"): c.get("id") for c in cells if c.get("parent") == "1"}
+            tables = [i for i in range(specs, len(design)) if design[i].kind == "table"]
+            self.assertGreaterEqual(len(tables), 2)
+            for index, pos in enumerate(tables):
+                label = design[pos - 1]
+                self.assertEqual((label.kind, label.level), ("heading", 6))
+                number, name = label.text.split(" ", 1)
+                self.assertEqual(number, f"{prefix}.3.{chr(97 + index)}")
+                methods = {c.get("value", "").removeprefix("+ ").split("(")[0]
+                           for c in cells if c.get("parent") == class_ids[name]}
+                header, *rows = design[pos].rows
+                self.assertEqual(header, ["No", "Method", "Description"])
+                self.assertTrue(rows)
+                for row, (ordinal, signature, description) in enumerate(rows, 1):
+                    self.assertEqual(ordinal, str(row))
+                    self.assertRegex(signature, r"^`\w+\([^()]*\)`$")
+                    self.assertIn(signature[1:].split("(")[0], methods, name)
+                    self.assertTrue(description.strip())
             for image, block in enumerate(design):
                 if block.kind != "image":
                     continue
