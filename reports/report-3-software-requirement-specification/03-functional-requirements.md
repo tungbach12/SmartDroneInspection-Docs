@@ -39,7 +39,7 @@ The following tables identify the web and mobile screens for each feature.
 | 6 | FE-01 | Admin dashboard | Platform-wide counts and recent activity. Applications awaiting review identifies partner inspector and drone registration applications by type. |
 | 7 | FE-02, FE-03 | Onboarding reviews | Queue of partner Inspector applications and drone registration applications (Manager decides approve or reject; Admin read-only oversight view). |
 | 8 | FE-01 | Platform accounts | Administrator-managed account list with activation, deactivation, and forced-password-change actions. |
-| 9 | FE-06, FE-08 | Building asset catalogue | Maintains the six building categories (`FE-06`) and default inspection checkpoints per category (`FE-08`). |
+| 9 | FE-06, FE-08 | Building asset catalogue | Maintains building categories (`FE-06`) and default inspection checkpoints per category (`FE-08`). |
 | 10 | FE-02 | UAV licence classes | Maintains the pilot-licence classes used for assignment qualification. |
 | 11 | FE-03 | Required drone documents | Maintains the set of registration, ownership, and technical-inspection documents an Inspector must supply. |
 | 12 | FE-20, FE-21 | Finance settings | Maintains the contract deposit rate, platform commission rate, and payment-due window settings used in settlement. |
@@ -124,7 +124,11 @@ The matrix below states which roles may use each screen. A visible screen is not
 | Inspections | X | X | X | X |
 | Reports directory | X |  |  |  |
 | Inspection report within an inspection | X | X | X | X |
-| Flight logs, contract templates and history | X |  |  |  |
+| Activity log and flight logs | X |  |  |  |
+| Contract templates and contract history | X |  |  |  |
+| Drone registration review | X | X |  |  |
+| Inspector payouts and order reconciliation |  | X |  |  |
+| Assignment decisions and inspection schedule |  |  |  | X |
 | Contract draft preparation |  | X |  |  |
 | Pilot Profile & Contract and Flight Telemetry Bridge |  |  |  | X |
 | Financial history ledger | X | X | X | X |
@@ -133,7 +137,7 @@ The matrix below states which roles may use each screen. A visible screen is not
 | All Records | X | X |  |  |
 | Own Records |  |  | X | X |
 
-`All Records` means the role may list records across the whole platform or across every Customer account it serves. `Own Records` means the list is restricted to the acting user's own Customer account or own work assignment. Admin and Manager are additionally subject to the ownership and assignment rules in §5.1; a Manager sees only requests they hold, and an Inspector sees only occurrences assigned to them.
+`All Records` means the role may list records across the whole platform or across every Customer account it serves. `Own Records` means the list is restricted to the acting user's own Customer account or own work assignment. Admin and Manager are additionally subject to the ownership and assignment rules in §5.1; a Manager can review open requests and manage requests they claim, and an Inspector sees only occurrences assigned to them.
 
 #### 3.1.4 Non-Screen Functions
 
@@ -181,7 +185,7 @@ Figure 3.3 presents the conceptual Entity Relationship Diagram for the building-
 | 3 | One-Time Verification Code | Short-lived verification code issued for registration, sign-in, or password reset with attempt limits and expiry. |
 | 4 | Audit Event | Attributable record of an important governance, commercial, operational, or financial decision with actor, action, target, and timestamp. |
 | 5 | Pilot Licence Class | Catalogue of recognized pilot-licence classes qualifying an Inspector for an aircraft weight category. |
-| 6 | Building Category | Catalogue of the six building structural categories available to Customers. |
+| 6 | Building Category | Catalogue of active building categories available to Customers. |
 | 7 | Building Asset | Customer-owned building with location coordinates, airspace classification, plain-text ownership details (up to 1,000 characters), structural specifications, and lifecycle state. |
 | 8 | Building Reference Document | Engineering blueprint or reference file attached to a building with integrity checksum verification. |
 | 9 | Inspection Checkpoint | Specific structural inspection checkpoint defined for a building or service request. |
@@ -297,7 +301,7 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Manager onboarding reviews](assets/screens/admin-onboarding-reviews.png)
 
-*Figure 3.11 — Manager partner onboarding review queue.*
+*Figure 3.11 — Administrator view of Inspector applications.*
 
 ![Partner inspectors roster](assets/screens/manager-partner-inspectors.png)
 
@@ -345,6 +349,14 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 *Figure 3.16 — Inspector drone inventory.*
 
+![Aircraft specifications and supporting documents for drone registration](assets/screens/ins-drone-application.png)
+
+*Figure 3.17 — Aircraft specifications and supporting documents for drone registration.*
+
+![Drone applications and their review status](assets/screens/mgr-drone-applications.png)
+
+*Figure 3.18 — Drone applications and their review status.*
+
 **Function Details**
 
 - Admin defines the available checks under **Flight Checklists** and the capability options under **Drone Features & Safety**.
@@ -369,6 +381,10 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Function description**: Screen building and mission coordinates against platform-configured prohibited (`No-Fly Zone`), restricted (`Restricted Zone`), and clear (`Clear Zone`) airspace regions using interactive maps on Web and Mobile alongside platform distance checks.
 - **Screen layout**: Building location picker and airspace summary.
 
+![Map picker with a location inside a no-fly zone](assets/screens/cus-airspace-map.png)
+
+*Figure 3.19 — Map picker with a location inside a no-fly zone.*
+
 **Function Details**
 
 - Airspace evaluation validates latitude (`[-90, 90]`) and longitude (`[-180, 180]`), measures proximity against active airspace polygons, and classifies locations into Clear Zone, Restricted Zone, or No-Fly Zone.
@@ -391,23 +407,23 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Manager financial history](assets/screens/mgr-finance-history.png)
 
-*Figure 3.17 — Manager financial history.*
+*Figure 3.20 — Manager financial history.*
 
 ![Manager revenue ledger with payment type filter](assets/screens/mgr-revenue-type-open.png)
 
-*Figure 3.18 — Manager Revenue & payments ledger with payment-type filter open.*
+*Figure 3.21 — Manager Revenue & cashflow ledger with payment-type filter open.*
 
 ![Customer payment history ledger](assets/screens/cus-finance-history.png)
 
-*Figure 3.19 — Customer Payment history showing upfront contract deposits and flight settlements.*
+*Figure 3.22 — Customer Billing & Payments showing upfront contract deposits and flight settlements.*
 
 **Function Details**
 
 - The Customer can switch between **By Order** and **Transactions** in **Billing & Payments**. A Manager reviews **Order reconciliation** under **Finance & payouts**.
 
-- Customer **Payment history** lists only occurrences belonging to the signed-in Customer account, displaying agreed VND totals, confirmed upfront contract deposits (`Sepay VietQR`, `VNPay`, or waived `0%`) in `Contract deposits (upfront)` alongside `Flight settlements`, payment due dates and statuses, gateway transaction references, and inline PDF deposit and settlement receipt preview and download actions, while hiding internal partner payout and receivable figures.
+- Customer **Billing & Payments** lists only occurrences belonging to the signed-in Customer account, displaying agreed VND totals, confirmed upfront contract deposits (`Sepay VietQR`, `VNPay`, or waived `0%`) in `Contract deposits (upfront)` alongside `Flight settlements`, payment due dates and statuses, gateway transaction references, and inline PDF deposit and settlement receipt preview and download actions, while hiding internal partner payout and receivable figures.
 - Inspector **Payment history** lists only occurrences assigned to the signed-in Inspector, displaying receiving VietQR bank account details, mission gross fee, platform commission, hold status, net disbursed payout amount, and transfer reference.
-- Manager **Revenue & payments** aggregates platform collected cash, earned commission revenue, and total net payout, with search, **Type** filter across `All types`, `Contract deposits (30%)`, and `Remaining settlements`, status filter, method filter, and sort controls across managed occurrences.
+- Manager **Revenue & cashflow** aggregates platform collected cash, earned commission revenue, and total net payout, with search, **Type** filter across `All types`, `Contract deposits (30%)`, and `Remaining settlements`, status filter, method filter, and sort controls across managed occurrences.
 - The Manager dashboard's **Monthly revenue** card and the Admin dashboard's **Platform volume** card show full amounts in Vietnamese đồng using the selected language's number separators.
 - Unauthenticated users or callers attempting to read another Customer's or unassigned occurrence's financial record are refused.
 - **Normal cases**: Customer audits deposits, flight settlements, and PDF receipts, Inspector verifies net earnings and payout status, and Manager filters transactions by payment type and reconciles collected cash and commission totals.
@@ -419,22 +435,26 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 #### 3.7.1 Maintain a building record
 
-- **Function trigger**: Admin maintains the six building categories. Customer creates, updates, uploads reference documents for, or retires a building. Manager or Admin views authorized building records.
+- **Function trigger**: Admin maintains building categories. Customer creates, updates, uploads reference documents for, or retires a building. Manager or Admin views authorized building records.
 - **Actors**: Customer, Admin, Manager.
 - **Function description**: Maintain the building-only asset inventory, structural specifications, plain-text ownership metadata, and duplicate-free engineering reference documents under the airspace gate.
 - **Screen layout**: Customer `Assets` register and detail view, New or Edit Building modal, Admin `Asset Catalog` and category dialog, and Admin and Manager building directories.
 
 ![Administrator building category catalog](assets/screens/adm-asset-catalog.png)
 
-*Figure 3.20 — Administrator building category catalog.*
+*Figure 3.23 — Administrator building category catalog.*
 
 ![Customer buildings](assets/screens/client-assets.png)
 
-*Figure 3.21 — Customer building inventory.*
+*Figure 3.24 — Customer building inventory.*
 
 ![Customer building detail](assets/screens/cus-asset-detail.png)
 
-*Figure 3.22 — Customer building detail.*
+*Figure 3.25 — Customer building detail.*
+
+![Building registration and location selection](assets/screens/cus-new-asset.png)
+
+*Figure 3.26 — Building registration and location selection.*
 
 **Function Details**
 
@@ -457,9 +477,13 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Function description**: Explain which flight restrictions affect the selected building and when a permit is required.
 - **Screen layout**: The location picker presents the advisory. The building and request views retain the warning.
 
+![Restricted Zone advisory on a Customer request during scheduling](assets/screens/cus-restricted.png)
+
+*Figure 3.27 — Restricted Zone advisory on a Customer request during scheduling.*
+
 **Function Details**
 
-- The Customer may save a location in restricted airspace after reading the advisory. The Inspector must still document a permit for the mission.
+- The Customer can save a location in restricted airspace. The request displays **Restricted Zone** during scheduling so the Customer and Manager can see the restriction. The Inspector must still document a permit for the mission.
 - A prohibited location blocks saving the building.
 - Airspace screening serves uniformly as an immediate warning-only advisory check on Restricted Zones and a hard block on No-Fly Zones across all portals and mobile.
 - **Normal cases**: The Customer sees the warning, saves the building and reviews the restriction again when requesting an inspection.
@@ -474,23 +498,31 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Function trigger**: Admin configures default inspection checkpoints for building categories. Customer creates a one-time or recurring request for an active building; an active Manager claims it (or Admin assigns or reassigns Manager ownership); and the Manager configures per-request checkpoints and issues or updates a VND quotation.
 - **Actors**: Customer, Manager, Admin (category checkpoint catalog and assignment oversight only).
 - **Function description**: Govern category-seeded and per-request inspection checkpoints alongside one-time and recurring inspection demand with deterministic scheduling bounds, single-Manager request ownership, and active VND quotation negotiation.
-- **Screen layout**: Admin `Asset Catalog` category-checkpoint editor, five-column request list (`Request & Asset`, `Schedule`, `Stage`, `Action`) with service-type chip, compact time range (`08:00 – 17:00`), occurrence count summary, role-scoped non-collapsible Request Summary card with clickable `Asset`, `Checkpoints`, `Customer`, and `Inspector` read-only modals, immediate detail opening after Manager claim, quote summary card, and streamlined Manager `Request review` and quote workspace embedding a compact single-row **Inspection Checkpoints** summary and popup configurator.
+- **Screen layout**: Admin `Asset Catalog` category-checkpoint editor, five-column Manager request list (`Request & Asset`, `Customer`, `Schedule`, `Stage`, `Action`) with service-type chip, compact time range (`08:00 – 17:00`), occurrence count summary, role-scoped non-collapsible Request Summary card with clickable `Asset`, `Checkpoints`, `Customer`, and `Inspector` read-only modals, immediate detail opening after Manager claim, quote summary card, and streamlined Manager `Request review` and quote workspace embedding a compact single-row **Inspection Checkpoints** summary and popup configurator.
 
 ![Master price catalog](assets/screens/adm-prices.png)
 
-*Figure 3.23 — Master price catalog.*
+*Figure 3.28 — Master price catalog.*
 
 ![Customer service requests](assets/screens/cus-service-requests.png)
 
-*Figure 3.24 — Customer service requests.*
+*Figure 3.29 — Customer service requests.*
 
 ![Mobile Customer service requests](assets/screens/mob-requests.png)
 
-*Figure 3.25 — Mobile Customer service requests.*
+*Figure 3.30 — Mobile Customer service requests.*
 
 ![Manager service requests](assets/screens/manager-service-requests.png)
 
-*Figure 3.26 — Manager service request queue.*
+*Figure 3.31 — Manager service request queue.*
+
+![Customer selection of buildings and inspection dates](assets/screens/cus-new-request.png)
+
+*Figure 3.32 — Customer selection of buildings and inspection dates.*
+
+![Quotation scope and inspection items by building](assets/screens/mgr-prepare-quote.png)
+
+*Figure 3.33 — Quotation scope and inspection items by building.*
 
 **Function Details**
 
@@ -518,31 +550,39 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Function trigger**: A Customer accepts the active VND quotation, Manager uploads the executed offline paper contract scan, and Manager dispatches eligible Inspector and drone pairs to materialized occurrences (or recovers an aborted field session).
 - **Actors**: Customer, Manager, Inspector, Automated System.
 - **Function description**: Lock accepted commercial terms into an immutable snapshot, materialize recurring inspection occurrences, record offline signed paper contracts, collect non-refundable online contract deposits via Sepay VietQR or VNPay with downloadable official PDF deposit receipt proof, and dispatch qualified Inspectors and owned drones without cross-customer double-booking.
-- **Screen layout**: Quote acceptance action with configured contract deposit preview, four-stage Contract Lifecycle Stepper, Signed Paper Contract card, Contract Deposit card (`View receipt` and `Download` PDF actions, Sepay VietQR or VNPay checkout, pending order cancellation, and transaction summary), Step 4 Customer crew-dispatch tracking guidance with direct `Messages` action, Partner Candidate selection panel (search by Inspector name, drone model, or serial number; `Filters` for `Eligibility`, `Altitude` covering `Any altitude`, `Meets structure height`, or `Minimum ceiling` in metres, `Capability`, `Rating`, and `Sort by` for `Default order` or `Highest rated first`; unavailable-pair disclosure; and detail modal covering `Eligibility checks`, `Capability fit`, `Declines`, and `Aborts`), `Apply this team to the remaining` bulk modal, `Assign another team` decline-recovery action, and Manager abort recovery dialog (`Reschedule`, `Reassign`, `Cancel`).
+- **Screen layout**: Quote acceptance action with configured contract deposit preview, four-stage Contract Lifecycle Stepper, Signed Paper Contract card, Contract Deposit card (`View receipt` and `Download` PDF actions, Sepay VietQR or VNPay checkout, pending order cancellation, and transaction summary), Step 4 Customer crew-dispatch tracking guidance with direct `Messages` action, Partner Candidate selection panel (search by Inspector name, drone model, or serial number; `Filters` for `Eligibility`, `Altitude` covering `Any altitude`, `Meets structure height`, or `Minimum ceiling` in metres, `Capability`, `Rating`, and `Sort by` for `Default order` or `Highest rated first`; unavailable-pair disclosure; and detail modal covering `Eligibility checks`, `Capability fit`, `Declines`, and `Aborts`), `Apply to remaining (N)` bulk modal, `Assign another team` decline-recovery action, and Manager abort recovery dialog (`Reschedule`, `Reassign`, `Cancel`).
 
 ![Contract templates](assets/screens/adm-contract-templates.png)
 
-*Figure 3.27 — Contract templates.*
+*Figure 3.34 — Contract templates.*
 
 ![Contract history](assets/screens/adm-contract-history.png)
 
-*Figure 3.28 — Contract history.*
+*Figure 3.35 — Contract history.*
 
 ![Legal basis and terms in Record contract](assets/screens/mgr-terms.png)
 
-*Figure 3.29 — Manager reviews Legal basis & terms in Record contract.*
+*Figure 3.36 — Manager reviews Legal basis & terms in Record contract.*
 
 ![Manager signed contract and 30% deposit summary](assets/screens/mgr-request-record-contract.png)
 
-*Figure 3.30 — Manager signed contract scan management and 30% deposit settlement summary.*
+*Figure 3.37 — Manager signed contract scan management and 30% deposit settlement summary.*
 
-![Manager request and dispatch workspace](assets/screens/mgr-request-quote-dispatch.png)
+![Manager occurrence schedule and dispatch controls](assets/screens/mgr-request-quote-dispatch.png)
 
-*Figure 3.31 — Manager request and dispatch workspace.*
+*Figure 3.38 — Manager occurrence schedule and dispatch controls.*
 
 ![Administrator operations and dispatch rules](assets/screens/adm-platform-settings-ops.png)
 
-*Figure 3.32 — Administrator operations and dispatch scheduling rules.*
+*Figure 3.39 — Administrator operations and dispatch scheduling rules.*
+
+![Quotation total and deposit terms before acceptance](assets/screens/cus-review-quote.png)
+
+*Figure 3.40 — Quotation total and deposit terms before acceptance.*
+
+![Eligible Inspectors and aircraft for an occurrence](assets/screens/mgr-eligible-pairs.png)
+
+*Figure 3.41 — Eligible Inspectors and aircraft for an occurrence.*
 
 **Function Details**
 
@@ -573,7 +613,11 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Manager request conversations](assets/screens/mgr-messages.png)
 
-*Figure 3.33 — Manager request conversations.*
+*Figure 3.42 — Manager request conversations.*
+
+![Customer conversations about an inspection request](assets/screens/cus-messages.png)
+
+*Figure 3.43 — Customer conversations about an inspection request.*
 
 **Function Details**
 
@@ -600,11 +644,27 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Manager inspection queue](assets/screens/mgr-inspections.png)
 
-*Figure 3.34 — Manager inspection queue.*
+*Figure 3.44 — Manager inspection queue.*
 
 ![Inspector inspection queue](assets/screens/ins-inspections.png)
 
-*Figure 3.35 — Inspector inspection queue.*
+*Figure 3.45 — Inspector inspection queue.*
+
+![Pending assignment with acceptance and decline actions](assets/screens/ins-assignment.png)
+
+*Figure 3.46 — Pending assignment with acceptance and decline actions.*
+
+![Inspector calendar and scheduled inspections](assets/screens/ins-calendar.png)
+
+*Figure 3.47 — Inspector calendar and scheduled inspections.*
+
+![Inspection schedule and crew availability](assets/screens/mgr-reschedule.png)
+
+*Figure 3.48 — Inspection schedule and crew availability.*
+
+![Eligible replacement crews for the proposed window](assets/screens/mgr-change-crew.png)
+
+*Figure 3.49 — Eligible replacement crews for the proposed window.*
 
 **Function Details**
 
@@ -626,6 +686,10 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Actors**: All Login Roles (Admin, Manager, Customer, Inspector), System.
 - **Function description**: Deliver reliable, deduplicated, role- and scope-isolated in-app notifications, bulk mark-all-as-read synchronization, localized unread counters across all three chat channels and in-app alerts, and critical email notices for onboarding, expiry, and security events.
 - **Screen layout**: Top-bar Notification Bell unread badge and popover, localized Notifications inbox on Web and Customer Mobile, category badges, **Mark all as read** action (covering in-app alerts and all three chat channels), and role-appropriate deep links to the linked record.
+
+![Customer notification centre](assets/screens/cus-notifications.png)
+
+*Figure 3.50 — Customer notification centre.*
 
 **Function Details**
 
@@ -651,7 +715,7 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Inspector flight permit stage](assets/screens/ins-ws-permit.png)
 
-*Figure 3.36 — Inspector flight permit stage.*
+*Figure 3.51 — Inspector flight permit stage.*
 
 **Function Details**
 
@@ -678,35 +742,35 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Flight telemetry connection](assets/screens/ins-bridge.png)
 
-*Figure 3.37 — Flight telemetry connection.*
+*Figure 3.52 — Flight telemetry connection.*
 
 ![Inspector pre-flight checklist](assets/screens/ins-ws-preflight.png)
 
-*Figure 3.38 — Inspector pre-flight checklist.*
+*Figure 3.53 — Inspector pre-flight checklist.*
 
 ![Inspector field session](assets/screens/ins-ws-flightsession.png)
 
-*Figure 3.39 — Inspector field session.*
+*Figure 3.54 — Inspector field session.*
 
 ![Inspector post-flight checks](assets/screens/ins-ws-postflight.png)
 
-*Figure 3.40 — Inspector post-flight checks.*
+*Figure 3.55 — Inspector post-flight checks.*
 
 ![Manager field audit](assets/screens/mgr-ws-audit.png)
 
-*Figure 3.41 — Manager field audit.*
+*Figure 3.56 — Manager field audit.*
 
 ![Flight logs](assets/screens/adm-flight-logs.png)
 
-*Figure 3.42 — Flight logs.*
+*Figure 3.57 — Flight logs.*
 
 ![Customer inspection progress](assets/screens/cus-inspection-tracking.png)
 
-*Figure 3.43 — Customer inspection progress before Manager publication.*
+*Figure 3.58 — Customer inspection progress before Manager publication.*
 
 ![Mobile Customer inspection progress](assets/screens/mob-inspection-detail.png)
 
-*Figure 3.44 — Mobile Customer inspection progress.*
+*Figure 3.59 — Mobile Customer inspection progress.*
 
 **Function Details**
 
@@ -734,11 +798,11 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Media and compression settings](assets/screens/adm-media.png)
 
-*Figure 3.45 — Media and compression settings.*
+*Figure 3.60 — Media and compression settings.*
 
 ![Inspector evidence workspace](assets/screens/ins-ws-evidence.png)
 
-*Figure 3.46 — Inspector evidence workspace.*
+*Figure 3.61 — Inspector evidence workspace.*
 
 **Function Details**
 
@@ -765,7 +829,11 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Inspector inspection workspace — findings](assets/screens/inspector-ws-findings.png)
 
-*Figure 3.47 — Inspection workspace findings review.*
+*Figure 3.62 — Inspection workspace findings review.*
+
+![Evidence awaiting image analysis](assets/screens/ins-detection.png)
+
+*Figure 3.63 — Evidence awaiting image analysis.*
 
 **Function Details**
 
@@ -790,9 +858,13 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Function description**: Ground Inspector finding notes and report summaries in customer-isolated historical defect cases and seeded engineering standards (`TCVN 9343:2012`, `TCVN 9361:2012`, `EN 1504-9`, `ISO 12944-5`, `ASTM C1583`) using multilingual semantic similarity with automatic keyword-matching fallback.
 - **Screen layout**: Finding-card `Draft note with AI` button and collapsed `References` disclosure, toolbar `Draft all notes (N)`, report `AI Executive Summary` with `Matched Cases & Standards` footer, and Customer Mobile collapsible matched-references strip.
 
+![Expanded AI Executive Summary and recommended actions in a published report](assets/screens/cus-ai-summary.png)
+
+*Figure 3.64 — Expanded AI Executive Summary and recommended actions in a published report.*
+
 **Function Details**
 
-- **Recommendations & Note Drafting**: Each finding displays up to three matched historical cases or engineering standards and lets the Inspector generate a localized bilingual draft note individually (`Draft note with AI`) or in batch (`Draft all notes`), indicating whether semantic similarity or keyword fallback was used. Drafted notes populate only the editable input field and never auto-save or auto-confirm findings.
+- **Recommendations & Note Drafting**: Each finding displays up to one historical case and two guidelines and lets the Inspector generate a localized bilingual draft note individually (`Draft note with AI`) or in batch (`Draft all notes`), indicating whether semantic similarity or keyword fallback was used. Drafted notes populate only the editable input field and never auto-save or auto-confirm findings.
 - **Customer Isolation**: Historical case matching restricts results strictly to the current Customer account plus anonymized benchmark cases (`6` benchmark cases with zero customer personal data), and always excludes the current inspection from matching itself.
 - **Indexing & Fallback**: Semantic similarity search indexes newly confirmed findings automatically when a report is published (including re-inspection resolution outcomes). If the semantic search service is unavailable, retrieval degrades cleanly to keyword-based matching without blocking workflows.
 - Report summaries can draw on one relevant inspection case and up to two engineering guidelines. The mobile report displays references when matches exist.
@@ -812,11 +884,11 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Manager report review](assets/screens/manager-ws-review.png)
 
-*Figure 3.48 — Manager report decision and publication readiness.*
+*Figure 3.65 — Manager report decision and publication readiness.*
 
-![Inspector view of a published report](assets/screens/ins-ws-report.png)
+![Inspector review of a submitted report and withdrawal action](assets/screens/ins-ws-report.png)
 
-*Figure 3.49 — Inspector view of a published report.*
+*Figure 3.66 — Inspector review of a submitted report and withdrawal action.*
 
 **Function Details**
 
@@ -838,17 +910,21 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Function description**: Record explicit Customer acceptance of a specific published report version to unlock billing settlement, and restrict pre-acceptance clarification requests strictly to the owning Customer account.
 - **Screen layout**: Customer Web official report deliverable viewer and settlement card, Manager and Inspector acceptance badge, and Customer Mobile `Report` and `Settlement` tabs (`#1: Accept official report`).
 
-![Customer published report awaiting acceptance](assets/screens/cus-inspection-report.png)
+![Customer view of the published report](assets/screens/cus-inspection-report.png)
 
-*Figure 3.50 — Customer published report awaiting acceptance.*
+*Figure 3.67 — Customer view of the published report.*
 
 ![Mobile Customer published report](assets/screens/mob-inspection-report.png)
 
-*Figure 3.51 — Mobile Customer published report.*
+*Figure 3.68 — Mobile Customer published report.*
 
 ![Rating criteria](assets/screens/adm-ratings.png)
 
-*Figure 3.52 — Rating criteria.*
+*Figure 3.69 — Rating criteria.*
+
+![Performance criteria and optional Customer comments](assets/screens/cus-rating.png)
+
+*Figure 3.70 — Performance criteria and optional Customer comments.*
 
 **Function Details**
 
@@ -873,11 +949,15 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Customer settlement](assets/screens/cus-inspection-settlement.png)
 
-*Figure 3.53 — Customer settlement.*
+*Figure 3.71 — Customer settlement.*
 
 ![Mobile Customer settlement screen](assets/screens/mob-inspection-settlement.png)
 
-*Figure 3.54 — Mobile Customer inspection settlement with confirmed deposit deduction, report PDF, rating, and re-inspection trigger.*
+*Figure 3.72 — Mobile Customer inspection settlement with confirmed deposit deduction, report PDF, rating, and re-inspection trigger.*
+
+![Balance due after deposit and available payment methods](assets/screens/cus-payment-options.png)
+
+*Figure 3.73 — Balance due after deposit and available payment methods.*
 
 **Function Details**
 
@@ -901,7 +981,7 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Administrator finance and commission settings](assets/screens/admin-finance-settings.png)
 
-*Figure 3.55 — Administrator commission, contract deposit, and payment gateway configuration.*
+*Figure 3.74 — Administrator commission, contract deposit, and payment gateway configuration.*
 
 **Function Details**
 
@@ -924,7 +1004,7 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Manager inspector payout queue](assets/screens/mgr-payouts-clean.png)
 
-*Figure 3.56 — Manager Inspector payouts reconciliation queue.*
+*Figure 3.75 — Manager Inspector payouts reconciliation queue.*
 
 **Function Details**
 
@@ -948,7 +1028,7 @@ The table summarizes the domain's conceptual entities across identity, buildings
 
 ![Manager refunds and adjustments dialog](assets/screens/mgr-ws-refund-3bucket-modal.png)
 
-*Figure 3.57 — Manager refunds and adjustments workflow with contract-backed allocation.*
+*Figure 3.76 — Manager refunds and adjustments workflow with contract-backed allocation.*
 
 **Function Details**
 
@@ -968,7 +1048,11 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - **Function trigger**: A Customer or Manager opens a follow-up re-inspection against a completed inspection with a `Published` report; assigned Inspector verifies each prior finding three ways; Web and Mobile surface `Resolved` verdict expiry warnings.
 - **Actors**: Customer, Manager, Inspector, Admin.
 - **Function description**: Reuse `MF2`–`MF4` flows to verify physical remediation outcomes (`Resolved`, `Unresolved`, `Inconclusive`) on each originally confirmed defect, enforcing fresh in-session evidence and verdict validity windows.
-- **Screen layout**: Customer Inspections Re-inspection creation action, Before-vs-After defect verification cards, early `Resolved` verdict expiry banner on Web and Customer Mobile.
+- **Screen layout**: Customer Inspections Re-inspection creation action, Before-vs-After defect verification cards, verification results for each original defect.
+
+![Follow-up request for a completed inspection](assets/screens/cus-reinspection.png)
+
+*Figure 3.77 — Follow-up request for a completed inspection.*
 
 **Function Details**
 
@@ -977,7 +1061,7 @@ The table summarizes the domain's conceptual entities across identity, buildings
 - Editing verification verdicts is restricted to the assigned Inspector, refused while the re-inspection is still scheduled or in flight (must be `Field Completed`), and locked once a report version is submitted or published.
 - Marking any defect `Resolved` requires fresh evidence captured inside a **completed** field session **of that re-inspection**, taken during that session's start-to-end flight window and never reused from the original inspection.
 - A Resolved verdict remains valid for 90 days after verification. Expiry blocks report preparation, submission and publication until the Inspector verifies the finding again.
-- **Normal cases**: Customer schedules a post-remediation re-inspection from **Service Payment** on the original paid report, submits the linked follow-up service request through quotation, contract, and dispatch, and the Inspector completes a new field session with fresh evidence, marks defects `Resolved` with Before and After proof, and submits and publishes within the validity window.
+- **Normal cases**: Customer schedules a post-remediation re-inspection from **Service Payment** on the original paid report, submits the linked follow-up service request through quotation, contract, and dispatch, and the Inspector completes a new field session with fresh evidence, records fresh evidence for each resolved defect and submits the report. The Manager reviews and publishes it while the verification remains valid.
 - **Abnormal cases**: Creating a second active follow-up for the same source, creating a re-inspection from an incomplete inspection or as an Inspector, submitting `Resolved` without fresh in-session capture, editing after report submission, or attempting publication after verdict expiry fails closed.
 
 ---

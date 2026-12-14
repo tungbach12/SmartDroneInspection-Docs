@@ -1,4 +1,5 @@
 import unittest
+import re
 from itertools import pairwise
 from pathlib import Path
 from support import OFFICIAL, REPORTS, assert_word_export
@@ -22,7 +23,11 @@ class Report3Tests(unittest.TestCase):
             for image, caption in pairwise(export_report3.blocks(REPORTS))
             if image.kind == "image" and image.text.startswith("assets/screens/")
         ]
-        self.assertEqual(len(screen_pairs), 54)
+        self.assertEqual(len(screen_pairs), 74)
+        images = {image.text for image, _ in screen_pairs}
+        folder = REPORTS / "report-3-software-requirement-specification"
+        self.assertEqual(images, {p.relative_to(folder).as_posix()
+                                  for p in (folder / "assets/screens").glob("*.png")})
         for image, caption in screen_pairs:
             with self.subTest(image=image.text):
                 self.assertTrue(image.keep_with_next)
@@ -41,6 +46,32 @@ class Report3Tests(unittest.TestCase):
         entities = next(b.rows[1:] for b in blocks if b.kind == "table"
                         and len(b.rows) > 1 and b.rows[1][1] == "User Account")
         self.assertEqual([row[0] for row in entities], [str(n) for n in range(1, len(entities) + 1)])
+
+    def test_each_feature_has_requirements_screens_design_and_traceability(self):
+        root = REPORTS / "report-3-software-requirement-specification"
+        srs = (root / "03-functional-requirements.md").read_text(encoding="utf-8")
+        appendix = (root / "05-requirement-appendix.md").read_text(encoding="utf-8")
+        design = (REPORTS / "report-4-software-design-document" / "03-detailed-design.md").read_text(encoding="utf-8")
+        requirements = re.split(r"(?m)^### 3\.\d+ ", srs)[2:]
+        views = re.split(r"(?m)^### 3\.\d+ ", design)[1:]
+        self.assertEqual(len(requirements), 24)
+        self.assertEqual(len(views), 24)
+        for number, (section, view) in enumerate(zip(requirements, views), 1):
+            feature = f"FE-{number:02d}"
+            with self.subTest(feature=feature):
+                self.assertTrue(section.startswith(f"`{feature}`"))
+                for label in ("Function trigger", "Actors", "Function description", "Screen layout",
+                              "Function Details", "Normal cases", "Abnormal cases"):
+                    self.assertIn(f"**{label}**", section)
+                self.assertIn("](assets/screens/", section)
+                self.assertTrue(view.startswith(feature))
+                self.assertIn("**Class Specifications**", view)
+                self.assertIn(f"cls-fe-{number:02d}", view)
+                self.assertIn(f"seq-fe-{number:02d}", view)
+                rows = [line for line in appendix.splitlines() if line.startswith(f"| `{feature}` |")]
+                self.assertEqual(len(rows), 1)
+                self.assertIn(f"§3.{number + 1} |", rows[0])
+                self.assertRegex(rows[0], r"UC-\d{2}")
 
     def test_all_tables_use_dxa_widths_and_balanced_columns(self):
         from tempfile import TemporaryDirectory

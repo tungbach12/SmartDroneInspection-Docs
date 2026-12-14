@@ -53,8 +53,8 @@ The system use cases are organized into five role- and capability-focused UML vi
 
 | ID | Use Case | Actors | Use Case Description |
 | --- | --- | --- | --- |
-| UC-01 | Sign In and Manage Account | All Roles | Users securely sign in by password, one-time code, or Google, manage their personal account information, and end their own active sessions. |
-| UC-02 | Govern Platform Accounts, Building Categories, and Finance | Admin, Manager | Authorized platform staff manage platform accounts and the building asset category catalogue; Admin maintains pilot-licence classes, required drone-document configuration, Inspector rating criteria, finance settings, and AI inference settings. |
+| UC-01 | Sign In and Manage Account | All Roles | Users sign in with a password or a one-time code, update their profile and end their sessions. Customers can also sign in with Google on mobile. |
+| UC-02 | Govern Platform Accounts, Building Categories, and Finance | Admin | Admin manages platform accounts and the asset catalogue. Admin also maintains pilot-licence classes, required drone-document configuration, Inspector rating criteria, finance settings, and AI inference settings. |
 | UC-03 | Register Customer Account | Customer, public | A Customer provides account details and verifies the email address. After signing in, the Customer can add buildings. |
 | UC-04 | Manage Buildings and Reference Documents | Customer | Customers register and maintain their buildings and reference documents, and may retire buildings permanently from future scheduling while preserving historical records. Building locations are screened for prohibited airspace. |
 | UC-05 | Submit and Review Partner Inspector Application | Public, Inspector, Manager, Admin (read-only) | A prospective partner Inspector submits a public application with identity, pilot-licence details, and a licence scan. The Manager records the signed contract before approval or rejects the application with a reason (Admin has read-only oversight). An account is created only after approval; approval does not require drone ownership. |

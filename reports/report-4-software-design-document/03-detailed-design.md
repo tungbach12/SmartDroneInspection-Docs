@@ -469,7 +469,7 @@ RealtimeController supports live updates. A subscription identifies the authoriz
 
 *Figure 4.82 Notification Delivery Sequence*
 
-A recipient and event identity are used to deduplicate notifications. Opening a notification still requires access to the target record.
+PaymentOverdueNotificationListener builds a separate key for each occurrence and recipient. NotificationRepository flushes the alert so the unique constraint on the deduplication key can reject a repeated delivery. The existing alert retains its read state. Opening the link still requires access to the target inspection.
 
 #### 3.12.3 Notification Event Delivered Again Sequence
 
