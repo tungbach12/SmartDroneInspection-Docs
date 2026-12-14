@@ -170,18 +170,22 @@ These capabilities have no dedicated screen of their own; they run inside a user
 
 #### 3.1.5 Entity Relationship Diagram
 
-Figure 3.3 presents the conceptual Entity Relationship Diagram for the building-inspection domain across identity, buildings, partner onboarding, contracting, field operations, knowledge retrieval, reporting, ratings, and financial settlement. Report 4 explains how the system stores and links these records.
+A Customer can include several buildings in a request. Each Request Building links one building to that request. Accepting the quotation creates the planned visits (Service Occurrences). Each visit links the commercial terms to an inspection and its invoice.
 
-![Conceptual Entity Relationship Diagram (Chen)](assets/erd.png)
+![Business entities from building registration to payment](assets/diagrams/erd-business.png)
 
-*Figure 3.3 — Conceptual Entity Relationship Diagram (Chen).*
+*Figure 3.3 — Business entities for inspection requests, field work and settlement.*
 
-**Entities Description**
+A circle marks an optional relationship, a bar means one and a fork means many. For example, one inspection can have several reports as the Inspector submits revisions. The invoice and payment belong to the visit, so a report revision does not create a second charge.
+
+##### 3.1.5.1 Entities Description
+
+The diagram shows the main records in the inspection workflow. The table also covers supporting records for access, partner qualification, configuration, communication and review.
 
 | # | Entity | Description |
 | --- | --- | --- |
-| 1 | User Account | Platform account holding a single canonical role, security lockout state, and per-user preference for secondary AI vision fallback. |
-| 2 | Authentication Session | Active sign-in session tracking credential rotation and revocation state. |
+| 1 | User Account | An account with one role, a sign-in lock status and a preference for a second AI review of images. |
+| 2 | Authentication Session | A record of a sign-in and whether the user can still use that session. |
 | 3 | One-Time Verification Code | Short-lived verification code issued for registration, sign-in, or password reset with attempt limits and expiry. |
 | 4 | Audit Event | Attributable record of an important governance, commercial, operational, or financial decision with actor, action, target, and timestamp. |
 | 5 | Pilot Licence Class | Catalogue of recognized pilot-licence classes qualifying an Inspector for an aircraft weight category. |
@@ -205,9 +209,9 @@ Figure 3.3 presents the conceptual Entity Relationship Diagram for the building-
 | 23 | Inspection Report | Versioned inspection deliverable with lifecycle status, review feedback, advisory summary, and published PDF archive reference. |
 | 24 | Inspector Reliability Event | Assignment timeout or aborted-session reliability record attributed to an Inspector. |
 | 25 | Re-inspection Verification | Post-remediation verification outcome (`Resolved`, `Unresolved`, or `Inconclusive`) linking an original defect to fresh follow-up evidence and validity expiry. |
-| 26 | Service Request | One-time, recurring, or re-inspection request raised for a building by its owning Customer and managed by a claimed Manager. |
+| 26 | Service Request | One-time, recurring, or re-inspection request that a Customer submits for one or more of their buildings. A Manager claims the request. |
 | 27 | Service Quotation | Current VND quotation stating inspection scope, schedule window, required drone capabilities, and per-occurrence fee. |
-| 28 | Service Occurrence | Planned inspection visit materialized under an accepted service request, linking the commercial term to execution and settlement. |
+| 28 | Service Occurrence | A planned visit created when the Customer accepts a quotation. It links the agreed work and fee to the inspection and invoice. |
 | 29 | Order Chat Message | Commercial negotiation message and optional file attachments exchanged between Customer and assigned Manager. |
 | 30 | Partner Chat Message | Private pre-dispatch coordination message and optional attachments exchanged between assigned Manager and assigned Inspector. |
 | 31 | Inspection Chat Message | Site-access coordination message and optional attachments exchanged between Customer and assigned Inspector for an inspection. |
@@ -236,8 +240,6 @@ Figure 3.3 presents the conceptual Entity Relationship Diagram for the building-
 | 54 | Contract Template Version | A specific edition of a standard contract maintained by Admin. |
 | 55 | Contract Draft | A working agreement prepared for a service request using a selected template. |
 | 56 | Rating Criterion | Administrator-configured evaluation criterion scoped by rater role (Customer or Manager). |
-
-The table summarizes the domain's conceptual entities across identity, buildings, partner onboarding, commercial workflow, field operations, knowledge retrieval, reporting, ratings, and financial settlement.
 
 ### 3.2 `FE-01` — Account Authentication, OTP & 4-Role Access Control
 
