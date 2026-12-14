@@ -11,7 +11,7 @@ This folder is the maintained source of Report 3. It documents 24 features acros
 ## Sections
 
 - [Record of Changes](00-record-of-changes.md)
-- [Overall Description](01-overall-description.md)
+- [Product Overview](01-overall-description.md)
 - [User Requirements](02-user-requirements.md)
 - [Functional Requirements](03-functional-requirements.md)
 - [Non-Functional Requirements](04-non-functional-requirements.md)

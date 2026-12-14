@@ -9,21 +9,31 @@ source: "report3-software-requirement-specification.docx"
 
 ### 3.1 System Functional Overview
 
-SmartDroneInspection delivers twenty-four product features (`FE-01` to `FE-24`) organized under four connected main flows (`MF1` to `MF4`): identity, partner and drone onboarding, building assets, airspace map, and restricted-airspace advisories (`FE-01`–`FE-04`, `FE-06`–`FE-07`); service requests, checkpoints, quotations, signed agreements, dispatch, messaging, acceptance timeouts, and notifications (`FE-08`–`FE-12`); flight permits, live field sessions, evidence processing, AI defect detection, and `DroneKnowledgeAI` case and standard retrieval (`FE-13`–`FE-17`); and inspection report publication, acceptance, Sepay and VNPay checkout, payment documents, payouts, refunds, financial ledgers, and re-inspection verification (`FE-05`, `FE-18`–`FE-24`). The product scope is limited to **building structures**; every other infrastructure domain is excluded.
-
-The service is delivered through four web portals, one per login role, and a Customer mobile application. Each portal exposes only the navigation sections its role may reach; a section a role may not use has no route at all rather than being hidden in the interface.
+The system supports 24 features. The four web portals share a sign-in page. Customers can also use the mobile app. Access depends on the user’s role and, for individual records, ownership or assignment.
 
 #### 3.1.1 Screens Flow
 
-The application separates its four role-scoped Web portals from its Customer-only Mobile client. After authentication, each user lands strictly inside the portal or mobile navigation flow matching their canonical role (Admin, Manager, Customer, or Inspector).
+Each web diagram starts at sign-in and shows the menu available from the dashboard. The right-hand column lists the main pages, tabs or actions in each area. The mobile diagram starts with the five navigation tabs available after sign-in.
 
-![Web Application Screen Flow Diagram](assets/diagrams/screen-flow-web.png)
+![Admin web portal screen flow](assets/diagrams/screen-admin.png)
 
-*Figure 3.1 — Web Application Screen Flow across Public, Shared, Admin, Manager, Customer, and Inspector portals.*
+*Figure 3.1 — Screen flow for the Admin web portal.*
 
-![Mobile Application Screen Flow Diagram](assets/diagrams/screen-flow-mobile.png)
+![Manager web portal screen flow](assets/diagrams/screen-manager.png)
 
-*Figure 3.2 — Mobile Application Screen Flow (Customer App).*
+*Figure 3.2 — Screen flow for the Manager web portal.*
+
+![Customer web portal screen flow](assets/diagrams/screen-customer.png)
+
+*Figure 3.3 — Screen flow for the Customer web portal.*
+
+![Inspector web portal screen flow](assets/diagrams/screen-inspector.png)
+
+*Figure 3.4 — Screen flow for the Inspector web portal.*
+
+![Customer mobile app screen flow](assets/diagrams/screen-customer-mobile.png)
+
+*Figure 3.5 — Screen flow for the Customer mobile app.*
 
 #### 3.1.2 Screen Descriptions
 
@@ -174,7 +184,7 @@ A Customer can include several buildings in a request. Each Request Building lin
 
 ![Business entities from building registration to payment](assets/diagrams/erd-business.png)
 
-*Figure 3.3 — Business entities for inspection requests, field work and settlement.*
+*Figure 3.6 — Business entities for inspection requests, field work and settlement.*
 
 A circle marks an optional relationship, a bar means one and a fork means many. For example, one inspection can have several reports as the Inspector submits revisions. The invoice and payment belong to the visit, so a report revision does not create a second charge.
 
@@ -245,34 +255,34 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.2.1 Register and manage account access
 
+![Public landing page](assets/screens/public-landing.png)
+
+*Figure 3.7 — Public landing page.*
+
+![Customer account registration](assets/screens/public-register-customer.png)
+
+*Figure 3.8 — Customer registration with account details.*
+
+![Admin dashboard](assets/screens/admin-dashboard.png)
+
+*Figure 3.9 — Administrator dashboard.*
+
+![Administrator account directory](assets/screens/adm-platform-accounts.png)
+
+*Figure 3.10 — Administrator account directory.*
+
+![Administrator audit log](assets/screens/adm-audit-logs.png)
+
+*Figure 3.11 — Administrator audit log.*
+
+![Mobile Customer home](assets/screens/mob-home.png)
+
+*Figure 3.12 — Mobile Customer home.*
+
 - **Function trigger**: A Customer creates an account, a user signs in or manages their profile, or Admin manages access.
 - **Actors**: All Roles (Admin, Manager, Customer, Inspector); prospective Customer; automated identity service.
 - **Function description**: Authenticate users securely across web and mobile portals, maintain active session controls and lockout protection, and enforce strict four-role access and scope separation across every role workspace and service action.
 - **Screen layout**: Public landing, customer registration, credential and email OTP sign-in, password reset, Admin platform accounts console, and Account settings (`Profile`, `Security`, and `Notification` tabs).
-
-![Public landing page](assets/screens/public-landing.png)
-
-*Figure 3.4 — Public landing page.*
-
-![Customer account registration](assets/screens/public-register-customer.png)
-
-*Figure 3.5 — Customer registration with account details.*
-
-![Admin dashboard](assets/screens/admin-dashboard.png)
-
-*Figure 3.6 — Administrator dashboard.*
-
-![Administrator account directory](assets/screens/adm-platform-accounts.png)
-
-*Figure 3.7 — Administrator account directory.*
-
-![Administrator audit log](assets/screens/adm-audit-logs.png)
-
-*Figure 3.8 — Administrator audit log.*
-
-![Mobile Customer home](assets/screens/mob-home.png)
-
-*Figure 3.9 — Mobile Customer home.*
 
 **Function Details**
 
@@ -292,22 +302,22 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.3.1 Review a partner application
 
+![Partner Inspector application](assets/screens/public-register-inspector.png)
+
+*Figure 3.13 — Public partner Inspector application.*
+
+![Manager onboarding reviews](assets/screens/admin-onboarding-reviews.png)
+
+*Figure 3.14 — Administrator view of Inspector applications.*
+
+![Partner inspectors roster](assets/screens/manager-partner-inspectors.png)
+
+*Figure 3.15 — Manager partner Inspector roster.*
+
 - **Function trigger**: A prospective partner Inspector submits a public application, or Manager reviews it, records the signed partner contract, or updates qualification records (Admin retains read-only visibility).
 - **Actors**: Public applicant, Manager, Inspector, Admin (read-only view).
 - **Function description**: Admit qualified partner drone pilots through a platform-reviewed self-service application (requiring identity verification and pilot licence credentials prior to account approval) and maintain pilot licence classes, expiry dates, scans, signed partner contracts, and flight logs.
 - **Screen layout**: Multi-step public Inspector application form, Onboarding Reviews queue (`Inspector Applications` tab), Partner Inspectors roster, Admin UAV Licence Classes screen, and Inspector profile security and qualification panel. The application keeps the illustration visible as the form scrolls on desktop and presents the form in a single column on mobile.
-
-![Partner Inspector application](assets/screens/public-register-inspector.png)
-
-*Figure 3.10 — Public partner Inspector application.*
-
-![Manager onboarding reviews](assets/screens/admin-onboarding-reviews.png)
-
-*Figure 3.11 — Administrator view of Inspector applications.*
-
-![Partner inspectors roster](assets/screens/manager-partner-inspectors.png)
-
-*Figure 3.12 — Manager partner Inspector roster.*
 
 **Function Details**
 
@@ -330,34 +340,34 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.4.1 Qualify an Inspector’s drone
 
+![Administrator flight-document configuration](assets/screens/adm-flight-config-documents.png)
+
+*Figure 3.16 — Administrator flight-document configuration.*
+
+![Flight checklists](assets/screens/adm-checklists.png)
+
+*Figure 3.17 — Flight checklists.*
+
+![Drone features and safety options](assets/screens/adm-features.png)
+
+*Figure 3.18 — Drone features and safety options.*
+
+![Inspector drone inventory](assets/screens/ins-my-drones.png)
+
+*Figure 3.19 — Inspector drone inventory.*
+
+![Aircraft specifications and supporting documents for drone registration](assets/screens/ins-drone-application.png)
+
+*Figure 3.20 — Aircraft specifications and supporting documents for drone registration.*
+
+![Drone applications and their review status](assets/screens/mgr-drone-applications.png)
+
+*Figure 3.21 — Drone applications and their review status.*
+
 - **Function trigger**: An approved Inspector submits, renews, maintains, or retires an owned drone, or Admin configures required drone documents and capability checklists, or Manager reviews a pending drone application (Admin retains read-only queue visibility).
 - **Actors**: Inspector, Manager, Admin (configuration and read-only view).
 - **Function description**: Maintain administrator-configurable drone compliance rules and allow partner Inspectors to register owned drones with photographs, outdoor capabilities, and required documents for Manager review prior to mission dispatch.
 - **Screen layout**: Inspector `My drones` fleet inventory and registration modal, Onboarding Reviews `Drone Registrations` tab, and Admin Flight & Drone Configuration (`Required Documents` and feature checklist tabs).
-
-![Administrator flight-document configuration](assets/screens/adm-flight-config-documents.png)
-
-*Figure 3.13 — Administrator flight-document configuration.*
-
-![Flight checklists](assets/screens/adm-checklists.png)
-
-*Figure 3.14 — Flight checklists.*
-
-![Drone features and safety options](assets/screens/adm-features.png)
-
-*Figure 3.15 — Drone features and safety options.*
-
-![Inspector drone inventory](assets/screens/ins-my-drones.png)
-
-*Figure 3.16 — Inspector drone inventory.*
-
-![Aircraft specifications and supporting documents for drone registration](assets/screens/ins-drone-application.png)
-
-*Figure 3.17 — Aircraft specifications and supporting documents for drone registration.*
-
-![Drone applications and their review status](assets/screens/mgr-drone-applications.png)
-
-*Figure 3.18 — Drone applications and their review status.*
 
 **Function Details**
 
@@ -378,14 +388,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.5.1 Check a building location
 
+![Map picker with a location inside a no-fly zone](assets/screens/cus-airspace-map.png)
+
+*Figure 3.22 — Map picker with a location inside a no-fly zone.*
+
 - **Function trigger**: A Customer adds a building or changes its location.
 - **Actors**: Customer, Manager, Inspector and Admin.
 - **Function description**: Screen building and mission coordinates against platform-configured prohibited (`No-Fly Zone`), restricted (`Restricted Zone`), and clear (`Clear Zone`) airspace regions using interactive maps on Web and Mobile alongside platform distance checks.
 - **Screen layout**: Building location picker and airspace summary.
-
-![Map picker with a location inside a no-fly zone](assets/screens/cus-airspace-map.png)
-
-*Figure 3.19 — Map picker with a location inside a no-fly zone.*
 
 **Function Details**
 
@@ -402,22 +412,22 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.6.1 Review payment history
 
+![Manager financial history](assets/screens/mgr-finance-history.png)
+
+*Figure 3.23 — Manager financial history.*
+
+![Manager revenue ledger with payment type filter](assets/screens/mgr-revenue-type-open.png)
+
+*Figure 3.24 — Manager Revenue & cashflow ledger with payment-type filter open.*
+
+![Customer payment history ledger](assets/screens/cus-finance-history.png)
+
+*Figure 3.25 — Customer Billing & Payments showing upfront contract deposits and flight settlements.*
+
 - **Function trigger**: An authenticated Customer, Inspector, or Manager opens their role-scoped financial history view or inspects per-occurrence invoice, payment, and payout summaries.
 - **Actors**: Customer, Inspector, Manager.
 - **Function description**: Provide each non-admin operational role with a dedicated, permission-scoped financial ledger tracking Customer deposits, settlements, and downloadable receipts, Inspector mission earnings and net payouts, and Platform Manager revenue, earned commissions, payouts, and refund adjustments.
 - **Screen layout**: Dedicated role-scoped Financial History ledger pages and occurrence financial detail panels across Customer, Inspector, and Manager portals.
-
-![Manager financial history](assets/screens/mgr-finance-history.png)
-
-*Figure 3.20 — Manager financial history.*
-
-![Manager revenue ledger with payment type filter](assets/screens/mgr-revenue-type-open.png)
-
-*Figure 3.21 — Manager Revenue & cashflow ledger with payment-type filter open.*
-
-![Customer payment history ledger](assets/screens/cus-finance-history.png)
-
-*Figure 3.22 — Customer Billing & Payments showing upfront contract deposits and flight settlements.*
 
 **Function Details**
 
@@ -437,26 +447,26 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.7.1 Maintain a building record
 
+![Administrator building category catalog](assets/screens/adm-asset-catalog.png)
+
+*Figure 3.26 — Administrator building category catalog.*
+
+![Customer buildings](assets/screens/client-assets.png)
+
+*Figure 3.27 — Customer building inventory.*
+
+![Customer building detail](assets/screens/cus-asset-detail.png)
+
+*Figure 3.28 — Customer building detail.*
+
+![Building registration and location selection](assets/screens/cus-new-asset.png)
+
+*Figure 3.29 — Building registration and location selection.*
+
 - **Function trigger**: Admin maintains building categories. Customer creates, updates, uploads reference documents for, or retires a building. Manager or Admin views authorized building records.
 - **Actors**: Customer, Admin, Manager.
 - **Function description**: Maintain the building-only asset inventory, structural specifications, plain-text ownership metadata, and duplicate-free engineering reference documents under the airspace gate.
 - **Screen layout**: Customer `Assets` register and detail view, New or Edit Building modal, Admin `Asset Catalog` and category dialog, and Admin and Manager building directories.
-
-![Administrator building category catalog](assets/screens/adm-asset-catalog.png)
-
-*Figure 3.23 — Administrator building category catalog.*
-
-![Customer buildings](assets/screens/client-assets.png)
-
-*Figure 3.24 — Customer building inventory.*
-
-![Customer building detail](assets/screens/cus-asset-detail.png)
-
-*Figure 3.25 — Customer building detail.*
-
-![Building registration and location selection](assets/screens/cus-new-asset.png)
-
-*Figure 3.26 — Building registration and location selection.*
 
 **Function Details**
 
@@ -474,14 +484,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.8.1 Review a restricted location
 
+![Restricted Zone advisory on a Customer request during scheduling](assets/screens/cus-restricted.png)
+
+*Figure 3.30 — Restricted Zone advisory on a Customer request during scheduling.*
+
 - **Function trigger**: A Customer chooses a building location inside restricted airspace.
 - **Actors**: Prospective Customer, Customer, Manager, Inspector, System.
 - **Function description**: Explain which flight restrictions affect the selected building and when a permit is required.
 - **Screen layout**: The location picker presents the advisory. The building and request views retain the warning.
-
-![Restricted Zone advisory on a Customer request during scheduling](assets/screens/cus-restricted.png)
-
-*Figure 3.27 — Restricted Zone advisory on a Customer request during scheduling.*
 
 **Function Details**
 
@@ -497,34 +507,34 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.9.1 Prepare a request and quotation
 
+![Master price catalog](assets/screens/adm-prices.png)
+
+*Figure 3.31 — Master price catalog.*
+
+![Customer service requests](assets/screens/cus-service-requests.png)
+
+*Figure 3.32 — Customer service requests.*
+
+![Mobile Customer service requests](assets/screens/mob-requests.png)
+
+*Figure 3.33 — Mobile Customer service requests.*
+
+![Manager service requests](assets/screens/manager-service-requests.png)
+
+*Figure 3.34 — Manager service request queue.*
+
+![Customer selection of buildings and inspection dates](assets/screens/cus-new-request.png)
+
+*Figure 3.35 — Customer selection of buildings and inspection dates.*
+
+![Quotation scope and inspection items by building](assets/screens/mgr-prepare-quote.png)
+
+*Figure 3.36 — Quotation scope and inspection items by building.*
+
 - **Function trigger**: Admin configures default inspection checkpoints for building categories. Customer creates a one-time or recurring request for an active building; an active Manager claims it (or Admin assigns or reassigns Manager ownership); and the Manager configures per-request checkpoints and issues or updates a VND quotation.
 - **Actors**: Customer, Manager, Admin (category checkpoint catalog and assignment oversight only).
 - **Function description**: Govern category-seeded and per-request inspection checkpoints alongside one-time and recurring inspection demand with deterministic scheduling bounds, single-Manager request ownership, and active VND quotation negotiation.
 - **Screen layout**: Admin `Asset Catalog` category-checkpoint editor, five-column Manager request list (`Request & Asset`, `Customer`, `Schedule`, `Stage`, `Action`) with service-type chip, compact time range (`08:00 – 17:00`), occurrence count summary, role-scoped non-collapsible Request Summary card with clickable `Asset`, `Checkpoints`, `Customer`, and `Inspector` read-only modals, immediate detail opening after Manager claim, quote summary card, and streamlined Manager `Request review` and quote workspace embedding a compact single-row **Inspection Checkpoints** summary and popup configurator.
-
-![Master price catalog](assets/screens/adm-prices.png)
-
-*Figure 3.28 — Master price catalog.*
-
-![Customer service requests](assets/screens/cus-service-requests.png)
-
-*Figure 3.29 — Customer service requests.*
-
-![Mobile Customer service requests](assets/screens/mob-requests.png)
-
-*Figure 3.30 — Mobile Customer service requests.*
-
-![Manager service requests](assets/screens/manager-service-requests.png)
-
-*Figure 3.31 — Manager service request queue.*
-
-![Customer selection of buildings and inspection dates](assets/screens/cus-new-request.png)
-
-*Figure 3.32 — Customer selection of buildings and inspection dates.*
-
-![Quotation scope and inspection items by building](assets/screens/mgr-prepare-quote.png)
-
-*Figure 3.33 — Quotation scope and inspection items by building.*
 
 **Function Details**
 
@@ -549,42 +559,42 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.10.1 Record the agreement and dispatch inspections
 
+![Contract templates](assets/screens/adm-contract-templates.png)
+
+*Figure 3.37 — Contract templates.*
+
+![Contract history](assets/screens/adm-contract-history.png)
+
+*Figure 3.38 — Contract history.*
+
+![Legal basis and terms in Record contract](assets/screens/mgr-terms.png)
+
+*Figure 3.39 — Manager reviews Legal basis & terms in Record contract.*
+
+![Manager signed contract and 30% deposit summary](assets/screens/mgr-request-record-contract.png)
+
+*Figure 3.40 — Manager signed contract scan management and 30% deposit settlement summary.*
+
+![Manager occurrence schedule and dispatch controls](assets/screens/mgr-request-quote-dispatch.png)
+
+*Figure 3.41 — Manager occurrence schedule and dispatch controls.*
+
+![Administrator operations and dispatch rules](assets/screens/adm-platform-settings-ops.png)
+
+*Figure 3.42 — Administrator operations and dispatch scheduling rules.*
+
+![Quotation total and deposit terms before acceptance](assets/screens/cus-review-quote.png)
+
+*Figure 3.43 — Quotation total and deposit terms before acceptance.*
+
+![Eligible Inspectors and aircraft for an occurrence](assets/screens/mgr-eligible-pairs.png)
+
+*Figure 3.44 — Eligible Inspectors and aircraft for an occurrence.*
+
 - **Function trigger**: A Customer accepts the active VND quotation, Manager uploads the executed offline paper contract scan, and Manager dispatches eligible Inspector and drone pairs to materialized occurrences (or recovers an aborted field session).
 - **Actors**: Customer, Manager, Inspector, Automated System.
 - **Function description**: Lock accepted commercial terms into an immutable snapshot, materialize recurring inspection occurrences, record offline signed paper contracts, collect non-refundable online contract deposits via Sepay VietQR or VNPay with downloadable official PDF deposit receipt proof, and dispatch qualified Inspectors and owned drones without cross-customer double-booking.
 - **Screen layout**: Quote acceptance action with configured contract deposit preview, four-stage Contract Lifecycle Stepper, Signed Paper Contract card, Contract Deposit card (`View receipt` and `Download` PDF actions, Sepay VietQR or VNPay checkout, pending order cancellation, and transaction summary), Step 4 Customer crew-dispatch tracking guidance with direct `Messages` action, Partner Candidate selection panel (search by Inspector name, drone model, or serial number; `Filters` for `Eligibility`, `Altitude` covering `Any altitude`, `Meets structure height`, or `Minimum ceiling` in metres, `Capability`, `Rating`, and `Sort by` for `Default order` or `Highest rated first`; unavailable-pair disclosure; and detail modal covering `Eligibility checks`, `Capability fit`, `Declines`, and `Aborts`), `Apply to remaining (N)` bulk modal, `Assign another team` decline-recovery action, and Manager abort recovery dialog (`Reschedule`, `Reassign`, `Cancel`).
-
-![Contract templates](assets/screens/adm-contract-templates.png)
-
-*Figure 3.34 — Contract templates.*
-
-![Contract history](assets/screens/adm-contract-history.png)
-
-*Figure 3.35 — Contract history.*
-
-![Legal basis and terms in Record contract](assets/screens/mgr-terms.png)
-
-*Figure 3.36 — Manager reviews Legal basis & terms in Record contract.*
-
-![Manager signed contract and 30% deposit summary](assets/screens/mgr-request-record-contract.png)
-
-*Figure 3.37 — Manager signed contract scan management and 30% deposit settlement summary.*
-
-![Manager occurrence schedule and dispatch controls](assets/screens/mgr-request-quote-dispatch.png)
-
-*Figure 3.38 — Manager occurrence schedule and dispatch controls.*
-
-![Administrator operations and dispatch rules](assets/screens/adm-platform-settings-ops.png)
-
-*Figure 3.39 — Administrator operations and dispatch scheduling rules.*
-
-![Quotation total and deposit terms before acceptance](assets/screens/cus-review-quote.png)
-
-*Figure 3.40 — Quotation total and deposit terms before acceptance.*
-
-![Eligible Inspectors and aircraft for an occurrence](assets/screens/mgr-eligible-pairs.png)
-
-*Figure 3.41 — Eligible Inspectors and aircraft for an occurrence.*
 
 **Function Details**
 
@@ -608,18 +618,18 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.11.1 Exchange messages with a participant
 
+![Manager request conversations](assets/screens/mgr-messages.png)
+
+*Figure 3.45 — Manager request conversations.*
+
+![Customer conversations about an inspection request](assets/screens/cus-messages.png)
+
+*Figure 3.46 — Customer conversations about an inspection request.*
+
 - **Function trigger**: Customer and assigned Manager exchange pre-contract commercial messages on a request; Customer and assigned Inspector exchange per-inspection site-access messages on a dispatched occurrence; or the assigned Manager and an assigned or active Partner Inspector coordinate execution details in a private per-request **Partner Chat**.
 - **Actors**: Customer, Manager, Inspector.
 - **Function description**: Provide strictly isolated contextual chat channels — commercial **Order Chat** (Customer ↔ assigned Manager), operational **Inspection Chat** (Customer ↔ assigned Inspector), and partner coordination **Partner Chat** (assigned Manager ↔ assigned Inspector per service request) — with verified attachment validation and read receipts.
 - **Screen layout**: Unified Customer `Messages` inbox switching between `Service requests` (Order Chat) and `Inspector` (Inspection Chat) tabs; Manager `Messages` inbox switching between `Customers` (Order Chat) and `Inspectors` (Partner Chat) tabs plus a Step 4 Dispatch `Messages` entry; Inspector `Messages` inbox switching between `Customers` (Inspection Chat) and `Managers` (Partner Chat) tabs; and Customer Mobile chat screens.
-
-![Manager request conversations](assets/screens/mgr-messages.png)
-
-*Figure 3.42 — Manager request conversations.*
-
-![Customer conversations about an inspection request](assets/screens/cus-messages.png)
-
-*Figure 3.43 — Customer conversations about an inspection request.*
 
 **Function Details**
 
@@ -639,34 +649,34 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.12.1 Respond to an assignment
 
+![Manager inspection queue](assets/screens/mgr-inspections.png)
+
+*Figure 3.47 — Manager inspection queue.*
+
+![Inspector inspection queue](assets/screens/ins-inspections.png)
+
+*Figure 3.48 — Inspector inspection queue.*
+
+![Pending assignment with acceptance and decline actions](assets/screens/ins-assignment.png)
+
+*Figure 3.49 — Pending assignment with acceptance and decline actions.*
+
+![Inspector calendar and scheduled inspections](assets/screens/ins-calendar.png)
+
+*Figure 3.50 — Inspector calendar and scheduled inspections.*
+
+![Inspection schedule and crew availability](assets/screens/mgr-reschedule.png)
+
+*Figure 3.51 — Inspection schedule and crew availability.*
+
+![Eligible replacement crews for the proposed window](assets/screens/mgr-change-crew.png)
+
+*Figure 3.52 — Eligible replacement crews for the proposed window.*
+
 - **Function trigger**: A dispatched inspection remains awaiting partner acceptance longer than the administrator-configured acceptance window without an Inspector response, or Admin updates the timeout setting.
 - **Actors**: Admin, Manager, Inspector, System.
 - **Function description**: Enforce a bounded response deadline for partner inspection assignments so unaccepted missions automatically release crew schedules and escalate back to the owning Manager.
 - **Screen layout**: Admin Operations Settings (`1–720` hours, default `24`h), Inspector assignment accept and decline actions, workspace `Need help?` Manager escalation, Manager contracts and inspections warning badges, and escalation deep-link notifications.
-
-![Manager inspection queue](assets/screens/mgr-inspections.png)
-
-*Figure 3.44 — Manager inspection queue.*
-
-![Inspector inspection queue](assets/screens/ins-inspections.png)
-
-*Figure 3.45 — Inspector inspection queue.*
-
-![Pending assignment with acceptance and decline actions](assets/screens/ins-assignment.png)
-
-*Figure 3.46 — Pending assignment with acceptance and decline actions.*
-
-![Inspector calendar and scheduled inspections](assets/screens/ins-calendar.png)
-
-*Figure 3.47 — Inspector calendar and scheduled inspections.*
-
-![Inspection schedule and crew availability](assets/screens/mgr-reschedule.png)
-
-*Figure 3.48 — Inspection schedule and crew availability.*
-
-![Eligible replacement crews for the proposed window](assets/screens/mgr-change-crew.png)
-
-*Figure 3.49 — Eligible replacement crews for the proposed window.*
 
 **Function Details**
 
@@ -684,14 +694,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.13.1 Review operational alerts
 
+![Customer notification centre](assets/screens/cus-notifications.png)
+
+*Figure 3.53 — Customer notification centre.*
+
 - **Function trigger**: Operational lifecycle events occur across contracts and finance (request created, Manager assigned, reassigned, or unassigned, quote issued, updated, or accepted, signed contract uploaded with upfront deposit reminder, online contract deposit settled notifying Customer, assigned Manager, and active Admins, report accepted, payout settled, refund or receivable updated), inspections and reports (assignment issued notifying both assigned Inspector and owning Customer, assignment accepted, declined, cancelled, timed out, rescheduled, or overdue, flight permit uploaded, field session completed or aborted, video processing ready or failed, report submitted, returned, withdrawn or published, clarification requested, Inspector rated), fleet and onboarding (drone submitted, approved, or rejected, 30-, 7- and 0-day drone registration and pilot-licence expiry reminders, partner application updated, approved, or rejected), or account security (account status or role change, password change or reset, bulk session revocation), or a user opens Notifications or chat inboxes.
 - **Actors**: All Login Roles (Admin, Manager, Customer, Inspector), System.
 - **Function description**: Deliver reliable, deduplicated, role- and scope-isolated in-app notifications, bulk mark-all-as-read synchronization, localized unread counters across all three chat channels and in-app alerts, and critical email notices for onboarding, expiry, and security events.
 - **Screen layout**: Top-bar Notification Bell unread badge and popover, localized Notifications inbox on Web and Customer Mobile, category badges, **Mark all as read** action (covering in-app alerts and all three chat channels), and role-appropriate deep links to the linked record.
-
-![Customer notification centre](assets/screens/cus-notifications.png)
-
-*Figure 3.50 — Customer notification centre.*
 
 **Function Details**
 
@@ -710,14 +720,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.14.1 Document a flight permit
 
+![Inspector flight permit stage](assets/screens/ins-ws-permit.png)
+
+*Figure 3.54 — Inspector flight permit stage.*
+
 - **Function trigger**: An assigned Inspector uploads or replaces the aviation flight permit in Workspace Stage 1; a drone change or an out-of-window reschedule invalidates the current permit and requires an inspector re-upload.
 - **Actors**: Inspector (uploader and accountable self-attestor), Manager, Admin (read-only view and audit trail), System.
 - **Function description**: Enforce documented mission flight-permit submission (`<= 25 MB`, verified file signature and integrity checksum, structured permit metadata). The assigned Inspector uploads the permit and is responsible for it; the upload becomes effective immediately once validation passes, with no Manager or Admin approval. A valid, effective permit gates the start of any on-site field session, and Manager and Admin access is limited to read-only viewing and the audit trail.
 - **Screen layout**: Inspector Workspace Stage 1 has the permit upload and validation card (**Save flight permit**, **View permit document**, and **Replace permit**) plus workspace header **Need help?** escalation to the assigned Manager. Manager and Admin can read the permit and audit trail.
-
-![Inspector flight permit stage](assets/screens/ins-ws-permit.png)
-
-*Figure 3.51 — Inspector flight permit stage.*
 
 **Function Details**
 
@@ -737,42 +747,42 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.15.1 Record field work
 
+![Flight telemetry connection](assets/screens/ins-bridge.png)
+
+*Figure 3.55 — Flight telemetry connection.*
+
+![Inspector pre-flight checklist](assets/screens/ins-ws-preflight.png)
+
+*Figure 3.56 — Inspector pre-flight checklist.*
+
+![Inspector field session](assets/screens/ins-ws-flightsession.png)
+
+*Figure 3.57 — Inspector field session.*
+
+![Inspector post-flight checks](assets/screens/ins-ws-postflight.png)
+
+*Figure 3.58 — Inspector post-flight checks.*
+
+![Manager field audit](assets/screens/mgr-ws-audit.png)
+
+*Figure 3.59 — Manager field audit.*
+
+![Flight logs](assets/screens/adm-flight-logs.png)
+
+*Figure 3.60 — Flight logs.*
+
+![Customer inspection progress](assets/screens/cus-inspection-tracking.png)
+
+*Figure 3.61 — Customer inspection progress before Manager publication.*
+
+![Mobile Customer inspection progress](assets/screens/mob-inspection-detail.png)
+
+*Figure 3.62 — Mobile Customer inspection progress.*
+
 - **Function trigger**: Assigned Inspector completes pre-flight checklist and starts, completes, or aborts a field session, connects read-only `SmartDroneHub` flight telemetry, imports an offline log, submits a manual flight declaration, or users open Dashboards and Calendar.
 - **Actors**: Inspector, Manager, Customer, Admin, `SmartDroneHub`.
 - **Function description**: Execute accountable on-site field sessions gated by valid inspector-uploaded permits and safety checklists, capture read-only flight telemetry, traces, and mission MP4 video (or log and manual fallbacks without fabrication), handle aborts, and surface operational schedule and dashboard views.
 - **Screen layout**: Pre-flight safety checklist tab, Flight Operation console (with live `SmartDroneHub` telemetry and gimbal status), Post-flight target building checkpoint verification, four-role Dashboards, and the Inspector Schedule Calendar.
-
-![Flight telemetry connection](assets/screens/ins-bridge.png)
-
-*Figure 3.52 — Flight telemetry connection.*
-
-![Inspector pre-flight checklist](assets/screens/ins-ws-preflight.png)
-
-*Figure 3.53 — Inspector pre-flight checklist.*
-
-![Inspector field session](assets/screens/ins-ws-flightsession.png)
-
-*Figure 3.54 — Inspector field session.*
-
-![Inspector post-flight checks](assets/screens/ins-ws-postflight.png)
-
-*Figure 3.55 — Inspector post-flight checks.*
-
-![Manager field audit](assets/screens/mgr-ws-audit.png)
-
-*Figure 3.56 — Manager field audit.*
-
-![Flight logs](assets/screens/adm-flight-logs.png)
-
-*Figure 3.57 — Flight logs.*
-
-![Customer inspection progress](assets/screens/cus-inspection-tracking.png)
-
-*Figure 3.58 — Customer inspection progress before Manager publication.*
-
-![Mobile Customer inspection progress](assets/screens/mob-inspection-detail.png)
-
-*Figure 3.59 — Mobile Customer inspection progress.*
 
 **Function Details**
 
@@ -793,18 +803,18 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.16.1 Organize field evidence
 
+![Media and compression settings](assets/screens/adm-media.png)
+
+*Figure 3.63 — Media and compression settings.*
+
+![Inspector evidence workspace](assets/screens/ins-ws-evidence.png)
+
+*Figure 3.64 — Inspector evidence workspace.*
+
 - **Function trigger**: Assigned Inspector selects an upload category, uploads photographs or large MP4 videos, reassigns a capture category, promotes video keyframes, or authorized users view thumbnails or stream playback via scoped tickets.
 - **Actors**: Inspector, Manager, Customer, Admin, System.
 - **Function description**: Handle reliable field photograph and large MP4 video intake organized by inspection category (`Upload category` or `Others (Uncategorized)`), with capture-metadata preservation, image normalization, resumable chunked uploads, background playback transcoding, duplicate filename auto-numbering, and secure time-limited media streaming.
 - **Screen layout**: Inspector Workspace Stage 5 (`Field Evidence`) with `Upload category` selector (`Others (Uncategorized)` option), `Choose files` and `Upload` controls, underline category scope tabs, capture search and filters (`File type`, `Evidence status`), single active capture preview bar (`View on map`, `Move to category`, `Delete evidence`), and video player with keyframe capture dialog.
-
-![Media and compression settings](assets/screens/adm-media.png)
-
-*Figure 3.60 — Media and compression settings.*
-
-![Inspector evidence workspace](assets/screens/ins-ws-evidence.png)
-
-*Figure 3.61 — Inspector evidence workspace.*
 
 **Function Details**
 
@@ -824,18 +834,18 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.17.1 Confirm inspection findings
 
+![Inspector inspection workspace — findings](assets/screens/inspector-ws-findings.png)
+
+*Figure 3.65 — Inspection workspace findings review.*
+
+![Evidence awaiting image analysis](assets/screens/ins-detection.png)
+
+*Figure 3.66 — Evidence awaiting image analysis.*
+
 - **Function trigger**: Assigned Inspector triggers batch, single-image, or video-frame detection, filters candidates, edits, accepts, rejects, or adds manual findings, or confirms the findings baseline; or Admin configures AI threshold.
 - **Actors**: Inspector, Admin, Automated Defect Detection Service, Optional Secondary Vision Fallback.
 - **Function description**: Run automated building-defect detection across five structural defect classes (`crack`, `leakage`, `abscission`, `corrosion`, `bulge`) with optional secondary Vision fallback and require explicit Inspector human confirmation before findings become official.
 - **Screen layout**: Stage 6 (`Defect Findings`) underline category scope tabs, unified `Search captures & findings` field, segmented status filter bar (`All active`, `Unconfirmed`, `Confirmed`, `Removed`), `Draft all notes` and `Analyze all images` actions, compact capture-grouped cards (`Move to category`, progressive `+ Location`, `Show detected regions`, finding rows), Admin `AI Settings` (`70%` default threshold), and Profile vision-fallback opt-out toggle.
-
-![Inspector inspection workspace — findings](assets/screens/inspector-ws-findings.png)
-
-*Figure 3.62 — Inspection workspace findings review.*
-
-![Evidence awaiting image analysis](assets/screens/ins-detection.png)
-
-*Figure 3.63 — Evidence awaiting image analysis.*
 
 **Function Details**
 
@@ -855,14 +865,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.18.1 Draft notes from relevant sources
 
+![Expanded AI Executive Summary and recommended actions in a published report](assets/screens/cus-ai-summary.png)
+
+*Figure 3.67 — Expanded AI Executive Summary and recommended actions in a published report.*
+
 - **Function trigger**: Inspector views finding references or clicks `Draft note with AI` or batch `Draft all notes`, or generates an inspection report's AI Executive Summary, or Customer opens Mobile inspection detail, or a report publishes.
 - **Actors**: Inspector, Customer, Manager, Admin, Automated System (`DroneKnowledgeAI`, Advisory Narrative Service).
 - **Function description**: Ground Inspector finding notes and report summaries in customer-isolated historical defect cases and seeded engineering standards (`TCVN 9343:2012`, `TCVN 9361:2012`, `EN 1504-9`, `ISO 12944-5`, `ASTM C1583`) using multilingual semantic similarity with automatic keyword-matching fallback.
 - **Screen layout**: Finding-card `Draft note with AI` button and collapsed `References` disclosure, toolbar `Draft all notes (N)`, report `AI Executive Summary` with `Matched Cases & Standards` footer, and Customer Mobile collapsible matched-references strip.
-
-![Expanded AI Executive Summary and recommended actions in a published report](assets/screens/cus-ai-summary.png)
-
-*Figure 3.64 — Expanded AI Executive Summary and recommended actions in a published report.*
 
 **Function Details**
 
@@ -879,18 +889,18 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.19.1 Submit and publish a report
 
+![Manager report review](assets/screens/manager-ws-review.png)
+
+*Figure 3.68 — Manager report decision and publication readiness.*
+
+![Inspector review of a submitted report and withdrawal action](assets/screens/ins-ws-report.png)
+
+*Figure 3.69 — Inspector review of a submitted report and withdrawal action.*
+
 - **Function trigger**: Assigned Inspector opens Report tab, prepares and submits a report version after findings confirmation, or an independent Manager approves, publishes, or returns a submitted version (Admin retains read-only visibility), or an authorized reader downloads the rendered PDF.
 - **Actors**: Inspector, Manager, Customer, Admin (read-only view).
 - **Function description**: Consistently compile versioned inspection reports from confirmed findings and field telemetry, enforce independent non-author Manager review (`Submitted`, `Returned`, `Published`, `Superseded`), publish immutable official versions, and generate A4 PDFs on demand without buffering video bytes.
 - **Screen layout**: Stage 7 (`Report` authoring panel with single-shot advisory narrative draft and PDF preview), Manager `Reports` review queue, Manager Workspace `Review` screen (Approve, Return-with-Reason, and Publish; Admin sees read-only inspection without decision actions), and Customer `Reports` archive.
-
-![Manager report review](assets/screens/manager-ws-review.png)
-
-*Figure 3.65 — Manager report decision and publication readiness.*
-
-![Inspector review of a submitted report and withdrawal action](assets/screens/ins-ws-report.png)
-
-*Figure 3.66 — Inspector review of a submitted report and withdrawal action.*
 
 **Function Details**
 
@@ -907,26 +917,26 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.20.1 Accept a report or request clarification
 
+![Customer view of the published report](assets/screens/cus-inspection-report.png)
+
+*Figure 3.70 — Customer view of the published report.*
+
+![Mobile Customer published report](assets/screens/mob-inspection-report.png)
+
+*Figure 3.71 — Mobile Customer published report.*
+
+![Rating criteria](assets/screens/adm-ratings.png)
+
+*Figure 3.72 — Rating criteria.*
+
+![Performance criteria and optional Customer comments](assets/screens/cus-rating.png)
+
+*Figure 3.73 — Performance criteria and optional Customer comments.*
+
 - **Function trigger**: An owning Customer inspects a published inspection report version on Web or Mobile and chooses to accept the official deliverable or request clarification or revision before acceptance.
 - **Actors**: Customer, Manager, Inspector.
 - **Function description**: Record explicit Customer acceptance of a specific published report version to unlock billing settlement, and restrict pre-acceptance clarification requests strictly to the owning Customer account.
 - **Screen layout**: Customer Web official report deliverable viewer and settlement card, Manager and Inspector acceptance badge, and Customer Mobile `Report` and `Settlement` tabs (`#1: Accept official report`).
-
-![Customer view of the published report](assets/screens/cus-inspection-report.png)
-
-*Figure 3.67 — Customer view of the published report.*
-
-![Mobile Customer published report](assets/screens/mob-inspection-report.png)
-
-*Figure 3.68 — Mobile Customer published report.*
-
-![Rating criteria](assets/screens/adm-ratings.png)
-
-*Figure 3.69 — Rating criteria.*
-
-![Performance criteria and optional Customer comments](assets/screens/cus-rating.png)
-
-*Figure 3.70 — Performance criteria and optional Customer comments.*
 
 **Function Details**
 
@@ -944,22 +954,22 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.21.1 Pay the remaining inspection fee
 
+![Customer settlement](assets/screens/cus-inspection-settlement.png)
+
+*Figure 3.74 — Customer settlement.*
+
+![Mobile Customer settlement screen](assets/screens/mob-inspection-settlement.png)
+
+*Figure 3.75 — Mobile Customer inspection settlement with confirmed deposit deduction, report PDF, rating, and re-inspection trigger.*
+
+![Balance due after deposit and available payment methods](assets/screens/cus-payment-options.png)
+
+*Figure 3.76 — Balance due after deposit and available payment methods.*
+
 - **Function trigger**: After report acceptance (`Payment Due`), Customer initiates `Sepay` VietQR or `VNPay` checkout, a gateway confirms payment, or Manager confirms manual payment or clears an unpaid gateway order.
 - **Actors**: Customer, Manager, `Sepay`, `VNPay`.
 - **Function description**: Settle the outstanding VND balance through an enabled payment service or an authorized Manager’s confirmation of a bank transfer.
 - **Screen layout**: Step 2 of Customer Settlement card on Web and Customer Inspection detail on Mobile (Sepay VietQR dialog with copyable transfer code or VNPay launch, displaying the calculated localized `Amount due`), Customer or Manager unpaid-order reset action, Manager manual wire confirmation, and Finance Settings gateway switches.
-
-![Customer settlement](assets/screens/cus-inspection-settlement.png)
-
-*Figure 3.71 — Customer settlement.*
-
-![Mobile Customer settlement screen](assets/screens/mob-inspection-settlement.png)
-
-*Figure 3.72 — Mobile Customer inspection settlement with confirmed deposit deduction, report PDF, rating, and re-inspection trigger.*
-
-![Balance due after deposit and available payment methods](assets/screens/cus-payment-options.png)
-
-*Figure 3.73 — Balance due after deposit and available payment methods.*
 
 **Function Details**
 
@@ -976,14 +986,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.22.1 Download a payment notice or receipt
 
+![Administrator finance and commission settings](assets/screens/admin-finance-settings.png)
+
+*Figure 3.77 — Administrator commission, contract deposit, and payment gateway configuration.*
+
 - **Function trigger**: Customer report acceptance creates and stamps an invoice and due deadline; a daily background check monitors unpaid due windows; or an authorized Customer, Manager, or assigned Inspector downloads the payment notice or receipt PDF.
 - **Actors**: Customer, Manager, Inspector, System.
 - **Function description**: Snapshot commission and commercial terms onto per-occurrence invoices, enforce configurable payment-due deadlines with a single overdue reminder while preserving report access, and generate role-scoped non-tax-invoice payment notice and receipt PDFs. The published report PDF is an inspection record available to in-scope actors from publication onward.
 - **Screen layout**: Payment-due countdown badge in Customer and Manager views, the Web settlement card for Managers and Admins showing the agreed order total, earned platform commission, and net Inspector share, the Customer Web card showing the contract total, confirmed deposit deduction, and **Amount to pay** balance, and actions to download a payment notice or receipt as a PDF across Web and Mobile.
-
-![Administrator finance and commission settings](assets/screens/admin-finance-settings.png)
-
-*Figure 3.74 — Administrator commission, contract deposit, and payment gateway configuration.*
 
 **Function Details**
 
@@ -999,14 +1009,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.23.1 Reconcile Inspector earnings
 
+![Manager inspector payout queue](assets/screens/mgr-payouts-clean.png)
+
+*Figure 3.78 — Manager Inspector payouts reconciliation queue.*
+
 - **Function trigger**: The Customer's final payment is confirmed, making the Partner Inspector payout eligible for the assigned Manager to settle.
 - **Actors**: Manager, Inspector, Customer.
 - **Function description**: Settle the Inspector's net earnings separately from report publication and Customer collection. Require complete Inspector bank details, reconcile verified outgoing Sepay transfers or Manager-recorded manual transfers, and respect refund holds and role-based access.
 - **Screen layout**: Manager `Inspector Payout` and `Inspector payouts` views show the eligible net amount, the Inspector's receiving account, and Sepay VietQR or manual settlement actions. Inspectors configure their receiving account in their profile.
-
-![Manager inspector payout queue](assets/screens/mgr-payouts-clean.png)
-
-*Figure 3.75 — Manager Inspector payouts reconciliation queue.*
 
 **Function Details**
 
@@ -1023,14 +1033,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.24.1 Allocate a refund
 
+![Manager refunds and adjustments dialog](assets/screens/mgr-ws-refund-3bucket-modal.png)
+
+*Figure 3.79 — Manager refunds and adjustments workflow with contract-backed allocation.*
+
 - **Function trigger**: A Manager initiates a refund against a captured payment, completes it after offline external bank transfer with exact accounting allocation, cancels an untransferred pending refund, reconciles an older refund record individually, or records collection against a post-payout Inspector receivable.
 - **Actors**: Manager, Inspector.
 - **Function description**: Track multi-stage offline-transferred refunds with exact three-bucket commission-only financial allocations, handle untransferred cancellations and historical row reconciliations, and record attributable post-payout Inspector receivables while keeping paid payouts immutable and recording recoveries explicitly.
 - **Screen layout**: Manager Settlement Console separate sections for Refund Initiation, Refund Completion or Cancellation, Historical Allocation Reconciliation (by refund), and Inspector Receivable Recovery ledger.
-
-![Manager refunds and adjustments dialog](assets/screens/mgr-ws-refund-3bucket-modal.png)
-
-*Figure 3.76 — Manager refunds and adjustments workflow with contract-backed allocation.*
 
 **Function Details**
 
@@ -1047,14 +1057,14 @@ The diagram shows the main records in the inspection workflow. The table also co
 
 #### 3.25.1 Verify a finding on re-inspection
 
+![Follow-up request for a completed inspection](assets/screens/cus-reinspection.png)
+
+*Figure 3.80 — Follow-up request for a completed inspection.*
+
 - **Function trigger**: A Customer or Manager opens a follow-up re-inspection against a completed inspection with a `Published` report; assigned Inspector verifies each prior finding three ways; Web and Mobile surface `Resolved` verdict expiry warnings.
 - **Actors**: Customer, Manager, Inspector, Admin.
 - **Function description**: Reuse `MF2`–`MF4` flows to verify physical remediation outcomes (`Resolved`, `Unresolved`, `Inconclusive`) on each originally confirmed defect, enforcing fresh in-session evidence and verdict validity windows.
 - **Screen layout**: Customer Inspections Re-inspection creation action, Before-vs-After defect verification cards, verification results for each original defect.
-
-![Follow-up request for a completed inspection](assets/screens/cus-reinspection.png)
-
-*Figure 3.77 — Follow-up request for a completed inspection.*
 
 **Function Details**
 

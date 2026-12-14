@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" pages="1">
+<mxfile host="app.diagrams.net" pages="2">
   <diagram id="ctmCYANqdROb9zNJYfJp" name="Context Diagram">
     <mxGraphModel dx="1980" dy="1250" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1980" pageHeight="1250" math="0" shadow="0">
       <root>
@@ -394,6 +394,107 @@
               <mxPoint x="1003" y="1164" />
             </Array>
           </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sdi-context-service" name="Inspection service context">
+    <mxGraphModel adaptiveColors="none" pageWidth="1040" pageHeight="780" page="1" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="nservice" value="SmartDroneInspection" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=20;fontFamily=Helvetica;rounded=1;arcSize=8;fillColor=#DBECF8;fontStyle=1;">
+          <mxGeometry as="geometry" x="385" y="105" width="270" height="570" />
+        </mxCell>
+        <mxCell id="n0" value="Customer" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="15" y="114" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e0-service" value="Buildings, requests,&lt;br&gt;acceptance and payment choice" source="n0" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.22;entryY=0.04386;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-0" value="Quotations, progress,&lt;br&gt;reports and receipts" source="nservice" target="n0" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.114035;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n1" value="Manager" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="15" y="234" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e1-service" value="Reviews, quotations,&lt;br&gt;assignments and settlements" source="n1" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.22;entryY=0.254386;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-1" value="Applications, requests,&lt;br&gt;reports and payment status" source="nservice" target="n1" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.324561;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n2" value="Inspector" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="15" y="354" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e2-service" value="Drone records, permit,&lt;br&gt;evidence and findings" source="n2" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.22;entryY=0.464912;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-2" value="Assignments, feedback&lt;br&gt;and payment history" source="nservice" target="n2" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.535088;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n3" value="Admin" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="15" y="474" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e3-service" value="Account, catalogue&lt;br&gt;and platform settings" source="n3" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.22;entryY=0.675439;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-3" value="Activity, transactions&lt;br&gt;and oversight reports" source="nservice" target="n3" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.745614;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n4" value="Applicant" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="15" y="594" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e4-service" value="Identity and pilot credentials" source="n4" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.22;entryY=0.885965;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-4" value="Application status" source="nservice" target="n4" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.95614;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n5" value="Google Sign-In" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="894" y="114" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e5-service" value="Verified identity" source="n5" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.22;entryY=0.04386;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-5" value="Mobile sign-in request" source="nservice" target="n5" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.114035;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n6" value="SmartDroneHub" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="894" y="234" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e6-service" value="Flight data and mission video" source="n6" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.22;entryY=0.254386;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-6" value="Field session details" source="nservice" target="n6" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.324561;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n7" value="Sepay and&lt;br&gt;VNPay" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="894" y="354" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e7-service" value="Payment confirmation" source="n7" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.22;entryY=0.464912;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-7" value="Payment reference and amount" source="nservice" target="n7" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.535088;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n8" value="AI services" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="894" y="474" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e8-service" value="Candidate defects&lt;br&gt;and draft text" source="n8" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.22;entryY=0.675439;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-8" value="Imagery and inspection details" source="nservice" target="n8" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.745614;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n9" value="Email service" parent="1" vertex="1" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#233649;fontColor=#152B40;strokeWidth=1.4;fontSize=15;fontFamily=Helvetica;fontStyle=1;">
+          <mxGeometry as="geometry" x="894" y="594" width="130" height="72" />
+        </mxCell>
+        <mxCell id="e9-service" value="Delivery status" source="n9" target="nservice" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=0;entryX=1;exitY=0.22;entryY=0.885965;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eservice-9" value="One-time codes and notices" source="nservice" target="n9" parent="1" edge="1" style="html=1;strokeWidth=1.35;strokeColor=#354C62;fontSize=14;fontFamily=Helvetica;fontColor=#152B40;labelBackgroundColor=#ffffff;endArrow=block;endSize=7;exitX=1;entryX=0;exitY=0.95614;entryY=0.78;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>
     </mxGraphModel>
