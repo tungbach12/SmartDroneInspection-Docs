@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import tempfile
+import re
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -36,11 +37,16 @@ def assert_word_export(test, exporter):
             return "".join(visible(child) for child in node.childNodes)
 
         text = visible(document)
+        figure = 0
         for block in exporter.blocks(REPORTS):
             if block.kind == "table":
                 for row in block.rows:
                     for value in row:
                         test.assertIn(plain(value), text)
+            elif block.kind in {"paragraph", "caption"} and re.match(r"^Figure \d", plain(block.text)):
+                figure += 1
+                title = re.sub(r"^Figure [\d.]+\s*[:—–-]?\s*", "", plain(block.text)).rstrip(".")
+                test.assertIn(f"Figure {figure}: {title}", text)
             elif block.kind in {"heading", "paragraph", "list"}:
                 test.assertIn(plain(block.text), text)
         test.assertIn("SmartDroneInspection", text)

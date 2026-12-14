@@ -108,11 +108,11 @@ Allocated Effort (man-days): 208
 
 ## 2. Management Approach
 
-### 2.1 Project Process
-
 ![Agile Scrum project management process](assets/diagrams/proc-agile-scrum.png)
 
 *Figure 2.1 — Agile Scrum project management process.*
+
+### 2.1 Project Process
 
 The SmartDroneInspection project adopted the Agile Scrum methodology as its primary project management approach. This methodology combines the structured framework of Scrum with the adaptability of Agile practices, enabling the team to maintain high delivery efficiency and responsiveness to changes across its four repositories — backend service, web portals, Customer mobile app, and documentation. Scrum was selected because:
 
@@ -193,6 +193,8 @@ The assignment codes identify who performs (D), reviews (R), supports (S) or rec
 | `CC-04` Automated test reconciliation, Report 5 workbook & docs standardization | R | S | D | R | R |
 
 ## 5. Project Communications
+
+### 5.1 Communication Plan
 
 | Communication Item | Who/ Target | Purpose | When, Frequency | Type, Tool, Method(s) |
 | --- | --- | --- | --- | --- |

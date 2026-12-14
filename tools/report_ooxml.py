@@ -469,6 +469,9 @@ class WordDocument:
             num_id = str(1 + max(int(n.getAttribute("w:numId")) for n in children(root, "num")))
             num = root.appendChild(element(doc, W, "w:num", {"w:numId": num_id}))
             num.appendChild(element(doc, W, "w:abstractNumId", {"w:val": abstract_id}))
+            if kind == "ordered":
+                override = num.appendChild(element(doc, W, "w:lvlOverride", {"w:ilvl": "0"}))
+                override.appendChild(element(doc, W, "w:startOverride", {"w:val": "1"}))
             self.list_ids[kind] = abstract_id, num_id
         p = element(self.doc, W, "w:p")
         props = p.appendChild(element(self.doc, W, "w:pPr"))
@@ -491,10 +494,23 @@ class WordDocument:
             prototype = self.headings.get(f"Heading{heading}")
             if prototype is None:
                 prototype = self.headings.get("Heading3", self.paragraph_prototype)
-                self.warnings.append(f"Heading level {heading} uses nearest available template style")
+                prototype = prototype.cloneNode(True)
+                style = descendants(prototype, "pStyle")[0]
+                if heading == 6:
+                    # Report 4 defines Heading1 through Heading5. Word reads the
+                    # explicit outline level below for nested operation groups.
+                    style.parentNode.removeChild(style)
+                else:
+                    style.setAttributeNS(W, "w:val", f"Heading{heading}")
         else:
             prototype = self.paragraph_prototype
         p = self.fill_paragraph(prototype.cloneNode(True), text)
+        if heading:
+            props = children(p, "pPr")[0]
+            for node in children(props, "outlineLvl"):
+                props.removeChild(node)
+            props.appendChild(element(self.doc, W, "w:outlineLvl", {"w:val": str(heading - 1)}))
+        self.reference_type(p, {1: 32, 2: 26, 3: 24}.get(heading, 22), bool(heading))
         # Remove copied target bookmarks so generated headings do not share ids.
         for name in ("bookmarkStart", "bookmarkEnd"):
             for node in list(descendants(p, name)):
@@ -710,6 +726,7 @@ class WordDocument:
                     for r in children(cell_p, "r"):
                         cell_p.removeChild(r)
                 p = self.fill_paragraph(cell_p, value, size=20 if index > 0 else None)
+                self.reference_type(p, bold=index == 0)
                 # Drop every inherited child, not just paragraphs: a cloned
                 # cell may carry a nested table or extra paragraph that would
                 # otherwise wrap the new text inside the original content.
@@ -761,6 +778,8 @@ class WordDocument:
             "w:before": "0", "w:after": "0", "w:line": "240", "w:lineRule": "auto"}))
         ppr.appendChild(element(self.doc, W, "w:jc", {"w:val": "center"}))
         size_x = 5_050_000 if path.parent.name == "manual" else 5_500_000
+        if path.parent.name == "brands":
+            size_x = width * 9525
         size_y = round(size_x * height / width)
         # Keep portrait phone screenshots and tall vertical diagrams compact enough
         # to share a page with their heading, step prose, and caption cleanly.
@@ -809,6 +828,48 @@ class WordDocument:
             return max(6, round(int(extents[0].getAttribute("cy")) / 235_000))
         return 15
 
+    def reference_type(self, paragraph, size=22, bold=False):
+        for run in descendants(paragraph, "r"):
+            props = (children(run, "rPr") or [None])[0]
+            if props is None:
+                props = element(self.doc, W, "w:rPr")
+                run.insertBefore(props, run.firstChild)
+            for tag in ("rFonts", "sz", "szCs", "color") + (("b",) if bold else ()):
+                for node in children(props, tag):
+                    props.removeChild(node)
+            props.appendChild(element(self.doc, W, "w:rFonts", {"w:ascii": "Calibri", "w:hAnsi": "Calibri"}))
+            if bold:
+                props.appendChild(element(self.doc, W, "w:b"))
+            props.appendChild(element(self.doc, W, "w:color", {"w:val": "000000"}))
+            props.appendChild(element(self.doc, W, "w:sz", {"w:val": str(size)}))
+
+    def reference_field(self, block):
+        caption = block.kind == "caption"
+        p = self.plain_paragraph("", centered=caption)
+        remove_children(p, ("pPr",))
+        if caption:
+            label, number, title = re.fullmatch(r"(Table|Figure) (\d+): (.+)", block.text).groups()
+            p.appendChild(self.run(label + " "))
+            instruction = rf" SEQ {label} \* ARABIC "
+            cache = number
+        else:
+            instruction = rf' TOC \h \z \c "{block.text}" '
+            cache = f"Update this field in Word to list {block.text.lower()}s."
+        for kind in ("begin", "instruction", "separate", "cache", "end"):
+            if kind == "cache":
+                p.appendChild(self.run(cache))
+                continue
+            run = p.appendChild(element(self.doc, W, "w:r"))
+            if kind == "instruction":
+                instr = run.appendChild(element(self.doc, W, "w:instrText", {"xml:space": "preserve"}))
+                instr.appendChild(self.doc.createTextNode(instruction))
+            else:
+                run.appendChild(element(self.doc, W, "w:fldChar", {"w:fldCharType": kind}))
+        if caption:
+            p.appendChild(self.run(": " + title))
+        self.reference_type(p)
+        return p
+
     def append(self, blocks):
         toc_entries = []
         depth = re.search(r'1-([1-9])', self.toc_instruction) if self.toc_content is not None else None
@@ -851,10 +912,19 @@ class WordDocument:
                 self.heading_count += 1
                 page_lines += 2
             elif block.kind == "table":
-                self.body.appendChild(self.table(block.rows, block.table_widths))
+                table = self.table(block.rows, block.table_widths)
+                if index + 1 < len(blocks) and blocks[index + 1].kind == "caption":
+                    for p in descendants(children(table, "tr")[-1], "p"):
+                        props = (children(p, "pPr") or [None])[0]
+                        if props is None:
+                            props = element(self.doc, W, "w:pPr")
+                            p.insertBefore(props, p.firstChild)
+                        if not children(props, "keepNext"):
+                            props.insertBefore(element(self.doc, W, "w:keepNext"), props.firstChild)
+                self.body.appendChild(table)
                 page_lines += len(block.rows) + 2
-            elif block.kind == "caption":
-                self.body.appendChild(self.plain_paragraph(block.text, centered=True))
+            elif block.kind in {"caption", "index"}:
+                self.body.appendChild(self.reference_field(block))
                 page_lines += 1
             elif block.kind == "image":
                 img_p = self.image(block.source.parent / block.text, block.language)
@@ -907,6 +977,7 @@ class WordDocument:
                 self.body.appendChild(self.list_paragraph(
                     block.text, block.level, block.language or "bullet",
                     block.restart_numbering))
+                self.reference_type(self.body.lastChild)
                 self.list_count += 1
                 page_lines += 1
             else:

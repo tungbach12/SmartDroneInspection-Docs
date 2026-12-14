@@ -9,9 +9,11 @@ source: "Report5_Test Documentation.docx"
 
 ## 1. Scope of Testing
 
+### 1.1 In-Scope
+
 Testing covers the 24 features in Report 3 and the eight quality requirements from NFR-01 to NFR-08. The team checks the four roles across the inspection lifecycle. Customers register buildings and request inspections. Managers review requests, prepare contracts and assign work. Inspectors record field evidence and submit reports. Independent reviewers publish reports for Customer acceptance. The financial checks cover deposits, balances, payouts and refunds.
 
-**Items Not to be Tested**
+### 1.2 Out-of-Scope
 
 Aircraft control, legal clearance decisions and physical repairs fall outside the product scope. Payment checks cover the platform's response to provider confirmations. Bank processing times and the internal operation of external services fall outside the test environment.
 
@@ -92,7 +94,14 @@ The Test Report workbook lists 80 acceptance cases. Each feature sheet specifies
 
 The Unit Test workbook maps 202 selected checks to 14 groups. The matrix distinguishes normal inputs, invalid inputs and boundary values.
 
+| No. | Workbook | Test cases | Coverage |
+| --- | --- | --- | --- |
+| 1 | Report5TestReport.xlsx | 80 | Feature 1 to Feature 24, three recorded rounds |
+| 2 | Report5UnitTest.xlsx | 202 | Function 1 to Function 14, normal, invalid and boundary inputs |
+
 ## 5. Test Reports
+
+### 5.1 System Testing
 
 The team recorded the following results in Test Report v3.41. Each round covers the same 80 cases. The final column shows the proportion of executed cases that passed.
 
@@ -101,5 +110,17 @@ The team recorded the following results in Test Report v3.41. Each round covers 
 | 1 | 80 | 80 | 0 | 0 | 0 | 100% |
 | 2 | 80 | 80 | 0 | 0 | 0 | 100% |
 | 3 | 80 | 80 | 0 | 0 | 0 | 100% |
+
+![System test results for all 24 features](assets/system-testing.png)
+
+*Figure 5.1 — System Testing*
+
+### 5.2 Unit Testing
+
+The unit test workbook records 202 passes across 14 groups. The cases cover 85 normal inputs, 72 invalid inputs and 45 boundary values. The Statistics sheet reports the outcome and input mix for each group.
+
+![Unit test outcomes and input categories](assets/unit-testing.png)
+
+*Figure 5.2 — Unit Testing*
 
 The recorded results apply to the tested scenarios and environments. The workbook identifies the tester and date for each execution. The automated test inventory measures the breadth of checks available to the team. It does not establish a pass rate for a new build.

@@ -8,7 +8,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from export_common import render_word
+from export_common import reference_layout, render_word
 from report_ooxml import Block, children, descendants, parse_markdown, plain
 import export_report1
 import export_report2
@@ -54,12 +54,12 @@ def prepare_cover(chapter, document, metadata):
         if role in {"Leader", "Member"}:
             name_match = re.fullmatch(r"(.+) \((SE\d+)\)", plain(name))
             if name_match is not None:
-                members.append(f"{name_match[1]} ({name_match[2]})")
+                members.append(f"{name_match[1]} - Team {role} - {name_match[2]}")
                 continue
             email_match = re.search(r"(se\d+)@", plain(email), re.IGNORECASE)
             if email_match is None:
                 raise ValueError(f"Missing student ID on the Report 7 cover: {name}")
-            members.append(f"{plain(name)} ({email_match[1].upper()})")
+            members.append(f"{plain(name)} - Team {role} - {email_match[1].upper()}")
         elif "external" in plain(role).lower():
             ext_supervisors.append(plain(name))
         else:
@@ -107,25 +107,7 @@ def prepare_cover(chapter, document, metadata):
 
 
 def numbered_body(reports):
-    """Number tables and illustrations within each compiled chapter."""
-    chapters = {title: i for i, (title, _) in enumerate(CHAPTERS, 1)}
-    chapter = 0
-    for block in blocks(reports):
-        if block.kind == "heading" and block.text in chapters:
-            chapter = chapters[block.text]
-            figures = tables = 0
-        if chapter and block.kind == "heading" and block.level > 1:
-            block.page_break_before = False
-        if chapter and block.kind == "heading":
-            section = re.sub(r"^[0-9.]+ +", "", block.text)
-        if chapter and block.kind == "table":
-            tables += 1
-            yield Block("caption", f"*Table {chapter}.{tables} — {section}*",
-                        source=block.source, keep_with_next=True)
-        if chapter and re.match(r"^\*?Figure [0-9]", block.text):
-            figures += 1
-            block.text = re.sub(r"Figure [0-9.]+", f"Figure {chapter}.{figures}", block.text, count=1)
-        yield block
+    yield from reference_layout(blocks(reports), compiled=True)
 
 
 def export(template, reports, output):

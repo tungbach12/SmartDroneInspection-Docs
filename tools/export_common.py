@@ -6,7 +6,7 @@ import json
 import re
 import sys
 
-from report_ooxml import WordDocument, plain
+from report_ooxml import Block, WordDocument, plain
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORTS = ROOT / "reports"
@@ -43,6 +43,47 @@ def project_metadata(reports):
             "location": location}
 
 
+def reference_layout(source, *, compiled=False):
+    """Use independent Word sequences for figures and tables in reading order."""
+    counters = {"Table": 0, "Figure": 0}
+    if compiled:
+        for label in counters:
+            yield Block("heading", f"List of {label}s", level=1, page_break_before=True)
+            yield Block("index", label)
+    section = ""
+    for i, block in enumerate(source):
+        if block.kind == "heading":
+            section = re.sub(r"^[\d.]+(?:[a-z]\.?)?\s+", "", plain(block.text))
+            if compiled:
+                block.page_break_before = block.level == 1
+            block.keep_with_next = True
+        if block.kind == "image":
+            block.keep_with_next = True
+        if i and source[i - 1].kind == "image":
+            match = re.match(r"^Figure\s+[\d.]+\s*[:—–-]?\s*(.+)", plain(block.text))
+            if not match:
+                raise ValueError(f"Missing figure title after {source[i - 1].text}")
+            counters["Figure"] += 1
+            yield Block("caption", f"Figure {counters['Figure']}: {match[1].rstrip('.')}",
+                        source=block.source)
+            continue
+        yield block
+        if block.kind == "table" and "Record of Changes" not in section:
+            counters["Table"] += 1
+            title = {
+                ("ID", "Use Case", "Actors"): "Use Case Descriptions",
+                ("#", "Feature", "Screen"): "Web Screen Descriptions",
+                ("#", "Feature", "Mobile Screen"): "Mobile Screen Descriptions",
+                ("No", "Table", "Description"): "Database Table Descriptions",
+                ("Step", "Input", "Decision"): "Account and Site Decisions",
+            }.get(tuple(block.rows[0][:3]), section)
+            if block.rows[0][:2] == ["No", "Method"]:
+                title += " Class Diagram Specification"
+            elif block.rows[0][:2] == ["No", "Package"]:
+                title += " Package Descriptions" if "Package" not in title else " Descriptions"
+            yield Block("caption", f"Table {counters['Table']}: {title}", source=block.source)
+
+
 def render_word(template, reports, output, blocks, warnings=(), *,
                 prepare_cover=None, fallback_table_header_fill=None):
     metadata = project_metadata(reports)
@@ -51,6 +92,9 @@ def render_word(template, reports, output, blocks, warnings=(), *,
     if prepare_cover is not None:
         prepare_cover(document, metadata)
     document.warnings.extend(warnings)
+    if not any(b.kind == "index" for b in blocks):
+        blocks = list(reference_layout(blocks))
+    document.toc_instruction = r' TOC \o "1-6" \h \z \u '
     document.append(blocks)
     content = document.text(document.body)
     for block in blocks:

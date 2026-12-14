@@ -35,6 +35,8 @@ def blocks(reports):
                 block.table_widths = (650, 5070, 3630)
             elif block.rows[0][:2] == ["No", "Class or Component"]:
                 block.table_widths = (650, 3700, 5000)
+            elif block.rows[0][:2] == ["No", "Method"]:
+                block.table_widths = (650, 3910, 4790)
             elif header == "Step":
                 block.table_widths = (2400, 2800, 4150)
             elif header == "Case":

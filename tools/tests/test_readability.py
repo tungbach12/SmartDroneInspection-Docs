@@ -328,7 +328,10 @@ class Report6ManualStructureTests(unittest.TestCase):
 
         # 2. Every manual image reference resolves cleanly and no orphan PNG remains
         referenced = re.findall(r"!\[[^\]]*\]\(assets/manual/([^)]+\.png)\)", text)
-        self.assertEqual(len(referenced), len(fig_nums))
+        setup = re.findall(r"!\[[^\]]*\]\(assets/setup/([^)]+\.png)\)", text)
+        self.assertEqual(setup, ["docker.png", "nodejs-org.png", "docs-flutter.png"])
+        self.assertEqual(set(setup), {p.name for p in (manual_dir.parent / "setup").glob("*.png")})
+        self.assertEqual(len(referenced) + len(setup), len(fig_nums))
         self.assertEqual(len(set(referenced)), len(referenced), "Duplicate screenshot references in Report 6")
         on_disk = {p.name for p in manual_dir.glob("*.png")}
         self.assertEqual(set(referenced), on_disk, "Referenced manual PNGs must match assets/manual cleanly")
@@ -339,7 +342,7 @@ class Report6ManualStructureTests(unittest.TestCase):
         self.assertNotRegex(user_manual, r"[❶-❿①-⑳]")
         steps = re.split(r"(?=^\*\*Step \d+\s+—)", user_manual, flags=re.MULTILINE)
         step_blocks = [s for s in steps if s.startswith("**Step ")]
-        self.assertGreaterEqual(len(step_blocks), len(fig_nums))
+        self.assertGreaterEqual(len(step_blocks), len(referenced))
         self.assertIn("### 3.7 Customer Mobile Workflow", user_manual)
         self.assertEqual(sum(name.startswith("mob-") for name in referenced), 5)
         for block in step_blocks:
