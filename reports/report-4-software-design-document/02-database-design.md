@@ -7,15 +7,17 @@ source: "report4-software-design-document.docx"
 
 ## 2. Database Design
 
-PostgreSQL stores 59 application tables. MinIO stores private contracts, permits, inspection evidence, and report PDFs. The backend authorizes file access through the associated record.
+PostgreSQL stores 59 application tables alongside the Spring Modulith event publication registry (60 tables in total). MinIO stores private contracts, permits, inspection evidence, and report PDFs. The backend authorizes file access through the associated record.
 
-![Physical keys for inspection delivery and settlement](assets/diagrams/erd-physical-delivery.png)
+### 2.1 Database Design Diagram
+
+![Full physical database schema across 60 PostgreSQL tables](assets/diagrams/smartdrone-physical-erd-compact.png)
 
 *Figure 4.10 Database Design Diagram*
 
-The diagram follows the keys that connect a request to field work, report versions and settlement. Each occurrence represents one scheduled visit. Its identifier links the invoice to the Customer payment and Inspector payout. A circle marks optional participation and a fork marks multiple rows.
+The compact overview diagram shows all 59 application tables, their columns, data types, nullability indicators, primary keys, and foreign-key relationships across the PostgreSQL 17 schema, alongside the Spring Modulith event registry (`event_publication`). A fork indicates multiple related rows and key badges mark primary and foreign key columns. Section 2.2 lists every table along with its primary key and foreign-key references.
 
-**Table Descriptions**
+### 2.2 Table Descriptions
 
 | No | Table | Description |
 | :---: | :--- | :--- |

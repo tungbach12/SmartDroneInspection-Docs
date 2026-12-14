@@ -129,7 +129,7 @@ To ensure project quality throughout development, the team continuously applied 
 
 - **Requirement Reviewing:** Every feature slice was reviewed against Report 3 functional requirements, role boundaries, and acceptance criteria before coding and during pull-request review.
 - **Code Review:** Every change required peer review by a non-author across the backend, web frontend, mobile, and documentation repositories before merge.
-- **Unit and Integration Testing:** Automated unit, architecture-boundary, schema-migration, and integration suites ran on every pull request — reaching `1,066` handover backend tests (`0` failures), `913` passed (`4` skipped) frontend tests, and `74` mobile tests (`0` failures) at release.
+- **Unit and Integration Testing:** Automated unit, architecture-boundary, schema-migration, and integration suites ran on every pull request — reaching `1,214` backend test declarations across `204` test classes (`1,247` parameterized invocations), `961` frontend Vitest cases across `152` spec files, `93` Flutter tests across `24` test files, and `13` SmartDroneHub pytest checks at handover.
 - **Daily Stand-ups:** Short daily syncs tracked sprint progress, coordinated cross-repository merge order, and kept automated vs. manual verification records strictly accurate.
 
 ### 2.3 Training Plan
@@ -151,7 +151,7 @@ To ensure project quality throughout development, the team continuously applied 
 | D2 | Design document (Report 4) | 2026-10-17 | Architecture, package diagrams, 59 application tables (61 total including schema history and event records), and detailed design per feature. |
 | D3 | Working platform across four repositories | 2026-11-15 | Integrated backend service, four-portal web application, Customer mobile client, and documentation tooling. |
 | D4 | Automated test suites | 2026-11-17 | Backend, frontend, and mobile suites verified. |
-| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Test Documentation, a Test Report workbook with 80 acceptance cases across 24 feature sheets, and a Unit Test workbook. |
+| D5 | Test documentation and workbook (Report 5) | 2026-11-18 | Test Documentation, a Test Report workbook with 154 acceptance cases across 24 feature sheets, and a Unit Test workbook. |
 | D6 | Release package and user guides (Report 6) | 2026-11-19 | Installation guide and illustrated role workflows mapped to `FE-01`–`FE-24`. |
 | D7 | Project introduction and management plan (Reports 1 and 2) | 2026-11-19 | Scope, comparators, weighted WBS estimation (`208` md), and process. |
 | D8 | Final project report (Report 7) | 2026-11-25 | Consolidated defence document covering all twenty-four product features across Chapters I–VI. |

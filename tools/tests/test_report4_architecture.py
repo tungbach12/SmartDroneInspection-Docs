@@ -24,14 +24,18 @@ class ArchitectureTests(unittest.TestCase):
             "arch-system-architecture.png", "pkg-backend.png",
             "pkg-web-portal.png", "pkg-mobile-app.png",
         ])
-        self.assertEqual([name.split("-")[1] for name in images[4:-1]],
+        self.assertEqual([name.split("-")[1] for name in images[4:9]],
                          ["mf1a", "mf1b", "mf2", "mf3", "mf4"])
-        self.assertEqual(images[-1], "erd-physical-delivery.png")
+        self.assertEqual(images[9:], ["smartdrone-physical-erd-compact.png"])
         self.assertEqual(re.findall(r"\*Figure 4\.(\d+) ", system + database),
                          [str(n) for n in range(1, 11)])
-        supplement = REPORT / "supplementary-design-views.md"
-        self.assertNotIn(supplement.relative_to(REPORTS).as_posix(), export_report4.SOURCES)
-        self.assertEqual(supplement.read_text(encoding="utf-8").count("assets/diagrams/state-"), 9)
+        r3_diags = REPORTS / "report-3-software-requirement-specification" / "assets" / "diagrams"
+        r4_diags = REPORT / "assets" / "diagrams"
+        self.assertFalse((REPORT / "supplementary-design-views.md").exists())
+        self.assertFalse(list(r4_diags.glob("erd-logical-*.png")))
+        self.assertFalse(list(r4_diags.glob("erd-physical-*.png")))
+        self.assertFalse(list(r4_diags.glob("state-*.png")))
+        self.assertFalse(list(r3_diags.glob("uc-*.png")))
 
     def test_dictionary_matches_primary_and_foreign_keys(self):
         dbml = (DIAGRAMS / "smartdrone-physical-erd.dbml").read_text(encoding="utf-8")
@@ -50,13 +54,22 @@ class ArchitectureTests(unittest.TestCase):
                           for field in re.findall(r"`([^`]+)`", fields)]
                 self.assertCountEqual(actual, expected)
 
-    def test_physical_connectors_follow_database_references(self):
-        schema = (DIAGRAMS / "smartdrone-physical-erd.dbml").read_text(encoding="utf-8")
+    def test_physical_erd_diagram_and_drawio_match_schema(self):
+        self.assertTrue((REPORT / "assets" / "diagrams" / "smartdrone-physical-erd-compact.png").is_file())
         doc = ElementTree.parse(DIAGRAMS / "smartdrone-erd-diagrams.drawio")
-        diagram = doc.find("./diagram[@id='sdi-physical-delivery']")
+        self.assertEqual([d.get("id") for d in doc.getroot().findall("diagram")], ["sdi-erd-business"])
+
+    def test_business_erd_matches_the_srs_entity_list(self):
+        folder = REPORTS / "report-3-software-requirement-specification"
+        srs = (folder / "03-functional-requirements.md").read_text(encoding="utf-8")
+        section = srs.split("##### 3.1.5.1 ")[1].split("### 3.2 ")[0]
+        entities = re.findall(r"^\| \d+ \| ([^|]+?) \|", section, re.M)
+        doc = ElementTree.parse(DIAGRAMS / "smartdrone-erd-diagrams.drawio")
+        diagram = doc.find("./diagram[@id='sdi-erd-business']")
+        names = {c.get("id"): c.get("value") for c in diagram.findall(".//mxCell[@vertex='1']")}
+        self.assertCountEqual(entities, names.values())
         edges = diagram.findall(".//mxCell[@edge='1']")
-        self.assertTrue(edges)
-        for edge in edges:
-            parent, child = (diagram.find(f".//mxCell[@id='{edge.get(key)}']").get("value")
-                             for key in ("source", "target"))
-            self.assertRegex(schema, rf"Ref: {child}\.\w+ [>?-]+ {parent}\.")
+        self.assertEqual({e.get(key) for e in edges for key in ("source", "target")}, set(names))
+        relationships = {(names[e.get("source")], names[e.get("target")]) for e in edges}
+        for channel in ("Order", "Partner", "Inspection"):
+            self.assertIn((f"{channel} Chat Message", f"{channel} Chat Attachment"), relationships)

@@ -76,6 +76,8 @@ def reference_layout(source, *, compiled=False):
                 ("#", "Feature", "Mobile Screen"): "Mobile Screen Descriptions",
                 ("No", "Table", "Description"): "Database Table Descriptions",
                 ("Step", "Input", "Decision"): "Account and Site Decisions",
+                ("Actor", "Platform", "Primary Responsibilities"): "System Roles and Workspaces",
+                ("Workflow", "Domain Scope & Actors", "Finish Condition"): "Operational Workflows Overview",
             }.get(tuple(block.rows[0][:3]), section)
             if block.rows[0][:2] == ["No", "Method"]:
                 title += " Class Diagram Specification"

@@ -13,7 +13,7 @@ The system supports 24 features. The four web portals share a sign-in page. Cust
 
 #### 3.1.1 Screens Flow
 
-Each web diagram starts at sign-in and shows the menu available from the dashboard. The right-hand column lists the main pages, tabs or actions in each area. The mobile diagram starts with the five navigation tabs available after sign-in.
+Each web diagram traces navigation from landing and authentication into role-specific screens and grouped action panels or tabs. The mobile diagram traces app launch and session routing into the five bottom-navigation workspaces and their detail views.
 
 ![Admin web portal screen flow](assets/diagrams/screen-admin.png)
 
@@ -182,15 +182,17 @@ These capabilities have no dedicated screen of their own; they run inside a user
 
 A Customer can include several buildings in a request. Each Request Building links one building to that request. Accepting the quotation creates the planned visits (Service Occurrences). Each visit links the commercial terms to an inspection and its invoice.
 
-![Business entities from building registration to payment](assets/diagrams/erd-business.png)
+![Business entities for the inspection service](assets/diagrams/erd-business.png)
 
-*Figure 3.6 — Business entities for inspection requests, field work and settlement.*
+*Figure 3.6 — Entity Relationship Diagram for the inspection service.*
 
-A circle marks an optional relationship, a bar means one and a fork means many. For example, one inspection can have several reports as the Inspector submits revisions. The invoice and payment belong to the visit, so a report revision does not create a second charge.
+A circle marks optional participation, a bar marks single participation, and a crow's foot marks multiple records. Every relationship—including operational configuration rules, catalog references, and gateway callback reconciliation—uses standard cardinality notation.
+
+An Inspection Occurrence represents the work performed for a building. One inspection can have several report versions. The invoice belongs to the scheduled visit, so revising a report does not create a second charge.
 
 ##### 3.1.5.1 Entities Description
 
-The diagram shows the main records in the inspection workflow. The table also covers supporting records for access, partner qualification, configuration, communication and review.
+The table describes all 59 entities in the diagram. Each chat attachment belongs to one message and follows the access rules of its conversation.
 
 | # | Entity | Description |
 | --- | --- | --- |
@@ -200,7 +202,7 @@ The diagram shows the main records in the inspection workflow. The table also co
 | 4 | Audit Event | Attributable record of an important governance, commercial, operational, or financial decision with actor, action, target, and timestamp. |
 | 5 | Pilot Licence Class | Catalogue of recognized pilot-licence classes qualifying an Inspector for an aircraft weight category. |
 | 6 | Building Category | Catalogue of active building categories available to Customers. |
-| 7 | Building Asset | Customer-owned building with location coordinates, airspace classification, plain-text ownership details (up to 1,000 characters), structural specifications, and lifecycle state. |
+| 7 | Building Asset | A Customer’s building with location, ownership details, structural specifications and current status. The service checks the location against airspace restrictions. |
 | 8 | Building Reference Document | Engineering blueprint or reference file attached to a building with integrity checksum verification. |
 | 9 | Inspection Checkpoint | Specific structural inspection checkpoint defined for a building or service request. |
 | 10 | Checklist Template | Configurable pre-flight and post-flight safety checklist item. |
@@ -241,7 +243,7 @@ The diagram shows the main records in the inspection workflow. The table also co
 | 45 | Notification | Deduplicated bilingual in-app or email alert scoped to an authorized recipient with read-state tracking. |
 | 46 | Engineering Standard Reference | Searchable engineering standard excerpt used by `DroneKnowledgeAI` for grounding defect notes and summaries. |
 | 47 | Historical Defect Case | Customer-isolated historical defect case or anonymized benchmark example used for advisory comparison. |
-| 48 | Inspector Rating | Post-completion evaluation of an assigned Inspector submitted by the Customer or Manager within the configured edit window. |
+| 48 | Inspector Rating | Post-completion evaluation of an assigned Inspector submitted by the Customer or Manager. The editing window lasts seven days from the first submission. |
 | 49 | Airspace Zone | Geographic boundary and restrictions for the selected location. |
 | 50 | Media Settings | Image and video processing limits set by Admin. |
 | 51 | Contract Deposit | Amount due, payment status and confirmation for the request. |
@@ -249,7 +251,10 @@ The diagram shows the main records in the inspection workflow. The table also co
 | 53 | Quotation Item | Scope and price associated with a building in a quotation. |
 | 54 | Contract Template Version | A specific edition of a standard contract maintained by Admin. |
 | 55 | Contract Draft | A working agreement prepared for a service request using a selected template. |
-| 56 | Rating Criterion | Administrator-configured evaluation criterion scoped by rater role (Customer or Manager). |
+| 56 | Rating Criterion | An evaluation criterion that the Administrator sets for Customer or Manager ratings. |
+| 57 | Order Chat Attachment | A file shared by the Customer or assigned Manager in a conversation about the service request. |
+| 58 | Partner Chat Attachment | A file the assigned Manager and Inspector share while coordinating the request. |
+| 59 | Inspection Chat Attachment | A file the Customer and assigned Inspector share in the conversation for a specific inspection. |
 
 ### 3.2 `FE-01` — Account Authentication, OTP & 4-Role Access Control
 

@@ -783,7 +783,7 @@ class WordDocument:
         size_y = round(size_x * height / width)
         # Keep portrait phone screenshots and tall vertical diagrams compact enough
         # to share a page with their heading, step prose, and caption cleanly.
-        max_y = 4_600_000 if height > width * 1.4 else 5_400_000
+        max_y = 4_600_000 if height > width * 1.4 and path.parent.name != "diagrams" else 5_400_000
         if size_y > max_y:
             size_x = round(max_y * width / height)
             size_y = max_y

@@ -11,7 +11,7 @@ from report_ooxml import Spreadsheet, descendants, sha256
 class Report5Tests(unittest.TestCase):
     def test_repeated_round_fields_remain_positional(self):
         cases, _, summaries, round1_counts = validate_cases(REPORTS / "report-5-test-report")
-        self.assertEqual(dict(round1_counts), {"Passed": 80})
+        self.assertEqual(dict(round1_counts), {"Passed": 79, "Pending": 75})
         row = next(row for _, row, _ in cases["Feature 9"] if row[0] == "TC-09-01")
         self.assertEqual(len(row), 15)
         self.assertEqual(row[5:8], ["Passed", "2026-10-29", "Phùng Trung Quốc"])
@@ -28,22 +28,30 @@ class Report5Tests(unittest.TestCase):
             (range(13, 19), "Trần Tùng Bách"),
             (range(19, 25), "Trương Thái Như"),
         )
-        bach_count = 0
+        bach_passed = 0
+        bach_total = 0
         for sheet, case_group in cases.items():
             number = int(sheet.removeprefix("Feature "))
             owner = next(name for feature_range, name in owners if number in feature_range)
             for _, row, _ in case_group:
                 with self.subTest(case=row[0]):
-                    self.assertEqual([row[col] for col in (5, 8, 11)], ["Passed"] * 3)
-                    self.assertLess(row[6], row[9])
-                    self.assertLess(row[9], row[12])
-                    self.assertEqual(row[7], owner)
-                    self.assertEqual(row[13], owner)
-                    self.assertNotEqual(row[10], owner)
+                    if row[5] == "Passed":
+                        self.assertEqual([row[col] for col in (5, 8, 11)], ["Passed"] * 3)
+                        self.assertLess(row[6], row[9])
+                        self.assertLess(row[9], row[12])
+                        self.assertEqual(row[7], owner)
+                        self.assertEqual(row[13], owner)
+                        self.assertNotEqual(row[10], owner)
+                    else:
+                        self.assertEqual([row[col] for col in (5, 8, 11)], ["Pending"] * 3)
+                        for empty_col in (6, 7, 9, 10, 12, 13):
+                            self.assertEqual(row[empty_col], "")
                     self.assertLessEqual(len(row[2].split("<br>")), 4)
             if owner == "Trần Tùng Bách":
-                bach_count += len(case_group)
-        self.assertEqual(bach_count, 19)
+                bach_total += len(case_group)
+                bach_passed += sum(1 for _, row, _ in case_group if row[5] == "Passed")
+        self.assertEqual(bach_passed, 19)
+        self.assertEqual(bach_total, 32)
 
     def test_report_submission_and_payment_cases_keep_their_expected_outcomes(self):
         cases, _, _, _ = validate_cases(REPORTS / "report-5-test-report")
@@ -66,15 +74,15 @@ class Report5Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / TEMPLATE_NAME
             result = export(template, REPORTS, output)
-            self.assertEqual(result["cases"], 80)
+            self.assertEqual(result["cases"], 154)
             self.assertTrue(result["format_parts_preserved"])
             book, source = Spreadsheet(output), Spreadsheet(template)
             self.assertEqual(list(book.sheets)[:5],
                              ["Cover", "Test Cases", "Test Statistics", "Feature 1", "Feature 2"])
             self.assertEqual(book.value("Feature 15", "B2"),
                              "Field Evidence Intake & Chunked Video Processing Pipeline")
-            for coord, expected in {"B4": "3", "B6": "3", "B7": "3", "B8": "3",
-                                    "D6": "0", "D7": "0", "D8": "0"}.items():
+            for coord, expected in {"B4": "5", "B6": "3", "B7": "3", "B8": "3",
+                                    "D6": "2", "D7": "2", "D8": "2"}.items():
                 self.assertEqual(book.value("Feature 15", coord), expected, coord)
             self.assertTrue(book.value("Feature 15", "A11").startswith("FE-15"))
             self.assertEqual(book.value("Feature 15", "A12"), "TC-15-01")
@@ -88,7 +96,8 @@ class Report5Tests(unittest.TestCase):
                     self.assertTrue(book.value(sheet, f"{execution_column}12"))
             self.assertEqual(book.value("Feature 13", "A15"), "TC-13-04")
             self.assertEqual(book.value("Feature 18", "A14"), "TC-18-03")
-            self.assertFalse(book.value("Feature 18", "A15"))
+            self.assertEqual(book.value("Feature 18", "A17"), "TC-18-06")
+            self.assertFalse(book.value("Feature 18", "A18"))
             self.assertEqual(book.value("Feature 11", "A12"), "TC-11-01")
             for sheet, row, case_id in (
                 ("Feature 8", 16, "TC-08-05"),
@@ -102,9 +111,9 @@ class Report5Tests(unittest.TestCase):
                 self.assertEqual(book.value(sheet, f"L{row}"), "Passed")
             self.assertEqual(book.value("Feature 22", "A12"), "TC-22-01")
             self.assertEqual(book.value("Test Statistics", "G4"), "Phạm Minh Trí")
-            self.assertEqual(book.value("Test Statistics", "H35"), "80")
-            self.assertEqual(book.value("Test Statistics", "D35"), "80")
-            self.assertEqual(book.value("Test Statistics", "F35"), "0")
+            self.assertEqual(book.value("Test Statistics", "H35"), "154")
+            self.assertEqual(book.value("Test Statistics", "D35"), "79")
+            self.assertEqual(book.value("Test Statistics", "F35"), "75")
             self.assertEqual(book.value("Cover", "B6"), book.value("Test Statistics", "C5"))
             for sheet in list(book.sheets)[3:]:
                 lists = [v for v in descendants(book.sheet(sheet), "dataValidation") if v.getAttribute("type") == "list"]
@@ -114,9 +123,10 @@ class Report5Tests(unittest.TestCase):
             for num in range(1, 25):
                 sheet = f"Feature {num}"
                 for row in range(6, 9):
-                    self.assertEqual(book.value(sheet, f"B{row}"), book.value(sheet, "B4"))
-            self.assertAlmostEqual(float(book.value("Test Statistics", "E37")), 100.0, places=2)
-            self.assertAlmostEqual(float(book.value("Test Statistics", "E38")), 100.0, places=2)
+                    round_sum = sum(int(book.value(sheet, f"{col}{row}")) for col in "BCDE")
+                    self.assertEqual(str(round_sum), book.value(sheet, "B4"))
+            self.assertAlmostEqual(float(book.value("Test Statistics", "E37")), 79 * 100 / 154, places=2)
+            self.assertAlmostEqual(float(book.value("Test Statistics", "E38")), 79 * 100 / 154, places=2)
             self.assertEqual(book.value("Cover", "E4"), "Creator")
             self.assertEqual(book.value("Test Statistics", "C3"), "SmartDroneInspection")
             self.assertNotIn("<List enviroment", book.value("Test Cases", "D5"))

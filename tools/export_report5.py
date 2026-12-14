@@ -339,14 +339,25 @@ def export(template, reports, output):
         "C3": cover["Project Name"], "C4": cover["Project Code"],
         "C5": cover.get("Document Code", "Not supplied"),
         "G3": cover.get("Creator", "Not supplied"), "G4": reviewer or "Not supplied in report sources",
-        "H5": date, "C6": stats_meta.get("Test round", "Final Release — Round 3 (All 24 modules)"),
+        "G5": date, "C6": stats_meta.get("Test round", "Final Release — Round 3 (All 24 modules)"),
     }
+    stats_sheet = book.sheet("Test Statistics")
+    merges_nodes = descendants(stats_sheet, "mergeCells")
+    if merges_nodes:
+        mc_parent = merges_nodes[0]
+        existing_refs = {mc.getAttribute("ref") for mc in descendants(mc_parent, "mergeCell")}
+        for new_ref in ("G3:H3", "G4:H4", "G5:H5"):
+            if new_ref not in existing_refs:
+                mc_el = stats_sheet.createElementNS(mc_parent.namespaceURI, "mergeCell")
+                mc_el.setAttribute("ref", new_ref)
+                mc_parent.appendChild(mc_el)
+        mc_parent.setAttribute("count", str(len(descendants(mc_parent, "mergeCell"))))
     for coord, value in header_cells.items():
         book.put("Test Statistics", coord, value)
-        if coord in ("C3", "C4", "C5", "C6"):
+        if coord in ("C3", "C4", "C5", "C6", "G3", "G4", "G5"):
             book.cell("Test Statistics", coord).setAttribute("s", "42")
-        elif coord in ("G3", "G4", "H5"):
-            book.cell("Test Statistics", coord).setAttribute("s", "56")
+    for partner_coord in ("H3", "H4", "H5"):
+        book.cell("Test Statistics", partner_coord).setAttribute("s", "42")
     book.put("Test Statistics", "C5", code, "Cover!B6")
     book.cell("Test Statistics", "C5").setAttribute("t", "str")
     # Test Statistics layout for N modules: header row 10, module rows,
@@ -363,8 +374,9 @@ def export(template, reports, output):
     coverage_row = subtotal_row + 2
     success_row = coverage_row + 1
     totals, total_cases = Counter(), 0
-    set_col_widths(book, "Test Statistics", {3: 48, 8: 62})
-    set_fit_to_page(book, "Test Statistics", width=1, height=0)
+    set_col_widths(book, "Test Statistics", {3: 56, 8: 54})
+    set_fit_to_page(book, "Test Statistics", width=1, height=1)
+    book.fit_height("Test Statistics", 3, [header_cells["G3"]], [62])
     book.fit_height("Test Statistics", 6, [header_cells["C6"]], [110])
     for offset, sheet in enumerate(FEATURE_SHEETS):
         stat_row = first_module_row + offset
@@ -376,6 +388,11 @@ def export(template, reports, output):
         book.put("Test Statistics", f"C{stat_row}", summaries[sheet]["B2"], f"'{sheet}'!B2")
         book.cell("Test Statistics", f"C{stat_row}").setAttribute("t", "str")
         book.cell("Test Statistics", f"C{stat_row}").setAttribute("s", "42")
+        # Keep single-line titles compact (16pt) and 2-line titles generous (27pt) so all 24 rows fit one page cleanly.
+        target_row = next(r for r in descendants(stats_sheet, "row") if r.getAttribute("r") == str(stat_row))
+        title_len = len(summaries[sheet]["B2"].strip())
+        target_row.setAttribute("ht", "27" if title_len > 54 else "16")
+        target_row.setAttribute("customHeight", "1")
         for target_col, source_col, status in zip("DEFG", "BCDE", ("Passed", "Failed", "Pending", "N/A")):
             book.put("Test Statistics", f"{target_col}{stat_row}", counts[status], f"'{sheet}'!{source_col}8")
         book.put("Test Statistics", f"H{stat_row}", len(cases[sheet]), f"'{sheet}'!B4")

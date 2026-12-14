@@ -27,47 +27,27 @@ The Report 5 Test Report workbook indexes verification by the same feature IDs u
 
 *Figure 4.12 Customer Registration Sequence*
 
-###### 3.1.1.2.2 Password and OTP Sign-In Sequence
+###### 3.1.1.2.2 Sign-In, OTP Verification and Google OAuth Sequence
 
-![Password and OTP Sign-In Sequence](assets/diagrams/seq-fe-01b-signin-otp-oauth.png)
+![Sign-In, OTP Verification and Google OAuth Sequence](assets/diagrams/seq-fe-01b-signin-otp-oauth.png)
 
-*Figure 4.13 Password and OTP Sign-In Sequence*
+*Figure 4.13 Sign-In, OTP Verification and Google OAuth Sequence*
 
-###### 3.1.1.2.3 Google OAuth Sign-In Sequence
+Password sign-in verifies credentials before issuing a single-use login OTP challenge. Google OAuth associates the state parameter with the client type so browser callbacks receive a refresh cookie and mobile callbacks receive a deep-link session payload.
 
-![Google OAuth Sign-In Sequence](assets/diagrams/seq-fe-01-google-oauth.png)
+###### 3.1.1.2.3 Password Reset and Refresh Token Rotation Sequence
 
-*Figure 4.14 Google OAuth Sign-In Sequence*
+![Password Reset and Refresh Token Rotation Sequence](assets/diagrams/seq-fe-01-password-reset.png)
 
-The OAuth state associates the callback with its client type. The browser callback receives an access token and the server sets a refresh cookie. The Customer mobile app receives its session credentials through the app callback and sends its refresh token in the body of a mobile refresh request.
+*Figure 4.14 Password Reset and Refresh Token Rotation Sequence*
 
-###### 3.1.1.2.4 Password Reset Sequence
+Reset confirmation increments the account's authentication version and revokes active sessions. Replaying a previously rotated refresh token revokes the user's entire session family and returns 401 Unauthorized.
 
-![Password Reset Sequence](assets/diagrams/seq-fe-01-password-reset.png)
-
-*Figure 4.15 Password Reset Sequence*
-
-Reset confirmation updates the account's authentication version and revokes active sessions, which requires users to sign in again with the new password.
-
-###### 3.1.1.2.5 Expired Sign-In Challenge Sequence
-
-![Expired Sign-In Challenge](assets/diagrams/seq-fe-01-alternate.png)
-
-*Figure 4.16 Expired Sign-In Challenge Sequence*
-
-###### 3.1.1.2.6 Refresh Token Reuse Detection Sequence
-
-![Refresh Token Reuse Detection Sequence](assets/diagrams/seq-fe-01-refresh-reuse.png)
-
-*Figure 4.17 Refresh Token Reuse Detection Sequence*
-
-###### 3.1.1.2.7 Admin Account Changes and Audit Sequence
+###### 3.1.1.2.4 Admin Account Changes and Audit Sequence
 
 ![Admin Account Changes and Audit Sequence](assets/diagrams/seq-fe-01-admin-account-audit.png)
 
-*Figure 4.18 Admin Account Changes and Audit Sequence*
-
-Role and status changes revoke the target account’s sessions and record the Admin and action in the audit log. An Admin cannot change their own access or remove the last active Admin’s access. The Audit Logs workspace queries the stored events separately.
+*Figure 4.15 Admin Account Changes and Audit Sequence*
 
 ##### 3.1.1.3 Class Specifications
 
@@ -112,31 +92,31 @@ AuthService handles sign-in and session renewal. An OtpChallenge proves control 
 
 ![Inspector Qualification Class Diagram](assets/diagrams/cls-fe-02-inspector-onboarding.png)
 
-*Figure 4.19 Inspector Qualification Class Diagram*
+*Figure 4.16 Inspector Qualification Class Diagram*
 
 ##### 3.2.1.2 Sequence Diagrams
 
-###### 3.2.1.2.1 Inspector Documents and Approval Sequence
+###### 3.2.1.2.1 Inspector Application Review Sequence
 
-![Inspector Documents and Approval Sequence](assets/diagrams/seq-fe-02-inspector-onboarding.png)
+![Inspector Application Review Sequence](assets/diagrams/seq-fe-02-inspector-onboarding.png)
 
-*Figure 4.20 Inspector Documents and Approval Sequence*
+*Figure 4.17 Inspector Application Review Sequence*
 
-The application references a pilot licence scan and both citizen ID scans. The signed partner contract is required before the Manager can approve the application and provision the Inspector account.
+The application references a pilot licence scan, both citizen ID scans, and the signed partner contract required for approval. On rejection, the service verifies pending status, dispatches the decision email with reason, purges uploaded identity and licence files, and records the audit entry.
 
-###### 3.2.1.2.2 Application Rejected at Review Sequence
+###### 3.2.1.2.2 Signed Partner Contract Upload Sequence
 
-![Application Rejected at Review](assets/diagrams/seq-fe-02-alternate.png)
+![Signed Partner Contract Upload Sequence](assets/diagrams/seq-fe-02-partner-contract-expiry.png)
 
-*Figure 4.21 Application Rejected at Review Sequence*
+*Figure 4.18 Signed Partner Contract Upload Sequence*
 
-###### 3.2.1.2.3 Partner Contract Record and Licence Expiry Sweep Sequence
+###### 3.2.1.2.3 Pilot Licence Expiry Checks Sequence
 
-![Partner Contract Record and Licence Expiry Sweep Sequence](assets/diagrams/seq-fe-02-partner-contract-expiry.png)
+![Pilot Licence Expiry Checks Sequence](assets/diagrams/seq-fe-02-licence-expiry.png)
 
-*Figure 4.22 Partner Contract Record and Licence Expiry Sweep Sequence*
+*Figure 4.19 Pilot Licence Expiry Checks Sequence*
 
-Dispatch evaluates the Inspector's qualification for the visit date. The expiry monitor alerts the parties responsible for keeping the credential current.
+The scheduled expiry check selects the warning tier at 30 days, 7 days, or expiry, sending an alert to active Managers on expiration.
 
 ##### 3.2.1.3 Class Specifications
 
@@ -167,37 +147,31 @@ The Manager attaches the signed contract before approval. Provisioning links the
 
 ![Drone Fleet Class Diagram](assets/diagrams/cls-fe-03-drone-fleet.png)
 
-*Figure 4.23 Drone Fleet Class Diagram*
+*Figure 4.20 Drone Fleet Class Diagram*
 
 ##### 3.3.1.2 Sequence Diagrams
 
-###### 3.3.1.2.1 Drone Registration Sequence
+###### 3.3.1.2.1 Drone Registration and Spec Extraction Sequence
 
-![Drone Registration Sequence](assets/diagrams/seq-fe-03-drone-registration.png)
+![Drone Registration and Spec Extraction Sequence](assets/diagrams/seq-fe-03-drone-registration.png)
 
-*Figure 4.24 Drone Registration Sequence*
+*Figure 4.21 Drone Registration and Spec Extraction Sequence*
 
-###### 3.3.1.2.2 Drone Registration Document Extraction Sequence
+The registration form can pre-fill specifications extracted from uploaded documents for Inspector confirmation prior to application submission. Approval provisions the fleet Drone record, whereas rejection preserves the reason and supports document resubmission.
 
-![Drone Registration Document Extraction Sequence](assets/diagrams/seq-fe-03-drone-spec-extraction.png)
+###### 3.3.1.2.2 Dispatch Eligibility and Schedule Conflicts Sequence
 
-*Figure 4.25 Drone Registration Document Extraction Sequence*
+![Dispatch Eligibility and Schedule Conflicts Sequence](assets/diagrams/seq-fe-03-alternate.png)
 
-The registration form can suggest values extracted from a document. The Inspector reviews and can edit the suggestions before submitting the separate registration application. Eligibility follows the approved application and fleet rules.
+*Figure 4.22 Dispatch Eligibility and Schedule Conflicts Sequence*
 
-###### 3.3.1.2.3 Drone Unavailable at Dispatch Sequence
-
-![Drone Unavailable at Dispatch](assets/diagrams/seq-fe-03-alternate.png)
-
-*Figure 4.26 Drone Unavailable at Dispatch Sequence*
-
-###### 3.3.1.2.4 Drone Serviceability and Renewal Sequence
+###### 3.3.1.2.3 Drone Serviceability and Renewal Sequence
 
 ![Drone Serviceability and Renewal Sequence](assets/diagrams/seq-fe-03-renewal-reactivation.png)
 
-*Figure 4.27 Drone Serviceability and Renewal Sequence*
+*Figure 4.23 Drone Serviceability and Renewal Sequence*
 
-Dispatch checks drone registration, Inspector ownership, serviceability, and availability for the scheduled visit.
+Dispatch checks drone registration, Inspector ownership, serviceability, and availability for the scheduled visit window.
 
 ##### 3.3.1.3 Class Specifications
 
@@ -235,7 +209,7 @@ DroneDocumentConfigController defines the requested document types. DroneSpecExt
 
 ![Airspace Screening and Advisories Class Diagram](assets/diagrams/cls-fe-04-coverage.png)
 
-*Figure 4.28 Airspace Screening and Advisories Class Diagram*
+*Figure 4.24 Airspace Screening and Advisories Class Diagram*
 
 ##### 3.4.1.2 Sequence Diagrams
 
@@ -243,13 +217,13 @@ DroneDocumentConfigController defines the requested document types. DroneSpecExt
 
 ![Airspace Screening Sequence](assets/diagrams/seq-fe-04-airspace-screening.png)
 
-*Figure 4.29 Airspace Screening Sequence*
+*Figure 4.25 Airspace Screening Sequence*
 
 ###### 3.4.1.2.2 Building Footprint Overlap Screening Sequence
 
 ![Building Footprint Overlap Screening Sequence](assets/diagrams/seq-fe-04-footprint-overlap.png)
 
-*Figure 4.30 Building Footprint Overlap Screening Sequence*
+*Figure 4.26 Building Footprint Overlap Screening Sequence*
 
 ##### 3.4.1.3 Class Specifications
 
@@ -280,29 +254,23 @@ AssetService handles the building record and footprint. A building location and 
 
 ![Financial History Class Diagram](assets/diagrams/cls-fe-05-coverage.png)
 
-*Figure 4.31 Financial History Class Diagram*
+*Figure 4.27 Financial History Class Diagram*
 
 ##### 3.5.1.2 Sequence Diagrams
 
-###### 3.5.1.2.1 Financial History Sequence
+###### 3.5.1.2.1 Financial History and Role Projection Sequence
 
-![Financial History Sequence](assets/diagrams/seq-fe-05-financial-ledger.png)
+![Financial History and Role Projection Sequence](assets/diagrams/seq-fe-05-financial-ledger.png)
 
-*Figure 4.32 Financial History Sequence*
+*Figure 4.28 Financial History and Role Projection Sequence*
 
-###### 3.5.1.2.2 Financial Ledger Outside Owner Scope Sequence
+###### 3.5.1.2.2 Visit Finance Access by Request Owner Sequence
 
-![Financial Ledger Outside Owner Scope](assets/diagrams/seq-fe-05-alternate.png)
+![Visit Finance Access by Request Owner Sequence](assets/diagrams/seq-fe-05-alternate.png)
 
-*Figure 4.33 Financial Ledger Outside Owner Scope Sequence*
+*Figure 4.29 Visit Finance Access by Request Owner Sequence*
 
-###### 3.5.1.2.3 Manager Revenue Filter and Customer Masking Sequence
-
-![Manager Revenue Filter and Customer Masking Sequence](assets/diagrams/seq-fe-05-revenue-filter-mask.png)
-
-*Figure 4.34 Manager Revenue Filter and Customer Masking Sequence*
-
-Ledger amounts use the deposit agreed on the contract and the resulting balance. The Customer view limits records to the owning account and masks internal commission and payout values.
+Ledger amounts reflect the agreed contract deposit and remaining occurrence balance, while Customer projections strictly enforce ownership and hide internal platform commission rates and partner payouts.
 
 ##### 3.5.1.3 Class Specifications
 
@@ -335,7 +303,7 @@ ServicePayment tracks the Customer’s obligation and InspectorPayout tracks the
 
 ![Buildings and Documents Class Diagram](assets/diagrams/cls-fe-06-coverage.png)
 
-*Figure 4.35 Buildings and Documents Class Diagram*
+*Figure 4.30 Buildings and Documents Class Diagram*
 
 ##### 3.6.1.2 Sequence Diagrams
 
@@ -343,29 +311,23 @@ ServicePayment tracks the Customer’s obligation and InspectorPayout tracks the
 
 ![Building and Document Registration Sequence](assets/diagrams/seq-fe-06-building-asset-docs.png)
 
-*Figure 4.36 Building and Document Registration Sequence*
+*Figure 4.31 Building and Document Registration Sequence*
 
-Building checkpoints seed new requests. Dispatched inspections retain their own checkpoint snapshot.
+Building checkpoints seed newly submitted requests, whereas dispatched inspections retain an immutable checkpoint snapshot.
 
-###### 3.6.1.2.2 Checkpoint Changes After Inspection Use Sequence
-
-![Checkpoint Changes After Inspection Use](assets/diagrams/seq-fe-06-alternate.png)
-
-*Figure 4.37 Checkpoint Changes After Inspection Use Sequence*
-
-###### 3.6.1.2.3 Document Checksum Deduplication and Download Sequence
+###### 3.6.1.2.2 Document Checksum Deduplication and Download Sequence
 
 ![Document Checksum Deduplication and Download Sequence](assets/diagrams/seq-fe-06-doc-dedup-stream.png)
 
-*Figure 4.38 Document Checksum Deduplication and Download Sequence*
+*Figure 4.32 Document Checksum Deduplication and Download Sequence*
 
-###### 3.6.1.2.4 Building Retirement Sequence
+###### 3.6.1.2.3 Inspection Item Updates and Building Retirement Sequence
 
-![Building Retirement Sequence](assets/diagrams/seq-fe-06-building-retirement.png)
+![Inspection Item Updates and Building Retirement Sequence](assets/diagrams/seq-fe-06-alternate.png)
 
-*Figure 4.39 Building Retirement Sequence*
+*Figure 4.33 Inspection Item Updates and Building Retirement Sequence*
 
-The Customer can retire an owned building from the web or mobile app. The record retains its inspection history, and FE-08 accepts only buildings that are eligible for new requests.
+Inspection history locks baseline checkpoints on the building record. Customers can retire an unused or historical building from the web or mobile app while retaining past inspection records; FE-08 accepts only active buildings for new service requests.
 
 ##### 3.6.1.3 Class Specifications
 
@@ -404,27 +366,21 @@ AssetDocumentService handles uploaded references independently of the building d
 
 ![Restricted Airspace Advisory Class Diagram](assets/diagrams/cls-fe-07-coverage.png)
 
-*Figure 4.40 Restricted Airspace Advisory Class Diagram*
+*Figure 4.34 Restricted Airspace Advisory Class Diagram*
 
 ##### 3.7.1.2 Sequence Diagrams
 
-###### 3.7.1.2.1 Restricted Airspace Advisory Sequence
+###### 3.7.1.2.1 Building Location Screening and Registration Sequence
 
-![Restricted Airspace Advisory Sequence](assets/diagrams/seq-fe-07-restricted-advisory.png)
+![Building Location Screening and Registration Sequence](assets/diagrams/seq-fe-07-restricted-advisory.png)
 
-*Figure 4.41 Restricted Airspace Advisory Sequence*
+*Figure 4.35 Building Location Screening and Registration Sequence*
 
-###### 3.7.1.2.2 Restricted Zone Advisory Handoff Sequence
-
-![Restricted Zone Advisory Handoff Sequence](assets/diagrams/seq-fe-07-restricted-altitude-handoff.png)
-
-*Figure 4.42 Restricted Zone Advisory Handoff Sequence*
-
-The inspection workspace carries forward the building airspace advisory. The permit workflow in FE-13 checks the assigned drone, validity window, and submitted document.
+The screening panel evaluates coordinates and footprint against active zones. FlightPermitPolicy independently validates the inspection aircraft and flight permit in FE-13.
 
 ##### 3.7.1.3 Class Specifications
 
-AirspaceAdvisoryService supplies the zone classification and available altitude information. CustomerAirspacePolicyAdapter provides that evaluation to callers that need a decision about a proposed building. Restricted locations carry an advisory into planning.
+AirspaceAdvisoryService supplies the zone classification and available altitude information. CustomerAirspacePolicyAdapter provides that evaluation to callers that need a decision about a proposed building. A restricted location prompts guidance. A no-fly classification blocks registration.
 
 The classification describes the site. FlightPermitPolicy evaluates the evidence for a specific inspection and aircraft. Keeping these decisions separate prevents a map selection from granting permission for a scheduled visit.
 
@@ -450,37 +406,29 @@ The classification describes the site. FlightPermitPolicy evaluates the evidence
 
 ![Service Requests and Checkpoints Class Diagram](assets/diagrams/cls-fe-08-coverage.png)
 
-*Figure 4.43 Service Requests and Checkpoints Class Diagram*
+*Figure 4.36 Service Requests and Checkpoints Class Diagram*
 
 ##### 3.8.1.2 Sequence Diagrams
 
-###### 3.8.1.2.1 Request and Quotation Sequence
+###### 3.8.1.2.1 Service Request, Manager Assignment and Quote Sequence
 
-![Request and Quotation Sequence](assets/diagrams/seq-fe-08-service-request-quote.png)
+![Service Request, Manager Assignment and Quote Sequence](assets/diagrams/seq-fe-08-service-request-quote.png)
 
-*Figure 4.44 Request and Quotation Sequence*
+*Figure 4.37 Service Request, Manager Assignment and Quote Sequence*
 
-###### 3.8.1.2.2 Quotation Changes Before Acceptance Sequence
+An Admin can assign or clear request ownership before claims, while concurrent Manager claims are serialized with a database lock. The backend reads active finance settings to freeze the commission and deposit rates into each VND quotation.
 
-![Quotation Changes Before Acceptance](assets/diagrams/seq-fe-08-alternate.png)
-
-*Figure 4.45 Quotation Changes Before Acceptance Sequence*
-
-###### 3.8.1.2.3 Per-Request Checkpoints and Quotation Lock Sequence
+###### 3.8.1.2.2 Per-Request Checkpoints and Quotation Lock Sequence
 
 ![Per-Request Checkpoints and Quotation Lock Sequence](assets/diagrams/seq-fe-08-checkpoints-quote.png)
 
-*Figure 4.46 Per-Request Checkpoints and Quotation Lock Sequence*
+*Figure 4.38 Per-Request Checkpoints and Quotation Lock Sequence*
 
-The backend serializes Manager claims. The accepted quotation freezes the commercial terms. Dispatch copies the request's checkpoints into the inspection.
+###### 3.8.1.2.3 Quotation Acceptance and Version Check Sequence
 
-###### 3.8.1.2.4 Admin Assignment of Request Manager Sequence
+![Quotation Acceptance and Version Check Sequence](assets/diagrams/seq-fe-08-alternate.png)
 
-![Admin Assignment of Request Manager Sequence](assets/diagrams/seq-fe-08-admin-manager-assignment.png)
-
-*Figure 4.47 Admin Assignment of Request Manager Sequence*
-
-The Manager claim path assigns an available request under a lock. The Admin assignment path changes or clears ownership and records the assignment decision. The current Manager owns the subsequent quotation and contract actions.
+*Figure 4.39 Quotation Acceptance and Version Check Sequence*
 
 ##### 3.8.1.3 Class Specifications
 
@@ -513,45 +461,35 @@ The Manager can revise the quotation until acceptance fixes the commercial snaps
 
 ![Contracts and Dispatch Class Diagram](assets/diagrams/cls-fe-09-contract-dispatch.png)
 
-*Figure 4.48 Contracts and Dispatch Class Diagram*
+*Figure 4.40 Contracts and Dispatch Class Diagram*
 
 ##### 3.9.1.2 Sequence Diagrams
 
-###### 3.9.1.2.1 Contract Signing and Dispatch Sequence
+###### 3.9.1.2.1 Contract Signing, Replacement and Dispatch Sequence
 
-![Contract Signing and Dispatch Sequence](assets/diagrams/seq-fe-09-quote-accept-dispatch.png)
+![Contract Signing, Replacement and Dispatch Sequence](assets/diagrams/seq-fe-09-quote-accept-dispatch.png)
 
-*Figure 4.49 Contract Signing and Dispatch Sequence*
+*Figure 4.41 Contract Signing, Replacement and Dispatch Sequence*
 
-The signed agreement and confirmed deposit gate assignment. When the Manager dispatches remaining visits together, the web portal calls the per-visit assignment operation and reports how many visits were assigned or failed.
+A signed agreement and confirmed contract deposit gate dispatch. An assigned Manager can replace the signed agreement before any occurrence opens dispatch.
 
-###### 3.9.1.2.2 Cancel a Visit After Inspector Withdrawal Sequence
+###### 3.9.1.2.2 Contract Draft Generation Sequence
 
-![Cancel a Visit After Inspector Withdrawal](assets/diagrams/seq-fe-09-alternate.png)
+![Contract Draft Generation Sequence](assets/diagrams/seq-fe-09-contract-draft.png)
 
-*Figure 4.50 Cancel a Visit After Inspector Withdrawal Sequence*
+*Figure 4.42 Contract Draft Generation Sequence*
 
 ###### 3.9.1.2.3 Contract Deposit Settlement and PDF Receipt Sequence
 
 ![Contract Deposit Settlement and PDF Receipt Sequence](assets/diagrams/seq-fe-09-deposit-checkout.png)
 
-*Figure 4.51 Contract Deposit Settlement and PDF Receipt Sequence*
+*Figure 4.43 Contract Deposit Settlement and PDF Receipt Sequence*
 
-###### 3.9.1.2.4 Signed Contract Replacement Sequence
+###### 3.9.1.2.4 Visit Cancellation After Inspector Withdrawal Sequence
 
-![Signed Contract Replacement Sequence](assets/diagrams/seq-fe-09-contract-replacement.png)
+![Visit Cancellation After Inspector Withdrawal Sequence](assets/diagrams/seq-fe-09-alternate.png)
 
-*Figure 4.52 Signed Contract Replacement Sequence*
-
-An assigned Manager can replace the stored agreement after quote acceptance while dispatch remains unopened. A linked or assigned occurrence locks replacement. Contract deposit settlement continues to gate dispatch.
-
-###### 3.9.1.2.5 Contract Draft Generation Sequence
-
-![Contract Draft Generation Sequence](assets/diagrams/seq-fe-09-contract-draft.png)
-
-*Figure 4.53 Contract Draft Generation Sequence*
-
-The request must be accepted or signed. An assigned occurrence or a linked inspection locks editing. The expected draft ID detects a competing edit. The Manager must reload a stale draft before saving. If the database transaction rolls back, the service schedules cleanup of the new object.
+*Figure 4.44 Visit Cancellation After Inspector Withdrawal Sequence*
 
 ##### 3.9.1.3 Class Specifications
 
@@ -590,29 +528,23 @@ ContractWorkflowService checks the signed document and deposit before assignment
 
 ![Scoped Conversations Class Diagram](assets/diagrams/cls-fe-10-coverage.png)
 
-*Figure 4.54 Scoped Conversations Class Diagram*
+*Figure 4.45 Scoped Conversations Class Diagram*
 
 ##### 3.10.1.2 Sequence Diagrams
 
-###### 3.10.1.2.1 Messaging Channels and Scope Sequence
+###### 3.10.1.2.1 Three-Channel Messaging Scope Sequence
 
-![Messaging Channels and Scope Sequence](assets/diagrams/seq-fe-10-dual-channel-messaging.png)
+![Three-Channel Messaging Scope Sequence](assets/diagrams/seq-fe-10-dual-channel-messaging.png)
 
-*Figure 4.55 Messaging Channels and Scope Sequence*
+*Figure 4.46 Three-Channel Messaging Scope Sequence*
 
-###### 3.10.1.2.2 Attachment Request Outside Conversation Scope Sequence
+###### 3.10.1.2.2 Partner Chat Validation and Attachment Download Sequence
 
-![Attachment Request Outside Conversation Scope](assets/diagrams/seq-fe-10-alternate.png)
+![Partner Chat Validation and Attachment Download Sequence](assets/diagrams/seq-fe-10-alternate.png)
 
-*Figure 4.56 Attachment Request Outside Conversation Scope Sequence*
+*Figure 4.47 Partner Chat Validation and Attachment Download Sequence*
 
-###### 3.10.1.2.3 Private Partner Chat and Attachment Sequence
-
-![Private Partner Chat and Attachment Sequence](assets/diagrams/seq-fe-10-partner-chat.png)
-
-*Figure 4.57 Private Partner Chat and Attachment Sequence*
-
-Order Chat, Partner Chat, and inspection conversations each apply their own participant scope to messages and attachments.
+Order Chat, Partner Chat, and Inspection Chat isolate participants cleanly per thread and verify thread membership before serving uploaded attachment bytes.
 
 ##### 3.10.1.3 Class Specifications
 
@@ -666,39 +598,31 @@ ChatAttachmentValidator checks file submissions. Opening a message attachment re
 
 ![Assignment Eligibility and Permits Class Diagram](assets/diagrams/cls-fe-11-coverage.png)
 
-*Figure 4.58 Assignment Eligibility and Permits Class Diagram*
+*Figure 4.48 Assignment Eligibility and Permits Class Diagram*
 
 ##### 3.11.1.2 Sequence Diagrams
 
-###### 3.11.1.2.1 Assignment Expiry Sequence
+###### 3.11.1.2.1 Assignment Acceptance Timeout Sequence
 
-![Assignment Expiry Sequence](assets/diagrams/seq-fe-11-assignment-timeout.png)
+![Assignment Acceptance Timeout Sequence](assets/diagrams/seq-fe-11-assignment-timeout.png)
 
-*Figure 4.59 Assignment Expiry Sequence*
+*Figure 4.49 Assignment Acceptance Timeout Sequence*
 
-###### 3.11.1.2.2 Pre-Field Withdrawal and Crew Reassignment Sequence
+###### 3.11.1.2.2 Pre-Field Withdrawal, Reassignment and Escalation Sequence
 
-![Pre-Field Withdrawal and Crew Reassignment Sequence](assets/diagrams/seq-fe-11-decline-reassign.png)
+![Pre-Field Withdrawal, Reassignment and Escalation Sequence](assets/diagrams/seq-fe-11-decline-reassign.png)
 
-*Figure 4.60 Pre-Field Withdrawal and Crew Reassignment Sequence*
+*Figure 4.50 Pre-Field Withdrawal, Reassignment and Escalation Sequence*
 
-An Inspector can withdraw an accepted assignment before field work starts. The Manager can then reassign or cancel the visit.
+An Inspector can withdraw before field work starts or send a structured Need help? escalation to the Manager via Partner Chat; crew changes remain controlled by Manager reassignment using configured Operations timeouts.
 
-###### 3.11.1.2.3 Inspector Escalation Through Partner Chat Sequence
-
-![Inspector Escalation Through Partner Chat Sequence](assets/diagrams/seq-fe-11-need-help.png)
-
-*Figure 4.61 Inspector Escalation Through Partner Chat Sequence*
-
-The Inspector can send a structured Need help? message from the inspection workspace. The message reaches the Manager through the scoped Partner Chat thread. Crew changes still go through the Manager dispatch workflow. The assignment response deadline comes from Operations Settings.
-
-###### 3.11.1.2.4 Site Weather Assessment Sequence
+###### 3.11.1.2.3 Site Weather Assessment Sequence
 
 ![Site Weather Assessment Sequence](assets/diagrams/seq-fe-11-weather.png)
 
-*Figure 4.62 Site Weather Assessment Sequence*
+*Figure 4.51 Site Weather Assessment Sequence*
 
-The illustrated caller is the assigned Inspector. The owning Customer and authorized staff can also request the assessment. Missing coordinates and unavailable live observations produce an unavailable result. The service considers wind, gusts, precipitation, visibility and temperature when observations are available.
+The illustrated caller is the assigned Inspector; owning Customers and authorized staff can also query weather conditions for the site coordinates.
 
 ##### 3.11.1.3 Class Specifications
 
@@ -734,7 +658,7 @@ InspectionWeatherController requests an assessment from WeatherSuitabilityServic
 
 ![Lifecycle Notifications Class Diagram](assets/diagrams/cls-fe-12-coverage.png)
 
-*Figure 4.63 Lifecycle Notifications Class Diagram*
+*Figure 4.52 Lifecycle Notifications Class Diagram*
 
 ##### 3.12.1.2 Sequence Diagrams
 
@@ -742,29 +666,17 @@ InspectionWeatherController requests an assessment from WeatherSuitabilityServic
 
 ![Notification Delivery Sequence](assets/diagrams/seq-fe-12-notifications.png)
 
-*Figure 4.64 Notification Delivery Sequence*
+*Figure 4.53 Notification Delivery Sequence*
 
-PaymentOverdueNotificationListener builds a separate key for each occurrence and recipient. NotificationRepository flushes the alert so the unique constraint on the deduplication key can reject a repeated delivery. The existing alert retains its read state. Opening the link still requires access to the target inspection.
+Section 3.21.1.2.1 covers overdue payment alert deduplication; NotificationRepository enforces unique deduplication keys per event and recipient so repeated deliveries preserve existing read states.
 
-###### 3.12.1.2.2 Notification Event Delivered Again Sequence
+###### 3.12.1.2.2 Notification Deep-Link Scope and WebSocket Sequence
 
-![Notification Event Delivered Again](assets/diagrams/seq-fe-12-alternate.png)
+![Notification Deep-Link Scope and WebSocket Sequence](assets/diagrams/seq-fe-12-deeplink-auth.png)
 
-*Figure 4.65 Notification Event Delivered Again Sequence*
+*Figure 4.54 Notification Deep-Link Scope and WebSocket Sequence*
 
-###### 3.12.1.2.3 Notification Deep-Link Scope Verification Sequence
-
-![Notification Deep-Link Scope Verification Sequence](assets/diagrams/seq-fe-12-deeplink-auth.png)
-
-*Figure 4.66 Notification Deep-Link Scope Verification Sequence*
-
-###### 3.12.1.2.4 Inspection WebSocket Update Sequence
-
-![Inspection WebSocket Update Sequence](assets/diagrams/seq-fe-12-inspection-realtime.png)
-
-*Figure 4.67 Inspection WebSocket Update Sequence*
-
-The web workspace uses a short-lived, single-use WebSocket ticket. The backend checks the caller before accepting an inspection subscription or Manager feed subscription. Incoming events cause the web client to reload affected inspection, request, finance, and notification data through the usual endpoints. The notification list uses its own API.
+WebSocket connections require a short-lived single-use ticket checked against subscription scope, while opening any notification deep-link independently enforces current record authorization.
 
 ##### 3.12.1.3 Class Specifications
 
@@ -803,7 +715,7 @@ RealtimeController supports live updates. A subscription identifies the authoriz
 
 ![Flight Permits and Attestation Class Diagram](assets/diagrams/cls-fe-13-coverage.png)
 
-*Figure 4.68 Flight Permits and Attestation Class Diagram*
+*Figure 4.55 Flight Permits and Attestation Class Diagram*
 
 ##### 3.13.1.2 Sequence Diagrams
 
@@ -811,15 +723,15 @@ RealtimeController supports live updates. A subscription identifies the authoriz
 
 ![Self-Attested Flight Permit Sequence](assets/diagrams/seq-fe-13-flight-permit-gate.png)
 
-*Figure 4.69 Self-Attested Flight Permit Sequence*
+*Figure 4.56 Self-Attested Flight Permit Sequence*
 
 ###### 3.13.1.2.2 Schedule or Drone Change Permit Reset Sequence
 
 ![Schedule or Drone Change Permit Reset Sequence](assets/diagrams/seq-fe-13-reschedule-reset.png)
 
-*Figure 4.70 Schedule or Drone Change Permit Reset Sequence*
+*Figure 4.57 Schedule or Drone Change Permit Reset Sequence*
 
-A self-attested permit applies to the assigned drone and its validity window. The backend validates the permit file, the dates, and the serial number. If maximum altitude is supplied, it must be between 1 and 2,000 metres. A drone change or reschedule outside the covered window requires a replacement before field work.
+A self-attested flight permit binds the PDF document to the assigned drone serial, validity dates, and maximum altitude (1 to 2,000 m). Rescheduling outside the permit window or switching drones resets status to PENDING_REVIEW until replaced.
 
 ##### 3.13.1.3 Class Specifications
 
@@ -857,7 +769,7 @@ FlightPermitExtractionService supplies suggested values for review. The Inspecto
 
 ![Field Session and Flight Data Class Diagram](assets/diagrams/cls-fe-14-field-session-hub.png)
 
-*Figure 4.71 Field Session and Flight Data Class Diagram*
+*Figure 4.58 Field Session and Flight Data Class Diagram*
 
 ##### 3.14.1.2 Sequence Diagrams
 
@@ -865,53 +777,29 @@ FlightPermitExtractionService supplies suggested values for review. The Inspecto
 
 ![Field Session Lifecycle Sequence](assets/diagrams/seq-fe-14a-field-session-hub.png)
 
-*Figure 4.72 Field Session Lifecycle Sequence*
+*Figure 4.59 Field Session Lifecycle Sequence*
 
-###### 3.14.1.2.2 SmartDroneHub Flight Recording Sequence
+###### 3.14.1.2.2 SmartDroneHub Live Flights and Log Import Sequence
 
-![SmartDroneHub Flight Recording Sequence](assets/diagrams/seq-fe-14-smartdronehub-live.png)
+![SmartDroneHub Live Flights and Log Import Sequence](assets/diagrams/seq-fe-14-smartdronehub-live.png)
 
-*Figure 4.73 SmartDroneHub Flight Recording Sequence*
+*Figure 4.60 SmartDroneHub Live Flights and Log Import Sequence*
 
-Each recorded flight belongs to a field session. A live SmartDroneHub flight yields telemetry and a flight report. Frame capture and video synchronization store media as evidence linked to the flight.
+Each flight belongs to an active field session: live SmartDroneHub missions record telemetry and synced video, while offline operations import SRT/CSV/KML/GPX logs or record badged manual declarations.
 
-###### 3.14.1.2.3 Abort and Recovery Sequence
+###### 3.14.1.2.3 Session Abort, Withdrawal Gate and Recovery Sequence
 
-![Abort and Recovery Sequence](assets/diagrams/seq-fe-14b-session-abort-recovery.png)
+![Session Abort, Withdrawal Gate and Recovery Sequence](assets/diagrams/seq-fe-14b-session-abort-recovery.png)
 
-*Figure 4.74 Abort and Recovery Sequence*
+*Figure 4.61 Session Abort, Withdrawal Gate and Recovery Sequence*
 
-An Inspector abort or a Manager force-abort closes the open session with a reason. The inspection returns to Scheduled when no earlier session completed. With a completed session, it retains Field Completed and the completed flight history. Manager recovery checks for an open session, a submitted or final report, and a linked occurrence that is already accepted or paid.
+Aborting an open session preserves completed history if an earlier session finished or returns the visit to Scheduled. Once field work begins, Inspector self-withdrawal is blocked with 409 Conflict and recovery routes through the Manager.
 
-###### 3.14.1.2.4 Reject Withdrawal After Field Abort Sequence
-
-![Reject Withdrawal After Field Abort](assets/diagrams/seq-fe-14-alternate.png)
-
-*Figure 4.75 Reject Withdrawal After Field Abort Sequence*
-
-###### 3.14.1.2.5 Offline Flight Log Import and Manual Declaration Sequence
-
-![Offline Flight Log Import and Manual Declaration Sequence](assets/diagrams/seq-fe-14-telemetry-fallback.png)
-
-*Figure 4.76 Offline Flight Log Import and Manual Declaration Sequence*
-
-Each flight records its telemetry provenance, whether the data comes from SmartDroneHub, a log import, or an Inspector declaration.
-
-###### 3.14.1.2.6 Completed Post-Flight Checklist Edit Sequence
-
-![Completed Post-Flight Checklist Edit Sequence](assets/diagrams/seq-fe-14-post-flight-edit.png)
-
-*Figure 4.77 Completed Post-Flight Checklist Edit Sequence*
-
-The assigned Inspector can revise the completed checklist while the inspection is in Field Completed and the selected session is complete. The edit preserves the field session outcome.
-
-###### 3.14.1.2.7 Administrative Flight Log Search Sequence
+###### 3.14.1.2.4 Administrative Flight Log Search Sequence
 
 ![Administrative Flight Log Search Sequence](assets/diagrams/seq-fe-14-admin-logs.png)
 
-*Figure 4.78 Administrative Flight Log Search Sequence*
-
-The controller restricts the cross-inspection log to Admin accounts. The query can narrow the results by Inspector, inspection, status, telemetry source, date range and search text. Each result identifies the flight and the parent session, which lets a reviewer distinguish multiple flights during a single visit.
+*Figure 4.62 Administrative Flight Log Search Sequence*
 
 ##### 3.14.1.3 Class Specifications
 
@@ -951,47 +839,31 @@ InspectionDroneHubService issues bridge tickets and associates received flight d
 
 ![Evidence Intake and Streaming Class Diagram](assets/diagrams/cls-fe-15-coverage.png)
 
-*Figure 4.79 Evidence Intake and Streaming Class Diagram*
+*Figure 4.63 Evidence Intake and Streaming Class Diagram*
 
 ##### 3.15.1.2 Sequence Diagrams
 
-###### 3.15.1.2.1 Evidence Upload and Processing Sequence
+###### 3.15.1.2.1 Evidence Upload and Video Transcoding Sequence
 
-![Evidence Upload and Processing Sequence](assets/diagrams/seq-fe-15-evidence-chunked-video.png)
+![Evidence Upload and Video Transcoding Sequence](assets/diagrams/seq-fe-15-evidence-chunked-video.png)
 
-*Figure 4.80 Evidence Upload and Processing Sequence*
+*Figure 4.64 Evidence Upload and Video Transcoding Sequence*
 
-###### 3.15.1.2.2 Video Processing Retry Sequence
+Photo uploads and completed chunked videos are persisted before background video processing begins; failed jobs retain the uploaded parts and allow manual transcode retry while the client polls processing state.
 
-![Video Processing Retry Sequence](assets/diagrams/seq-fe-15-retry-processing.png)
+###### 3.15.1.2.2 Signed Media Playback and Retirement Sequence
 
-*Figure 4.81 Video Processing Retry Sequence*
+![Signed Media Playback and Retirement Sequence](assets/diagrams/seq-fe-15-media-ticket-stream.png)
 
-The upload transaction commits before video processing. A failed job retains its source for retry, and the workspace polls for the processing result. Each evidence item and upload session accepts an optional building inspection category (`inspection_item`), and assigned Inspectors can reassign a capture's category through InspectionController and EvidenceService while preserving linked findings.
+*Figure 4.65 Signed Media Playback and Retirement Sequence*
 
-###### 3.15.1.2.3 Signed Media Playback Sequence
+A short-lived ticket binds the viewer, inspection, evidence item, and variant prior to byte-range streaming. Evidence items linked to active findings remain locked against retirement until detached or removed.
 
-![Signed Media Playback Sequence](assets/diagrams/seq-fe-15-media-ticket-stream.png)
-
-*Figure 4.82 Signed Media Playback Sequence*
-
-A short-lived ticket binds the viewer, inspection, evidence item, and media variant. The streaming endpoint rechecks scope before opening the requested range.
-
-###### 3.15.1.2.4 Evidence Retirement Sequence
-
-![Evidence Retirement Sequence](assets/diagrams/seq-fe-15-evidence-retirement.png)
-
-*Figure 4.83 Evidence Retirement Sequence*
-
-The Inspector can remove eligible evidence from the active collection. The service checks the inspection and evidence scope, editing state, and linked findings. Findings must be removed or linked to another item before their evidence can be retired.
-
-###### 3.15.1.2.5 Media Compression Policy Update Sequence
+###### 3.15.1.2.3 Media Compression Policy Update Sequence
 
 ![Media Compression Policy Update Sequence](assets/diagrams/seq-fe-15-media-policy.png)
 
-*Figure 4.84 Media Compression Policy Update Sequence*
-
-The service resolves the latest settings for evidence processing and supplies defaults when no record exists. The audit event identifies the settings and records the image size and quality parameters together with video dimensions and compression quality.
+*Figure 4.66 Media Compression Policy Update Sequence*
 
 ##### 3.15.1.3 Class Specifications
 
@@ -1038,53 +910,37 @@ PlatformMediaSettingsService provides media policy. ImageCompressionSupport prep
 
 ![Defect Detection Class Diagram](assets/diagrams/cls-fe-16-ai-defect-detection.png)
 
-*Figure 4.85 Defect Detection Class Diagram*
+*Figure 4.67 Defect Detection Class Diagram*
 
 ##### 3.16.1.2 Sequence Diagrams
 
-###### 3.16.1.2.1 Defect Detection and Review Sequence
+###### 3.16.1.2.1 YOLO11 Detection and Vision Fallback Sequence
 
-![Defect Detection and Review Sequence](assets/diagrams/seq-fe-16-yolo11-detection.png)
+![YOLO11 Detection and Vision Fallback Sequence](assets/diagrams/seq-fe-16-yolo11-detection.png)
 
-*Figure 4.86 Defect Detection and Review Sequence*
+*Figure 4.68 YOLO11 Detection and Vision Fallback Sequence*
 
-###### 3.16.1.2.2 Primary Detection Unavailable Sequence
-
-![Primary Detection Unavailable](assets/diagrams/seq-fe-16-alternate.png)
-
-*Figure 4.87 Primary Detection Unavailable Sequence*
-
-###### 3.16.1.2.3 Auto-Confirm Threshold and Baseline Lock Sequence
+###### 3.16.1.2.2 Auto-Confirm Threshold and Baseline Lock Sequence
 
 ![Auto-Confirm Threshold and Baseline Lock Sequence](assets/diagrams/seq-fe-16-ai-autoconfirm.png)
 
-*Figure 4.88 Auto-Confirm Threshold and Baseline Lock Sequence*
+*Figure 4.69 Auto-Confirm Threshold and Baseline Lock Sequence*
 
-The analysis request targets one image through InspectionController. Automatic confirmation uses the configured threshold. The Inspector resolves pending AI suggestions before confirming the baseline used to author the report.
+Automatic confirmation applies the configured confidence threshold, while Inspectors must resolve every pending AI suggestion before locking the confirmed findings baseline.
 
-###### 3.16.1.2.4 Removed Finding Restoration Sequence
+###### 3.16.1.2.3 Manual Finding Authoring and Restore Sequence
 
-![Removed Finding Restoration Sequence](assets/diagrams/seq-fe-16-finding-restore.png)
+![Manual Finding Authoring and Restore Sequence](assets/diagrams/seq-fe-16-manual-finding-authoring.png)
 
-*Figure 4.89 Removed Finding Restoration Sequence*
+*Figure 4.70 Manual Finding Authoring and Restore Sequence*
 
-The Inspector can restore a removed finding within the assigned inspection. The service applies the report editing guard, so a submitted or published report protects its findings from changes.
+Manual authoring and finding restoration share the report editing guard so submitted or published reports keep their findings immutable.
 
-###### 3.16.1.2.5 Manual Finding Authoring Sequence
-
-![Manual Finding Authoring Sequence](assets/diagrams/seq-fe-16-manual-finding-authoring.png)
-
-*Figure 4.90 Manual Finding Authoring Sequence*
-
-An assigned Inspector records or edits a finding against evidence in the inspection. Submitted and published reports lock finding edits. During field-completed review, editing a confirmed set reopens it for confirmation before report submission.
-
-###### 3.16.1.2.6 Stamped Finding Image Sequence
+###### 3.16.1.2.4 Stamped Finding Image Sequence
 
 ![Stamped Finding Image Sequence](assets/diagrams/seq-fe-16-stamped-image.png)
 
-*Figure 4.91 Stamped Finding Image Sequence*
-
-Both lookups include the inspection ID. A missing evidence link or a video source prevents image rendering. The service decodes the source image and uses the finding coordinates for the overlay when a valid rectangle is available. The response carries the rendered image separately from the stored source.
+*Figure 4.71 Stamped Finding Image Sequence*
 
 ##### 3.16.1.3 Class Specifications
 
@@ -1118,23 +974,23 @@ The confirmed baseline identifies the findings available for report preparation.
 
 ![Finding Notes and References Class Diagram](assets/diagrams/cls-fe-17-knowledge-rag.png)
 
-*Figure 4.92 Finding Notes and References Class Diagram*
+*Figure 4.72 Finding Notes and References Class Diagram*
 
 ##### 3.17.1.2 Sequence Diagrams
 
-###### 3.17.1.2.1 Finding Notes and References Sequence
+###### 3.17.1.2.1 Finding Notes and Knowledge References Sequence
 
-![Finding Notes and References Sequence](assets/diagrams/seq-fe-17-pgvector-rag-summary.png)
+![Finding Notes and Knowledge References Sequence](assets/diagrams/seq-fe-17-pgvector-rag-summary.png)
 
-*Figure 4.93 Finding Notes and References Sequence*
+*Figure 4.73 Finding Notes and Knowledge References Sequence*
 
 ###### 3.17.1.2.2 Hybrid Vector and Keyword Retrieval Sequence
 
 ![Hybrid Vector and Keyword Retrieval Sequence](assets/diagrams/seq-fe-17-hybrid-rag-draft.png)
 
-*Figure 4.94 Hybrid Vector and Keyword Retrieval Sequence*
+*Figure 4.74 Hybrid Vector and Keyword Retrieval Sequence*
 
-Retrieval filters historical findings by owner scope and uses engineering standards and benchmark examples as reference sources. Drafted notes remain editable by the Inspector.
+Retrieval filters historical findings by owner scope while querying engineering standards and benchmark examples, leaving all drafted wording editable by the Inspector.
 
 ##### 3.17.1.3 Class Specifications
 
@@ -1165,7 +1021,7 @@ KnowledgeRecommendationResponse carries reference information separately from th
 
 ![Report Review Class Diagram](assets/diagrams/cls-fe-18-report-publication.png)
 
-*Figure 4.95 Report Review Class Diagram*
+*Figure 4.75 Report Review Class Diagram*
 
 ##### 3.18.1.2 Sequence Diagrams
 
@@ -1173,31 +1029,23 @@ KnowledgeRecommendationResponse carries reference information separately from th
 
 ![Report Draft and AI Summary Sequence](assets/diagrams/seq-fe-18-report-authoring.png)
 
-*Figure 4.96 Report Draft and AI Summary Sequence*
+*Figure 4.76 Report Draft and AI Summary Sequence*
 
-Generating a summary supplies advisory text and source references for the draft. Generating the report creates a version from the inspection inputs. Submitting that version initiates Manager review and locks the inputs used by the submitted version.
+Generating an AI summary supplies advisory executive text and citations, while report drafting freezes confirmed findings and evidence references into a draft version.
 
-###### 3.18.1.2.2 Submit, Review, and Publish a Report Sequence
+###### 3.18.1.2.2 Report Review, Withdrawal and Publication Sequence
 
-![Submit, Review, and Publish a Report Sequence](assets/diagrams/seq-fe-18-report-review-pdf.png)
+![Report Review, Withdrawal and Publication Sequence](assets/diagrams/seq-fe-18-report-review-pdf.png)
 
-*Figure 4.97 Submit, Review, and Publish a Report Sequence*
+*Figure 4.77 Report Review, Withdrawal and Publication Sequence*
 
-A qualified, non-author Manager approves and publishes the official deliverable. The server renders its PDF on demand and keeps superseded versions in history.
+An author may withdraw a submitted draft before review and resubmit after revisions. A qualified, non-author Manager reviews submitted versions to either return for fixes or publish directly; official PDFs render on demand.
 
-###### 3.18.1.2.3 Report Withdrawal and Resubmission Sequence
+###### 3.18.1.2.3 Verdict Expiry Gate and Version Supersession Sequence
 
-![Report Withdrawal and Resubmission Sequence](assets/diagrams/seq-fe-18-withdraw-resubmit.png)
+![Verdict Expiry Gate and Version Supersession Sequence](assets/diagrams/seq-fe-18-supersede-version.png)
 
-*Figure 4.98 Report Withdrawal and Resubmission Sequence*
-
-An author withdraws a submitted version before review. Resubmission of a returned version requires the current evidence and findings snapshots and a confirmed baseline.
-
-###### 3.18.1.2.4 Published Report Version Superseding Sequence
-
-![Published Report Version Superseding Sequence](assets/diagrams/seq-fe-18-supersede-version.png)
-
-*Figure 4.99 Published Report Version Superseding Sequence*
+*Figure 4.78 Verdict Expiry Gate and Version Supersession Sequence*
 
 ##### 3.18.1.3 Class Specifications
 
@@ -1229,9 +1077,9 @@ The author can withdraw a submitted version for revision. A Manager with review 
 
 ##### 3.19.1.1 Class Diagram
 
-![Report Acceptance and Invoicing Class Diagram](assets/diagrams/cls-fe-19-coverage.png)
+![Report Acceptance, Invoicing and Inspector Rating Class Diagram](assets/diagrams/cls-fe-19-coverage.png)
 
-*Figure 4.100 Report Acceptance and Invoicing Class Diagram*
+*Figure 4.79 Report Acceptance, Invoicing and Inspector Rating Class Diagram*
 
 ##### 3.19.1.2 Sequence Diagrams
 
@@ -1239,21 +1087,21 @@ The author can withdraw a submitted version for revision. A Manager with review 
 
 ![Customer Report Acceptance Sequence](assets/diagrams/seq-fe-19-report-acceptance.png)
 
-*Figure 4.101 Customer Report Acceptance Sequence*
+*Figure 4.80 Customer Report Acceptance Sequence*
 
-The owning Customer accepts a specific published version. That acceptance opens the balance payment for the visit.
+The owning Customer accepts a specific published version, closing review and opening the occurrence balance settlement window.
 
-###### 3.19.1.2.2 Role-Scoped Inspector Rating Sequence
+###### 3.19.1.2.2 Inspector Rating Submission and Revision Sequence
 
-![Role-Scoped Inspector Rating Sequence](assets/diagrams/seq-fe-19-rating-criteria.png)
+![Inspector Rating Submission and Revision Sequence](assets/diagrams/seq-fe-19-rating-criteria.png)
 
-*Figure 4.102 Role-Scoped Inspector Rating Sequence*
+*Figure 4.81 Inspector Rating Submission and Revision Sequence*
 
 ##### 3.19.1.3 Class Specifications
 
 ReportService receives a clarification request against the published version. A Customer may request clarification twice for an inspection before acceptance. Acceptance identifies the deliverable that closes review and initiates settlement.
 
-InspectionFinanceCalculator applies the recorded commercial terms. ServiceInvoice identifies the resulting charge and PaymentDocumentService renders the document. RatingCriteriaConfigService supplies the criteria for assessment of the completed work.
+InspectionFinanceCalculator applies the recorded commercial terms. ServiceInvoice identifies the resulting charge and PaymentDocumentService renders the document. RatingCriteriaConfigService supplies the criteria for assessment of the completed work. InspectionRatingService checks the caller’s role and access to the completed visit. The seven-day editing window starts with the first rating for that role.
 
 ###### 3.19.1.3.a ReportService
 
@@ -1268,6 +1116,18 @@ InspectionFinanceCalculator applies the recorded commercial terms. ServiceInvoic
 | 1 | `customerAcceptReport(UUID actorId, UUID requestId, UUID occurrenceId, UUID versionId)` | Record Customer acceptance for the visit and apply its settlement terms. |
 | 2 | `getOccurrenceFinance(UUID actorId, UUID requestId, UUID occurrenceId)` | Retrieve the financial snapshot associated with the accepted work. |
 
+###### 3.19.1.3.c InspectorRatingController
+
+| No | Method | Description |
+| :---: | :--- | :--- |
+| 1 | `upsertInspectionRating(Jwt jwt, UUID inspectionId, UpsertInspectorRatingRequest request)` | Submit the signed-in user’s scores for the selected inspection. |
+
+###### 3.19.1.3.d InspectionRatingService
+
+| No | Method | Description |
+| :---: | :--- | :--- |
+| 1 | `upsertForInspection(UUID actorId, UUID inspectionId, UpsertInspectorRatingRequest request)` | Validate the rating criteria and edit window, save the rating and publish the rating event. |
+
 ### 3.20 FE-20 Online Payment
 
 #### 3.20.1 Create a Payment Order and Process Gateway Results
@@ -1276,7 +1136,7 @@ InspectionFinanceCalculator applies the recorded commercial terms. ServiceInvoic
 
 ![Online Settlement Class Diagram](assets/diagrams/cls-fe-20-coverage.png)
 
-*Figure 4.103 Online Settlement Class Diagram*
+*Figure 4.82 Online Settlement Class Diagram*
 
 ##### 3.20.1.2 Sequence Diagrams
 
@@ -1284,31 +1144,23 @@ InspectionFinanceCalculator applies the recorded commercial terms. ServiceInvoic
 
 ![Online Payment Sequence](assets/diagrams/seq-fe-20-sepay-vnpay-payment.png)
 
-*Figure 4.104 Online Payment Sequence*
+*Figure 4.83 Online Payment Sequence*
 
-###### 3.20.1.2.2 Sepay Settlement Callback Sequence
+###### 3.20.1.2.2 Sepay Callback and Gateway Switch Sequence
 
-![Sepay Settlement Callback Sequence](assets/diagrams/seq-fe-20-sepay-callback.png)
+![Sepay Callback and Gateway Switch Sequence](assets/diagrams/seq-fe-20-sepay-callback.png)
 
-*Figure 4.105 Sepay Settlement Callback Sequence*
+*Figure 4.84 Sepay Callback and Gateway Switch Sequence*
 
-Verified settlement requires the active order and the exact remaining VND balance. A recorded final callback outcome prevents repeat processing, and mismatches stay available for reconciliation.
+Switching gateways clears the active Sepay order reference cleanly so any late webhook against the superseded reference is logged safely as ORDER_NOT_FOUND. Verified callbacks enforce exact remaining balance and record final transaction outcomes for idempotency.
 
-###### 3.20.1.2.3 Gateway Switching and Superseded Order Sequence
-
-![Gateway Switching and Superseded Order Sequence](assets/diagrams/seq-fe-20-gateway-switch.png)
-
-*Figure 4.106 Gateway Switching and Superseded Order Sequence*
-
-A late callback tied to an unmatched reference is recorded. FE-21 covers manual settlement and unpaid order cancellation.
-
-###### 3.20.1.2.4 VNPay IPN and Client Return Sequence
+###### 3.20.1.2.3 VNPay IPN and Client Return Sequence
 
 ![VNPay IPN and Client Return Sequence](assets/diagrams/seq-fe-20-vnpay-return.png)
 
-*Figure 4.107 VNPay IPN and Client Return Sequence*
+*Figure 4.85 VNPay IPN and Client Return Sequence*
 
-The IPN and signed Return URL each lead to the settlement operation for the matching order. A repeated confirmation returns the recorded outcome for the already confirmed order. The Return URL routes the Customer back to the relevant visit or deposit view.
+The IPN and signed Return URL route to the same idempotent settlement update, redirecting the Customer back to the matching web or mobile view.
 
 ##### 3.20.1.3 Class Specifications
 
@@ -1354,29 +1206,23 @@ A retry with the same provider reference must not apply a second credit. Separat
 
 ![Invoices and Payment Documents Class Diagram](assets/diagrams/cls-fe-21-coverage.png)
 
-*Figure 4.108 Invoices and Payment Documents Class Diagram*
+*Figure 4.86 Invoices and Payment Documents Class Diagram*
 
 ##### 3.21.1.2 Sequence Diagrams
 
-###### 3.21.1.2.1 Payment Deadline and Document Sequence
+###### 3.21.1.2.1 Payment Deadlines and Overdue Scan Sequence
 
-![Payment Deadline and Document Sequence](assets/diagrams/seq-fe-21-payment-deadlines.png)
+![Payment Deadlines and Overdue Scan Sequence](assets/diagrams/seq-fe-21-payment-deadlines.png)
 
-*Figure 4.109 Payment Deadline and Document Sequence*
+*Figure 4.87 Payment Deadlines and Overdue Scan Sequence*
 
-###### 3.21.1.2.2 Issue One Alert After Payment Deadline Sequence
-
-![Issue One Alert After Payment Deadline](assets/diagrams/seq-fe-21-alternate.png)
-
-*Figure 4.110 Issue One Alert After Payment Deadline Sequence*
-
-###### 3.21.1.2.3 Non-Tax Payment Notice vs Paid Receipt PDF Sequence
+###### 3.21.1.2.2 Non-Tax Payment Notice vs Paid Receipt PDF Sequence
 
 ![Non-Tax Payment Notice vs Paid Receipt PDF Sequence](assets/diagrams/seq-fe-21-notice-vs-receipt.png)
 
-*Figure 4.111 Non-Tax Payment Notice vs Paid Receipt PDF Sequence*
+*Figure 4.88 Non-Tax Payment Notice vs Paid Receipt PDF Sequence*
 
-Acceptance starts the payment window and the invoice keeps the agreed amount, allocated deposit, and commission rate. The notice describes the amount due, and the receipt records settlement.
+Acceptance initializes the payment window and agreed financial snapshot. The Payment Notice presents the balance due, whereas the Payment Receipt records confirmed settlement.
 
 ##### 3.21.1.3 Class Specifications
 
@@ -1405,29 +1251,23 @@ PaymentDocumentService selects the document appropriate to the payment state. Pa
 
 ![Payouts and Refund Recovery Class Diagram](assets/diagrams/cls-fe-22-coverage.png)
 
-*Figure 4.112 Payouts and Refund Recovery Class Diagram*
+*Figure 4.89 Payouts and Refund Recovery Class Diagram*
 
 ##### 3.22.1.2 Sequence Diagrams
 
-###### 3.22.1.2.1 Inspector Payout Sequence
+###### 3.22.1.2.1 Inspector Payout Eligibility and Recording Sequence
 
-![Inspector Payout Sequence](assets/diagrams/seq-fe-22-inspector-payout.png)
+![Inspector Payout Eligibility and Recording Sequence](assets/diagrams/seq-fe-22-inspector-payout.png)
 
-*Figure 4.113 Inspector Payout Sequence*
+*Figure 4.90 Inspector Payout Eligibility and Recording Sequence*
 
-Payout eligibility requires confirmed Customer settlement. A pending refund can hold the payout while the refund is resolved.
+Payout eligibility requires confirmed Customer settlement and no pending refund hold. Recording a payout locks the request and occurrence to validate bank details and prevent duplicate references.
 
-###### 3.22.1.2.2 Payout Blocked Until Customer Settlement Sequence
-
-![Payout Blocked Until Customer Settlement](assets/diagrams/seq-fe-22-alternate.png)
-
-*Figure 4.114 Payout Blocked Until Customer Settlement Sequence*
-
-###### 3.22.1.2.3 Outgoing Sepay Payout and Bank Gate Sequence
+###### 3.22.1.2.2 Outgoing Sepay Payout and Bank Gate Sequence
 
 ![Outgoing Sepay Payout and Bank Gate Sequence](assets/diagrams/seq-fe-22-sepay-payout.png)
 
-*Figure 4.115 Outgoing Sepay Payout and Bank Gate Sequence*
+*Figure 4.91 Outgoing Sepay Payout and Bank Gate Sequence*
 
 ##### 3.22.1.3 Class Specifications
 
@@ -1456,25 +1296,25 @@ A ServiceRefund may require an amount to be recovered from the Inspector. Inspec
 
 ![Refunds and Inspector Receivables Class Diagram](assets/diagrams/cls-fe-23-coverage.png)
 
-*Figure 4.116 Refunds and Inspector Receivables Class Diagram*
+*Figure 4.92 Refunds and Inspector Receivables Class Diagram*
 
 ##### 3.23.1.2 Sequence Diagrams
 
-###### 3.23.1.2.1 Refund and Receivable Sequence
+###### 3.23.1.2.1 Refund Lifecycle and Allocation Sequence
 
-![Refund and Receivable Sequence](assets/diagrams/seq-fe-23-refunds-receivables.png)
+![Refund Lifecycle and Allocation Sequence](assets/diagrams/seq-fe-23-refunds-receivables.png)
 
-*Figure 4.117 Refund and Receivable Sequence*
+*Figure 4.93 Refund Lifecycle and Allocation Sequence*
 
-The Inspector payout reduction, Platform commission adjustment, and Platform absorbed amount must sum to the refund. A refund after a settled payout creates a receivable for the recoverable Inspector share.
+The Inspector payout reduction, Platform commission adjustment, and Platform absorbed amount sum to the total refund. Reconciling completed refunds with missing allocations releases any remaining unpaid payout hold.
 
 ###### 3.23.1.2.2 Post-Payout Receivable Recovery Sequence
 
 ![Post-Payout Receivable Recovery Sequence](assets/diagrams/seq-fe-23-receivable-recovery.png)
 
-*Figure 4.118 Post-Payout Receivable Recovery Sequence*
+*Figure 4.94 Post-Payout Receivable Recovery Sequence*
 
-Collections use a row lock and cannot exceed the outstanding receivable. An unpaid payout hold is released when pending refunds and completed refunds with missing allocation are resolved.
+Collections lock the receivable row and cap recovered entries at the outstanding balance, leaving past settled and future payouts untouched.
 
 ##### 3.23.1.3 Class Specifications
 
@@ -1511,43 +1351,31 @@ InspectorReceivable tracks the outstanding partner share. Each InspectorReceivab
 
 ![Re-inspection Class Diagram](assets/diagrams/cls-fe-24-reinspection-verdict.png)
 
-*Figure 4.119 Re-inspection Class Diagram*
+*Figure 4.95 Re-inspection Class Diagram*
 
 ##### 3.24.1.2 Sequence Diagrams
 
-###### 3.24.1.2.1 Linked Re-Inspection Creation Sequence
+###### 3.24.1.2.1 Linked Re-Inspection Creation and Expiry Sequence
 
-![Linked Re-Inspection Creation Sequence](assets/diagrams/seq-fe-24-reinspection.png)
+![Linked Re-Inspection Creation and Expiry Sequence](assets/diagrams/seq-fe-24-reinspection.png)
 
-*Figure 4.120 Linked Re-Inspection Creation Sequence*
+*Figure 4.96 Linked Re-Inspection Creation and Expiry Sequence*
 
-A quick re-inspection and a linked service request each carry the source inspection ID. The selected entry path checks existing active follow-ups before creating a new record.
+Follow-up entry surfaces approaching 14-day or expired defect verdict warnings and verifies completed source state plus confirmed findings before creating a linked re-inspection.
 
 ###### 3.24.1.2.2 Follow-Up Defect Verification Sequence
 
 ![Follow-Up Defect Verification Sequence](assets/diagrams/seq-fe-24-verification-checklist.png)
 
-*Figure 4.121 Follow-Up Defect Verification Sequence*
+*Figure 4.97 Follow-Up Defect Verification Sequence*
 
-The follow-up carries the defects selected from the source inspection. The assigned Inspector evaluates each target, links supporting evidence, and records the verdict and its validity. Report readiness checks the verification results.
-
-###### 3.24.1.2.3 Reject Expired Resolved Verdict Sequence
-
-![Reject Expired Resolved Verdict](assets/diagrams/seq-fe-24-alternate.png)
-
-*Figure 4.122 Reject Expired Resolved Verdict Sequence*
-
-###### 3.24.1.2.4 Resolved Verdict Expiry Warning and Linked Follow-Up Sequence
-
-![Resolved Verdict Expiry Warning and Linked Follow-Up Sequence](assets/diagrams/seq-fe-24-expiry-banner-reinspection.png)
-
-*Figure 4.123 Resolved Verdict Expiry Warning and Linked Follow-Up Sequence*
+Each verification item tracks a source confirmed finding, fresh follow-up evidence, and dated resolution validity. ReportService checks in Section 3.18.1.2.3 ensure no expired RESOLVED verdict is published.
 
 ##### 3.24.1.3 Class Specifications
 
 ReinspectionVerificationService initializes checks against findings from the source inspection. ReinspectionDefectVerification identifies a particular finding and the follow-up decision. The Inspector links observations to the evidence collected on the follow-up visit.
 
-The verification service checks the validity of resolved decisions when the workflow advances. An expired resolution requires a fresh assessment. Retaining the source relationship allows a reviewer to compare evidence across visits.
+ReportService checks that each required finding has a verdict and that dated resolutions remain valid at publication. Section 3.18.1.2.3 shows how this check protects the published version. An expired resolution requires a fresh assessment. Retaining the source relationship allows a reviewer to compare evidence across visits.
 
 ###### 3.24.1.3.a InspectionController
 
@@ -1565,3 +1393,9 @@ The verification service checks the validity of resolved decisions when the work
 | 2 | `getVerifications(UUID actorId, UUID inspectionId)` | Load the linked findings and their current verification decisions. |
 | 3 | `updateVerification(UUID actorId, UUID inspectionId, UUID verificationId, UpdateDefectVerificationRequest request)` | Validate and store the Inspector’s verdict for one source finding. |
 | 4 | `requireNoExpiredResolutions(UUID reinspectionId)` | Block progression when a resolved verdict has expired. |
+
+###### 3.24.1.3.c InspectionCreationService
+
+| No | Method | Description |
+| :---: | :--- | :--- |
+| 1 | `createQuickReinspection(UUID actorId, UUID sourceInspectionId, CreateReinspectionRequest request)` | Check access, source completion and confirmed findings before creating a linked inspection. |

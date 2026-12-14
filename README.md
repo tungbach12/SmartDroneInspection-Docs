@@ -198,16 +198,15 @@ Mỗi loại sơ đồ gom các biến thể/tính năng thành nhiều tab `<di
 
 | File `.drawio` | Số tab | Nội dung các tab | Dùng chính cho Report |
 | --- | :---: | --- | --- |
-| `diagrams/smartdrone-context-diagram.drawio` | 1 | `Context Diagram` | Report 3 §1, Report 7 §III.1 |
-| `diagrams/smartdrone-architecture-diagram.drawio` | 4 | Kiến trúc tổng thể, triển khai, phân quyền media và xử lý nền | Report 4 §1.1, Report 7 §IV.1.1 |
-| `diagrams/smartdrone-use-case-diagrams.drawio` | 5 | `UC-1` .. `UC-5` theo cụm nghiệp vụ | Report 3 §2.2, Report 7 §III.2 |
+| `diagrams/smartdrone-context-diagram.drawio` | 1 | `Inspection service context` | Report 3 §1, Report 7 §III.1 |
+| `diagrams/smartdrone-architecture-diagram.drawio` | 1 | `System Architecture` | Report 4 §1.1, Report 7 §IV.1.1 |
+| `diagrams/smartdrone-use-case-diagrams.drawio` | 1 | Unified `Use Cases Diagram` (`UC-01`..`UC-21` + sub-use-cases) | Report 3 §2.2, Report 7 §III.2 |
 | `diagrams/smartdrone-package-diagrams.drawio` | 3 | `Backend`, `Web Portal`, `Mobile App` | Report 4 §1.2, Report 7 §IV.1.2 |
-| `diagrams/smartdrone-erd-diagrams.drawio` | 6 | `Conceptual Overview (Chen)` + `Logical 1`..`5` | Report 3 §3.1.5, Report 4 §2, Report 7 |
-| `diagrams/smartdrone-state-diagrams.drawio` | 9 | `ServiceRequest`, `Occurrence`, `Inspection`, `FieldSession`, `InspectionReport`, `ServicePayment`, `InspectorPayout`, `EvidenceUploadSession`, `ServiceRefund` | Report 4 §2/3, Report 7 §IV |
-| `diagrams/smartdrone-activity-diagrams.drawio` | 5 | `MF1A`, `MF1B`, `MF2`, `MF3`, `MF4` | Report 3, Report 4, Report 7 |
-| `diagrams/smartdrone-screen-flow-diagrams.drawio` | 2 | `Web Application Screen Flow`, `Mobile Application Screen Flow` | Report 3 §3.1.1, Report 7 §III.3.1.1 |
+| `diagrams/smartdrone-erd-diagrams.drawio` | 5 | `Business entities` (Report 3 §3.1.5) + 4 `Physical keys` domain views (`identity`, `scope`, `field`, `settlement`) | Report 3 §3.1.5, Report 4 §2, Report 7 |
+| `diagrams/smartdrone-activity-diagrams.drawio` | 5 | `MF1A`, `MF1B`, `MF2`, `MF3`, `MF4` | Report 4 §1.3, Report 7 §IV.1.3 |
+| `diagrams/smartdrone-screen-flow-diagrams.drawio` | 5 | `Admin`, `Manager`, `Customer`, `Inspector`, `Customer mobile` navigation | Report 3 §3.1.1, Report 7 §III.3.1.1 |
 | `diagrams/smartdrone-class-diagrams.drawio` | 24 | Class Diagram theo `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
-| `diagrams/smartdrone-sequence-diagrams.drawio` | 84 | Luồng chính và luồng bổ sung của `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
+| `diagrams/smartdrone-sequence-diagrams.drawio` | 63 | Luồng chính và luồng bổ sung hợp nhất của `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
 | `diagrams/smartdrone-process-diagrams.drawio` | 1 | `Agile Scrum Process` | Report 2 §2.1, Report 7 §II.2.1 |
 
 
@@ -270,7 +269,7 @@ Toolchain xuất Word trong `tools/report_ooxml.py` **chỉ chấp nhận file �
    - **Cách 2 — Qua VS Code (*Draw.io Integration*) hoặc *draw.io Desktop*:** Mở file `.drawio`, chọn tab tương ứng rồi **Export as PNG** với cấu hình nền trắng và độ phóng đại `2x`/`200%` trở lên.
 2. **Nơi lưu ảnh & quy ước đặt tên:**
    - Lưu vào thư mục `assets/` (hoặc `assets/diagrams/`) **bên trong folder của từng report nguồn (`Reports 1–6`)** có nhúng sơ đồ đó (`report-3-software-requirement-specification/assets/`, `report-4-software-design-document/assets/diagrams/`, `report-6-software-user-guides/assets/manual/`...). Report 7 sẽ tự động kế thừa khi export.
-   - Với file `.drawio` có nhiều tab (`UC-1`..`UC-5`, `MF1A`..`MF4`, `FE-01`..`FE-24`), đặt tên PNG rõ ràng theo loại và tab, ví dụ: `uc-1-auth-public.png`, `act-mf3-permit-field-ai.png`, `seq-fe-13-flight-permit.png`.
+   - Với file `.drawio` có nhiều tab (`MF1A`..`MF4`, `FE-01`..`FE-24`), đặt tên PNG rõ ràng theo loại và tab, ví dụ: `use-case-overview.png`, `act-mf3-permit-field-ai.png`, `seq-fe-13-flight-permit-gate.png`.
    - Khi cập nhật một sơ đồ dùng chung giữa các report nguồn (ví dụ `arch-system-architecture.png`), nhớ cập nhật lại bản PNG trong từng report tham chiếu trước khi export.
 3. **Chèn vào Markdown & thay thế block Mermaid cũ:**
    - Khi thay thế một block ```` ```mermaid ... ``` ```` cũ, **xóa toàn bộ block `mermaid` đó** và thay bằng đường dẫn ảnh PNG tương đối từ file `.md` + caption ngay bên dưới:

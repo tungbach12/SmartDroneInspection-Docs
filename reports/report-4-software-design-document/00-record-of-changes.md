@@ -11,7 +11,7 @@ source: "report4-software-design-document.docx"
 | --- | --- | --- | --- |
 | 22 Oct 2026 | A | Trần Tùng Bách | Initial SDD covering modular architecture, database schema, and feature design. |
 | 27 Nov 2026 | M | Trần Tùng Bách | Aligned 53 database tables, UML diagrams, and module contracts for final release. |
-| 14 Dec 2026 | M | Trần Tùng Bách | Documented 59 application tables, entity lifecycles, runtime activities and class responsibilities for all 24 features. |
+| 15 Dec 2026 | M | Trần Tùng Bách | Refined system architecture protocols, 59-table physical schema, package and UML diagrams, and class specifications for all 24 features. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

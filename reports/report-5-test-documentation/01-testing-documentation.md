@@ -90,26 +90,26 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ## 4. Test Cases
 
-The Test Report workbook lists 80 acceptance cases. Each feature sheet specifies the starting conditions, numbered actions, expected outcome and three rounds of results. For example, TC-20-03 checks that a Customer with an accepted 11,000,000 VND order and a confirmed 3,300,000 VND deposit sees 7,700,000 VND due.
+The Test Report workbook lists 154 acceptance cases. Each feature sheet specifies the starting conditions, numbered actions, expected outcome and three rounds of results. For example, TC-20-03 checks that a Customer with an accepted 11,000,000 VND order and a confirmed 3,300,000 VND deposit sees 7,700,000 VND due.
 
 The Unit Test workbook maps 202 selected checks to 14 groups. The matrix distinguishes normal inputs, invalid inputs and boundary values.
 
 | No. | Workbook | Test cases | Coverage |
 | --- | --- | --- | --- |
-| 1 | Report5TestReport.xlsx | 80 | Feature 1 to Feature 24, three recorded rounds |
+| 1 | Report5TestReport.xlsx | 154 | Feature 1 to Feature 24, three rounds (79 Passed, 75 Pending) |
 | 2 | Report5UnitTest.xlsx | 202 | Function 1 to Function 14, normal, invalid and boundary inputs |
 
 ## 5. Test Reports
 
 ### 5.1 System Testing
 
-The team recorded the following results in Test Report v3.41. Each round covers the same 80 cases. The final column shows the proportion of executed cases that passed.
+The team recorded the following results in Test Report v3.42. Each round tracks 154 cases (79 executed and 75 Pending new UI checks). The final column shows the proportion of executed cases that passed.
 
 | Round | Cases | Passed | Failed | Pending | N/A | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 80 | 80 | 0 | 0 | 0 | 100% |
-| 2 | 80 | 80 | 0 | 0 | 0 | 100% |
-| 3 | 80 | 80 | 0 | 0 | 0 | 100% |
+| 1 | 154 | 79 | 0 | 75 | 0 | 100% |
+| 2 | 154 | 79 | 0 | 75 | 0 | 100% |
+| 3 | 154 | 79 | 0 | 75 | 0 | 100% |
 
 ![System test results for all 24 features](assets/system-testing.png)
 

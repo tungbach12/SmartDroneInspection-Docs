@@ -68,13 +68,31 @@ class Report5UnitExportTests(unittest.TestCase):
                          if el.get("name") == "_xlnm.Print_Area"}
                 for idx in range(1, 15):
                     sheet = ET.fromstring(zf.read(f"xl/worksheets/sheet{idx + 4}.xml"))
-                    end = sheet.find("s:dimension", NS).get("ref").split(":")[-1].removesuffix("42")
-                    self.assertIn(f"'Function {idx}'!$A$1:${end}$42", areas)
+                    ref_end = sheet.find("s:dimension", NS).get("ref").split(":")[-1]
+                    m_end = re.fullmatch(r"([A-Z]+)(\d+)", ref_end)
+                    self.assertIsNotNone(m_end, ref_end)
+                    self.assertIn(f"'Function {idx}'!$A$1:${m_end[1]}${m_end[2]}", areas)
+                    cells = sheet_cells(zf, f"xl/worksheets/sheet{idx + 4}.xml")
+                    col_d_vals = [v for r, (v, _) in cells.items() if r.startswith("D") and v]
+                    self.assertTrue(any("()" in v for v in col_d_vals), f"Function {idx} missing JUnit method rows")
+                    # Every sheet must carry Return, Exception and Log message sections
+                    col_b_vals = {v for r, (v, _) in cells.items() if r.startswith("B") and v}
+                    self.assertTrue({"Return", "Exception", "Log message"}.issubset(col_b_vals), f"Function {idx} missing Confirm sections")
                 validations = ET.fromstring(zf.read("xl/worksheets/sheet14.xml")).findall(".//s:dataValidation", NS)
                 self.assertTrue(any(":AE" in v.get("sqref") for v in validations))
+                f14 = ET.fromstring(zf.read("xl/worksheets/sheet18.xml"))
+                f14_styles = {c.get("r"): c.get("s") for c in f14.findall(".//s:c", NS)}
+                self.assertEqual(f14_styles.get("S9"), "245")
+                self.assertEqual(f14_styles.get("U9"), "245")
+                self.assertEqual(f14_styles.get("AC9"), "246")
                 first = sheet_cells(zf, "xl/worksheets/sheet5.xml")
-                self.assertEqual(first["G19"][0], "O")
-                self.assertEqual(first["K20"][0], "O")
+                first_d = {r: v for r, (v, _) in first.items() if r.startswith("D") and v}
+                self.assertIn('"HiuT@@123"', first_d.values())
+                self.assertIn('POST "/api/v1/auth/login"', first_d.values())
+                row_hiut = next(int(r[1:]) for r, v in first_d.items() if v == '"HiuT@@123"')
+                self.assertEqual(first[f"F{row_hiut}"][0], "O")
+                row_429 = next(int(r[1:]) for r, v in first_d.items() if v == 'POST "/api/v1/auth/login"')
+                self.assertEqual(first[f"K{row_429}"][0], "O")
 
                 for idx in range(1, 15):
                     row = 10 + idx

@@ -12,7 +12,7 @@ SHEET_COUNT = 24
 EXPECTED_CASE_COUNTS = {
     f"Feature {number}": count
     for number, count in enumerate(
-        (3, 3, 3, 3, 3, 3, 3, 6, 8, 3, 2, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3), 1
+        (8, 7, 7, 7, 7, 7, 5, 11, 13, 6, 5, 6, 5, 5, 5, 6, 5, 6, 6, 6, 5, 5, 5, 6), 1
     )
 }
 
@@ -84,7 +84,7 @@ class FeatureSheetTests(unittest.TestCase):
                     f"TC-{feature_number:02d}-{case_number:02d}"
                     for case_number in range(1, EXPECTED_CASE_COUNTS[sheet] + 1)
                 ], sheet)
-            self.assertEqual(sum(len(ids) for ids in counts.values()), 80)
+            self.assertEqual(sum(len(ids) for ids in counts.values()), 154)
 
     def test_statistics_lists_all_twenty_four_modules_with_a_correct_subtotal(self):
         book, temp = generated_workbook()
@@ -94,19 +94,20 @@ class FeatureSheetTests(unittest.TestCase):
                 row = 10 + number
                 self.assertEqual(book.value(stats, f"C{row}"), book.value(sheet, "B2"))
                 self.assertEqual(book.value(stats, f"B{row}"), str(number))
-            self.assertEqual(book.value(stats, "H35"), "80")
-            self.assertEqual(book.value(stats, "D35"), "80")
+            self.assertEqual(book.value(stats, "H35"), "154")
+            self.assertEqual(book.value(stats, "D35"), "79")
             self.assertEqual(book.value(stats, "E35"), "0")
-            self.assertEqual(book.value(stats, "F35"), "0")
+            self.assertEqual(book.value(stats, "F35"), "75")
             self.assertFalse(book.value("Test Statistics", "C36"))
             for num in range(1, 25):
                 sheet = f"Feature {num}"
                 for row in range(6, 9):
-                    self.assertEqual(book.value(sheet, f"B{row}"), book.value(sheet, "B4"))
+                    round_sum = sum(int(book.value(sheet, f"{col}{row}")) for col in "BCDE")
+                    self.assertEqual(str(round_sum), book.value(sheet, "B4"))
             self.assertEqual(book.value(stats, "C37"), "Test coverage")
             self.assertEqual(book.value(stats, "C38"), "Test successful coverage")
-            self.assertAlmostEqual(float(book.value(stats, "E37")), 100.0, places=2)
-            self.assertAlmostEqual(float(book.value(stats, "E38")), 100.0, places=2)
+            self.assertAlmostEqual(float(book.value(stats, "E37")), 79 * 100 / 154, places=2)
+            self.assertAlmostEqual(float(book.value(stats, "E38")), 79 * 100 / 154, places=2)
 
 if __name__ == "__main__":
     unittest.main()

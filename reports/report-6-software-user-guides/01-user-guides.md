@@ -18,7 +18,7 @@ This release package contains all engineering, database, testing, and documentat
 | 3 | Source Codes | The four repositories contain the Spring Boot backend, React web portal, Flutter Customer app and project documentation. Section 2 lists setup instructions. |
 | 4 | Database Script(s) | Forward-only Flyway migration scripts building the PostgreSQL 17 release schema. See Report 4, Section 2 for the database architecture and physical schema. |
 | 5 | Final Report Document | Capstone Reports 1 to 7 exported against the official university templates. |
-| 6 | Test Cases Document | `Report5_Test Report.xlsx` (24 feature sheets covering 80 cases) and `Report5_Unit Test.xlsx` (14 functional unit-test sheets). |
+| 6 | Test Cases Document | `Report5_Test Report.xlsx` (24 feature sheets covering 154 cases) and `Report5_Unit Test.xlsx` (14 functional unit-test sheets). |
 | 7 | Defects List | The Defects sheet in Project Tracking records the affected feature, owner, status and resolution. |
 | 8 | Issues List | The Issues sheet in Project Tracking records each issue, its impact and follow-up action. |
 | 9 | Slide | Final defence presentation deck covering architecture, live demonstration flows, and verification metrics. |
@@ -188,7 +188,7 @@ Follow the four operational flows from onboarding to settlement. Administrators 
 
 Customers register a building. On the partner side, the applicant completes Inspector onboarding and the approved Inspector registers an owned drone for Manager review. These tasks prepare both sides for dispatch.
 
-#### Web Portal: Customer registration, building asset and notifications
+#### 3.2.1 Web Portal: Customer registration, building asset and notifications
 
 **Step 1 — Create your Customer account.**
 
@@ -250,7 +250,7 @@ In **Assets**, select **Detail** on the building you added.
 
 *Figure 6.8 — Customer notification linking to a work item.*
 
-#### Partner Inspector application and contract approval
+#### 3.2.2 Partner Inspector application and contract approval
 
 **Step 6 — Apply as a Partner Inspector.**
 
@@ -288,7 +288,7 @@ Open **Partner inspectors** in the Manager Governance section.
 
 *Figure 6.10 — Manager Partner inspectors directory and qualification filters.*
 
-#### Inspector drone registration, fleet lifecycle and Manager approval
+#### 3.2.3 Inspector drone registration, fleet lifecycle and Manager approval
 
 **Step 9 — Manage owned drones and open the Register New Drone form.**
 
@@ -330,7 +330,7 @@ After approval, the Inspector verifies the **Active** aircraft card under **Acti
 
 Request an inspection for an **Active** building. The Manager quotes the service and records the signed agreement. The Customer pays the deposit, and the Manager assigns an eligible Inspector and drone.
 
-#### Customer submits a service request
+#### 3.3.1 Customer submits a service request
 
 **Step 1 — Create a service request on Web.**
 
@@ -344,7 +344,7 @@ Start with an **Active** building from Workflow 1 and open **Service requests �
 
 *Figure 6.14 — Building and inspection date selection for a service request.*
 
-#### Manager claims the request, negotiates scope and issues quotation
+#### 3.3.2 Manager claims the request, negotiates scope and issues quotation
 
 **Step 2 — Claim the new service request.**
 
@@ -388,7 +388,7 @@ Open the claimed request. Enter the scope, dates, and price. The quote uses the 
 
 *Figure 6.18 — Quotation scope and per-building inspection items.*
 
-#### Customer reviews and accepts the quotation
+#### 3.3.3 Customer reviews and accepts the quotation
 
 **Step 6 — Accept the current quotation on Web.**
 
@@ -400,7 +400,7 @@ Open **Review quote** on the same request. Check the scope, date, and price.
 
 *Figure 6.19 — Customer quotation acceptance.*
 
-#### Manager records the signed contract, verifies deposit and dispatches the crew
+#### 3.3.4 Manager records the signed contract, verifies deposit and dispatches the crew
 
 **Step 7 — Record the signed contract and confirm the deposit summary.**
 
@@ -428,7 +428,7 @@ Open **Assign inspector** after the contract and upfront deposit are recorded. R
 
 *Figure 6.21 — Filtered partner Inspector and drone selection showing eligible matches.*
 
-#### Schedule and deposit verification (Customer and Manager)
+#### 3.3.5 Schedule and deposit verification (Customer and Manager)
 
 **Step 9 — Verify the upfront deposit and open the scheduled inspection as Customer.**
 
@@ -458,7 +458,7 @@ Open **Inspections** in the Manager portal to monitor dispatch status across all
 
 Use this flow (`MF3`) with the dispatched Inspector account from Workflow 2. The Inspector accepts the assignment, coordinates site access, submits a valid flight permit (or escalates blockers via **Need help?**), completes pre-flight, flight, and post-flight checklists for Manager audit, uploads evidence, and confirms the AI-assisted findings baseline.
 
-#### Inspector mission acceptance, calendar and site access
+#### 3.4.1 Inspector mission acceptance, calendar and site access
 
 **Step 1 — Open and accept the assigned mission.**
 
@@ -498,7 +498,7 @@ Open **Messages** from the Inspector portal sidebar or the inspection workspace 
 
 *Figure 6.26 — Inspector Messages workspace for site access coordination.*
 
-#### Flight Permit and escalation handling
+#### 3.4.2 Flight Permit and escalation handling
 
 **Step 4 — Upload and save the self-attested Flight Permit.**
 
@@ -526,7 +526,7 @@ Review the saved permit summary on the **Flight Permit** card before proceeding 
 
 *Figure 6.28 — Saved flight permit details.*
 
-#### Manager changes the schedule or crew
+#### 3.4.3 Manager changes the schedule or crew
 
 Open **Inspections** in the Manager portal, select the scheduled inspection, and open **Reschedule & Reassign** from the inspection detail when the action is available.
 
@@ -552,7 +552,7 @@ Open **Inspections** in the Manager portal, select the scheduled inspection, and
 
 *Figure 6.30 — Selecting a replacement Inspector and drone for the inspection.*
 
-#### Field session checklists, telemetry execution and Manager audit
+#### 3.4.4 Field session checklists, telemetry execution and Manager audit
 
 **Step 8 — Complete pre-flight checks and start the session.**
 
@@ -606,7 +606,7 @@ Check the permit details under **Flight Permit**.
 
 *Figure 6.34 — Manager audit of the permit and flight record.*
 
-#### Field evidence upload, AI defect detection and findings confirmation
+#### 3.4.5 Field evidence upload, AI defect detection and findings confirmation
 
 **Step 12 — Upload and organize inspection photo and video captures.**
 
@@ -656,11 +656,11 @@ To add a missed defect, select **Add manual finding** on its capture. Enter the 
 
 *Figure 6.38 — Findings associated with the evidence submitted for review.*
 
-### 3.5 Workflow 4: Report Publication, Customer Settlement, Payout, Refunds and Re-Inspection
+### 3.5 Workflow 4: Report Publication, Settlement & Re-Inspection
 
 Start when the Inspector has confirmed the findings in Workflow 3. The Inspector submits the report for Manager review. After publication, the Customer reviews and accepts the report and pays the balance. The Manager verifies Customer settlement before paying the Inspector. Use the refund, re-inspection, and rating steps when they apply.
 
-#### Inspector submits report and Manager publishes deliverable
+#### 3.5.1 Inspector submits report and Manager publishes deliverable
 
 **Step 1 — Review the report summary and submit for review.**
 
@@ -684,7 +684,7 @@ Open the submitted report from **Inspections → Report Decision** (`Step 2` in 
 
 *Figure 6.40 — Manager report decision controls.*
 
-#### Customer reviews, accepts and pays for the report
+#### 3.5.2 Customer reviews, accepts and pays for the report
 
 **Step 3 — Open the published report on Customer Web.**
 
@@ -736,7 +736,7 @@ Open **Billing & Payments** in the Customer web portal to review deposits and fi
 
 *Figure 6.44 — Customer payment history and deposit receipt actions.*
 
-#### Manager settlement reconciliation, Inspector payout and three-bucket refunds
+#### 3.5.3 Manager settlement reconciliation, Inspector payout and three-bucket refunds
 
 **Step 8 — Verify Customer Settlement against the inspection invoice.**
 
@@ -812,7 +812,7 @@ An initiated refund can hold an unsettled Inspector payout. Transfer the refund 
 
 *Figure 6.49 — Customer payment details and fields for initiating a refund.*
 
-#### Post-remediation re-inspection and Inspector rating
+#### 3.5.4 Post-remediation re-inspection and Inspector rating
 
 **Step 14 — Schedule a post-remediation re-inspection after Customer settlement.**
 
@@ -826,7 +826,7 @@ After site repairs, open **Service Payment** on the original paid inspection wit
 
 *Figure 6.50 — Post-remediation re-inspection request linked to a settled inspection.*
 
-#### Inspector verifies the original defects
+#### 3.5.5 Inspector verifies the original defects
 
 After the request is quoted and dispatched, complete the field work from Workflow 3. In **Defect Findings**, open the verification section for the re-inspection and repeat the following for each original defect.
 
@@ -850,7 +850,7 @@ Once the inspection report is published and the inspection is complete, open the
 
 Sign in as an Administrator and go to the task you need. Settings in this section apply across the platform.
 
-#### Platform telemetry dashboard and user account management
+#### 3.6.1 Platform telemetry dashboard and user account management
 
 **Step 1 — Monitor platform metrics and live service status telemetry.**
 
@@ -876,7 +876,7 @@ Open **Accounts & partners** and select **Platform accounts**.
 
 *Figure 6.53 — Platform accounts directory showing role filters and provisioning controls.*
 
-#### Global financial rates and AI threshold settings
+#### 3.6.2 Global financial rates and AI threshold settings
 
 **Step 3 — Configure contract deposit rate and platform commission.**
 
@@ -902,7 +902,7 @@ Open **Platform settings → AI & Model Performance** (after reviewing **Operati
 
 *Figure 6.55 — AI & Model Performance threshold configuration and detection breakdown.*
 
-#### Aviation document, licence class and asset catalogs
+#### 3.6.3 Aviation document, licence class and asset catalogs
 
 **Step 5 — Maintain the aircraft documentation catalog.**
 
@@ -938,7 +938,7 @@ Open **Asset catalog** in the Administrator portal.
 
 *Figure 6.58 — Administrator asset catalog with default inspection checkpoint counts.*
 
-#### System audit verification
+#### 3.6.4 System audit verification
 
 **Step 8 — Review administrative and operational activity logs.**
 

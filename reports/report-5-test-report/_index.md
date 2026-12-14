@@ -11,4 +11,4 @@ working source for current test cases, execution rounds, and statistics across f
 
 See [README.md](README.md) for the editing workflow.
 
-Version 3.41 contains [80 acceptance cases](01-test-cases/test-case-list.md) across 24 features. The [test statistics](02-test-statistics/test-statistics.md) summarize three rounds.
+Version 3.42 contains [154 acceptance cases](01-test-cases/test-case-list.md) across 24 features (79 Passed, 75 Pending). The [test statistics](02-test-statistics/test-statistics.md) summarize three rounds.

@@ -34,7 +34,7 @@ source_docx: report1-project-introduction.docx
 - Project name: SmartDroneInspection: AI-Powered Infrastructure Inspection Coordination Platform
 - Project code: GFA26SE139
 - Group name: FA26SE112
-- **Software type:** Web application, native mobile application, and self-hosted AI detection service
+- Software type: Web application, native mobile application, and self-hosted AI detection service
 
 ### 1.2 Project Team
 
@@ -59,6 +59,10 @@ Three existing products were studied as comparators. Each solves part of the pro
 
 ### 3.1 DroneDeploy
 
+![DroneDeploy logo](assets/brands/dronedeploy.png)
+
+*Figure 1.1 DroneDeploy logo.*
+
 - **Description:** A cloud platform for drone-based aerial mapping and site documentation, widely used in construction and agriculture, with photogrammetry, progress tracking, and machine-learning analysis of aerial imagery.
 - **Actors:** Construction teams and agricultural operators.
 - **Features:** Aerial mapping, site imagery and progress tracking.
@@ -68,6 +72,10 @@ Three existing products were studied as comparators. Each solves part of the pro
 
 ### 3.2 Flyability Inspector
 
+![Flyability logo](assets/brands/flyability.png)
+
+*Figure 1.2 Flyability logo.*
+
 - **Description:** A software suite and collision-tolerant indoor drone offering for confined-space and indoor inspection, with a structured inspection workflow and reporting aimed at asset owners and inspection service companies.
 - **Actors:** Inspection providers and asset owners.
 - **Features:** Indoor data capture, inspection records and reporting.
@@ -76,6 +84,10 @@ Three existing products were studied as comparators. Each solves part of the pro
 - **Cons:** Hardware-coupled, so adopting it means adopting a specific aircraft; aimed mainly at industrial assets rather than the broader building portfolio; no cross-organisation dispatch of independent partner pilots and no customer-facing settlement process.
 
 ### 3.3 Skycatch
+
+![Skycatch logo](assets/brands/skycatch.png)
+
+*Figure 1.3 Skycatch logo.*
 
 - **Description:** An enterprise drone data platform focused on construction and mining, providing automated capture, 3D reconstruction, volumetric analysis, and integration with project management systems.
 - **Actors:** Mine operators and construction teams.

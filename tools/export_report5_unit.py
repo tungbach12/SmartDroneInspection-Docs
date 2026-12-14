@@ -66,6 +66,11 @@ def validate_data(data: dict) -> list[str]:
                 errors.append(f"{sheet} case {c_idx} invalid type {case.get('type')!r}")
             if case.get("result") not in {"P", "F", "U"}:
                 errors.append(f"{sheet} case {c_idx} invalid result {case.get('result')!r}")
+            if not case.get("params"):
+                errors.append(f"{sheet} case {c_idx} missing concrete params")
+            for k_req in ("return", "exception", "log_message"):
+                if not str(case.get(k_req, "")).strip():
+                    errors.append(f"{sheet} case {c_idx} missing {k_req}")
     if errors:
         raise ValueError("; ".join(errors))
     return []
@@ -109,10 +114,11 @@ def discard_calc_chain(book: Spreadsheet) -> None:
     for sid, sheet in enumerate(sheet_names):
         if sheet.startswith("Function "):
             ref = descendants(book.sheet(sheet), "dimension")[0].getAttribute("ref")
-            end = re.search(r"([A-Z]+)42$", ref)[1]
+            m = re.search(r"([A-Z]+)(\d+)$", ref)
+            end, last_row = m[1], m[2]
             area = element(workbook, names.namespaceURI, "definedName",
                            {"name": "_xlnm.Print_Area", "localSheetId": str(sid)})
-            area.appendChild(workbook.createTextNode(f"'{sheet}'!$A$1:${end}$42"))
+            area.appendChild(workbook.createTextNode(f"'{sheet}'!$A$1:${end}${last_row}"))
             names.appendChild(area)
     book.package.set_xml("xl/workbook.xml", workbook)
 
@@ -332,7 +338,10 @@ def populate_statistics(book: Spreadsheet, data: dict) -> dict:
     book.put("Statistics", "B6", cover["document_code"], 'B5&"_Unit Test_v"&Cover!F6')
     book.cell("Statistics", "B6").setAttribute("t", "str")
     book.put("Statistics", "B7", cover["notes"])
-    book.cell("Statistics", "B7").setAttribute("s", "41")
+    book.cell("Statistics", "B7").setAttribute("s", "303")
+    for mid_col in "CDEFGH":
+        book.cell("Statistics", f"{mid_col}7").setAttribute("s", "304")
+    book.cell("Statistics", "I7").setAttribute("s", "305")
     book.fit_height("Statistics", 7, [cover["notes"]], [85])
     book.put("Statistics", "F4", cover["creator"])
     book.put("Statistics", "F5", cover["reviewer_approver"])
@@ -379,6 +388,7 @@ def populate_statistics(book: Spreadsheet, data: dict) -> dict:
     sub_row = last_row + 2  # row 27 for 14 functions
     book.clone_row("Statistics", sub_row - 1, proto_spc)
     book.clone_row("Statistics", sub_row, proto_sub)
+    book.cell("Statistics", f"A{sub_row}").setAttribute("s", "184")
     book.put("Statistics", f"B{sub_row}", "Sub total")
     for col_l, val in zip("CDEFGHI", (tot["P"], tot["F"], tot["U"], tot["N"], tot["A"], tot["B"], tot["total"])):
         book.put("Statistics", f"{col_l}{sub_row}", val, f"SUM({col_l}{first_row}:{col_l}{last_row})")
@@ -430,6 +440,83 @@ def populate_statistics(book: Spreadsheet, data: dict) -> dict:
     return tot
 
 
+def fit_compact_height(book: Spreadsheet, sheet_name: str, row_no: int, values: list[str], widths: list[int], min_height: float = 17.5) -> None:
+    """Compute wrapped row height without the oversize 28pt floor on single-line rows."""
+    import math
+    from report_ooxml import plain
+    lines = max((sum(max(1, math.ceil(len(line) / max(8, widths[i] - 2)))
+                     for line in plain(v).split("\n"))
+                 for i, v in enumerate(values)), default=1)
+    height = min(409, max(min_height, lines * 13.5 + 4))
+    set_row_height(book, sheet_name, row_no, height)
+
+
+def _extend_row_cols(book: Spreadsheet, sheet: str, r_no: int, right_col_idx: int) -> None:
+    """Extend styled UTCID columns past template T (col 20) when n_cases > 15."""
+    if right_col_idx <= 20:
+        return
+    t_style = book.cell(sheet, f"T{r_no}").getAttribute("s")
+    s_style = book.cell(sheet, f"S{r_no}").getAttribute("s")
+    if s_style:
+        book.cell(sheet, f"T{r_no}").setAttribute("s", s_style)
+    for col_i in range(21, right_col_idx + 1):
+        cl = col_letter(col_i)
+        style_to_use = t_style if col_i == right_col_idx else s_style
+        if style_to_use:
+            book.cell(sheet, f"{cl}{r_no}").setAttribute("s", style_to_use)
+
+
+def _collect_condition_rows(fn: dict) -> list[tuple[str | None, str, list[int]]]:
+    """Build ordered (param_label_or_None, value_text, matching_case_indices) rows inside Condition."""
+    cases = fn["cases"]
+    rows: list[tuple[str | None, str, list[int]]] = []
+
+    # 1. Precondition row stays fixed at R11 (handled separately); start params cleanly at R12
+    # Group: JUnit Suite
+    suite_map: dict[str, list[int]] = {}
+    for idx, c in enumerate(cases):
+        suite_map.setdefault(c["suite"], []).append(idx)
+    rows.append(("JUnit Suite", "", []))
+    for suite_name, idxs in suite_map.items():
+        rows.append((None, suite_name, idxs))
+
+    # Group: JUnit Method
+    rows.append(("JUnit Method", "", []))
+    for idx, c in enumerate(cases):
+        rows.append((None, f"{c['method']}()", [idx]))
+
+    # Parameter groups preserving first-seen parameter order & deduplicating shared concrete values
+    param_order: list[str] = []
+    param_vals: dict[str, dict[str, list[int]]] = {}
+    for idx, c in enumerate(cases):
+        for p_name, p_val in c["params"]:
+            if p_name not in param_vals:
+                param_order.append(p_name)
+                param_vals[p_name] = {}
+            param_vals[p_name].setdefault(p_val, []).append(idx)
+
+    for p_name in param_order:
+        rows.append((p_name, "", []))
+        for p_val, idxs in param_vals[p_name].items():
+            rows.append((None, p_val, idxs))
+
+    return rows
+
+
+def _collect_confirm_rows(fn: dict) -> list[tuple[str | None, str, list[int]]]:
+    """Build ordered (section_label_or_None, value_text, matching_case_indices) rows inside Confirm."""
+    cases = fn["cases"]
+    rows: list[tuple[str | None, str, list[int]]] = []
+    for section_label, field_key in (("Return", "return"), ("Exception", "exception"), ("Log message", "log_message")):
+        val_map: dict[str, list[int]] = {}
+        for idx, c in enumerate(cases):
+            val_map.setdefault(str(c[field_key]), []).append(idx)
+        rows.append((section_label, "", []))
+        for val_text, idxs in val_map.items():
+            rows.append((None, val_text, idxs))
+    return rows
+
+
 def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> None:
     sheet = fn["sheet_name"]
     set_fit_to_page(book, sheet, width=1, height=0)
@@ -440,13 +527,118 @@ def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> No
     end_letter = col_letter(end_col_idx)
     right_col_idx = max(end_col_idx, 20)
 
-    for validation in descendants(book.sheet(sheet), "dataValidation"):
-        ref = validation.getAttribute("sqref")
-        validation.setAttribute("sqref", ref.replace(":T", ":" + col_letter(right_col_idx)))
     ensure_cols_up_to(book, sheet, right_col_idx, width=4.8)
-    set_col_widths(book, sheet, {1: 7.5, 2: 13.0, 3: 10.5, 4: 48.0, 5: 1.8})
+    set_col_widths(book, sheet, {1: 8.5, 2: 24.0, 3: 11.0, 4: 60.0, 5: 1.8})
     extend_top_merges(book, sheet, right_col_idx)
+    for top_r in (2, 3, 4, 5, 6, 7, 9, 10):
+        _extend_row_cols(book, sheet, top_r, right_col_idx)
 
+    sheet_el = book.sheet(sheet)
+    # Remove any old merges from row 10 downwards (including template B39:D42 or stray D19:E19)
+    merges_parent = descendants(sheet_el, "mergeCells")[0]
+    for mc in list(descendants(merges_parent, "mergeCell")):
+        ref = mc.getAttribute("ref")
+        m_row = re.search(r"(\d+)$", ref.split(":")[0])
+        if m_row and int(m_row.group(1)) >= 10:
+            merges_parent.removeChild(mc)
+
+    # Capture row templates before clearing rows 11..42
+    proto_precond = book.row_template(sheet, 11)
+    proto_cond = book.row_template(sheet, 15)
+    proto_cond_last = book.row_template(sheet, 30)
+    proto_conf_first = book.row_template(sheet, 31)
+    proto_conf = book.row_template(sheet, 32)
+    proto_conf_last = book.row_template(sheet, 38)
+    proto_res_type = book.row_template(sheet, 39)
+    proto_res_pass = book.row_template(sheet, 40)
+    proto_res_date = book.row_template(sheet, 41)
+    proto_res_def = book.row_template(sheet, 42)
+    book.clear_rows(sheet, 11)
+
+    cond_rows = _collect_condition_rows(fn)
+    conf_rows = _collect_confirm_rows(fn)
+
+    # Emit Row 11: Precondition + Condition parameter rows from Row 12
+    book.clone_row(sheet, 11, proto_precond)
+    _extend_row_cols(book, sheet, 11, right_col_idx)
+    book.put(sheet, "D11", fn["precondition"])
+    book.cell(sheet, "D11").setAttribute("s", "382")
+    for idx in range(n_cases):
+        book.put(sheet, f"{col_letter(6 + idx)}11", "O")
+    fit_compact_height(book, sheet, 11, [fn["precondition"]], [58], min_height=20.0)
+
+    r_no = 12
+    total_cond = len(cond_rows)
+    for c_i, (p_label, p_val, match_idxs) in enumerate(cond_rows):
+        proto = proto_cond_last if c_i == total_cond - 1 else proto_cond
+        book.clone_row(sheet, r_no, proto)
+        _extend_row_cols(book, sheet, r_no, right_col_idx)
+        if p_label is not None:
+            book.put(sheet, f"B{r_no}", p_label)
+            book.cell(sheet, f"B{r_no}").setAttribute("s", "380")
+            book.cell(sheet, f"C{r_no}").setAttribute("s", "381")
+            book.cell(sheet, f"D{r_no}").setAttribute("s", "382")
+            fit_compact_height(book, sheet, r_no, [p_label], [22], min_height=17.0)
+        else:
+            book.put(sheet, f"D{r_no}", p_val)
+            book.cell(sheet, f"D{r_no}").setAttribute("s", "341")
+            for idx in match_idxs:
+                book.put(sheet, f"{col_letter(6 + idx)}{r_no}", "O")
+            fit_compact_height(book, sheet, r_no, [p_val], [58], min_height=17.5)
+        r_no += 1
+
+    # Emit Confirm block starting immediately at r_no
+    total_conf = len(conf_rows)
+    for f_i, (s_label, s_val, match_idxs) in enumerate(conf_rows):
+        if f_i == 0:
+            proto = proto_conf_first
+        elif f_i == total_conf - 1:
+            proto = proto_conf_last
+        else:
+            proto = proto_conf
+        book.clone_row(sheet, r_no, proto)
+        _extend_row_cols(book, sheet, r_no, right_col_idx)
+        if f_i == 0:
+            book.put(sheet, f"A{r_no}", "Confirm")
+        if s_label is not None:
+            book.put(sheet, f"B{r_no}", s_label)
+            book.cell(sheet, f"B{r_no}").setAttribute("s", "380" if f_i > 0 else book.cell(sheet, f"B{r_no}").getAttribute("s"))
+            if f_i > 0:
+                book.cell(sheet, f"C{r_no}").setAttribute("s", "381")
+                book.cell(sheet, f"D{r_no}").setAttribute("s", "382")
+            fit_compact_height(book, sheet, r_no, [s_label], [22], min_height=17.0)
+        else:
+            book.put(sheet, f"D{r_no}", s_val)
+            book.cell(sheet, f"D{r_no}").setAttribute("s", "341")
+            for idx in match_idxs:
+                book.put(sheet, f"{col_letter(6 + idx)}{r_no}", "O")
+            fit_compact_height(book, sheet, r_no, [s_val], [58], min_height=17.5)
+        r_no += 1
+
+    # Emit 4 Result rows at res_type..res_def
+    res_type = r_no
+    res_pass = r_no + 1
+    res_date = r_no + 2
+    res_def = r_no + 3
+    for target_r, proto in (
+        (res_type, proto_res_type),
+        (res_pass, proto_res_pass),
+        (res_date, proto_res_date),
+        (res_def, proto_res_def),
+    ):
+        book.clone_row(sheet, target_r, proto)
+        _extend_row_cols(book, sheet, target_r, right_col_idx)
+        mc = element(sheet_el, merges_parent.namespaceURI, "mergeCell", {"ref": f"B{target_r}:D{target_r}"})
+        merges_parent.appendChild(mc)
+    merges_parent.setAttribute("count", str(len(descendants(merges_parent, "mergeCell"))))
+
+    book.put(sheet, f"A{res_type}", "Result")
+    book.put(sheet, f"B{res_type}", "Type(N : Normal, A : Abnormal, B : Boundary)")
+    book.put(sheet, f"B{res_pass}", "Passed/Failed")
+    book.put(sheet, f"B{res_date}", "Executed Date")
+    book.put(sheet, f"B{res_def}", "Defect ID")
+
+    # Populate top counters & dynamic formulas referencing res_type and res_pass
     p = sum(1 for c in cases if c["result"] == "P")
     f = sum(1 for c in cases if c["result"] == "F")
     u = sum(1 for c in cases if c["result"] == "U")
@@ -466,94 +658,40 @@ def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> No
     book.put(sheet, "C5", fn["description"])
     set_row_height(book, sheet, 5, 24)
 
-    book.put(sheet, "A7", p, f'COUNTIF(F40:{end_letter}40,"P")')
-    book.put(sheet, "C7", f, f'COUNTIF(F40:{end_letter}40,"F")')
-    book.put(sheet, "F7", u, f"SUM(O7,-A7,-C7)")
-    book.put(sheet, "L7", n, f'COUNTIF(F39:{end_letter}39,"N")')
-    book.put(sheet, "M7", a, f'COUNTIF(F39:{end_letter}39,"A")')
-    book.put(sheet, "N7", b, f'COUNTIF(F39:{end_letter}39,"B")')
+    book.put(sheet, "A7", p, f'COUNTIF(F{res_pass}:{end_letter}{res_pass},"P")')
+    book.put(sheet, "C7", f, f'COUNTIF(F{res_pass}:{end_letter}{res_pass},"F")')
+    book.put(sheet, "F7", u, "SUM(O7,-A7,-C7)")
+    book.put(sheet, "L7", n, f'COUNTIF(F{res_type}:{end_letter}{res_type},"N")')
+    book.put(sheet, "M7", a, f'COUNTIF(F{res_type}:{end_letter}{res_type},"A")')
+    book.put(sheet, "N7", b, f'COUNTIF(F{res_type}:{end_letter}{res_type},"B")')
     book.put(sheet, "O7", n_cases, f"COUNTA(F9:{end_letter}9)")
 
-    # Clear dummy cells across rows 9..42 cols D..end_max cleanly
-    sheet_el = book.sheet(sheet)
-    for r_no in range(9, 43):
-        for col_i in range(4, 24):
-            c_ref = f"{col_letter(col_i)}{r_no}"
-            if r_no == 9 or col_i >= 6:
-                book.put(sheet, c_ref, "")
-            elif r_no in range(10, 39):
-                book.put(sheet, c_ref, "")
-        # Clear any hardcoded label in B14..B30 except structural headings
-        if r_no in (14, 18, 22, 26):
-            book.put(sheet, f"B{r_no}", "")
-
-    # Populate Precondition & grouped Decision-Table Conditions matching official layout
-    book.put(sheet, "D11", fn["precondition"])
-    book.cell(sheet, "D11").setAttribute("s", "382")
-    book.fit_height(sheet, 11, [fn["precondition"]], [45])
-    book.put(sheet, "B14", "Test Scope & Scenario")
-    book.put(sheet, "D15", "Happy path / valid workflow")
-    book.put(sheet, "D16", "Invalid / rejected input")
-    book.put(sheet, "D17", "Boundary / state transition")
-
-    book.put(sheet, "B18", "JUnit 6 Suites")
-    suites = fn.get("source_tests", [])
-    for idx_s, s_name in enumerate(suites[:3]):
-        book.put(sheet, f"D{19 + idx_s}", s_name)
-
-    # Confirm block (rows 31..38)
-    book.put(sheet, "D32", "Expected output asserted")
-    book.put(sheet, "D33", "Fallback / edge state asserted")
-    book.put(sheet, "D35", "Guard / exception raised")
-    book.put(sheet, "D37", "Verified pass in JUnit 6")
-    book.put(sheet, "D38", "Error path verified in JUnit 6")
-
-    # Populate UTCID columns F..{end}
+    # Populate UTCID header row 9 & Result markers across F..{end}
     exec_short = fn["executed_date"][8:10] + "/" + fn["executed_date"][5:7]
     for idx, case in enumerate(cases):
-        col_i = 6 + idx
-        cl = col_letter(col_i)
-        if col_i >= 20 and right_col_idx > 20:
-            for r_no in range(9, 43):
-                source = "T" if col_i == right_col_idx else "S"
-                if col_i == 20:
-                    book.cell(sheet, f"{end_letter}{r_no}").setAttribute(
-                        "s", book.cell(sheet, f"T{r_no}").getAttribute("s"))
-                if source == "S":
-                    book.cell(sheet, f"{cl}{r_no}").setAttribute(
-                        "s", book.cell(sheet, f"S{r_no}").getAttribute("s"))
-
+        cl = col_letter(6 + idx)
         book.put(sheet, f"{cl}9", f"UTCID{idx + 1:02d}")
-        book.put(sheet, f"{cl}11", "O")
+        book.put(sheet, f"{cl}{res_type}", case["type"])
+        book.put(sheet, f"{cl}{res_pass}", case["result"])
+        book.put(sheet, f"{cl}{res_date}", exec_short)
+        book.cell(sheet, f"{cl}{res_date}").setAttribute("s", "118")
+        book.put(sheet, f"{cl}{res_def}", "")
 
-        ctype = case["type"]
-        if ctype == "N":
-            book.put(sheet, f"{cl}15", "O")
-            book.put(sheet, f"{cl}32", "O")
-            book.put(sheet, f"{cl}37", "O")
-        elif ctype == "B":
-            book.put(sheet, f"{cl}17", "O")
-            book.put(sheet, f"{cl}33", "O")
-            book.put(sheet, f"{cl}37", "O")
+    # Update dataValidation ranges to the dynamic Type and Passed/Failed rows
+    right_let = col_letter(right_col_idx)
+    for validation in descendants(sheet_el, "dataValidation"):
+        fml = "".join(t.data for t in validation.childNodes if getattr(t, "data", None))
+        ref = validation.getAttribute("sqref")
+        if "39" in ref or '"N"' in fml or "N,A,B" in fml:
+            validation.setAttribute("sqref", f"F{res_type}:{right_let}{res_type}")
         else:
-            book.put(sheet, f"{cl}16", "O")
-            book.put(sheet, f"{cl}35", "O")
-            book.put(sheet, f"{cl}38", "O")
+            validation.setAttribute("sqref", f"F{res_pass}:{right_let}{res_pass}")
 
-        # Mark corresponding JUnit suite row (row 19..21)
-        suite_offset = suites.index(case["suite"])
-        book.put(sheet, f"{cl}{19 + suite_offset}", "O")
-
-        book.put(sheet, f"{cl}39", ctype)
-        book.put(sheet, f"{cl}40", case["result"])
-        book.put(sheet, f"{cl}41", exec_short)
-        book.cell(sheet, f"{cl}41").setAttribute("s", "118")
-        book.put(sheet, f"{cl}42", "")
-
-    set_row_height(book, sheet, 41, 18)
-    set_row_height(book, sheet, 42, 18)
-    book.dimensions(sheet, col_letter(right_col_idx), 42)
-    del sheet_el  # unused reference
+    set_row_height(book, sheet, res_type, 18)
+    set_row_height(book, sheet, res_pass, 18)
+    set_row_height(book, sheet, res_date, 18)
+    set_row_height(book, sheet, res_def, 18)
+    book.dimensions(sheet, right_let, res_def)
 
 
 def export(template: Path, reports_root: Path, output_path: Path) -> dict:

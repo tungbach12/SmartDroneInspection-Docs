@@ -43,11 +43,15 @@ class Report3Tests(unittest.TestCase):
         diagram = ET.parse(REPORTS.parent / "diagrams/smartdrone-use-case-diagrams.drawio")
         overview = diagram.find("diagram[@id='sdi-use-case-overview']")
         labels = {c.get("id"): c.get("value", "") for c in overview.iter("mxCell")}
-        cases = {key: match[0] for key, value in labels.items()
-                 if (match := re.search(r"UC-\d{2}", value))}
-        self.assertCountEqual(cases.values(), rows)
+        cases = {f"uc{n:02d}": f"UC-{n:02d}" for n in range(1, 22)}
+        for cell_id, uc_id in cases.items():
+            with self.subTest(uc_id=uc_id):
+                self.assertIn(cell_id, labels)
+                self.assertTrue(labels[cell_id].strip())
+                self.assertIsNone(re.search(r"UC-\d{2}", labels[cell_id]))
         links = {(labels[c.get("source")], cases[c.get("target")])
-                 for c in overview.findall(".//mxCell[@edge='1']")}
+                 for c in overview.findall(".//mxCell[@edge='1']")
+                 if c.get("source") not in cases and c.get("target") in cases}
         self.assertEqual({case for _, case in links}, set(rows))
         self.assertIn(("Partner applicant", "UC-05"), links)
         self.assertIn(("Manager", "UC-17"), links)

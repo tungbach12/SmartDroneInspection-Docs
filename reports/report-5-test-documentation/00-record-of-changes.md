@@ -11,7 +11,7 @@ source: "Report5_Test Documentation.docx"
 | --- | --- | --- | --- |
 | 08 Oct 2026 | A | Trương Thái Như | v1.0: Initial test documentation covering scope, strategy, and test environment. |
 | 27 Nov 2026 | M | Trương Thái Như | v3.9: Updated system test results and unit test summary across 24 features. |
-| 05 Dec 2026 | M | Trương Thái Như | Consolidated the acceptance summary for 80 cases in Test Report v3.41. |
+| 15 Dec 2026 | M | Trương Thái Như | Consolidated 154 UI-aligned acceptance cases (79 Passed, 75 Pending) in Test Report v3.42 and parameter-level unit test matrices. |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |

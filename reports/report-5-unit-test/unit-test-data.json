@@ -39,14 +39,161 @@
       "executed_by": "Trần Tùng Bách",
       "loc": 165,
       "executed_date": "2026-11-26",
-      "source_tests": ["PasswordPolicyTest", "AuthRateLimitFilterTest"],
+      "source_tests": [
+        "PasswordPolicyTest",
+        "AuthRateLimitFilterTest"
+      ],
       "cases": [
-        {"suite": "PasswordPolicyTest", "method": "acceptsValidPasswordWithEightCharsAndComposition", "input": "Nine characters including uppercase letters, digits and symbols", "expected": "Validation completes normally", "type": "N", "result": "P"},
-        {"suite": "PasswordPolicyTest", "method": "acceptsLongPassphraseWithoutCompositionRules", "input": "Passphrase of at least 20 characters", "expected": "Validation completes normally", "type": "B", "result": "P"},
-        {"suite": "PasswordPolicyTest", "method": "rejectsShortAndCommonPasswords", "input": "Short / dictionary password", "expected": "Validation error", "type": "A", "result": "P"},
-        {"suite": "PasswordPolicyTest", "method": "rejectsShortPasswordMissingComposition", "input": "Short password missing symbol", "expected": "Validation error", "type": "A", "result": "P"},
-        {"suite": "PasswordPolicyTest", "method": "rejectsPasswordContainingEmailIdentity", "input": "Password embedding local email part", "expected": "Validation error", "type": "A", "result": "P"},
-        {"suite": "AuthRateLimitFilterTest", "method": "limitsLoginRequestsPerClientIp", "input": "Eleven login requests from one IP", "expected": "429 Too Many Requests after quota", "type": "B", "result": "P"}
+        {
+          "suite": "PasswordPolicyTest",
+          "method": "acceptsValidPasswordWithEightCharsAndComposition",
+          "input": "Nine characters including uppercase letters, digits and symbols",
+          "expected": "Validation completes normally",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "password",
+              "\"HiuT@@123\""
+            ],
+            [
+              "email",
+              "\"pilot@example.com\""
+            ],
+            [
+              "fullName",
+              "\"A Person\""
+            ]
+          ],
+          "return": "void (validation completes)",
+          "exception": "None",
+          "log_message": "doesNotThrowAnyException()"
+        },
+        {
+          "suite": "PasswordPolicyTest",
+          "method": "acceptsLongPassphraseWithoutCompositionRules",
+          "input": "Passphrase of at least 20 characters",
+          "expected": "Validation completes normally",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "password",
+              "\"four calm drones inspect safely\""
+            ],
+            [
+              "email",
+              "\"pilot@example.com\""
+            ],
+            [
+              "fullName",
+              "\"A Person\""
+            ]
+          ],
+          "return": "void (validation completes)",
+          "exception": "None",
+          "log_message": "doesNotThrowAnyException()"
+        },
+        {
+          "suite": "PasswordPolicyTest",
+          "method": "rejectsShortAndCommonPasswords",
+          "input": "Short / dictionary password",
+          "expected": "Validation error",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "password",
+              "\"short\" ; \"password\""
+            ],
+            [
+              "email",
+              "\"pilot@example.com\""
+            ],
+            [
+              "fullName",
+              "\"A Person\""
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "assertThatThrownBy (both inputs)"
+        },
+        {
+          "suite": "PasswordPolicyTest",
+          "method": "rejectsShortPasswordMissingComposition",
+          "input": "Short password missing symbol",
+          "expected": "Validation error",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "password",
+              "\"simplepass\""
+            ],
+            [
+              "email",
+              "\"pilot@example.com\""
+            ],
+            [
+              "fullName",
+              "\"A Person\""
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "assertThatThrownBy (missing composition)"
+        },
+        {
+          "suite": "PasswordPolicyTest",
+          "method": "rejectsPasswordContainingEmailIdentity",
+          "input": "Password embedding local email part",
+          "expected": "Validation error",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "password",
+              "\"Pilot@12345\""
+            ],
+            [
+              "email",
+              "\"pilot@example.com\""
+            ],
+            [
+              "fullName",
+              "\"A Person\""
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "assertThatThrownBy (email identity rule)"
+        },
+        {
+          "suite": "AuthRateLimitFilterTest",
+          "method": "limitsLoginRequestsPerClientIp",
+          "input": "Eleven login requests from one IP",
+          "expected": "429 Too Many Requests after quota",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "httpMethod / requestURI",
+              "POST \"/api/v1/auth/login\""
+            ],
+            [
+              "remoteAddr",
+              "\"198.51.100.42\""
+            ],
+            [
+              "loopCount",
+              "11 sequential requests"
+            ]
+          ],
+          "return": "10 pass filterChain; #11 HTTP 429",
+          "exception": "None (HTTP 429 filter response)",
+          "log_message": "continued=10; Retry-After header non-null"
+        }
       ]
     },
     {
@@ -62,17 +209,236 @@
       "executed_by": "Trần Tùng Bách",
       "loc": 460,
       "executed_date": "2026-11-26",
-      "source_tests": ["OAuth2ControllerTest", "OrganizationRegistrationServiceTest"],
+      "source_tests": [
+        "OAuth2ControllerTest",
+        "OrganizationRegistrationServiceTest"
+      ],
       "cases": [
-        {"suite": "OAuth2ControllerTest", "method": "authorizeRedirectsToGoogleWhenConfigured", "input": "Configured OAuth2 client", "expected": "302 redirect to Google consent", "type": "N", "result": "P"},
-        {"suite": "OAuth2ControllerTest", "method": "authorizeRedirectsToFailureWhenNotConfigured", "input": "Unconfigured OAuth2 client", "expected": "Redirect to failure URL", "type": "A", "result": "P"},
-        {"suite": "OAuth2ControllerTest", "method": "callbackWebRedirectsToFrontendWithToken", "input": "Valid web OAuth2 callback code", "expected": "Redirect to web portal w/ token", "type": "N", "result": "P"},
-        {"suite": "OAuth2ControllerTest", "method": "callbackMobileRedirectsToDeepLink", "input": "Valid mobile OAuth2 callback state", "expected": "Redirect to sdi:// deep link", "type": "N", "result": "P"},
-        {"suite": "OAuth2ControllerTest", "method": "callbackWithOAuthErrorRedirectsToFailureUrl", "input": "error=access_denied", "expected": "Redirect to failure URL", "type": "A", "result": "P"},
-        {"suite": "OrganizationRegistrationServiceTest", "method": "restrictedZoneActivatesCustomerImmediatelyWithWarning", "input": "Customer signup in restricted zone", "expected": "Active customer + advisory warning", "type": "N", "result": "P"},
-        {"suite": "OrganizationRegistrationServiceTest", "method": "clearZoneActivatesCustomerImmediately", "input": "Customer signup in clear zone", "expected": "Active customer account & building", "type": "N", "result": "P"},
-        {"suite": "OrganizationRegistrationServiceTest", "method": "existingUserRejectsDuplicateEmail", "input": "Duplicate active email", "expected": "Duplicate email exception", "type": "A", "result": "P"},
-        {"suite": "OrganizationRegistrationServiceTest", "method": "registrationOtpIssuesForFreshEmailAndBlocksExistingEmail", "input": "OTP check for fresh vs existing email", "expected": "Issued for fresh, blocked for existing", "type": "B", "result": "P"}
+        {
+          "suite": "OAuth2ControllerTest",
+          "method": "authorizeRedirectsToGoogleWhenConfigured",
+          "input": "Configured OAuth2 client",
+          "expected": "302 redirect to Google consent",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "clientType",
+              "ClientType.WEB (\"web\")"
+            ],
+            [
+              "oauthConfigured",
+              "true (clientId=\"test-client-id\")"
+            ],
+            [
+              "authUrl",
+              "\"https://accounts.google.com/o/oauth2/v2/auth?test=1\""
+            ]
+          ],
+          "return": "sendRedirect(\"https://accounts.google.com/o/oauth2/v2/auth?test=1\")",
+          "exception": "None",
+          "log_message": "verify(response).sendRedirect(authUrl)"
+        },
+        {
+          "suite": "OAuth2ControllerTest",
+          "method": "authorizeRedirectsToFailureWhenNotConfigured",
+          "input": "Unconfigured OAuth2 client",
+          "expected": "Redirect to failure URL",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "clientType",
+              "ClientType.WEB (\"web\")"
+            ],
+            [
+              "oauthConfigured",
+              "false"
+            ],
+            [
+              "failureUrl",
+              "\"http://localhost:3000/login\""
+            ]
+          ],
+          "return": "sendRedirect(\"http://localhost:3000/login?error=google_oauth_not_configured\")",
+          "exception": "None",
+          "log_message": "verify(response).sendRedirect(failureUrl)"
+        },
+        {
+          "suite": "OAuth2ControllerTest",
+          "method": "callbackWebRedirectsToFrontendWithToken",
+          "input": "Valid web OAuth2 callback code",
+          "expected": "Redirect to web portal w/ token",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "clientType",
+              "ClientType.WEB"
+            ],
+            [
+              "code / state",
+              "code=\"valid-code\", state=\"state-web\", error=null"
+            ],
+            [
+              "googleUser",
+              "email=\"user@example.com\", roles=[CUSTOMER]"
+            ],
+            [
+              "successUrl",
+              "\"http://localhost:3000/auth/callback\""
+            ]
+          ],
+          "return": "sendRedirect(\"http://localhost:3000/auth/callback?accessToken=jwt-access-token...\")",
+          "exception": "None",
+          "log_message": "accessToken=jwt-access-token in redirect URL"
+        },
+        {
+          "suite": "OAuth2ControllerTest",
+          "method": "callbackMobileRedirectsToDeepLink",
+          "input": "Valid mobile OAuth2 callback state",
+          "expected": "Redirect to sdi:// deep link",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "clientType",
+              "ClientType.MOBILE"
+            ],
+            [
+              "code / state",
+              "code=\"valid-code\", state=\"state-mobile\", error=null"
+            ],
+            [
+              "googleUser",
+              "email=\"user@example.com\", roles=[CUSTOMER]"
+            ],
+            [
+              "successUrl",
+              "\"smartdrone://auth/callback\""
+            ]
+          ],
+          "return": "sendRedirect(\"smartdrone://auth/callback?accessToken=...&refreshToken=raw-refresh-token...\")",
+          "exception": "None",
+          "log_message": "mobile deep link carries access + refresh tokens"
+        },
+        {
+          "suite": "OAuth2ControllerTest",
+          "method": "callbackWithOAuthErrorRedirectsToFailureUrl",
+          "input": "error=access_denied",
+          "expected": "Redirect to failure URL",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "clientType",
+              "ClientType.WEB"
+            ],
+            [
+              "code / state",
+              "code=null, state=\"some-state\", error=\"access_denied\""
+            ],
+            [
+              "failureUrl",
+              "\"http://localhost:3000/login\""
+            ]
+          ],
+          "return": "sendRedirect(\"http://localhost:3000/login?error=access_denied\")",
+          "exception": "None",
+          "log_message": "verify(response).sendRedirect(error=access_denied)"
+        },
+        {
+          "suite": "OrganizationRegistrationServiceTest",
+          "method": "restrictedZoneActivatesCustomerImmediatelyWithWarning",
+          "input": "Customer signup in restricted zone",
+          "expected": "Active customer + advisory warning",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "email / org",
+              "email=\"prospect@company.test\", org=\"NEW_ORG\", pass=\"ValidPassw0rd!2026\""
+            ],
+            [
+              "assetCoords",
+              "code=\"NEW-01\", lat=10.95, lon=106.75, loc=\"District 2\""
+            ],
+            [
+              "airspaceEval",
+              "RESTRICTED_ZONE (\"Restricted airspace advisory warning\")"
+            ]
+          ],
+          "return": "status=\"ACTIVE\", classification=\"RESTRICTED_ZONE\", roles=[CUSTOMER]",
+          "exception": "None",
+          "log_message": "Event: CustomerRegistrationEvent; Audit: ORGANIZATION_REGISTRATION SUCCESS"
+        },
+        {
+          "suite": "OrganizationRegistrationServiceTest",
+          "method": "clearZoneActivatesCustomerImmediately",
+          "input": "Customer signup in clear zone",
+          "expected": "Active customer account & building",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "email / org",
+              "email=\"clear@company.test\", org=\"CLEAR_ORG\", pass=\"ValidPassw0rd!2026\""
+            ],
+            [
+              "assetCoords",
+              "code=\"AST-01\", lat=10.55, lon=106.85, loc=\"Zone A\""
+            ],
+            [
+              "airspaceEval",
+              "CLEAR_ZONE (\"Clear\")"
+            ]
+          ],
+          "return": "status=\"ACTIVE\", classification=\"CLEAR_ZONE\", roles=[CUSTOMER]",
+          "exception": "None",
+          "log_message": "verify(events).publishEvent(CustomerRegistrationEvent)"
+        },
+        {
+          "suite": "OrganizationRegistrationServiceTest",
+          "method": "existingUserRejectsDuplicateEmail",
+          "input": "Duplicate active email",
+          "expected": "Duplicate email exception",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "email / org",
+              "email=\"existing@company.test\" (ACTIVE), org=\"ORG_CODE\", pass=\"ValidPassw0rd!2026\""
+            ],
+            [
+              "assetCoords",
+              "code=\"A-1\", lat=10.55, lon=106.85, loc=\"Loc\""
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "AuthException",
+          "log_message": "Message contains \"Email is already in use\""
+        },
+        {
+          "suite": "OrganizationRegistrationServiceTest",
+          "method": "registrationOtpIssuesForFreshEmailAndBlocksExistingEmail",
+          "input": "OTP check for fresh vs existing email",
+          "expected": "Issued for fresh, blocked for existing",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "otpDestinations",
+              "fresh=\"fresh@company.test\" (count=0) ; existing=\"active@company.test\" (ACTIVE)"
+            ],
+            [
+              "channel / ip",
+              "LoginOtpChannel.EMAIL, clientIp=\"127.0.0.1\""
+            ]
+          ],
+          "return": "Non-blank challengeToken() for fresh; throws for existing",
+          "exception": "AuthException (on active@company.test)",
+          "log_message": "Message contains \"Email is already registered\""
+        }
       ]
     },
     {
@@ -88,18 +454,217 @@
       "executed_by": "Trần Hoàng Trung Hiếu",
       "loc": 1177,
       "executed_date": "2026-11-26",
-      "source_tests": ["InspectorApplicationServiceTest", "InspectorProfileServiceTest"],
+      "source_tests": [
+        "InspectorApplicationServiceTest",
+        "InspectorProfileServiceTest"
+      ],
       "cases": [
-        {"suite": "InspectorApplicationServiceTest", "method": "submittingApplicationDoesNotCreateAnInspectorAccount", "input": "Valid onboarding application payload", "expected": "Application saved; user row untouched", "type": "N", "result": "P"},
-        {"suite": "InspectorApplicationServiceTest", "method": "duplicateActiveUserEmailIsRejectedBeforeApplicationCreation", "input": "Existing active email", "expected": "Conflict exception", "type": "A", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "getProfile_calculatesHoursAndRemainingDaysCorrectly", "input": "Inspector w/ logs & license expiry", "expected": "Accurate total hours & remaining days", "type": "N", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "updateProfile_updatesPersonalAndLicenseAndExperienceFields", "input": "Full valid profile update DTO", "expected": "All fields updated", "type": "N", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "uploadLicenseScan_updatesLicenseFileKey", "input": "Valid license scan object key", "expected": "License key persisted", "type": "N", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "recordFlightLog_persistsAndCalculatesHours", "input": "Manual flight log entry", "expected": "FlightLog saved & hours summed", "type": "N", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "recordAutomaticFlightSession_createsFlightLogAndUpdatesCertifiedModelsAndSpecializations", "input": "Completed session event", "expected": "Auto FlightLog + model certification", "type": "N", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "updateProfile_preservesExistingLicenseFieldsWhenOmitted", "input": "Partial update omitting license", "expected": "Existing license metadata preserved", "type": "B", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "updateProfile_allowsPersonalDetailsUpdateWhenLicenseFieldsAreBlank", "input": "Blank optional license fields", "expected": "Personal details saved", "type": "B", "result": "P"},
-        {"suite": "InspectorProfileServiceTest", "method": "updateProfile_rejectsUnrecognizedLicenseClassAndExpiredLicense", "input": "Invalid class / past expiry date", "expected": "Validation rejection", "type": "A", "result": "P"}
+        {
+          "suite": "InspectorApplicationServiceTest",
+          "method": "submittingApplicationDoesNotCreateAnInspectorAccount",
+          "input": "Valid onboarding application payload",
+          "expected": "Application saved; user row untouched",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "applicant",
+              "email=\"pilot@example.test\", citizenId=\"123456789\", address=\"Hanoi\""
+            ],
+            [
+              "license",
+              "num=\"LIC-1\", class=\"Class A\", exp=now+3600s, otp=\"123456\""
+            ],
+            [
+              "files",
+              "license-scan.pdf, citizen-id-front.jpg, citizen-id-back.jpg"
+            ]
+          ],
+          "return": "response.email()=\"pilot@example.test\"; users table untouched",
+          "exception": "None",
+          "log_message": "Event: InspectorApplicationSubmittedEvent; verifyNoMoreInteractions(users)"
+        },
+        {
+          "suite": "InspectorApplicationServiceTest",
+          "method": "duplicateActiveUserEmailIsRejectedBeforeApplicationCreation",
+          "input": "Existing active email",
+          "expected": "Conflict exception",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "applicant",
+              "email=\"pilot@example.test\" (ACTIVE user exists), citizenId=\"123456789\""
+            ],
+            [
+              "license",
+              "num=\"LIC-1\", class=\"Class A\", exp=null, otp=\"123456\""
+            ],
+            [
+              "files",
+              "license-scan.pdf, citizen-id-front.jpg, citizen-id-back.jpg"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "AuthException (HttpStatus.CONFLICT)",
+          "log_message": "status() == HttpStatus.CONFLICT"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "getProfile_calculatesHoursAndRemainingDaysCorrectly",
+          "input": "Inspector w/ logs & license expiry",
+          "expected": "Accurate total hours & remaining days",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "license",
+              "num=\"VN-UAV-12345\", class=\"CLASS_B\", issued=2025-01-10, exp=now+120d"
+            ],
+            [
+              "priorHours / logs",
+              "priorFlightHours=50; logs=[FL-001 (90m), FL-002 (30m)]"
+            ]
+          ],
+          "return": "prior=50, company=2.00, total=52.00h, flights=2, status=\"VALID\", remainingDays>60",
+          "exception": "None",
+          "log_message": "hasLicenseScan=true, hours & remainingDays verified"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "updateProfile_updatesPersonalAndLicenseAndExperienceFields",
+          "input": "Full valid profile update DTO",
+          "expected": "All fields updated",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "personal",
+              "name=\"Nguyen Van Bay Update\", phone=\"0988776655\", dob=1992-05-20"
+            ],
+            [
+              "license",
+              "num=\"VN-UAV-99999\", class=\"CLASS_B\", exp=now+400d, auth=\"Cuc Hang khong Viet Nam\""
+            ],
+            [
+              "priorHours / logs",
+              "priorFlightHours=120; models=\"DJI M350, Autel Max 4T\""
+            ]
+          ],
+          "return": "All personal, license, priorHours(120) & certifiedModels updated",
+          "exception": "None",
+          "log_message": "Event: PilotLicenseUpdatedEvent; Audit: INSPECTOR_PROFILE_UPDATED"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "uploadLicenseScan_updatesLicenseFileKey",
+          "input": "Valid license scan object key",
+          "expected": "License key persisted",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "uploadFile",
+              "name=\"scan-license.pdf\", type=\"application/pdf\", \"%PDF-1.4 test\""
+            ]
+          ],
+          "return": "pilotLicenseFileKey=\"inspector-partner-applications/licenses/<uuid>.pdf\", hasLicenseScan=true",
+          "exception": "None",
+          "log_message": "File key stored & hasLicenseScan=true"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "recordFlightLog_persistsAndCalculatesHours",
+          "input": "Manual flight log entry",
+          "expected": "FlightLog saved & hours summed",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "priorHours / logs",
+              "code=\"FL-2026-99\", date=2026-10-31, drone=\"DJI Matrice 350 RTK\", duration=75m"
+            ]
+          ],
+          "return": "flightCode=\"FL-2026-99\", duration=75m, flightDurationHours=1.25, incident=false",
+          "exception": "None",
+          "log_message": "Audit: INSPECTOR_FLIGHT_LOG_RECORDED SUCCESS"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "recordAutomaticFlightSession_createsFlightLogAndUpdatesCertifiedModelsAndSpecializations",
+          "input": "Completed session event",
+          "expected": "Auto FlightLog + model certification",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "priorHours / logs",
+              "code=\"FL-INSP-TEST-001\", drone=\"Autel EVO Max 4T\" (\"AUTEL-SN-999\"), duration=90m, type=\"Năng lượng tái tạo\""
+            ]
+          ],
+          "return": "certifiedDroneModels contains \"Autel EVO Max 4T\"; specializations contains type",
+          "exception": "None",
+          "log_message": "verify(flightLogRepository).save(any())"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "updateProfile_preservesExistingLicenseFieldsWhenOmitted",
+          "input": "Partial update omitting license",
+          "expected": "Existing license metadata preserved",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "personal",
+              "partial update address=\"Ha Noi\"; phoneNumber/citizenId/dob=null"
+            ],
+            [
+              "license",
+              "num/class/issued/expiresAt/authority=null (existing VN-UAV-12345 retained)"
+            ]
+          ],
+          "return": "address=\"Ha Noi\"; phone=\"0901234567\" & VN-UAV-12345 (CLASS_B) preserved",
+          "exception": "None",
+          "log_message": "Existing phone, license metadata & priorFlightHours=50 intact"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "updateProfile_allowsPersonalDetailsUpdateWhenLicenseFieldsAreBlank",
+          "input": "Blank optional license fields",
+          "expected": "Personal details saved",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "personal",
+              "name=\"Nguyen Van Bay\", phone=\"0901234567\", address=\"Ha Noi\""
+            ],
+            [
+              "license",
+              "num=\"\", class=\"\", authority=\"\", expiresAt=null, priorHours=0"
+            ]
+          ],
+          "return": "address=\"Ha Noi\", pilotLicenseNumber=null, pilotLicenseClass=null",
+          "exception": "None",
+          "log_message": "Blank optional license normalized to null"
+        },
+        {
+          "suite": "InspectorProfileServiceTest",
+          "method": "updateProfile_rejectsUnrecognizedLicenseClassAndExpiredLicense",
+          "input": "Invalid class / past expiry date",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "license",
+              "Case 1: class=\"CLASS_3\", exp=now+30d ; Case 2: class=\"CLASS_B\", exp=now-1d"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "BusinessException (PILOT_LICENSE_CLASS_INVALID / PILOT_LICENSE_INVALID)",
+          "log_message": "Two assertThatThrownBy code assertions passed"
+        }
       ]
     },
     {
@@ -115,27 +680,390 @@
       "executed_by": "Trần Hoàng Trung Hiếu",
       "loc": 1491,
       "executed_date": "2026-11-26",
-      "source_tests": ["DroneRegistrationApplicationServiceTest", "DroneTest"],
+      "source_tests": [
+        "DroneRegistrationApplicationServiceTest",
+        "DroneTest"
+      ],
       "cases": [
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "submitValidApplicationSavesAndAudits", "input": "Valid 3-doc registration + images", "expected": "Saved as PENDING + audit log", "type": "N", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "submitRejectsExpiredRegistrationOrDuplicateSerial", "input": "Past expiry or existing serial", "expected": "Business validation error", "type": "A", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "submitAllowsUpdatingOwnExistingDrone", "input": "Owner updating own drone docs", "expected": "Allowed and saved", "type": "N", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "submitRequiresAtLeastOneDroneImage", "input": "Empty image list", "expected": "Validation rejection", "type": "A", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "mineAndInspectorDronesReturnMappedData", "input": "Authenticated inspector ID", "expected": "Scoped owned drone list", "type": "N", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "pendingRequiresAdminAuthority", "input": "Non-reviewer pending queue call", "expected": "Access denied", "type": "A", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "approveApplicationCreatesDroneAndUpdatesApplication", "input": "Manager approves pending app", "expected": "Active Drone created + app APPROVED", "type": "N", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "approveAndRejectRejectAdminActorsBecauseOnlyManagerReviews", "input": "ADMIN calls approve/reject", "expected": "Forbidden / role rejected", "type": "A", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "approveApplicationRejectsWhenRegistrationExpiredBeforeApproval", "input": "Registration expired while pending", "expected": "Approval rejected", "type": "B", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "rejectApplicationUpdatesStatusAndRecordsAudit", "input": "Manager rejects with reason", "expected": "Status REJECTED + audit entry", "type": "N", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "resubmitRejectedApplicationResetsStatusToPendingAndAudits", "input": "Inspector resubmits rejected app", "expected": "Status reset to PENDING", "type": "N", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "resubmitWithCorrectedSerialNumberUpdatesSerialSuccessfully", "input": "Corrected serial on resubmit", "expected": "Serial updated cleanly", "type": "N", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "resubmitRejectsDuplicateSerialOrChangingApprovedDroneSerial", "input": "Duplicate/immutable approved serial", "expected": "Conflict / rejected", "type": "A", "result": "P"},
-        {"suite": "DroneRegistrationApplicationServiceTest", "method": "renewApplicationSyncsModelAndRejectsRetiredDrone", "input": "Renew active vs RETIRED drone", "expected": "Active synced, RETIRED rejected", "type": "B", "result": "P"},
-        {"suite": "DroneTest", "method": "aNewDroneStartsActiveButCannotBeAssignedUntilRegistered", "input": "Freshly instantiated Drone", "expected": "Eligible=false before docs verified", "type": "B", "result": "P"},
-        {"suite": "DroneTest", "method": "blankSerialNumberIsRejected", "input": "Blank serial string", "expected": "IllegalArgumentException", "type": "A", "result": "P"},
-        {"suite": "DroneTest", "method": "registrationExpiryMustBePresentAndFutureForAssignmentEligibility", "input": "Null or past registration expiry", "expected": "Ineligible for dispatch", "type": "B", "result": "P"},
-        {"suite": "DroneTest", "method": "suspendedOrRetiredDroneIsNotEligibleForAssignment", "input": "SUSPENDED / RETIRED state", "expected": "Ineligible for dispatch", "type": "A", "result": "P"},
-        {"suite": "DroneTest", "method": "resolvesMtowKgAndClassBLicenseRequirementUnderDecree288", "input": "MTOW > threshold under Decree 288", "expected": "Requires Class B license", "type": "N", "result": "P"}
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "submitValidApplicationSavesAndAudits",
+          "input": "Valid 3-doc registration + images",
+          "expected": "Saved as PENDING + audit log",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "serial=\"SN-001\", model=\"Matrice 350\", mfg=\"DJI\", reg=\"REG-999\""
+            ],
+            [
+              "docs / expiry",
+              "regExp=now+86400s, keys=[\"reg-key\",\"owner-key\",\"insp-key\"], maxAlt=5000"
+            ],
+            [
+              "imageFileKeys",
+              "[\"drone-img-key\"]"
+            ]
+          ],
+          "return": "serialNumber=\"SN-001\", maxAltitudeMeters=5000",
+          "exception": "None",
+          "log_message": "Audit: DRONE_REGISTRATION_SUBMITTED SUCCESS"
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "submitRejectsExpiredRegistrationOrDuplicateSerial",
+          "input": "Past expiry or existing serial",
+          "expected": "Business validation error",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "expired=\"SN-002\" (now-10s) ; dupDrone=\"SN-003\" ; pendingApp=\"SN-003\""
+            ],
+            [
+              "imageFileKeys",
+              "[\"img\"]"
+            ]
+          ],
+          "return": "Aborted (throws x3)",
+          "exception": "AuthException",
+          "log_message": "Messages: \"must be current\", \"already registered\", \"already pending review\""
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "submitAllowsUpdatingOwnExistingDrone",
+          "input": "Owner updating own drone docs",
+          "expected": "Allowed and saved",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "serial=\"SN-OWN\", model=\"M350 RTK\", reg=\"REG-OWN\" (same ownerId)"
+            ],
+            [
+              "docs / expiry",
+              "regExp=now+86400s, keys=[\"reg-key\",\"owner-key\",null]"
+            ],
+            [
+              "imageFileKeys",
+              "[\"drone-img-key\"]"
+            ]
+          ],
+          "return": "serialNumber=\"SN-OWN\"",
+          "exception": "None",
+          "log_message": "Owned drone update accepted cleanly"
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "submitRequiresAtLeastOneDroneImage",
+          "input": "Empty image list",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "serial=\"SN-NO-IMG\", model=\"M350\", reg=\"REG-NO-IMG\""
+            ],
+            [
+              "imageFileKeys",
+              "[] (empty list)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "AuthException",
+          "log_message": "Message contains \"At least one drone image is required\""
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "mineAndInspectorDronesReturnMappedData",
+          "input": "Authenticated inspector ID",
+          "expected": "Scoped owned drone list",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "actor / fixtures",
+              "inspectorId, sampleApp(\"SN-APP\"), activeDrone(\"SN-001\")"
+            ]
+          ],
+          "return": "service.mine(inspectorId).size=1; service.inspectorDrones(inspectorId).size=1",
+          "exception": "None",
+          "log_message": "Both mine() and inspectorDrones() return size 1"
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "pendingRequiresAdminAuthority",
+          "input": "Non-reviewer pending queue call",
+          "expected": "Access denied",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "adminId (Roles.ADMIN) vs inspectorId (Roles.INSPECTOR)"
+            ]
+          ],
+          "return": "adminId returns size=1; inspectorId throws",
+          "exception": "AuthException (on inspectorId)",
+          "log_message": "Message contains \"Platform Reviewer access is required\""
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "approveApplicationCreatesDroneAndUpdatesApplication",
+          "input": "Manager approves pending app",
+          "expected": "Active Drone created + app APPROVED",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "managerId (Roles.MANAGER)"
+            ],
+            [
+              "docs / expiry",
+              "sampleApplication() with maxAltitudeMeters=6000"
+            ]
+          ],
+          "return": "status=\"APPROVED\", droneId=<id>, maxAltitudeMeters=6000",
+          "exception": "None",
+          "log_message": "Audit: DRONE_REGISTRATION_APPROVED SUCCESS"
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "approveAndRejectRejectAdminActorsBecauseOnlyManagerReviews",
+          "input": "ADMIN calls approve/reject",
+          "expected": "Forbidden / role rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "adminId (Roles.ADMIN), rejectNote=\"No permission\""
+            ]
+          ],
+          "return": "Aborted (throws on approve & reject)",
+          "exception": "AuthException",
+          "log_message": "Message contains \"Manager review access is required\""
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "approveApplicationRejectsWhenRegistrationExpiredBeforeApproval",
+          "input": "Registration expired while pending",
+          "expected": "Approval rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "managerId (Roles.MANAGER)"
+            ],
+            [
+              "serial / model",
+              "serial=\"SN-EXP\""
+            ],
+            [
+              "docs / expiry",
+              "registrationExpiresAt = Instant.now().minusSeconds(10)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "AuthException",
+          "log_message": "Message contains \"expired before approval\""
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "rejectApplicationUpdatesStatusAndRecordsAudit",
+          "input": "Manager rejects with reason",
+          "expected": "Status REJECTED + audit entry",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "managerId (Roles.MANAGER)"
+            ],
+            [
+              "reviewNote",
+              "reviewNote=\"Invalid documentation\""
+            ]
+          ],
+          "return": "status=\"REJECTED\", reviewNote=\"Invalid documentation\"",
+          "exception": "None",
+          "log_message": "Audit: DRONE_REGISTRATION_REJECTED SUCCESS"
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "resubmitRejectedApplicationResetsStatusToPendingAndAudits",
+          "input": "Inspector resubmits rejected app",
+          "expected": "Status reset to PENDING",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "rejected(\"Blurry inspection scan\") -> resubmit model=\"DJI Matrice 350 RTK [MTOW: 9.2 kg]\", reg=\"REG-APP-2\""
+            ],
+            [
+              "docs / expiry",
+              "registrationExpiresAt = now+172800s"
+            ]
+          ],
+          "return": "status=\"PENDING\", reviewNote=null, registrationNumber=\"REG-APP-2\"",
+          "exception": "None",
+          "log_message": "Audit: DRONE_REGISTRATION_RESUBMITTED SUCCESS"
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "resubmitWithCorrectedSerialNumberUpdatesSerialSuccessfully",
+          "input": "Corrected serial on resubmit",
+          "expected": "Serial updated cleanly",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "rejected(\"Wrong serial number\") -> serialNumber=\"SN-APP-CORRECTED\", reg=\"REG-APP-2\""
+            ],
+            [
+              "docs / expiry",
+              "registrationExpiresAt = now+172800s"
+            ]
+          ],
+          "return": "status=\"PENDING\", serialNumber=\"SN-APP-CORRECTED\"",
+          "exception": "None",
+          "log_message": "Serial updated & status reset to PENDING"
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "resubmitRejectsDuplicateSerialOrChangingApprovedDroneSerial",
+          "input": "Duplicate/immutable approved serial",
+          "expected": "Conflict / rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "Case 1: duplicate \"SN-DUP\" ; Case 2: approved change to \"SN-CHANGED\""
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "AuthException",
+          "log_message": "Messages: \"already registered\" / \"existing approved drone cannot be changed\""
+        },
+        {
+          "suite": "DroneRegistrationApplicationServiceTest",
+          "method": "renewApplicationSyncsModelAndRejectsRetiredDrone",
+          "input": "Renew active vs RETIRED drone",
+          "expected": "Active synced, RETIRED rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "SN-APP -> model=\"DJI Matrice 350 RTK [MTOW: 9.2 kg]\", mfg=\"DJI Enterprise\", reg=\"REG-RENEWED\""
+            ],
+            [
+              "serviceability / mtow",
+              "Active synced; then serviceability=RETIRED -> retry"
+            ]
+          ],
+          "return": "Active synced; RETIRED drone throws on renew",
+          "exception": "AuthException (on RETIRED)",
+          "log_message": "Message contains \"Retired drones cannot renew registration\""
+        },
+        {
+          "suite": "DroneTest",
+          "method": "aNewDroneStartsActiveButCannotBeAssignedUntilRegistered",
+          "input": "Freshly instantiated Drone",
+          "expected": "Eligible=false before docs verified",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "new Drone(uuid, \"DJI-M350-RTK-001\")"
+            ]
+          ],
+          "return": "serviceability=ACTIVE, isEligibleForAssignment()=false",
+          "exception": "None",
+          "log_message": "Unregistered drone ineligible for dispatch"
+        },
+        {
+          "suite": "DroneTest",
+          "method": "blankSerialNumberIsRejected",
+          "input": "Blank serial string",
+          "expected": "IllegalArgumentException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "new Drone(uuid, \"  \")"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message: \"Drone serial number must not be blank\""
+        },
+        {
+          "suite": "DroneTest",
+          "method": "registrationExpiryMustBePresentAndFutureForAssignmentEligibility",
+          "input": "Null or past registration expiry",
+          "expected": "Ineligible for dispatch",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "docs / expiry",
+              "missingExpiry(null), expired(now-1s), current(now+3600s)"
+            ]
+          ],
+          "return": "missing=false, expired=false, current=true",
+          "exception": "None",
+          "log_message": "Eligibility true iff future expiry present"
+        },
+        {
+          "suite": "DroneTest",
+          "method": "suspendedOrRetiredDroneIsNotEligibleForAssignment",
+          "input": "SUSPENDED / RETIRED state",
+          "expected": "Ineligible for dispatch",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "serial / model",
+              "\"DJI-M350-RTK-002\""
+            ],
+            [
+              "serviceability / mtow",
+              "SUSPENDED -> RETIRED -> attempt changeServiceability(ACTIVE)"
+            ]
+          ],
+          "return": "eligible=false for SUSPENDED & RETIRED; reactivate throws",
+          "exception": "IllegalStateException (on RETIRED->ACTIVE)",
+          "log_message": "Message: \"Retired drones cannot change serviceability\""
+        },
+        {
+          "suite": "DroneTest",
+          "method": "resolvesMtowKgAndClassBLicenseRequirementUnderDecree288",
+          "input": "MTOW > threshold under Decree 288",
+          "expected": "Requires Class B license",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "serviceability / mtow",
+              "M350 (MTOW 9.2 kg) ; M3T (1.05 kg) ; cleanModel applyStructuredSpecs(6.47, 55, \"20 MP\")"
+            ]
+          ],
+          "return": "9.2->classB=true,CAT_3; 1.05->classB=false,CAT_2; 6.47->CAT_3",
+          "exception": "None",
+          "log_message": "Decree 288 Class B & legal category verified"
+        }
       ]
     },
     {
@@ -151,15 +1079,133 @@
       "executed_by": "Phùng Trung Quốc",
       "loc": 689,
       "executed_date": "2026-11-26",
-      "source_tests": ["AirspaceAdvisoryServiceTest"],
+      "source_tests": [
+        "AirspaceAdvisoryServiceTest"
+      ],
       "cases": [
-        {"suite": "AirspaceAdvisoryServiceTest", "method": "listsPublishedVietnamNoFlyAndRestrictedAirspaceZones", "input": "Query published zone catalog", "expected": "All active NFZ & Restricted zones returned", "type": "N", "result": "P"},
-        {"suite": "AirspaceAdvisoryServiceTest", "method": "classifiesCoordinatesInsideProhibitedCoreAsNoFlyZoneWithMsg28Warning", "input": "Coords inside prohibited core", "expected": "NO_FLY_ZONE with MSG28", "type": "N", "result": "P"},
-        {"suite": "AirspaceAdvisoryServiceTest", "method": "classifiesThuThiemBridgeCoordinatesAsRestrictedAirspaceWithMsg28Warning", "input": "Thu Thiem bridge coords", "expected": "RESTRICTED_ZONE with MSG28", "type": "N", "result": "P"},
-        {"suite": "AirspaceAdvisoryServiceTest", "method": "classifiesUnrestrictedCoordinatesAsClearZone", "input": "Clear urban/industrial coords", "expected": "CLEAR_ZONE with AIRSPACE_CLEAR", "type": "N", "result": "P"},
-        {"suite": "AirspaceAdvisoryServiceTest", "method": "rejectsOutOfRangeCoordinates", "input": "lat > 90 or lon > 180", "expected": "Coordinate validation error", "type": "A", "result": "P"},
-        {"suite": "AirspaceAdvisoryServiceTest", "method": "adapterExposesZoneCeilingAndAuthorityForRestrictedZone", "input": "Restricted zone lookup", "expected": "120 m ceiling and a nonblank authority", "type": "N", "result": "P"},
-        {"suite": "AirspaceAdvisoryServiceTest", "method": "detectsFootprintPerimeterOverlapIntoAdjacentNoFlyZone", "input": "Center clear but perimeter overlaps NFZ", "expected": "Perimeter overlap detected", "type": "B", "result": "P"}
+        {
+          "suite": "AirspaceAdvisoryServiceTest",
+          "method": "listsPublishedVietnamNoFlyAndRestrictedAirspaceZones",
+          "input": "Query published zone catalog",
+          "expected": "All active NFZ & Restricted zones returned",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "query",
+              "service.listZones() (published Vietnam catalog)"
+            ]
+          ],
+          "return": "Contains NO_FLY_ZONE & RESTRICTED_ZONE; radiusMeters > 0; code/name/legalBasis non-blank",
+          "exception": "None",
+          "log_message": "All zone entries satisfy metadata invariants"
+        },
+        {
+          "suite": "AirspaceAdvisoryServiceTest",
+          "method": "classifiesCoordinatesInsideProhibitedCoreAsNoFlyZoneWithMsg28Warning",
+          "input": "Coords inside prohibited core",
+          "expected": "NO_FLY_ZONE with MSG28",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "latitude, longitude",
+              "lat = 10.8188, lon = 106.6519"
+            ]
+          ],
+          "return": "classification=\"NO_FLY_ZONE\", messageCode=\"MSG28\", portal=\"https://cambay.mod.gov.vn\"",
+          "exception": "None",
+          "log_message": "advisory=\"A possible restriction is indicated... not a flight permit.\""
+        },
+        {
+          "suite": "AirspaceAdvisoryServiceTest",
+          "method": "classifiesThuThiemBridgeCoordinatesAsRestrictedAirspaceWithMsg28Warning",
+          "input": "Thu Thiem bridge coords",
+          "expected": "RESTRICTED_ZONE with MSG28",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "latitude, longitude",
+              "lat = 10.7889, lon = 106.7222"
+            ]
+          ],
+          "return": "classification=\"RESTRICTED_ZONE\", messageCode=\"MSG28\"",
+          "exception": "None",
+          "log_message": "matchingZones non-empty, all RESTRICTED_ZONE"
+        },
+        {
+          "suite": "AirspaceAdvisoryServiceTest",
+          "method": "classifiesUnrestrictedCoordinatesAsClearZone",
+          "input": "Clear urban/industrial coords",
+          "expected": "CLEAR_ZONE with AIRSPACE_CLEAR",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "latitude, longitude",
+              "lat = 10.5500, lon = 106.8500"
+            ]
+          ],
+          "return": "classification=\"CLEAR_ZONE\", messageCode=\"AIRSPACE_CLEAR\", matchingZones=[]",
+          "exception": "None",
+          "log_message": "Zero matching restricted/prohibited zones"
+        },
+        {
+          "suite": "AirspaceAdvisoryServiceTest",
+          "method": "rejectsOutOfRangeCoordinates",
+          "input": "lat > 90 or lon > 180",
+          "expected": "Coordinate validation error",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "latitude, longitude",
+              "lat = 95.0, lon = 106.7082"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"Latitude must be between -90 and 90\""
+        },
+        {
+          "suite": "AirspaceAdvisoryServiceTest",
+          "method": "adapterExposesZoneCeilingAndAuthorityForRestrictedZone",
+          "input": "Restricted zone lookup",
+          "expected": "120 m ceiling and a nonblank authority",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "latitude, longitude",
+              "lat = 10.7889, lon = 106.7222"
+            ]
+          ],
+          "return": "RESTRICTED_ZONE, zoneCode=\"VN-RES-SGN-SAIGON-RIVER\", maxAltitudeMeters=120",
+          "exception": "None",
+          "log_message": "authority() is non-blank"
+        },
+        {
+          "suite": "AirspaceAdvisoryServiceTest",
+          "method": "detectsFootprintPerimeterOverlapIntoAdjacentNoFlyZone",
+          "input": "Center clear but perimeter overlaps NFZ",
+          "expected": "Perimeter overlap detected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "latitude, longitude",
+              "boundaryLat = 10.52035, boundaryLon = 106.73095"
+            ],
+            [
+              "footprintAreaSqM",
+              "1000 m2 (no overlap) vs 100,000 m2 (overlaps)"
+            ]
+          ],
+          "return": "center != NO_FLY_ZONE; 1000->empty; 100000->Present(\"BQP-CB-45715\")",
+          "exception": "None",
+          "log_message": "Overlap zone code = \"BQP-CB-45715\""
+        }
       ]
     },
     {
@@ -175,14 +1221,128 @@
       "executed_by": "Trần Hoàng Trung Hiếu",
       "loc": 481,
       "executed_date": "2026-11-26",
-      "source_tests": ["AssetTest"],
+      "source_tests": [
+        "AssetTest"
+      ],
       "cases": [
-        {"suite": "AssetTest", "method": "normalizesAssetCodeAndSupportsLifecycle", "input": "Lowercase/padded asset code", "expected": "Normalized uppercase + ACTIVE/RETIRED", "type": "N", "result": "P"},
-        {"suite": "AssetTest", "method": "rejectsInvalidCoordinates", "input": "Out-of-bounds lat/lng", "expected": "Validation rejection", "type": "A", "result": "P"},
-        {"suite": "AssetTest", "method": "storesOptionalDimensionsAndAllowsOmittedUpdatesToPreserveThem", "input": "Partial update omitting dims", "expected": "Existing dimensions preserved", "type": "B", "result": "P"},
-        {"suite": "AssetTest", "method": "rejectsNegativeDimensions", "input": "Negative height/area", "expected": "Validation rejection", "type": "A", "result": "P"},
-        {"suite": "AssetTest", "method": "rejectsInvalidDocumentMetadata", "input": "Malformed asset document entry", "expected": "Validation rejection", "type": "A", "result": "P"},
-        {"suite": "AssetTest", "method": "rejectsMissingDocumentChecksum", "input": "Document without SHA-256", "expected": "Missing checksum rejected", "type": "A", "result": "P"}
+        {
+          "suite": "AssetTest",
+          "method": "normalizesAssetCodeAndSupportsLifecycle",
+          "input": "Lowercase/padded asset code",
+          "expected": "Normalized uppercase + ACTIVE/RETIRED",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "code / name / loc",
+              "code=\" bridge-01 \", name=\"River Bridge\", loc=\"District 1\""
+            ],
+            [
+              "lifecycle",
+              "deactivate() -> activate() -> retire() -> activate()"
+            ]
+          ],
+          "return": "code=\"BRIDGE-01\"; ACTIVE -> INACTIVE -> RETIRED",
+          "exception": "IllegalStateException (activate after retire)",
+          "log_message": "Retired asset cannot reactivate"
+        },
+        {
+          "suite": "AssetTest",
+          "method": "rejectsInvalidCoordinates",
+          "input": "Out-of-bounds lat/lng",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "code / name / loc",
+              "code=\"A-1\", name=\"Asset\", loc=\"Location\""
+            ],
+            [
+              "coordinates / dims",
+              "latitude = 91, longitude = null"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message: \"Latitude must be between -90 and 90\""
+        },
+        {
+          "suite": "AssetTest",
+          "method": "storesOptionalDimensionsAndAllowsOmittedUpdatesToPreserveThem",
+          "input": "Partial update omitting dims",
+          "expected": "Existing dimensions preserved",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "code / name / loc",
+              "code=\"BRIDGE-01\", name=\"River Bridge\", loc=\"District 1\""
+            ],
+            [
+              "coordinates / dims",
+              "update1(height=28.50, area=900.00) -> update2(all null) -> update3(clear flags=true)"
+            ]
+          ],
+          "return": "update1/2: 28.50 & 900.00; update3: null & null",
+          "exception": "None",
+          "log_message": "Omitted updates preserve; explicit clear flags wipe"
+        },
+        {
+          "suite": "AssetTest",
+          "method": "rejectsNegativeDimensions",
+          "input": "Negative height/area",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "code / name / loc",
+              "code=\"A-1\", name=\"Asset\", loc=\"Location\""
+            ],
+            [
+              "coordinates / dims",
+              "structureHeightMeters = -0.01"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message: \"Structure height must not be negative\""
+        },
+        {
+          "suite": "AssetTest",
+          "method": "rejectsInvalidDocumentMetadata",
+          "input": "Malformed asset document entry",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "documentMeta",
+              "Case 1: sizeBytes=0, sha256=\"a\"*64 ; Case 2: sizeBytes=1, sha256=\"A\"*64"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Messages: \"Document size must be positive\" / \"64-character lowercase hexadecimal\""
+        },
+        {
+          "suite": "AssetTest",
+          "method": "rejectsMissingDocumentChecksum",
+          "input": "Document without SHA-256",
+          "expected": "Missing checksum rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "documentMeta",
+              "fileName=\"report.pdf\", sizeBytes=1, checksumSha256=null"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message: \"Checksum must be a 64-character lowercase hexadecimal SHA-256 value\""
+        }
       ]
     },
     {
@@ -198,26 +1358,357 @@
       "executed_by": "Trần Hoàng Trung Hiếu",
       "loc": 6515,
       "executed_date": "2026-11-26",
-      "source_tests": ["ServiceRequestTest", "ContractWorkflowServiceTest"],
+      "source_tests": [
+        "ServiceRequestTest",
+        "ContractWorkflowServiceTest"
+      ],
       "cases": [
-        {"suite": "ServiceRequestTest", "method": "recurringRequestMustBeBoundedByExactlyOneLimit", "input": "Both count and endDate or neither", "expected": "Rejected", "type": "A", "result": "P"},
-        {"suite": "ServiceRequestTest", "method": "monthlyRecurringRequestRequiresAtLeastTwoCountBoundOccurrences", "input": "count = 1 for recurring request", "expected": "Rejected (< 2 occurrences)", "type": "B", "result": "P"},
-        {"suite": "ServiceRequestTest", "method": "oneTimeRequestCannotIncludeRecurrenceLimit", "input": "ONE_TIME with recurrenceCount", "expected": "Rejected", "type": "A", "result": "P"},
-        {"suite": "ServiceRequestTest", "method": "cancelsOpenOrQuotedRequestAndRejectsPostQuoteCancellation", "input": "Cancel before vs after acceptance", "expected": "Pre-accept ok, post-accept rejected", "type": "B", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "customerCreatesValidOneTimeRequestWithOneRequestedDate", "input": "Valid one-time request >=20d ahead", "expected": "OPEN request + 1st occurrence", "type": "N", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "rejectsOneTimeRequestLessThanTwentyDaysAhead", "input": "Requested date 19 days ahead", "expected": "Lead-time rule violation", "type": "B", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "recurringCountRequestDerivesEndDateFromMonthInterval", "input": "Monthly interval + count=3", "expected": "End date & occurrences derived", "type": "N", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "rejectsEndDateRecurrenceThatContainsOnlyOneMonthlyOccurrence", "input": "End date spans only 1 occurrence", "expected": "Rejected", "type": "B", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "quotePreparationNoLongerRequiresAPartnerPair", "input": "Manager creates quote without pair", "expected": "Quote created cleanly", "type": "N", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "acceptedTermsSnapshotExcludesThePartnerPair", "input": "Customer accepts quote", "expected": "Snapshot excludes partner assignment", "type": "N", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "oneTimeQuoteMayMoveTheInspectionLaterAndMaterializesTheAcceptedDate", "input": "Quote moves requested date later", "expected": "Accepted occurrence uses quote date", "type": "N", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "rejectsMovingTheFirstInspectionEarlierThanTheCustomerRequestedDate", "input": "Quote sets earlier date", "expected": "Rejected", "type": "A", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "rejectsCancellingAcceptedRequestBeforeContractIsSigned", "input": "Cancel mid-signing", "expected": "Rejected", "type": "A", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "rejectsEndDateRecurringQuoteThatLeavesFewerThanTwoOccurrences", "input": "Quoted window shrinks to 1 occ", "expected": "Rejected", "type": "B", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "rejectsOccurrenceAssignmentIfPilotLicenseExpiresBeforeScheduledWindow", "input": "Pilot license expires before visit window", "expected": "Assignment validation rejected", "type": "B", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "managerCreatesSingleQuoteForOpenRequest", "input": "Single quote versioning flow", "expected": "v1 QUOTED issued", "type": "N", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "allowsRecurringQuoteToMoveTheFirstDateLaterThanTheCustomerRequestedDate", "input": "Recurring 1st date shifted later", "expected": "Allowed & schedule shifted", "type": "N", "result": "P"},
-        {"suite": "ContractWorkflowServiceTest", "method": "customerCannotAcceptWhenQuoteChangedSinceItWasViewed", "input": "Stale quote version on accept", "expected": "Optimistic concurrency conflict", "type": "A", "result": "P"}
+        {
+          "suite": "ServiceRequestTest",
+          "method": "recurringRequestMustBeBoundedByExactlyOneLimit",
+          "input": "Both count and endDate or neither",
+          "expected": "Rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "RECURRING, unit=MONTH, interval=6, from=2027-01-01, until=2027-01-05"
+            ],
+            [
+              "recurrenceBounds",
+              "occurrenceCount=4 AND recurrenceEndDate=2027-01-01 (both set)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message contains \"exactly one\""
+        },
+        {
+          "suite": "ServiceRequestTest",
+          "method": "monthlyRecurringRequestRequiresAtLeastTwoCountBoundOccurrences",
+          "input": "count = 1 for recurring request",
+          "expected": "Rejected (< 2 occurrences)",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "RECURRING, unit=MONTH, interval=6"
+            ],
+            [
+              "recurrenceBounds",
+              "occurrenceCount=1, recurrenceEndDate=null"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message contains \"exactly one valid recurrence limit\""
+        },
+        {
+          "suite": "ServiceRequestTest",
+          "method": "oneTimeRequestCannotIncludeRecurrenceLimit",
+          "input": "ONE_TIME with recurrenceCount",
+          "expected": "Rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "ONE_TIME, unit=null, interval=null"
+            ],
+            [
+              "recurrenceBounds",
+              "occurrenceCount=3, recurrenceEndDate=null"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message contains \"one-time\""
+        },
+        {
+          "suite": "ServiceRequestTest",
+          "method": "cancelsOpenOrQuotedRequestAndRejectsPostQuoteCancellation",
+          "input": "Cancel before vs after acceptance",
+          "expected": "Pre-accept ok, post-accept rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "RECURRING, unit=MONTH, interval=6, end=2027-06-01"
+            ],
+            [
+              "stateTransitions",
+              "quoted->cancelOpenOrQuoted()x2 vs quoted->assigned->cancelOpenOrQuoted()"
+            ]
+          ],
+          "return": "Quoted transitions to CANCELLED (idempotent); Assigned throws",
+          "exception": "IllegalStateException (on ASSIGNED)",
+          "log_message": "Message contains \"Accepted or assigned\""
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "customerCreatesValidOneTimeRequestWithOneRequestedDate",
+          "input": "Valid one-time request >=20d ahead",
+          "expected": "OPEN request + 1st occurrence",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "ONE_TIME, requestedFrom=today+20d (Asia/Ho_Chi_Minh), asset=\"Bridge 1\""
+            ]
+          ],
+          "return": "desc contains \"Bridge 1\", default window 08:00-17:00",
+          "exception": "None",
+          "log_message": "ServiceRequestCreated event published"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "rejectsOneTimeRequestLessThanTwentyDaysAhead",
+          "input": "Requested date 19 days ahead",
+          "expected": "Lead-time rule violation",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "ONE_TIME, requestedFrom=today+19d (Asia/Ho_Chi_Minh)"
+            ]
+          ],
+          "return": "Aborted (throws; saveAndFlush never called)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"at least 20 days\""
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "recurringCountRequestDerivesEndDateFromMonthInterval",
+          "input": "Monthly interval + count=3",
+          "expected": "End date & occurrences derived",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "RECURRING, unit=MONTH, interval=6, start=today+20d"
+            ],
+            [
+              "recurrenceBounds",
+              "occurrenceCount=4, recurrenceEndDate=null"
+            ]
+          ],
+          "return": "desc=\"Bridge 1 · Every 6-month inspection\", requestedUntil=start+18m",
+          "exception": "None",
+          "log_message": "End date derived from 6m * 3 intervals = start+18m"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "rejectsEndDateRecurrenceThatContainsOnlyOneMonthlyOccurrence",
+          "input": "End date spans only 1 occurrence",
+          "expected": "Rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "RECURRING, unit=MONTH, interval=6, start=today+20d"
+            ],
+            [
+              "recurrenceBounds",
+              "occurrenceCount=null, recurrenceEndDate=start+5m (only 1 visit)"
+            ]
+          ],
+          "return": "Aborted (throws; saveAndFlush never called)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"between 2 and 100\""
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "quotePreparationNoLongerRequiresAPartnerPair",
+          "input": "Manager creates quote without pair",
+          "expected": "Quote created cleanly",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "quoteInputs",
+              "scope=\"Visual inspection scope\", occ1=2027-02-01T09:00..11:00Z, price=150.00"
+            ]
+          ],
+          "return": "quote.inspectorId=null, droneId=null, request.status=QUOTED",
+          "exception": "None",
+          "log_message": "Partner eligibility checks skipped at quote time"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "acceptedTermsSnapshotExcludesThePartnerPair",
+          "input": "Customer accepts quote",
+          "expected": "Snapshot excludes partner assignment",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "quoteInputs",
+              "quoteId, pricePerOccurrenceVnd=150.00, quoteRowVersion=current"
+            ]
+          ],
+          "return": "snapshot keys contain quoteId,pricePerOccurrenceVnd,acceptedByUserId; exclude inspectorId,droneId",
+          "exception": "None",
+          "log_message": "Accepted terms decoupled from crew assignment"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "oneTimeQuoteMayMoveTheInspectionLaterAndMaterializesTheAcceptedDate",
+          "input": "Quote moves requested date later",
+          "expected": "Accepted occurrence uses quote date",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "quoteInputs",
+              "requested=2027-02-01; quoted occ1=2027-02-10T09:00..10:00Z, price=150.00"
+            ]
+          ],
+          "return": "Occurrence plannedStartAt=2027-02-10T09:00Z, end=10:00Z",
+          "exception": "None",
+          "log_message": "Accepted occurrence adopts later quote date"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "rejectsMovingTheFirstInspectionEarlierThanTheCustomerRequestedDate",
+          "input": "Quote sets earlier date",
+          "expected": "Rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "quoteInputs",
+              "requestedFrom=2027-02-10; quoted occ1=2027-02-09T09:00..10:00Z"
+            ]
+          ],
+          "return": "Aborted (throws; quote not saved)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"cannot be earlier\""
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "rejectsCancellingAcceptedRequestBeforeContractIsSigned",
+          "input": "Cancel mid-signing",
+          "expected": "Rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "stateTransitions",
+              "request.status=ACCEPTED, reason=\"Permit unavailable\" (cancelRequest & cancelOccurrence)"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "BusinessException (code=\"INVALID_STATE\")",
+          "log_message": "Occurrences & chat messages remain untouched"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "rejectsEndDateRecurringQuoteThatLeavesFewerThanTwoOccurrences",
+          "input": "Quoted window shrinks to 1 occ",
+          "expected": "Rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "RECURRING, requested=2027-02-01..2027-03-01, unit=MONTH, interval=1"
+            ],
+            [
+              "quoteInputs",
+              "quoted occ1=2027-03-01T09:00..10:00Z (only 1 remaining occurrence)"
+            ]
+          ],
+          "return": "Aborted (throws; quote not saved)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"at least two\""
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "rejectsOccurrenceAssignmentIfPilotLicenseExpiresBeforeScheduledWindow",
+          "input": "Pilot license expires before visit window",
+          "expected": "Assignment validation rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "quoteInputs",
+              "signed.pdf (30% deposit=300/1000), occ1=2026-12-04T01:00..03:00Z"
+            ],
+            [
+              "stateTransitions",
+              "lockEligibleInspector throws expired pilot license"
+            ]
+          ],
+          "return": "Aborted (throws; assign() never called)",
+          "exception": "BusinessException (\"INVALID_PARTNER_INSPECTOR\")",
+          "log_message": "Message contains \"pilot license expires\""
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "managerCreatesSingleQuoteForOpenRequest",
+          "input": "Single quote versioning flow",
+          "expected": "v1 QUOTED issued",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "ONE_TIME, requested=2027-02-01"
+            ],
+            [
+              "quoteInputs",
+              "scope=\"Visual inspection scope\", occ1=2027-02-01T09:00..11:00Z, price=150.00"
+            ]
+          ],
+          "return": "Saved ServiceRequestQuote(requestId, pricePerOccurrenceVnd=150.00)",
+          "exception": "None",
+          "log_message": "verify(quotes).saveAndFlush(...)"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "allowsRecurringQuoteToMoveTheFirstDateLaterThanTheCustomerRequestedDate",
+          "input": "Recurring 1st date shifted later",
+          "expected": "Allowed & schedule shifted",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "requestWindow",
+              "RECURRING count=2, unit=MONTH, interval=1, requestedFrom=2027-02-01"
+            ],
+            [
+              "quoteInputs",
+              "quoted occ1=2027-02-02T09:00..10:00Z"
+            ]
+          ],
+          "return": "firstOccurrenceStartAt=2027-02-02T09:00Z, request.status=QUOTED",
+          "exception": "None",
+          "log_message": "verify(quotes).saveAndFlush(...)"
+        },
+        {
+          "suite": "ContractWorkflowServiceTest",
+          "method": "customerCannotAcceptWhenQuoteChangedSinceItWasViewed",
+          "input": "Stale quote version on accept",
+          "expected": "Optimistic concurrency conflict",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "quoteInputs",
+              "currentQuote.rowVersion=3 vs acceptRequest.quoteRowVersion=2"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"The quote changed\""
+        }
       ]
     },
     {
@@ -233,19 +1724,239 @@
       "executed_by": "Phùng Trung Quốc",
       "loc": 2650,
       "executed_date": "2026-11-26",
-      "source_tests": ["InspectionCreationServiceTest", "InspectionAssignmentTimeoutMonitorTest", "Mf2InspectionAssignmentAdapterTest"],
+      "source_tests": [
+        "InspectionCreationServiceTest",
+        "InspectionAssignmentTimeoutMonitorTest",
+        "Mf2InspectionAssignmentAdapterTest"
+      ],
       "cases": [
-        {"suite": "InspectionCreationServiceTest", "method": "createRejectsExpiredPilotLicenseOrExpiredDroneRegistration", "input": "Expired license or drone doc", "expected": "Assignment blocked", "type": "A", "result": "P"},
-        {"suite": "InspectionCreationServiceTest", "method": "rescheduleRejectsWhenLicenseOrDroneExpiresBeforeNewWindow", "input": "New window past doc expiry", "expected": "Reschedule rejected", "type": "B", "result": "P"},
-        {"suite": "InspectionCreationServiceTest", "method": "reassignRejectsExpiredDroneAndCrossPartnerDrone", "input": "Another inspector's drone", "expected": "Reassign rejected (BR-41)", "type": "A", "result": "P"},
-        {"suite": "InspectionCreationServiceTest", "method": "uploadFlightPermitRejectsInactiveOrExpiredDrone", "input": "Suspended/expired drone on upload", "expected": "Upload rejected", "type": "A", "result": "P"},
-        {"suite": "InspectionAssignmentTimeoutMonitorTest", "method": "cancelsExpiredPendingAssignmentRevertsOccurrenceAndNotifiesManager", "input": "Pending past the 12-hour test deadline", "expected": "Cancelled, occurrence reverted, Manager alerted", "type": "B", "result": "P"},
-        {"suite": "InspectionAssignmentTimeoutMonitorTest", "method": "skipsAcceptedInspectionEvenIfReturnedByQuery", "input": "Already accepted row in query", "expected": "Skipped safely (idempotent)", "type": "B", "result": "P"},
-        {"suite": "Mf2InspectionAssignmentAdapterTest", "method": "createsPartnerInspectionWithRequestedTimeWindow", "input": "Valid qualified pair + window", "expected": "Inspection created cleanly", "type": "N", "result": "P"},
-        {"suite": "Mf2InspectionAssignmentAdapterTest", "method": "rejectsPlatformAdminFromCommercialInspectionAssignment", "input": "ADMIN actor attempts dispatch", "expected": "Forbidden (Manager only)", "type": "A", "result": "P"},
-        {"suite": "Mf2InspectionAssignmentAdapterTest", "method": "rejectsPartnerScheduleConflict", "input": "Overlapping slot across orders", "expected": "Business exception for an active inspection conflict", "type": "A", "result": "P"},
-        {"suite": "Mf2InspectionAssignmentAdapterTest", "method": "rejectsAssignmentWhenDroneRequiresClassBAndInspectorOnlyHasClassA", "input": "Heavy drone + Class A pilot", "expected": "Qualification mismatch rejected", "type": "A", "result": "P"},
-        {"suite": "Mf2InspectionAssignmentAdapterTest", "method": "persistsRequestInspectionItemsOverAssetSuggestions", "input": "Order items differ from asset defaults", "expected": "Order items take precedence", "type": "N", "result": "P"}
+        {
+          "suite": "InspectionCreationServiceTest",
+          "method": "createRejectsExpiredPilotLicenseOrExpiredDroneRegistration",
+          "input": "Expired license or drone doc",
+          "expected": "Assignment blocked",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "plannedWindow",
+              "plannedStart=now+10d, plannedEnd=plannedStart+2h"
+            ],
+            [
+              "pilotLicense / drone",
+              "Case 1: licExp=start-1d, regExp=start+30d ; Case 2: licExp=start+30d, regExp=start-1d"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "BusinessException (PILOT_LICENSE_EXPIRED / DRONE_REGISTRATION_EXPIRED)",
+          "log_message": "Both expired doc guards triggered before save"
+        },
+        {
+          "suite": "InspectionCreationServiceTest",
+          "method": "rescheduleRejectsWhenLicenseOrDroneExpiresBeforeNewWindow",
+          "input": "New window past doc expiry",
+          "expected": "Reschedule rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "plannedWindow",
+              "old=now+2d..+2h -> new=now+60d..+2h"
+            ],
+            [
+              "pilotLicense / drone",
+              "Case 1: licExp=now+15d ; Case 2: regExp=now+15d"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "BusinessException (PILOT_LICENSE_EXPIRED / DRONE_REGISTRATION_EXPIRED)",
+          "log_message": "New window past 15d doc expiry blocked"
+        },
+        {
+          "suite": "InspectionCreationServiceTest",
+          "method": "reassignRejectsExpiredDroneAndCrossPartnerDrone",
+          "input": "Another inspector's drone",
+          "expected": "Reassign rejected (BR-41)",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "plannedWindow",
+              "start=now+5d, end=start+2h"
+            ],
+            [
+              "pilotLicense / drone",
+              "Case 1: old owner SN-OLD reused by partner2 ; Case 2: SN-NEW regExp=start-1d"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "BusinessException (INVALID_DRONE / DRONE_REGISTRATION_EXPIRED)",
+          "log_message": "Cross-partner & expired drone rejected"
+        },
+        {
+          "suite": "InspectionCreationServiceTest",
+          "method": "uploadFlightPermitRejectsInactiveOrExpiredDrone",
+          "input": "Suspended/expired drone on upload",
+          "expected": "Upload rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "pilotLicense / drone",
+              "Case 1: serviceability=MAINTENANCE ; Case 2: ACTIVE w/ regExp=now-1d"
+            ],
+            [
+              "permitArgs",
+              "permit=\"GP-2026-001\", \"Cục Tác chiến - BTTM\", serial=\"SN-01\", alt=120"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "BusinessException (INVALID_DRONE / DRONE_REGISTRATION_EXPIRED)",
+          "log_message": "Inactive/expired drone rejected at permit upload"
+        },
+        {
+          "suite": "InspectionAssignmentTimeoutMonitorTest",
+          "method": "cancelsExpiredPendingAssignmentRevertsOccurrenceAndNotifiesManager",
+          "input": "Pending past the 12-hour test deadline",
+          "expected": "Cancelled, occurrence reverted, Manager alerted",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "timeoutConfig",
+              "timeoutHours=12, pending inspection plannedStart=now+5d"
+            ]
+          ],
+          "return": "cancelled=1, status=CANCELLED, reason contains \"12 hours\"",
+          "exception": "None",
+          "log_message": "Occurrence reverted; Manager timeout event published"
+        },
+        {
+          "suite": "InspectionAssignmentTimeoutMonitorTest",
+          "method": "skipsAcceptedInspectionEvenIfReturnedByQuery",
+          "input": "Already accepted row in query",
+          "expected": "Skipped safely (idempotent)",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "timeoutConfig",
+              "timeoutHours=24, status=SCHEDULED (already acceptAssignment())"
+            ]
+          ],
+          "return": "cancelled=0, status remains SCHEDULED",
+          "exception": "None",
+          "log_message": "verify(contractSync, never()); verify(events, never())"
+        },
+        {
+          "suite": "Mf2InspectionAssignmentAdapterTest",
+          "method": "createsPartnerInspectionWithRequestedTimeWindow",
+          "input": "Valid qualified pair + window",
+          "expected": "Inspection created cleanly",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "managerId (Roles.MANAGER)"
+            ],
+            [
+              "plannedWindow",
+              "2027-02-10T09:00:00Z .. 2027-02-10T10:00:00Z"
+            ],
+            [
+              "pilotLicense / drone",
+              "lic=\"LIC-001\" CLASS_A (end+3600s); drone=\"VN-RPAS-001\" ACTIVE"
+            ]
+          ],
+          "return": "Non-null inspectionId; saved ownerCustomerId, assetId, start/end",
+          "exception": "None",
+          "log_message": "verify(inspections).saveAndFlush(captor)"
+        },
+        {
+          "suite": "Mf2InspectionAssignmentAdapterTest",
+          "method": "rejectsPlatformAdminFromCommercialInspectionAssignment",
+          "input": "ADMIN actor attempts dispatch",
+          "expected": "Forbidden (Manager only)",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "Roles.ADMIN calls assign(...)"
+            ],
+            [
+              "plannedWindow",
+              "2027-02-10T09:00:00Z .. 2027-02-10T10:00:00Z"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"Only an active Manager\""
+        },
+        {
+          "suite": "Mf2InspectionAssignmentAdapterTest",
+          "method": "rejectsPartnerScheduleConflict",
+          "input": "Overlapping slot across orders",
+          "expected": "Business exception for an active inspection conflict",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actorRole",
+              "Roles.MANAGER (hasPlatformPartnerScheduleConflict=true)"
+            ],
+            [
+              "plannedWindow",
+              "2027-02-10T09:00:00Z .. 2027-02-10T10:00:00Z"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"conflicts with another active inspection\""
+        },
+        {
+          "suite": "Mf2InspectionAssignmentAdapterTest",
+          "method": "rejectsAssignmentWhenDroneRequiresClassBAndInspectorOnlyHasClassA",
+          "input": "Heavy drone + Class A pilot",
+          "expected": "Qualification mismatch rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "pilotLicense / drone",
+              "inspector=\"CLASS_A\" vs drone=\"VN-RPAS-HEAVY\" (requiresClassBLicense=true)"
+            ],
+            [
+              "plannedWindow",
+              "2027-02-10T09:00:00Z .. 2027-02-10T10:00:00Z"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "BusinessException",
+          "log_message": "Message contains \"Class B pilot license\""
+        },
+        {
+          "suite": "Mf2InspectionAssignmentAdapterTest",
+          "method": "persistsRequestInspectionItemsOverAssetSuggestions",
+          "input": "Order items differ from asset defaults",
+          "expected": "Order items take precedence",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "inspectionItems",
+              "[\"Custom checkpoint\", \"Category item\"]"
+            ],
+            [
+              "plannedWindow",
+              "2027-02-10T09:00:00Z .. 2027-02-10T10:00:00Z"
+            ]
+          ],
+          "return": "Non-null inspectionId; items=[\"Custom checkpoint\", \"Category item\"]",
+          "exception": "None",
+          "log_message": "Order checkpoints supersede asset defaults"
+        }
       ]
     },
     {
@@ -261,16 +1972,147 @@
       "executed_by": "Phùng Trung Quốc",
       "loc": 280,
       "executed_date": "2026-11-26",
-      "source_tests": ["FlightPermitPolicyTest", "FlightPermitVerificationIntegrationTest"],
+      "source_tests": [
+        "FlightPermitPolicyTest",
+        "FlightPermitVerificationIntegrationTest"
+      ],
       "cases": [
-        {"suite": "FlightPermitPolicyTest", "method": "validatesPdfSignatureAndComputesDigest", "input": "%PDF-1.4 bytes", "expected": "Accepted + SHA-256 digest", "type": "N", "result": "P"},
-        {"suite": "FlightPermitPolicyTest", "method": "validatesPngJpegAndWebpSignatures", "input": "PNG/JPEG/WEBP magic bytes", "expected": "Accepted", "type": "N", "result": "P"},
-        {"suite": "FlightPermitPolicyTest", "method": "derivesContentTypeFromFileNameWhenHeaderIsGeneric", "input": "application/octet-stream + .pdf", "expected": "Resolved as application/pdf", "type": "B", "result": "P"},
-        {"suite": "FlightPermitPolicyTest", "method": "rejectsEmptyOversizedAndUnsupportedFiles", "input": "0B / >max / .exe payload", "expected": "Validation rejection", "type": "A", "result": "P"},
-        {"suite": "FlightPermitPolicyTest", "method": "validatesPermitMetadataAndScheduleWindow", "input": "Missing number, authority or dates, or invalid permit window", "expected": "Invalid permit metadata is rejected", "type": "N", "result": "P"},
-        {"suite": "FlightPermitPolicyTest", "method": "validatesDroneSerialMatch", "input": "Permit serial != assigned drone", "expected": "Serial mismatch rejected", "type": "A", "result": "P"},
-        {"suite": "FlightPermitPolicyTest", "method": "requiresAnApprovedCurrentPermitBeforeFlight", "input": "Missing/superseded permit", "expected": "Pre-flight check fails", "type": "A", "result": "P"},
-        {"suite": "FlightPermitVerificationIntegrationTest", "method": "reassignmentWithDifferentDroneRequiresPermitReupload", "input": "Reassign scheduled visit to replacement drone", "expected": "Session start rejected with FLIGHT_PERMIT_PENDING_REVIEW", "type": "B", "result": "P"}
+        {
+          "suite": "FlightPermitPolicyTest",
+          "method": "validatesPdfSignatureAndComputesDigest",
+          "input": "%PDF-1.4 bytes",
+          "expected": "Accepted + SHA-256 digest",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "fileBytes / type",
+              "\"%PDF-1.7 permit\" (15B, application/pdf) vs \"not a pdf\" (9B)"
+            ]
+          ],
+          "return": "Case 1: ValidatedPermitFile(application/pdf, 15B, sha256[64]); Case 2 throws",
+          "exception": "BusinessException (INVALID_PERMIT_FILE on Case 2)",
+          "log_message": "64-hex SHA-256 verified for valid PDF magic bytes"
+        },
+        {
+          "suite": "FlightPermitPolicyTest",
+          "method": "validatesPngJpegAndWebpSignatures",
+          "input": "PNG/JPEG/WEBP magic bytes",
+          "expected": "Accepted",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "fileBytes / type",
+              "2x2 PNG, 2x2 JPEG, \"RIFF0000WEBP\" (12B WEBP)"
+            ]
+          ],
+          "return": "contentType() = image/png, image/jpeg, image/webp",
+          "exception": "None",
+          "log_message": "Magic bytes match image/png, image/jpeg, image/webp"
+        },
+        {
+          "suite": "FlightPermitPolicyTest",
+          "method": "derivesContentTypeFromFileNameWhenHeaderIsGeneric",
+          "input": "application/octet-stream + .pdf",
+          "expected": "Resolved as application/pdf",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "fileBytes / type",
+              "(null, \"PERMIT.PDF\"), (application/octet-stream, \"permit.png\"), (image/jpg, \"permit.jpeg\")"
+            ]
+          ],
+          "return": "Resolved: application/pdf, image/png, image/jpeg",
+          "exception": "None",
+          "log_message": "Content type normalized from file signature/extension"
+        },
+        {
+          "suite": "FlightPermitPolicyTest",
+          "method": "rejectsEmptyOversizedAndUnsupportedFiles",
+          "input": "0B / >max / .exe payload",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "fileBytes / type",
+              "0B PDF; 26,214,401B (25MB+1) PDF; 4B text/plain \"permit.txt\""
+            ]
+          ],
+          "return": "Aborted (throws x3)",
+          "exception": "BusinessException (EMPTY_FILE / PAYLOAD_TOO_LARGE / UNSUPPORTED_MEDIA_TYPE)",
+          "log_message": "Exact error code per file violation"
+        },
+        {
+          "suite": "FlightPermitPolicyTest",
+          "method": "validatesPermitMetadataAndScheduleWindow",
+          "input": "Missing number, authority or dates, or invalid permit window",
+          "expected": "Invalid permit metadata is rejected",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "permitMetadata",
+              "8 invalid inputs: blank number/auth, null/reversed/expired dates, maxAlt=0, validFrom>start, validTo<end"
+            ]
+          ],
+          "return": "Aborted (throws x8)",
+          "exception": "BusinessException (PERMIT_NUMBER/AUTHORITY/DATES_REQUIRED, INVALID_PERMIT_WINDOW/ALTITUDE, FLIGHT_PERMIT_EXPIRED, PERMIT_SCHEDULE_MISMATCH)",
+          "log_message": "All 8 metadata/window guards verified"
+        },
+        {
+          "suite": "FlightPermitPolicyTest",
+          "method": "validatesDroneSerialMatch",
+          "input": "Permit serial != assigned drone",
+          "expected": "Serial mismatch rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "droneSerial",
+              "drone=\"SN-1\"; permit=[null, \"SN-1\", \"sn-1\", \"SN-2\"]"
+            ]
+          ],
+          "return": "null/\"SN-1\"/\"sn-1\" succeed; \"SN-2\" throws",
+          "exception": "BusinessException (PERMIT_DRONE_MISMATCH on \"SN-2\")",
+          "log_message": "Case-insensitive serial match; mismatch rejected"
+        },
+        {
+          "suite": "FlightPermitPolicyTest",
+          "method": "requiresAnApprovedCurrentPermitBeforeFlight",
+          "input": "Missing/superseded permit",
+          "expected": "Pre-flight check fails",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "permitState",
+              "1:none, 2:PENDING_REVIEW, 3:REJECTED, 4:NOT_UPLOADED, 5:expired, 6:not_yet_valid, 7:SN-2 vs SN-1, 8:APPROVED SN-1"
+            ]
+          ],
+          "return": "States 1..7 throw; State 8 succeeds (void)",
+          "exception": "BusinessException (FLIGHT_PERMIT_REQUIRED/PENDING_REVIEW/REJECTED/NOT_APPROVED/EXPIRED/NOT_YET_VALID, PERMIT_DRONE_MISMATCH)",
+          "log_message": "Pre-flight permit gate verified across 8 states"
+        },
+        {
+          "suite": "FlightPermitVerificationIntegrationTest",
+          "method": "reassignmentWithDifferentDroneRequiresPermitReupload",
+          "input": "Reassign scheduled visit to replacement drone",
+          "expected": "Session start rejected with FLIGHT_PERMIT_PENDING_REVIEW",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "permitMetadata",
+              "GP-2026-100 (SN-DJI-M300-88) -> reassign to SN-DJI-M300-89 -> reupload GP-2026-100-REV2 (SN-DJI-M300-89)"
+            ]
+          ],
+          "return": "Before reupload start=409; after reupload=200 APPROVED & session=IN_PROGRESS",
+          "exception": "409 Conflict (FLIGHT_PERMIT_PENDING_REVIEW before reupload)",
+          "log_message": "$.data.flightPermitVerificationStatus=APPROVED after reupload"
+        }
       ]
     },
     {
@@ -286,34 +2128,493 @@
       "executed_by": "Phùng Trung Quốc",
       "loc": 1445,
       "executed_date": "2026-11-26",
-      "source_tests": ["InspectionFieldSessionServiceTest", "FlightLogParserTest"],
+      "source_tests": [
+        "InspectionFieldSessionServiceTest",
+        "FlightLogParserTest"
+      ],
       "cases": [
-        {"suite": "InspectionFieldSessionServiceTest", "method": "theAssignedInspectorStartsASession", "input": "Assigned inspector + pre-flight ok", "expected": "Session and inspection both IN_PROGRESS", "type": "N", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "fieldSessionCannotStartAfterPilotLicenseExpires", "input": "Pilot license expired on start day", "expected": "Start blocked", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "fieldSessionCannotStartAfterDroneRegistrationExpires", "input": "Drone reg expired on start day", "expected": "Start blocked", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "anInspectionWithoutFlightPermitCannotStart", "input": "No APPROVED flight permit", "expected": "Start blocked", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "anInspectionThatIsNotReadyForFlightCannotStart", "input": "Invalid inspection state", "expected": "Start blocked", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "aSessionCanStartAgainWhenInspectionIsFieldCompleted", "input": "Multi-sortie start on FIELD_COMPLETED", "expected": "Additional sortie allowed", "type": "N", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "anotherInspectorCannotStartThisSession", "input": "Non-assigned inspector", "expected": "INSPECTION_NOT_FOUND", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "anInspectorFromAnotherOrganizationStartsNothing", "input": "Cross-partner actor", "expected": "INSPECTION_NOT_FOUND", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "aBlankPreFlightNoteCannotStart", "input": "Blank pre-flight note", "expected": "Validation error", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "aSecondStartIsRefusedWhileTheFirstSessionIsStillOpen", "input": "Concurrent open session", "expected": "Conflict rejected", "type": "B", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "abortingRecordsTheReasonAndReturnsTheInspectionToScheduled", "input": "Abort w/ weather reason", "expected": "ABORTED -> re-queued SCHEDULED", "type": "N", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "anInspectionMayBeStartedAgainAfterAnAbort", "input": "Restart after abort + reschedule", "expected": "Allowed", "type": "N", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "abortingWithoutAReasonIsRefused", "input": "Blank abort reason", "expected": "Validation rejection", "type": "A", "result": "P"},
-        {"suite": "InspectionFieldSessionServiceTest", "method": "normalCompletionReturnsTheInspectionToMf3WithRecordedOutcome", "input": "Complete sortie normally", "expected": "FIELD_COMPLETED outcome", "type": "N", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "parsesDjiSrtVariantsWithoutAssumingTimezone", "input": "DJI SRT telemetry sample", "expected": "Parsed trace points cleanly", "type": "N", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "preservesExplicitSrtTimezoneOffsets", "input": "SRT w/ +07:00 offset", "expected": "Offset preserved accurately", "type": "N", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "parsesLegacySrtWithMissingDatesWithoutInventingTime", "input": "DJI SRT without timestamps", "expected": "Null time rather than fabricated", "type": "B", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "parsesQuotedCsvHeadersAndFieldsAndConvertsRecognizedUnits", "input": "Quoted CSV w/ feet/mph", "expected": "Normalized metric values", "type": "N", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "parsesAirdataCsvFixture", "input": "Airdata CSV export", "expected": "Route + altitude/speed metrics", "type": "N", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "treatsDjiUtcCsvHeaderAsUtcAndDoesNotInferUnknownUnits", "input": "DJI datetime(utc) CSV", "expected": "UTC parsed, unknown units kept raw", "type": "B", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "rejectsMalformedCsvAndSkipsRowsWithInvalidCoordinates", "input": "Malformed CSV + NaN row", "expected": "Invalid rows skipped/rejected", "type": "A", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "parsesKmlLineStringsAndGxTracksButNotMissionPoints", "input": "KML LineString & gx:Track", "expected": "Only real flight track parsed", "type": "N", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "parsesGpxOnlyTrackPointsAndHonorsExplicitTimeOffsets", "input": "GPX trkpt elements", "expected": "Track points extracted", "type": "N", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "rejectsXmlExternalEntitiesAndOversizedInputs", "input": "XXE DOCTYPE / oversized file", "expected": "Security rejection (XXE blocked)", "type": "A", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "downsamplesLargeTraceWithoutDroppingEndpoints", "input": "1,200 telemetry points", "expected": "500 points retain both endpoints", "type": "B", "result": "P"},
-        {"suite": "FlightLogParserTest", "method": "rejectsLogsWithoutAnyUsableTrace", "input": "Empty/no-GPS log file", "expected": "Parse error", "type": "A", "result": "P"}
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "theAssignedInspectorStartsASession",
+          "input": "Assigned inspector + pre-flight ok",
+          "expected": "Session and inspection both IN_PROGRESS",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "actor / prerequisites",
+              "assigned inspector (LIC-VALID-01, CLASS_B, exp+365d), APPROVED permit, ACTIVE drone"
+            ],
+            [
+              "preFlightNote",
+              "\"Confirmed bridge is accessible\""
+            ]
+          ],
+          "return": "session.status=\"IN_PROGRESS\", inspection.status=\"IN_PROGRESS\", flights=1",
+          "exception": "None",
+          "log_message": "field_sessions +1, field_session_flights (flight_number=1) created"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "fieldSessionCannotStartAfterPilotLicenseExpires",
+          "input": "Pilot license expired on start day",
+          "expected": "Start blocked",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actor / prerequisites",
+              "pilot_license_expires_at = now - 1s"
+            ],
+            [
+              "preFlightNote",
+              "\"Ready at the gate\""
+            ]
+          ],
+          "return": "Aborted (throws; no session inserted)",
+          "exception": "BusinessException (code=\"PILOT_LICENSE_INVALID\")",
+          "log_message": "assertNoSessionStarted()"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "fieldSessionCannotStartAfterDroneRegistrationExpires",
+          "input": "Drone reg expired on start day",
+          "expected": "Start blocked",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actor / prerequisites",
+              "registration_expires_at = now - 1s"
+            ],
+            [
+              "preFlightNote",
+              "\"Ready at the gate\""
+            ]
+          ],
+          "return": "Aborted (throws; no session inserted)",
+          "exception": "BusinessException (code=\"DRONE_REGISTRATION_EXPIRED\")",
+          "log_message": "assertNoSessionStarted()"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "anInspectionWithoutFlightPermitCannotStart",
+          "input": "No APPROVED flight permit",
+          "expected": "Start blocked",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actor / prerequisites",
+              "No flight permit row (DELETED from inspection_flight_permits)"
+            ],
+            [
+              "preFlightNote",
+              "\"Ready at the gate\""
+            ]
+          ],
+          "return": "Aborted (throws; no session inserted)",
+          "exception": "BusinessException (code=\"FLIGHT_PERMIT_REQUIRED\")",
+          "log_message": "assertNoSessionStarted()"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "anInspectionThatIsNotReadyForFlightCannotStart",
+          "input": "Invalid inspection state",
+          "expected": "Start blocked",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actor / prerequisites",
+              "Inspection status = 'CANCELLED'"
+            ],
+            [
+              "preFlightNote",
+              "\"Ready at the gate\""
+            ]
+          ],
+          "return": "Aborted (throws; no session inserted)",
+          "exception": "BusinessException (code=\"INSPECTION_NOT_READY_FOR_FLIGHT\")",
+          "log_message": "assertNoSessionStarted()"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "aSessionCanStartAgainWhenInspectionIsFieldCompleted",
+          "input": "Multi-sortie start on FIELD_COMPLETED",
+          "expected": "Additional sortie allowed",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "preFlightNote",
+              "start1=\"Confirmed bridge is accessible\" -> complete(\"First flight completed\") -> start2=\"Second flight planned\""
+            ]
+          ],
+          "return": "After complete: FIELD_COMPLETED; start2: session=\"IN_PROGRESS\"",
+          "exception": "None",
+          "log_message": "Multi-sortie transition verified"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "anotherInspectorCannotStartThisSession",
+          "input": "Non-assigned inspector",
+          "expected": "INSPECTION_NOT_FOUND",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actor / prerequisites",
+              "actor = createUser(INSPECTOR, \"other-inspector\") (unassigned)"
+            ],
+            [
+              "preFlightNote",
+              "\"Ready at the gate\""
+            ]
+          ],
+          "return": "Aborted (throws; no session inserted)",
+          "exception": "BusinessException (code=\"INSPECTION_NOT_FOUND\")",
+          "log_message": "assertNoSessionStarted()"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "anInspectorFromAnotherOrganizationStartsNothing",
+          "input": "Cross-partner actor",
+          "expected": "INSPECTION_NOT_FOUND",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "actor / prerequisites",
+              "actor = createUser(INSPECTOR, \"outsider\")"
+            ],
+            [
+              "preFlightNote",
+              "\"Ready at the gate\""
+            ]
+          ],
+          "return": "Aborted (throws; no session inserted)",
+          "exception": "BusinessException (code=\"INSPECTION_NOT_FOUND\")",
+          "log_message": "assertNoSessionStarted()"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "aBlankPreFlightNoteCannotStart",
+          "input": "Blank pre-flight note",
+          "expected": "Validation error",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "preFlightNote",
+              "\"   \" (blank string)"
+            ]
+          ],
+          "return": "Aborted (throws; no session inserted)",
+          "exception": "BusinessException (code=\"PREFLIGHT_CHECKLIST_REQUIRED\")",
+          "log_message": "assertNoSessionStarted()"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "aSecondStartIsRefusedWhileTheFirstSessionIsStillOpen",
+          "input": "Concurrent open session",
+          "expected": "Conflict rejected",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "preFlightNote",
+              "\"Confirmed bridge is accessible\" (called twice without complete/abort)"
+            ]
+          ],
+          "return": "Second call throws; session count unchanged",
+          "exception": "BusinessException (code=\"SESSION_ALREADY_IN_PROGRESS\")",
+          "log_message": "Concurrent session blocked"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "abortingRecordsTheReasonAndReturnsTheInspectionToScheduled",
+          "input": "Abort w/ weather reason",
+          "expected": "ABORTED -> re-queued SCHEDULED",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "preFlightNote",
+              "\"Confirmed bridge is accessible\""
+            ],
+            [
+              "abortOrOutcome",
+              "abortReason = \"Structure found unsafe on site\""
+            ]
+          ],
+          "return": "session=\"ABORTED\", inspection=\"SCHEDULED\", db abort_reason stored",
+          "exception": "None",
+          "log_message": "Inspection re-queued to SCHEDULED"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "anInspectionMayBeStartedAgainAfterAnAbort",
+          "input": "Restart after abort + reschedule",
+          "expected": "Allowed",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "abortOrOutcome",
+              "abort(\"Heavy rain and high wind\") -> start(\"Confirmed bridge is accessible\")"
+            ]
+          ],
+          "return": "second.id != first.id; session & inspection = \"IN_PROGRESS\"",
+          "exception": "None",
+          "log_message": "New session created cleanly after abort"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "abortingWithoutAReasonIsRefused",
+          "input": "Blank abort reason",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "preFlightNote",
+              "\"Confirmed bridge is accessible\""
+            ],
+            [
+              "abortOrOutcome",
+              "abortReason = \"  \" (blank)"
+            ]
+          ],
+          "return": "Aborted (throws); session stays \"IN_PROGRESS\"",
+          "exception": "BusinessException (code=\"ABORT_REASON_REQUIRED\")",
+          "log_message": "Blank abort reason rejected"
+        },
+        {
+          "suite": "InspectionFieldSessionServiceTest",
+          "method": "normalCompletionReturnsTheInspectionToMf3WithRecordedOutcome",
+          "input": "Complete sortie normally",
+          "expected": "FIELD_COMPLETED outcome",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "preFlightNote",
+              "\"Confirmed bridge is accessible\""
+            ],
+            [
+              "abortOrOutcome",
+              "outcomeNotes = \"East span surveyed\""
+            ]
+          ],
+          "return": "session=\"FIELD_COMPLETED\", endedAt!=null, inspection=\"FIELD_COMPLETED\"",
+          "exception": "None",
+          "log_message": "outcomeNotes=\"East span surveyed\" persisted"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "parsesDjiSrtVariantsWithoutAssumingTimezone",
+          "input": "DJI SRT telemetry sample",
+          "expected": "Parsed trace points cleanly",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "dji-air2s.srt, dji-matrice-300.srt, dji-mavic-mini.srt, dji-mavic-3-altitudes.srt"
+            ]
+          ],
+          "return": "All >1 pt; lat=48.0771, lon=-121.7458, alt=200.7/0.3/0.401; recordedAt=null",
+          "exception": "None",
+          "log_message": "Timezone not fabricated when offset absent"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "preservesExplicitSrtTimezoneOffsets",
+          "input": "SRT w/ +07:00 offset",
+          "expected": "Offset preserved accurately",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "SRT \"2026-11-10T12:00:00+02:00\" lat=21.0, lon=105.0, alt=10"
+            ]
+          ],
+          "return": "recordedAt = Instant.parse(\"2026-11-10T10:00:00Z\")",
+          "exception": "None",
+          "log_message": "+02:00 normalized accurately to UTC"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "parsesLegacySrtWithMissingDatesWithoutInventingTime",
+          "input": "DJI SRT without timestamps",
+          "expected": "Null time rather than fabricated",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "/flight-logs/dji-broken-incomplete.srt (3,181 B)"
+            ]
+          ],
+          "return": "size>1; lat=-34.7383, lon=-58.4563, alt=20.1, recordedAt=null",
+          "exception": "None",
+          "log_message": "Missing timestamps kept null"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "parsesQuotedCsvHeadersAndFieldsAndConvertsRecognizedUnits",
+          "input": "Quoted CSV w/ feet/mph",
+          "expected": "Normalized metric values",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "UTF-8 BOM CSV alt=10ft/20ft, speed=36km/h/18km/h, quoted commas & escaped quotes"
+            ]
+          ],
+          "return": "size=2; altMeters=3.048, speedMps=10; row1=2026-11-10T10:00Z, row2.time=null",
+          "exception": "None",
+          "log_message": "ft->m & km/h->m/s conversions verified"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "parsesAirdataCsvFixture",
+          "input": "Airdata CSV export",
+          "expected": "Route + altitude/speed metrics",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "/flight-logs/airdata-sample.csv (height(feet)=10, speed(mph)=4.47, heading=90, batt=98)"
+            ]
+          ],
+          "return": "size=3; alt=3.048m, speed=1.99827m/s, heading=90, batt=98, time=2026-11-10T10:00Z",
+          "exception": "None",
+          "log_message": "Airdata ft/mph conversions & UTC timestamp verified"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "treatsDjiUtcCsvHeaderAsUtcAndDoesNotInferUnknownUnits",
+          "input": "DJI datetime(utc) CSV",
+          "expected": "UTC parsed, unknown units kept raw",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "CSV headers \"datetime(utc),latitude,longitude,altitude,Speed\" (21.0285,105.8542,100,50,360)"
+            ]
+          ],
+          "return": "time=2026-11-10T10:00Z, heading=360, altitudeMeters=null, speedMps=null",
+          "exception": "None",
+          "log_message": "Ambiguous unit columns stay null"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "rejectsMalformedCsvAndSkipsRowsWithInvalidCoordinates",
+          "input": "Malformed CSV + NaN row",
+          "expected": "Invalid rows skipped/rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "Malformed CSVs (x,y; NaN/Inf/91; unclosed quote) vs NaN speed / heading=400 / batt=101 + lat=91"
+            ]
+          ],
+          "return": "Cases 1..3 throw; Case 4 parses row 1 w/ null speed/heading/battery",
+          "exception": "BusinessException (Cases 1..3)",
+          "log_message": "Out-of-range cells & invalid row skipped cleanly"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "parsesKmlLineStringsAndGxTracksButNotMissionPoints",
+          "input": "KML LineString & gx:Track",
+          "expected": "Only real flight track parsed",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "/flight-logs/mission-sample.kml (247 B) & /flight-logs/kml-gx-track.kml (641 B)"
+            ]
+          ],
+          "return": "lines.size=3; gxTrack.size=5 (lon=105.8542, lat=21.0285, alt=30, +02:00->UTC)",
+          "exception": "None",
+          "log_message": "Placemark track extracted; mission waypoints ignored"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "parsesGpxOnlyTrackPointsAndHonorsExplicitTimeOffsets",
+          "input": "GPX trkpt elements",
+          "expected": "Track points extracted",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "/flight-logs/mission-sample.gpx (438 B) + custom GPX (<rtept 40,50> + <trkpt 21,105 +02:00>)"
+            ]
+          ],
+          "return": "fixture size=3; custom size=2 (rtept skipped; row0=10:00Z, row1=null)",
+          "exception": "None",
+          "log_message": "Only trkpt parsed; route points excluded"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "rejectsXmlExternalEntitiesAndOversizedInputs",
+          "input": "XXE DOCTYPE / oversized file",
+          "expected": "Security rejection (XXE blocked)",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "XXE KML <!DOCTYPE kml [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]>; CSV size=15,728,641B (>15MiB)"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "BusinessException (both XXE & >15 MiB)",
+          "log_message": "XXE DOCTYPE & oversized input rejected"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "downsamplesLargeTraceWithoutDroppingEndpoints",
+          "input": "1,200 telemetry points",
+          "expected": "500 points retain both endpoints",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "CSV with 1,200 points (lat 21.0000..21.1199, lon=105.8542, alt=30)"
+            ]
+          ],
+          "return": "points.size()=500; first.lat < last.lat",
+          "exception": "None",
+          "log_message": "Downsampled to 500 retaining endpoints"
+        },
+        {
+          "suite": "FlightLogParserTest",
+          "method": "rejectsLogsWithoutAnyUsableTrace",
+          "input": "Empty/no-GPS log file",
+          "expected": "Parse error",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "logFixture",
+              "srt=\"No telemetry here\\n\", kml=\"<kml/>\", gpx=\"<gpx/>\""
+            ]
+          ],
+          "return": "Aborted (throws x3)",
+          "exception": "BusinessException",
+          "log_message": "All 3 empty/traceless files rejected"
+        }
       ]
     },
     {
@@ -329,18 +2630,182 @@
       "executed_by": "Trần Tùng Bách",
       "loc": 1158,
       "executed_date": "2026-11-26",
-      "source_tests": ["ImageCompressionSupportTest", "FfmpegVideoTranscoderTest", "MediaTicketServiceTest"],
+      "source_tests": [
+        "ImageCompressionSupportTest",
+        "FfmpegVideoTranscoderTest",
+        "MediaTicketServiceTest"
+      ],
       "cases": [
-        {"suite": "ImageCompressionSupportTest", "method": "resizesOversizedJpegTo1920AndCreates480Thumbnail", "input": "4000x3000 JPEG buffer", "expected": "Primary <=1920px + 480px thumb", "type": "N", "result": "P"},
-        {"suite": "ImageCompressionSupportTest", "method": "appliesExifOrientationAndResetsDimensionOrderingForRotatedCapture", "input": "Rotated EXIF-6 JPEG", "expected": "Auto-oriented dimensions swapped", "type": "N", "result": "P"},
-        {"suite": "ImageCompressionSupportTest", "method": "preservesPngAlphaWhenNormalizingOversizedPng", "input": "Oversized RGBA PNG", "expected": "Alpha channel retained", "type": "N", "result": "P"},
-        {"suite": "ImageCompressionSupportTest", "method": "keepsSmallImagePrimaryBytesIntactWhileCreatingThumbnail", "input": "Small 800x600 JPEG", "expected": "Primary untouched + thumb created", "type": "B", "result": "P"},
-        {"suite": "ImageCompressionSupportTest", "method": "returnsNullForCorruptInput", "input": "Corrupt random bytes", "expected": "Returns null gracefully", "type": "A", "result": "P"},
-        {"suite": "FfmpegVideoTranscoderTest", "method": "transcodesOversizedSyntheticVideoTo1080pFaststartAndPoster", "input": "Synthetic MP4 via FFmpeg", "expected": "1080p moov-first MP4 + poster JPG", "type": "N", "result": "P"},
-        {"suite": "FfmpegVideoTranscoderTest", "method": "throwsIoExceptionOnCorruptVideoInput", "input": "Corrupt MP4 bytes", "expected": "IOException", "type": "A", "result": "P"},
-        {"suite": "FfmpegVideoTranscoderTest", "method": "samplesFramesAtRequestedIntervalAndExtractsSingleFrame", "input": "Video w/ interval=1s & frame t", "expected": "Sampled JPEG frames extracted", "type": "N", "result": "P"},
-        {"suite": "MediaTicketServiceTest", "method": "issuesAndVerifiesScopedTicket", "input": "Valid HMAC scoped media ticket", "expected": "Verified with resource scope", "type": "N", "result": "P"},
-        {"suite": "MediaTicketServiceTest", "method": "rejectsTamperedWrongScopeAndExpiredTickets", "input": "Tampered/wrong-scope/expired token", "expected": "Rejected", "type": "A", "result": "P"}
+        {
+          "suite": "ImageCompressionSupportTest",
+          "method": "resizesOversizedJpegTo1920AndCreates480Thumbnail",
+          "input": "4000x3000 JPEG buffer",
+          "expected": "Primary <=1920px + 480px thumb",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "imageInput",
+              "3200x1600 TYPE_INT_RGB JPEG, contentType=\"image/jpeg\""
+            ]
+          ],
+          "return": "primary=1920x960 JPEG, thumb=480x240 JPEG",
+          "exception": "None",
+          "log_message": "BufferedImage dimensions 1920x960 & 480x240 verified"
+        },
+        {
+          "suite": "ImageCompressionSupportTest",
+          "method": "appliesExifOrientationAndResetsDimensionOrderingForRotatedCapture",
+          "input": "Rotated EXIF-6 JPEG",
+          "expected": "Auto-oriented dimensions swapped",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "imageInput",
+              "400x200 JPEG with TIFF EXIF orientation tag 0x0112 = 6"
+            ]
+          ],
+          "return": "width=200, height=400, output EXIF orientation=1",
+          "exception": "None",
+          "log_message": "EXIF 6 rotated upright to 200x400 & tag reset to 1"
+        },
+        {
+          "suite": "ImageCompressionSupportTest",
+          "method": "preservesPngAlphaWhenNormalizingOversizedPng",
+          "input": "Oversized RGBA PNG",
+          "expected": "Alpha channel retained",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "imageInput",
+              "2400x1200 TYPE_INT_ARGB PNG (transparent alpha=0 bg + red rect)"
+            ]
+          ],
+          "return": "primary=1920x960 PNG, thumbWidth=480, corner alpha=0",
+          "exception": "None",
+          "log_message": "PNG format & transparency at (5,5)/(2,2) preserved"
+        },
+        {
+          "suite": "ImageCompressionSupportTest",
+          "method": "keepsSmallImagePrimaryBytesIntactWhileCreatingThumbnail",
+          "input": "Small 800x600 JPEG",
+          "expected": "Primary untouched + thumb created",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "imageInput",
+              "120x80 TYPE_INT_RGB PNG, contentType=\"image/png\""
+            ]
+          ],
+          "return": "primaryBytes == source (exact ref), width=120, height=80, thumb non-empty",
+          "exception": "None",
+          "log_message": "Small primary bytes untouched; thumbnail generated"
+        },
+        {
+          "suite": "ImageCompressionSupportTest",
+          "method": "returnsNullForCorruptInput",
+          "input": "Corrupt random bytes",
+          "expected": "Returns null gracefully",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "imageInput",
+              "bytes={1,2,3,4} (JPEG/PNG) and empty byte[0]"
+            ]
+          ],
+          "return": "null returned for all 3 calls",
+          "exception": "None",
+          "log_message": "Corrupt/empty bytes degrade to null safely"
+        },
+        {
+          "suite": "FfmpegVideoTranscoderTest",
+          "method": "transcodesOversizedSyntheticVideoTo1080pFaststartAndPoster",
+          "input": "Synthetic MP4 via FFmpeg",
+          "expected": "1080p moov-first MP4 + poster JPG",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "videoInput",
+              "2s 2560x1440 10fps libx264 MP4 + 440Hz AAC; props=2m/1 thread/true"
+            ]
+          ],
+          "return": "video/mp4 (w<=1920,h<=1080,dur>1.0s) + image/jpeg poster (max<=480)",
+          "exception": "None",
+          "log_message": "Poster ImageIO non-null & file sizes verified"
+        },
+        {
+          "suite": "FfmpegVideoTranscoderTest",
+          "method": "throwsIoExceptionOnCorruptVideoInput",
+          "input": "Corrupt MP4 bytes",
+          "expected": "IOException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "videoInput",
+              "corrupt.mp4 = \"not a real mp4 container\", timeout=30s"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IOException",
+          "log_message": "FFmpeg rejects non-MP4 input"
+        },
+        {
+          "suite": "FfmpegVideoTranscoderTest",
+          "method": "samplesFramesAtRequestedIntervalAndExtractsSingleFrame",
+          "input": "Video w/ interval=1s & frame t",
+          "expected": "Sampled JPEG frames extracted",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "videoInput",
+              "3s 640x360 MP4; intervalSeconds=1.0, maxFrames=10; extractAt=1.5s"
+            ]
+          ],
+          "return": "sampled>=3 (t=0.0,1.0s, size>0); single frame 640x360 (>100B)",
+          "exception": "None",
+          "log_message": "Interval sampling & timestamp frame extraction verified"
+        },
+        {
+          "suite": "MediaTicketServiceTest",
+          "method": "issuesAndVerifiesScopedTicket",
+          "input": "Valid HMAC scoped media ticket",
+          "expected": "Verified with resource scope",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "ticketInput",
+              "ttl=5m, secret=\"test-secret\", actorId, inspectionId, evidenceId, variant=\"thumb\""
+            ]
+          ],
+          "return": "streamUrl contains \"/stream?ticket=\"; VerifiedTicket matches IDs & \"thumb\"",
+          "exception": "None",
+          "log_message": "HMAC ticket scope & expiry verified"
+        },
+        {
+          "suite": "MediaTicketServiceTest",
+          "method": "rejectsTamperedWrongScopeAndExpiredTickets",
+          "input": "Tampered/wrong-scope/expired token",
+          "expected": "Rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "ticketInput",
+              "tampered (+AA), wrong inspectionId, variant=\"raw\", expired ttl=-5s"
+            ]
+          ],
+          "return": "Aborted (throws x4)",
+          "exception": "BusinessException (UNAUTHORIZED x2, BAD_REQUEST, message \"expired\")",
+          "log_message": "Tampered, cross-scope, invalid variant & expired blocked"
+        }
       ]
     },
     {
@@ -356,33 +2821,437 @@
       "executed_by": "Trần Tùng Bách",
       "loc": 1296,
       "executed_date": "2026-11-26",
-      "source_tests": ["PrimaryWithFallbackInferenceTest", "FindingTest", "HistoricalCaseServiceTest"],
+      "source_tests": [
+        "PrimaryWithFallbackInferenceTest",
+        "FindingTest",
+        "HistoricalCaseServiceTest"
+      ],
       "cases": [
-        {"suite": "PrimaryWithFallbackInferenceTest", "method": "answersFromThePrimaryDetectorWithoutTouchingTheFallback", "input": "YOLO11 returns detections", "expected": "Primary result used directly", "type": "N", "result": "P"},
-        {"suite": "PrimaryWithFallbackInferenceTest", "method": "fallsBackToVisionWhenThePrimaryDetectorReturnsNoDetections", "input": "YOLO11 returns 0 detections", "expected": "Vision fallback invoked", "type": "N", "result": "P"},
-        {"suite": "PrimaryWithFallbackInferenceTest", "method": "keepsAnEmptyResultWhenFallbackIsDisabledOrNotConfigured", "input": "Empty YOLO11 + fallback off", "expected": "Empty list, fallback skipped", "type": "B", "result": "P"},
-        {"suite": "PrimaryWithFallbackInferenceTest", "method": "fallsBackWhenThePrimaryDetectorCannotAnswer", "input": "YOLO11 connection error", "expected": "Vision fallback recovers", "type": "A", "result": "P"},
-        {"suite": "PrimaryWithFallbackInferenceTest", "method": "doesNotInvokeFallbackWhenInspectorDisabledIt", "input": "Fallback toggle = false", "expected": "Fallback not called", "type": "B", "result": "P"},
-        {"suite": "PrimaryWithFallbackInferenceTest", "method": "reportsThePrimaryFailureWhenNoFallbackIsConfigured", "input": "YOLO11 fails + no fallback bean", "expected": "Primary exception propagated", "type": "A", "result": "P"},
-        {"suite": "FindingTest", "method": "aNewFindingIsPendingAndCarriesItsAiProvenance", "input": "AI-created Finding", "expected": "PENDING + AI provenance fields", "type": "N", "result": "P"},
-        {"suite": "FindingTest", "method": "onlyPendingAiFindingsAreSuggestions", "input": "AI vs manual findings", "expected": "Only AI PENDING flagged suggestion", "type": "N", "result": "P"},
-        {"suite": "FindingTest", "method": "confirmingMakesTheFindingOfficial", "input": "Confirm action", "expected": "Status CONFIRMED", "type": "N", "result": "P"},
-        {"suite": "FindingTest", "method": "deletingAndRestoreRetainsTheFindingDecision", "input": "Soft-delete then restore", "expected": "Decision history preserved", "type": "N", "result": "P"},
-        {"suite": "FindingTest", "method": "restoringAFindingThatWasNotRemovedIsRefused", "input": "Restore non-deleted finding", "expected": "State exception", "type": "A", "result": "P"},
-        {"suite": "FindingTest", "method": "editingAFindingPreservesItsConfirmation", "input": "Inspector edits note/bbox", "expected": "Confirmed state preserved", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "pgVectorLiteralUsesLocaleIndependentDecimalsAndFullDimension", "input": "384d float array under comma locale", "expected": "384 components with decimal points", "type": "B", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "hybridScoreFavoursCategoryDefectSeverityAndTenantMatches", "input": "Candidate vector + metadata", "expected": "Matching attributes boost score", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "rankHybridEmitsClientFieldsWithNormalizedSimilarityAndScopeFlags", "input": "Ranked historical cases", "expected": "Client DTOs w/ scope flags", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "guidelineHybridRankingNormalizesSimilarityAndPrefersCategoryPatternAndSeverity", "input": "Standard guidelines query", "expected": "Top matching standards ranked first", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "similarityNormalizationClampsToTheClientPercentageRange", "input": "Edge cosine distance values", "expected": "Clamped to [0, 100]", "type": "B", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "tokenAndSeverityExtractionIgnoreShortNoiseWords", "input": "Note w/ short filler words", "expected": "Noise tokens filtered out", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "embeddingFailuresAndWrongDimensionsDegradeCleanly", "input": "Embedding service 500 / 128d vector", "expected": "Lexical fallback, zero crash", "type": "A", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "backfillMissingEmbeddingsPopulatesBothGuidelinesAndHistoricalCases", "input": "Rows w/ null embedding", "expected": "Both tables embedded", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "absentInspectionIsANoOpForIndexingAndReferences", "input": "Non-existent inspection ID", "expected": "Clean no-op", "type": "B", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "indexPublishedFindingsUpsertsOfficialFindingsAndPropagatesReinspectionOutcomes", "input": "Published findings + reinspection", "expected": "Official cases upserted", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "deterministicNoteUsesGroundedGuidanceWithoutCitations", "input": "Findings + top RAG hits", "expected": "Grounded note without inline citations", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "deterministicNoteSupportsVietnameseAndPreservesAnExistingDraft", "input": "vi locale + existing draft", "expected": "Vietnamese note preserving draft", "type": "N", "result": "P"},
-        {"suite": "HistoricalCaseServiceTest", "method": "deterministicNoteWithoutReferencesOrExistingNoteStaysTwoSentences", "input": "Empty RAG + empty draft", "expected": "Concise 2-sentence fallback", "type": "B", "result": "P"}
+        {
+          "suite": "PrimaryWithFallbackInferenceTest",
+          "method": "answersFromThePrimaryDetectorWithoutTouchingTheFallback",
+          "input": "YOLO11 returns detections",
+          "expected": "Primary result used directly",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "detectorConfig",
+              "primary=[Detection(\"yolo\",\"model\",\"v1\",\"crack\",0.9)], fallback=[]"
+            ]
+          ],
+          "return": "[DETECTION]; primary.calls=1, fallback.calls=0",
+          "exception": "None",
+          "log_message": "Primary response returned; fallback skipped"
+        },
+        {
+          "suite": "PrimaryWithFallbackInferenceTest",
+          "method": "fallsBackToVisionWhenThePrimaryDetectorReturnsNoDetections",
+          "input": "YOLO11 returns 0 detections",
+          "expected": "Vision fallback invoked",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "detectorConfig",
+              "primary=[], fallback=[DETECTION]"
+            ]
+          ],
+          "return": "[DETECTION]; primary.calls=1, fallback.calls=1",
+          "exception": "None",
+          "log_message": "Vision fallback invoked on empty YOLO output"
+        },
+        {
+          "suite": "PrimaryWithFallbackInferenceTest",
+          "method": "keepsAnEmptyResultWhenFallbackIsDisabledOrNotConfigured",
+          "input": "Empty YOLO11 + fallback off",
+          "expected": "Empty list, fallback skipped",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "detectorConfig",
+              "primary=[], call1: allowFallback=false ; call2: fallback=Optional.empty()"
+            ]
+          ],
+          "return": "Both return empty List; fallback.calls=0",
+          "exception": "None",
+          "log_message": "Fallback skipped when disabled or absent"
+        },
+        {
+          "suite": "PrimaryWithFallbackInferenceTest",
+          "method": "fallsBackWhenThePrimaryDetectorCannotAnswer",
+          "input": "YOLO11 connection error",
+          "expected": "Vision fallback recovers",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "detectorConfig",
+              "primary throws IOException(\"detector is down\"), fallback=[DETECTION]"
+            ]
+          ],
+          "return": "[DETECTION]; fallback.calls=1",
+          "exception": "None (recovered via fallback)",
+          "log_message": "Vision fallback recovers from YOLO IOException"
+        },
+        {
+          "suite": "PrimaryWithFallbackInferenceTest",
+          "method": "doesNotInvokeFallbackWhenInspectorDisabledIt",
+          "input": "Fallback toggle = false",
+          "expected": "Fallback not called",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "detectorConfig",
+              "primary throws IOException(\"detector is down\"), allowFallback=false"
+            ]
+          ],
+          "return": "Aborted (throws); fallback.calls=0",
+          "exception": "IOException(\"detector is down\")",
+          "log_message": "Primary IOException propagated; fallback untouched"
+        },
+        {
+          "suite": "PrimaryWithFallbackInferenceTest",
+          "method": "reportsThePrimaryFailureWhenNoFallbackIsConfigured",
+          "input": "YOLO11 fails + no fallback bean",
+          "expected": "Primary exception propagated",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "detectorConfig",
+              "primary throws IOException(\"detector is down\"), fallback=Optional.empty()"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IOException(\"detector is down\")",
+          "log_message": "Primary IOException propagated when unconfigured"
+        },
+        {
+          "suite": "FindingTest",
+          "method": "aNewFindingIsPendingAndCarriesItsAiProvenance",
+          "input": "AI-created Finding",
+          "expected": "PENDING + AI provenance fields",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "findingData",
+              "code=\"F-1\", label=\"corrosion\", MEDIUM, model=\"yolo-v8\", conf=0.91230"
+            ]
+          ],
+          "return": "status=PENDING, modelName=\"yolo-v8\", confidence=0.91230",
+          "exception": "None",
+          "log_message": "AI provenance & PENDING status stored"
+        },
+        {
+          "suite": "FindingTest",
+          "method": "onlyPendingAiFindingsAreSuggestions",
+          "input": "AI vs manual findings",
+          "expected": "Only AI PENDING flagged suggestion",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "findingData",
+              "detected(\"yolo-v8\") vs manual(\"F-2\",\"Spalling\",HIGH,null)"
+            ]
+          ],
+          "return": "AI pre-confirm=true; AI post-confirm=false; manual=false",
+          "exception": "None",
+          "log_message": "isPendingAiSuggestion() transitions cleanly"
+        },
+        {
+          "suite": "FindingTest",
+          "method": "confirmingMakesTheFindingOfficial",
+          "input": "Confirm action",
+          "expected": "Status CONFIRMED",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "findingData",
+              "detected() -> confirmByInspector()"
+            ]
+          ],
+          "return": "status=CONFIRMED, isOfficial()=true",
+          "exception": "None",
+          "log_message": "Finding promoted to CONFIRMED"
+        },
+        {
+          "suite": "FindingTest",
+          "method": "deletingAndRestoreRetainsTheFindingDecision",
+          "input": "Soft-delete then restore",
+          "expected": "Decision history preserved",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "findingData",
+              "detected() -> confirmByInspector() -> delete() -> delete() -> restore()"
+            ]
+          ],
+          "return": "deleted=true; after restore: deleted=false, status=CONFIRMED, isOfficial=true",
+          "exception": "IllegalStateException (\"already removed\" on 2nd delete)",
+          "log_message": "Confirmation decision retained across delete/restore"
+        },
+        {
+          "suite": "FindingTest",
+          "method": "restoringAFindingThatWasNotRemovedIsRefused",
+          "input": "Restore non-deleted finding",
+          "expected": "State exception",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "findingData",
+              "detected() (not deleted) -> restore()"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalStateException",
+          "log_message": "Refuses restore on active finding"
+        },
+        {
+          "suite": "FindingTest",
+          "method": "editingAFindingPreservesItsConfirmation",
+          "input": "Inspector edits note/bbox",
+          "expected": "Confirmed state preserved",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "findingData",
+              "confirmed -> revise(evidenceId, \"corrosion\", HIGH, \"More extensive corrosion\")"
+            ]
+          ],
+          "return": "status=CONFIRMED, isOfficial()=true",
+          "exception": "None",
+          "log_message": "Confirmed flag stays intact after edit"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "pgVectorLiteralUsesLocaleIndependentDecimalsAndFullDimension",
+          "input": "384d float array under comma locale",
+          "expected": "384 components with decimal points",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "float[384]([0]=0.5f,[1]=-1.25f,[10]=NaN,[383]=1.0f); null & float[0]"
+            ]
+          ],
+          "return": "\"[0.500000,-1.250000,...,1.000000]\" (384 elems, NaN->0); \"[]\"",
+          "exception": "None",
+          "log_message": "Locale-independent dot formatting verified"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "hybridScoreFavoursCategoryDefectSeverityAndTenantMatches",
+          "input": "Candidate vector + metadata",
+          "expected": "Matching attributes boost score",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "tokens(\"Facade crack on the curtain wall HIGH\"), best=(HIGH_RISE_OFFICE,HIGH,ORG,ASSET)"
+            ]
+          ],
+          "return": "bestScore > 0; 4 degraded variants score strictly lower",
+          "exception": "None",
+          "log_message": "Category, severity & tenant bonuses verified"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "rankHybridEmitsClientFieldsWithNormalizedSimilarityAndScopeFlags",
+          "input": "Ranked historical cases",
+          "expected": "Client DTOs w/ scope flags",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "3 candidates; query=\"Facade crack HIGH\", category=\"HIGH_RISE_OFFICE\", limit=2"
+            ]
+          ],
+          "return": "size=2; [0]: sameAsset=true,sameOrg=true; [1]: false; sim in [0,1]",
+          "exception": "None",
+          "log_message": "Hybrid ranked DTOs & scope flags verified"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "guidelineHybridRankingNormalizesSimilarityAndPrefersCategoryPatternAndSeverity",
+          "input": "Standard guidelines query",
+          "expected": "Top matching standards ranked first",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "guidelines=[ISO 12944-5 LOW, TCVN 9343:2012 HIGH]; query=\"Facade crack HIGH\""
+            ]
+          ],
+          "return": "[0].standardCode=\"TCVN 9343:2012\", similarity in [0,1] > [1]",
+          "exception": "None",
+          "log_message": "Matching standard ranked first with referenceUrl"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "similarityNormalizationClampsToTheClientPercentageRange",
+          "input": "Edge cosine distance values",
+          "expected": "Clamped to [0, 100]",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "sim={0.85,3.0,-1.0,NaN,null}; hybrid={(14,14),(7,14),(1,0)}; sevPairs"
+            ]
+          ],
+          "return": "clamped to [0.0, 1.0]; severity weights {2.0, 1.0, 0.5, 0.0}",
+          "exception": "None",
+          "log_message": "All 12 normalization assertions pass"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "tokenAndSeverityExtractionIgnoreShortNoiseWords",
+          "input": "Note w/ short filler words",
+          "expected": "Noise tokens filtered out",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "tokens=\"Facade-crack FACADE! a 1\" / null ; sev=\"Visible CRITICAL cracking\" / \"no severity\" / null"
+            ]
+          ],
+          "return": "[\"facade\",\"crack\"], empty; \"CRITICAL\", null, null",
+          "exception": "None",
+          "log_message": "Short tokens stripped; severity keyword parsed"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "embeddingFailuresAndWrongDimensionsDegradeCleanly",
+          "input": "Embedding service 500 / 128d vector",
+          "expected": "Lexical fallback, zero crash",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "query=\"Facade crack HIGH\"; mock=[unstubbed, throws timeout, float[3], float[384]]"
+            ]
+          ],
+          "return": "Cases 1..3: Optional.empty(); Case 4: Optional.of(float[384])",
+          "exception": "None",
+          "log_message": "Bad dims/failures fall back cleanly"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "backfillMissingEmbeddingsPopulatesBothGuidelinesAndHistoricalCases",
+          "input": "Rows w/ null embedding",
+          "expected": "Both tables embedded",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "valid float[384]; chunk(\"TCVN 9343:2012\",HIGH) & case(\"Facade crack\",HIGH)"
+            ]
+          ],
+          "return": "missing = 0",
+          "exception": "None",
+          "log_message": "jdbcTemplate updates both tables with valid 384d vectors"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "absentInspectionIsANoOpForIndexingAndReferences",
+          "input": "Non-existent inspection ID",
+          "expected": "Clean no-op",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "ragQuery",
+              "inspections.findById=empty; calls=(randomUUID, randomUUID, null)"
+            ]
+          ],
+          "return": "findKnowledgeReferences returns empty for both UUID & null",
+          "exception": "None",
+          "log_message": "verifyNoInteractions(jdbcTemplate)"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "indexPublishedFindingsUpsertsOfficialFindingsAndPropagatesReinspectionOutcomes",
+          "input": "Published findings + reinspection",
+          "expected": "Official cases upserted",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "findingData",
+              "F-001 \"Facade crack\" HIGH confirmed vs F-002 \"Surface stain\" LOW pending"
+            ]
+          ],
+          "return": "void (only official F-001 upserted; F-002 excluded)",
+          "exception": "None",
+          "log_message": "ON CONFLICT DO UPDATE + reinspection outcome SQL verified"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "deterministicNoteUsesGroundedGuidanceWithoutCitations",
+          "input": "Findings + top RAG hits",
+          "expected": "Grounded note without inline citations",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "draftCmd",
+              "locale=\"en\", label=\"Facade crack\", HIGH, draft=\"Crack observed near the mid-span.\", TCVN 9343:2012"
+            ]
+          ],
+          "return": "2-3 sentences containing observation + guidance without citation codes",
+          "exception": "None",
+          "log_message": "Excludes \"TCVN 9343:2012\", org ID & meta-labels"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "deterministicNoteSupportsVietnameseAndPreservesAnExistingDraft",
+          "input": "vi locale + existing draft",
+          "expected": "Vietnamese note preserving draft",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "draftCmd",
+              "locale=\"vi\", label=\"Facade crack\", HIGH, draft=\"Vết nứt đã thấy tại vị trí giữa nhịp.\""
+            ]
+          ],
+          "return": "Vietnamese sentence + verbatim draft + guidance",
+          "exception": "None",
+          "log_message": "Excludes citations & \"published\" English artifacts"
+        },
+        {
+          "suite": "HistoricalCaseServiceTest",
+          "method": "deterministicNoteWithoutReferencesOrExistingNoteStaysTwoSentences",
+          "input": "Empty RAG + empty draft",
+          "expected": "Concise 2-sentence fallback",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "draftCmd",
+              "label=\"Coating blistering\", LOW, empty draft/RAG; locales=[null,\"vi-VN\",\"de\"]"
+            ]
+          ],
+          "return": "2-sentence fallback; locales normalized [en, vi, en]",
+          "exception": "None",
+          "log_message": "Period count == 2L & locale fallback verified"
+        }
       ]
     },
     {
@@ -398,31 +3267,403 @@
       "executed_by": "Phùng Trung Quốc",
       "loc": 1033,
       "executed_date": "2026-11-26",
-      "source_tests": ["InspectionReportTest", "ReportDraftClientTest", "ReinspectionDefectVerificationTest"],
+      "source_tests": [
+        "InspectionReportTest",
+        "ReportDraftClientTest",
+        "ReinspectionDefectVerificationTest"
+      ],
       "cases": [
-        {"suite": "InspectionReportTest", "method": "newVersionStartsAsSubmitted", "input": "Inspector compiles version 1", "expected": "Status = SUBMITTED", "type": "N", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "reviewRequiresAReviewer", "input": "Approve without reviewerId", "expected": "Validation rejection", "type": "A", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "reviewerApprovalPublishesReportDirectly", "input": "Independent Manager approves", "expected": "Directly PUBLISHED", "type": "N", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "reviewDoesNotCreateAnIntermediateApprovedStatus", "input": "Approve action", "expected": "PUBLISHED after approval", "type": "B", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "returningADraftRequiresAReasonAndRecordsReturnReason", "input": "Return w/ reason vs blank", "expected": "RETURNED w/ reason; blank rejected", "type": "A", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "resubmissionResetsThePreviousReviewDecision", "input": "Inspector resubmits RETURNED draft", "expected": "Reset to SUBMITTED cleanly", "type": "N", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "authorCanWithdrawOnlyBeforeReviewerActs", "input": "Withdraw SUBMITTED vs PUBLISHED", "expected": "Allowed before review; refused after", "type": "B", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "publicationSeparationOfDuties", "input": "Author attempts to review own report", "expected": "SoD exception (BR-04)", "type": "A", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "publishedVersionRemainsImmutableWhenSuperseded", "input": "Create v2 after v1 PUBLISHED", "expected": "v1 immutable snapshot retained", "type": "N", "result": "P"},
-        {"suite": "InspectionReportTest", "method": "reviewIsRejectedWhenTheVersionIsNotSubmitted", "input": "Review a published version", "expected": "Invalid state transition", "type": "A", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "returnsEachProposedSectionAsItsOwnField", "input": "LLM returns structured sections", "expected": "Separate section fields mapped", "type": "N", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "requestsNarrativeInTheSelectedLanguageAndKeepsUserNotesVerbatim", "input": "vi locale + inspector notes", "expected": "Prompt localized & notes kept verbatim", "type": "N", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "leavesAnAbsentSectionNullRatherThanFillingItWithAnEmptyValue", "input": "Partial LLM JSON response", "expected": "Absent fields stay null", "type": "B", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "toleratesAMarkdownFencedJsonReply", "input": "JSON reply in a Markdown code block", "expected": "Fence stripped & JSON parsed", "type": "B", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "treatsAnUnusableReplyAsAFailureRatherThanDraftingPlaceholderText", "input": "Non-JSON / malformed LLM text", "expected": "IOException (no fake text)", "type": "A", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "throwsIOExceptionOnHttpErrorOrEmptyChoices", "input": "HTTP 502 / choices=[]", "expected": "IOException", "type": "A", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "summarizesReportSuccessfullyInEnglishAndVietnamese", "input": "Executive summary call (en & vi)", "expected": "Localized summary returned", "type": "N", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "summarizeReportThrowsIOExceptionOnHttpErrorOrMalformedJson", "input": "Malformed summary response", "expected": "IOException", "type": "A", "result": "P"},
-        {"suite": "ReportDraftClientTest", "method": "throwsIOExceptionWhenContentIsBlank", "input": "Blank report payload", "expected": "IOException", "type": "A", "result": "P"},
-        {"suite": "ReinspectionDefectVerificationTest", "method": "resolvedStampsValidityWindow", "input": "Resolved verdict with 90-day validity", "expected": "validUntil equals verifiedAt plus 90 days", "type": "N", "result": "P"},
-        {"suite": "ReinspectionDefectVerificationTest", "method": "expiredResolvedVerdictIsFlagged", "input": "Current time > validUntil", "expected": "Expired flag = true", "type": "B", "result": "P"},
-        {"suite": "ReinspectionDefectVerificationTest", "method": "unresolvedHasNoValidityWindow", "input": "UNRESOLVED verdict", "expected": "validUntil = null", "type": "N", "result": "P"},
-        {"suite": "ReinspectionDefectVerificationTest", "method": "resolvedWithoutDurationHasNoWindow", "input": "RESOLVED w/ null duration", "expected": "validUntil = null", "type": "B", "result": "P"}
+        {
+          "suite": "InspectionReportTest",
+          "method": "newVersionStartsAsSubmitted",
+          "input": "Inspector compiles version 1",
+          "expected": "Status = SUBMITTED",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "reportVersion",
+              "new InspectionReport(reportId, versionNo=1, contentJson=\"{}\")"
+            ]
+          ],
+          "return": "status=ReportStatus.SUBMITTED, submittedAt != null",
+          "exception": "None",
+          "log_message": "Initial version enters SUBMITTED queue"
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "reviewRequiresAReviewer",
+          "input": "Approve without reviewerId",
+          "expected": "Validation rejection",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "reviewActors",
+              "reviewBy(reviewer=null, approved=true, reason=null)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message contains \"reviewer is required\""
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "reviewerApprovalPublishesReportDirectly",
+          "input": "Independent Manager approves",
+          "expected": "Directly PUBLISHED",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "reviewActors",
+              "publish(reviewerId=reviewer, authorId=author) (distinct actors)"
+            ]
+          ],
+          "return": "status=PUBLISHED, reviewerUserId=reviewer, reviewedAt!=null, publishedAt!=null, returnReason=null",
+          "exception": "None",
+          "log_message": "Direct publication without intermediate status"
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "reviewDoesNotCreateAnIntermediateApprovedStatus",
+          "input": "Approve action",
+          "expected": "PUBLISHED after approval",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "reviewActors",
+              "reviewBy(reviewer, approved=true, null)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message contains \"publishes the report\""
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "returningADraftRequiresAReasonAndRecordsReturnReason",
+          "input": "Return w/ reason vs blank",
+          "expected": "RETURNED w/ reason; blank rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "reviewActors",
+              "reviewBy(reviewer, false, reason): null ; \"  \" ; \"Coverage of the west face is missing\""
+            ]
+          ],
+          "return": "Calls 1..2 throw; Call 3 sets RETURNED w/ reason",
+          "exception": "IllegalArgumentException (\"return requires a reason\" on blank/null)",
+          "log_message": "returnReason contains \"west face\""
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "resubmissionResetsThePreviousReviewDecision",
+          "input": "Inspector resubmits RETURNED draft",
+          "expected": "Reset to SUBMITTED cleanly",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "reportVersion",
+              "RETURNED(\"Missing limitations\") -> editContent(\"{\\\"narrative\\\":\\\"...\\\"}\") -> submit()"
+            ]
+          ],
+          "return": "reviewerUserId=null, reviewedAt=null, returnReason=null, status=SUBMITTED",
+          "exception": "None",
+          "log_message": "Prior return metadata cleared cleanly on submit"
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "authorCanWithdrawOnlyBeforeReviewerActs",
+          "input": "Withdraw SUBMITTED vs PUBLISHED",
+          "expected": "Allowed before review; refused after",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "reviewActors",
+              "draft().withdraw(author, author) before review"
+            ]
+          ],
+          "return": "status=RETURNED, returnReason contains \"Withdrawn\"",
+          "exception": "None",
+          "log_message": "returnReason contains \"Withdrawn\""
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "publicationSeparationOfDuties",
+          "input": "Author attempts to review own report",
+          "expected": "SoD exception (BR-04)",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "reviewActors",
+              "draft().publish(author, author) (same user as author)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalStateException",
+          "log_message": "Message contains \"Publication requires a qualified reviewer decision\""
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "publishedVersionRemainsImmutableWhenSuperseded",
+          "input": "Create v2 after v1 PUBLISHED",
+          "expected": "v1 immutable snapshot retained",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "reportVersion",
+              "publish(reviewer, author) -> supersede()"
+            ]
+          ],
+          "return": "PUBLISHED(immutable=true) -> SUPERSEDED(immutable=true)",
+          "exception": "None",
+          "log_message": "isImmutable() remains true across supersession"
+        },
+        {
+          "suite": "InspectionReportTest",
+          "method": "reviewIsRejectedWhenTheVersionIsNotSubmitted",
+          "input": "Review a published version",
+          "expected": "Invalid state transition",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "reportVersion",
+              "publish(reviewer, author) -> reviewBy(reviewer, true, null)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalStateException",
+          "log_message": "Message contains \"expected one of\""
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "returnsEachProposedSectionAsItsOwnField",
+          "input": "LLM returns structured sections",
+          "expected": "Separate section fields mapped",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "en, girder G4 + Surface Crack MEDIUM + girder-01.png + session-1 -> HTTP 200 chatCompletion"
+            ]
+          ],
+          "return": "SectionDraft(executiveSummary, overallCondition=\"POOR\", purposeScope=null, etc.)",
+          "exception": "None",
+          "log_message": "stream=false; prompt=\"Write all narrative sections in English.\""
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "requestsNarrativeInTheSelectedLanguageAndKeepsUserNotesVerbatim",
+          "input": "vi locale + inspector notes",
+          "expected": "Prompt localized & notes kept verbatim",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "Locale.forLanguageTag(\"vi\") + source item \"Main girder G4\", \"permit-1.pdf\""
+            ]
+          ],
+          "return": "System prompt \"Write all narrative sections in Vietnamese.\"; notes verbatim",
+          "exception": "None",
+          "log_message": "Captured JSON body preserves verbatim user inputs"
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "leavesAnAbsentSectionNullRatherThanFillingItWithAnEmptyValue",
+          "input": "Partial LLM JSON response",
+          "expected": "Absent fields stay null",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "JSON reply \"{\\\"executiveSummary\\\":\\\"Span surveyed.\\\",\\\"overallCondition\\\":null}\""
+            ]
+          ],
+          "return": "executiveSummary=\"Span surveyed.\", absent/null fields stay null",
+          "exception": "None",
+          "log_message": "Zero empty-string coercion on missing sections"
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "toleratesAMarkdownFencedJsonReply",
+          "input": "JSON reply in a Markdown code block",
+          "expected": "Fence stripped & JSON parsed",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "HTTP 200 \"```json\\n{\\\"executiveSummary\\\":\\\"Fenced but usable.\\\"}\\n```\""
+            ]
+          ],
+          "return": "executiveSummary=\"Fenced but usable.\"",
+          "exception": "None",
+          "log_message": "Markdown code fence stripped cleanly"
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "treatsAnUnusableReplyAsAFailureRatherThanDraftingPlaceholderText",
+          "input": "Non-JSON / malformed LLM text",
+          "expected": "IOException (no fake text)",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "HTTP 200 \"I cannot help with that.\" (non-JSON text)"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IOException",
+          "log_message": "Message contains \"did not return a JSON object\""
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "throwsIOExceptionOnHttpErrorOrEmptyChoices",
+          "input": "HTTP 502 / choices=[]",
+          "expected": "IOException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "Call 1: HTTP 500 \"Internal Server Error\" ; Call 2: HTTP 200 {\"choices\":[]}"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "IOException",
+          "log_message": "Messages: \"Report draft generation failed\" / \"empty or blank response\""
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "summarizesReportSuccessfullyInEnglishAndVietnamese",
+          "input": "Executive summary call (en & vi)",
+          "expected": "Localized summary returned",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "en + vi contexts; HTTP 200 AiSummary JSON (HIGH risk)"
+            ]
+          ],
+          "return": "AiSummary(summary, keyHighlights, recommendedActions, overallRisk=\"HIGH\")",
+          "exception": "None",
+          "log_message": "vi payload contains \"Output all text fields in Vietnamese.\""
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "summarizeReportThrowsIOExceptionOnHttpErrorOrMalformedJson",
+          "input": "Malformed summary response",
+          "expected": "IOException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "HTTP 500; HTTP 200 choices=[]; HTTP 200 \"not a json\""
+            ]
+          ],
+          "return": "Aborted (throws x3)",
+          "exception": "IOException",
+          "log_message": "Messages: \"AI report summary failed\" / \"empty response\""
+        },
+        {
+          "suite": "ReportDraftClientTest",
+          "method": "throwsIOExceptionWhenContentIsBlank",
+          "input": "Blank report payload",
+          "expected": "IOException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "llmInput / locale",
+              "HTTP 200 chatCompletionBody(\"   \")"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IOException",
+          "log_message": "Message contains \"empty or blank response\""
+        },
+        {
+          "suite": "ReinspectionDefectVerificationTest",
+          "method": "resolvedStampsValidityWindow",
+          "input": "Resolved verdict with 90-day validity",
+          "expected": "validUntil equals verifiedAt plus 90 days",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "reinspectionVerdict",
+              "RESOLVED, evidenceId!=null, notes=\"Sealed\", validity=Duration.ofDays(90)"
+            ]
+          ],
+          "return": "validUntil == verifiedAt + 90d; isResolutionExpired(now)=false",
+          "exception": "None",
+          "log_message": "90-day validity window stamped cleanly"
+        },
+        {
+          "suite": "ReinspectionDefectVerificationTest",
+          "method": "expiredResolvedVerdictIsFlagged",
+          "input": "Current time > validUntil",
+          "expected": "Expired flag = true",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "reinspectionVerdict",
+              "RESOLVED, \"Sealed\", validity=1m -> checked at validUntil vs validUntil+1s"
+            ]
+          ],
+          "return": "at validUntil=false; at validUntil+1s=true",
+          "exception": "None",
+          "log_message": "Expiry boundary verified to 1s precision"
+        },
+        {
+          "suite": "ReinspectionDefectVerificationTest",
+          "method": "unresolvedHasNoValidityWindow",
+          "input": "UNRESOLVED verdict",
+          "expected": "validUntil = null",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "reinspectionVerdict",
+              "UNRESOLVED, evidence=null, notes=\"Still cracked\", validity=Duration.ofDays(90)"
+            ]
+          ],
+          "return": "verifiedAt=null, validUntil=null, isResolutionExpired(+365d)=false",
+          "exception": "None",
+          "log_message": "Unresolved verdict leaves expiry null"
+        },
+        {
+          "suite": "ReinspectionDefectVerificationTest",
+          "method": "resolvedWithoutDurationHasNoWindow",
+          "input": "RESOLVED w/ null duration",
+          "expected": "validUntil = null",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "reinspectionVerdict",
+              "RESOLVED, evidenceId!=null, notes=\"Sealed\", validity=null"
+            ]
+          ],
+          "return": "validUntil=null, isResolutionExpired(+3650d)=false",
+          "exception": "None",
+          "log_message": "Null duration suppresses validUntil cleanly"
+        }
       ]
     },
     {
@@ -438,32 +3679,488 @@
       "executed_by": "Trương Thái Như",
       "loc": 402,
       "executed_date": "2026-11-26",
-      "source_tests": ["InspectionFinanceCalculatorTest", "SepayGatewayTest", "SepayWebhookControllerTest"],
+      "source_tests": [
+        "InspectionFinanceCalculatorTest",
+        "SepayGatewayTest",
+        "SepayWebhookControllerTest"
+      ],
       "cases": [
-        {"suite": "InspectionFinanceCalculatorTest", "method": "calculatesCommissionAndInspectorPayoutWithoutVatOrTncn", "input": "Total=11,000,000 VND, Comm=15%", "expected": "Comm=1,650,000; Net=9,350,000; sum balances", "type": "N", "result": "P"},
-        {"suite": "InspectionFinanceCalculatorTest", "method": "handlesDecimalRoundingSafely", "input": "Repeating decimal total/rates", "expected": "Zero cent/dong rounding drift", "type": "B", "result": "P"},
-        {"suite": "InspectionFinanceCalculatorTest", "method": "rejectsInvalidTotalPrice", "input": "Zero or negative price", "expected": "IllegalArgumentException", "type": "A", "result": "P"},
-        {"suite": "InspectionFinanceCalculatorTest", "method": "rejectsMissingCommissionRate", "input": "Null commission rate", "expected": "IllegalArgumentException", "type": "A", "result": "P"},
-        {"suite": "SepayGatewayTest", "method": "createPaymentLinkBuildsVietQrUrl", "input": "Valid order, amount, merchant config", "expected": "vietqr.app URL includes SDI123456789", "type": "N", "result": "P"},
-        {"suite": "SepayGatewayTest", "method": "createPaymentLinkUsesConfiguredAccountWhenArgsMissing", "input": "Blank account/bank args", "expected": "Falls back to SepayProperties", "type": "B", "result": "P"},
-        {"suite": "SepayGatewayTest", "method": "createPaymentLinkFailsWhenMerchantAccountMissing", "input": "Blank account in both args & props", "expected": "IllegalStateException", "type": "A", "result": "P"},
-        {"suite": "SepayGatewayTest", "method": "verifyWebhookApiKeyAcceptsExactKey", "input": "Exact configured API key", "expected": "true", "type": "N", "result": "P"},
-        {"suite": "SepayGatewayTest", "method": "verifyWebhookApiKeyRejectsInvalid", "input": "Wrong API key header", "expected": "false", "type": "A", "result": "P"},
-        {"suite": "SepayGatewayTest", "method": "verifyWebhookApiKeyFailsClosedWithoutConfig", "input": "Configured API key is null/blank", "expected": "false (fail-closed)", "type": "A", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "rejectsInvalidApiKey", "input": "POST webhook w/ bad Apikey header", "expected": "401 Unauthorized", "type": "A", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "settlesFromTransferContent", "input": "Transfer content w/ SDI123456789", "expected": "Payment marked PAID", "type": "N", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "ignoresNumericSepayCodeWithoutSdiPrefix", "input": "Plain numeric ref w/o prefix", "expected": "Ignored safely", "type": "B", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "ignoresOutgoingTransfer", "input": "transferType=out (unmatched payout)", "expected": "Ignored without error", "type": "B", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "recordsUnknownOrderCode", "input": "Unknown order SDI987654321", "expected": "Recorded as unmatched/ignored", "type": "A", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "recordsAmountMismatch", "input": "Transfer amount != expected due", "expected": "Recorded as AMOUNT_MISMATCH", "type": "A", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "failsWithServerErrorOnSystemFailure", "input": "Transient DB/service exception", "expected": "500 so Sepay retries", "type": "A", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "recordsAppliedTransfer", "input": "Valid incoming payment transfer", "expected": "200 OK + transaction ledger entry", "type": "N", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "ignoresRedeliveredTransfer", "input": "Duplicate webhook transfer ID", "expected": "Idempotent no-op", "type": "B", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "rejectsMismatchedReceivingAccount", "input": "Wrong destination accountNumber", "expected": "Account mismatch ignored/rejected", "type": "A", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "settlesFromLowercaseSpacedTransferContent", "input": "Lowercase sdi 123456789 in the transfer description", "expected": "Parsed & settled", "type": "B", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "settlesOutgoingPayoutFromTransferContent", "input": "transferType=out + SDIPAY2001234567", "expected": "Inspector payout settled", "type": "N", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "recordsOutgoingPayoutAmountMismatch", "input": "Outgoing payout wrong amount", "expected": "Payout mismatch recorded", "type": "A", "result": "P"},
-        {"suite": "SepayWebhookControllerTest", "method": "rejectsMismatchedOutgoingAccount", "input": "Wrong Inspector payout bank account", "expected": "Outgoing account mismatch rejected", "type": "A", "result": "P"}
+        {
+          "suite": "InspectionFinanceCalculatorTest",
+          "method": "calculatesCommissionAndInspectorPayoutWithoutVatOrTncn",
+          "input": "Total=11,000,000 VND, Comm=15%",
+          "expected": "Comm=1,650,000; Net=9,350,000; sum balances",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "totalPrice / commRate",
+              "totalPrice = 11,000,000.00 VND, commissionRate = 15.00%"
+            ]
+          ],
+          "return": "commission=1,650,000.00; inspectorNetPayout=9,350,000.00 (sum=11,000,000.00)",
+          "exception": "None",
+          "log_message": "Commission + net payout equals total price"
+        },
+        {
+          "suite": "InspectionFinanceCalculatorTest",
+          "method": "handlesDecimalRoundingSafely",
+          "input": "Repeating decimal total/rates",
+          "expected": "Zero cent/dong rounding drift",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "totalPrice / commRate",
+              "totalPrice = 5,555,555.00 VND, commissionRate = 12.50%"
+            ]
+          ],
+          "return": "commissionAmount + inspectorNetPayout == 5,555,555.00",
+          "exception": "None",
+          "log_message": "Zero rounding remainder mismatch"
+        },
+        {
+          "suite": "InspectionFinanceCalculatorTest",
+          "method": "rejectsInvalidTotalPrice",
+          "input": "Zero or negative price",
+          "expected": "IllegalArgumentException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "totalPrice / commRate",
+              "totalPrice = BigDecimal.ZERO ; null (with commissionRate=15.00%)"
+            ]
+          ],
+          "return": "Aborted (throws x2)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message contains \"Total price must be positive\""
+        },
+        {
+          "suite": "InspectionFinanceCalculatorTest",
+          "method": "rejectsMissingCommissionRate",
+          "input": "Null commission rate",
+          "expected": "IllegalArgumentException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "totalPrice / commRate",
+              "totalPrice = 10,000,000.00 VND, commissionRate = null"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalArgumentException",
+          "log_message": "Message contains \"Commission rate is required\""
+        },
+        {
+          "suite": "SepayGatewayTest",
+          "method": "createPaymentLinkBuildsVietQrUrl",
+          "input": "Valid order, amount, merchant config",
+          "expected": "vietqr.app URL includes SDI123456789",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "sepayMerchant",
+              "url=\"https://vietqr.app\", acc=\"0123456789\", bank=\"MB\", holder=\"NGUYEN VAN A\""
+            ],
+            [
+              "linkOrderArgs",
+              "orderCode=123456789L, amount=500000L, desc=\"SDI OCC 1\""
+            ]
+          ],
+          "return": "checkoutUrl=\"https://vietqr.app/img?acc=0123456789&bank=MB&amount=500000&des=SDI123456789&template=compact\"",
+          "exception": "None",
+          "log_message": "qrCode=\"SDI123456789\", paymentLinkId=\"123456789\", amount=500000L"
+        },
+        {
+          "suite": "SepayGatewayTest",
+          "method": "createPaymentLinkUsesConfiguredAccountWhenArgsMissing",
+          "input": "Blank account/bank args",
+          "expected": "Falls back to SepayProperties",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "sepayMerchant",
+              "acc=\"0123456789\", bank=\"MB\""
+            ],
+            [
+              "linkOrderArgs",
+              "orderCode=1L, amount=100L, desc/account/bank=\"\" (blank override args)"
+            ]
+          ],
+          "return": "checkoutUrl contains \"acc=0123456789\" and \"bank=MB\"",
+          "exception": "None",
+          "log_message": "Configured merchant defaults applied"
+        },
+        {
+          "suite": "SepayGatewayTest",
+          "method": "createPaymentLinkFailsWhenMerchantAccountMissing",
+          "input": "Blank account in both args & props",
+          "expected": "IllegalStateException",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "sepayMerchant",
+              "acc=\"\", bank=\"\""
+            ],
+            [
+              "linkOrderArgs",
+              "orderCode=1L, amount=100L, desc=\"desc\", args=null"
+            ]
+          ],
+          "return": "Aborted (throws)",
+          "exception": "IllegalStateException",
+          "log_message": "Message contains \"Sepay merchant account number and bank name are required\""
+        },
+        {
+          "suite": "SepayGatewayTest",
+          "method": "verifyWebhookApiKeyAcceptsExactKey",
+          "input": "Exact configured API key",
+          "expected": "true",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "configured=\"sepay-test-api-key-123456\", provided=\"sepay-test-api-key-123456\""
+            ]
+          ],
+          "return": "true",
+          "exception": "None",
+          "log_message": "Constant-time key match succeeds"
+        },
+        {
+          "suite": "SepayGatewayTest",
+          "method": "verifyWebhookApiKeyRejectsInvalid",
+          "input": "Wrong API key header",
+          "expected": "false",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "configured=\"sepay-test-api-key-123456\", provided={\"wrong-key\", null, \"\"}"
+            ]
+          ],
+          "return": "false for all 3",
+          "exception": "None",
+          "log_message": "Invalid/missing keys return false"
+        },
+        {
+          "suite": "SepayGatewayTest",
+          "method": "verifyWebhookApiKeyFailsClosedWithoutConfig",
+          "input": "Configured API key is null/blank",
+          "expected": "false (fail-closed)",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "configured=null, provided=\"sepay-test-api-key-123456\""
+            ]
+          ],
+          "return": "false (fail-closed)",
+          "exception": "None",
+          "log_message": "Rejects all keys when server key unconfigured"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "rejectsInvalidApiKey",
+          "input": "POST webhook w/ bad Apikey header",
+          "expected": "401 Unauthorized",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey wrong-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"in\", content=\"SDI123\", transferAmount=500"
+            ]
+          ],
+          "return": "HTTP 401 Unauthorized, $.success=false",
+          "exception": "None (HTTP 401)",
+          "log_message": "verify(workflowService, never()).applySepayWebhookPayment(...)"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "settlesFromTransferContent",
+          "input": "Transfer content w/ SDI123456789",
+          "expected": "Payment marked PAID",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"in\", content=\"SDI123456789 chuyen tien\", amount=500000"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "applySepayWebhookPayment(123456789L, 500000L, ...) invoked"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "ignoresNumericSepayCodeWithoutSdiPrefix",
+          "input": "Plain numeric ref w/o prefix",
+          "expected": "Ignored safely",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"in\", code=\"123456789\", content=\"chuyen tien\", amount=500000"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "verify(workflowService, never()).applySepayWebhookPayment(...)"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "ignoresOutgoingTransfer",
+          "input": "transferType=out (unmatched payout)",
+          "expected": "Ignored without error",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"out\", content=\"SDI123456789\", amount=500000 (not SDIPAY)"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "verify(workflowService, never()).applySepayWebhookPayment(...)"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "recordsUnknownOrderCode",
+          "input": "Unknown order SDI987654321",
+          "expected": "Recorded as unmatched/ignored",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"in\", content=\"SDI987654321\", amount=500000 (NOT_FOUND)"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "Handled BusinessException (OCCURRENCE_NOT_FOUND)",
+          "log_message": "inbound.record(..., Status.ORDER_NOT_FOUND)"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "recordsAmountMismatch",
+          "input": "Transfer amount != expected due",
+          "expected": "Recorded as AMOUNT_MISMATCH",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"in\", content=\"SDI123456789\", transferAmount=1"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "Handled BusinessException (PAYMENT_AMOUNT_MISMATCH)",
+          "log_message": "inbound.record(..., Status.AMOUNT_MISMATCH)"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "failsWithServerErrorOnSystemFailure",
+          "input": "Transient DB/service exception",
+          "expected": "500 so Sepay retries",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, in, \"SDI123456789\", 500000 (service throws \"database down\")"
+            ]
+          ],
+          "return": "HTTP 500 Internal Server Error, $.success=false",
+          "exception": "IllegalStateException(\"database down\")",
+          "log_message": "inbound.record(..., Status.ERROR) + HTTP 500 for retry"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "recordsAppliedTransfer",
+          "input": "Valid incoming payment transfer",
+          "expected": "200 OK + transaction ledger entry",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"in\", content=\"SDI123456789\", amount=500000"
+            ]
+          ],
+          "return": "HTTP 200 OK",
+          "exception": "None",
+          "log_message": "inbound.record(SEPAY, 92704, ..., Status.APPLIED)"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "ignoresRedeliveredTransfer",
+          "input": "Duplicate webhook transfer ID",
+          "expected": "Idempotent no-op",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704 (isAlreadyHandled(\"SEPAY\",\"92704\")=true), in, \"SDI123456789\", 500000"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "Idempotent no-op: apply & record never called"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "rejectsMismatchedReceivingAccount",
+          "input": "Wrong destination accountNumber",
+          "expected": "Account mismatch ignored/rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "expectedAcc=\"07723264801\" vs payload accountNumber=\"1017588888\", in, \"SDI123456789\""
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "inbound.record(..., Status.REJECTED); apply never called"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "settlesFromLowercaseSpacedTransferContent",
+          "input": "Lowercase sdi 123456789 in the transfer description",
+          "expected": "Parsed & settled",
+          "type": "B",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, in, content=\"MBVCB.12345 sdi 123456789 thanh toan\", amount=500000"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "applySepayWebhookPayment(123456789L, 500000L, ...) invoked"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "settlesOutgoingPayoutFromTransferContent",
+          "input": "transferType=out + SDIPAY2001234567",
+          "expected": "Inspector payout settled",
+          "type": "N",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"out\", content=\"SDIPAY2001234567 chi tra inspector\", amount=8345455, ref=\"FT24012345678\""
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "applySepayWebhookPayout(2001234567L, 8345455L, \"FT24012345678\") + APPLIED"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "recordsOutgoingPayoutAmountMismatch",
+          "input": "Outgoing payout wrong amount",
+          "expected": "Payout mismatch recorded",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "id=92704, transferType=\"out\", content=\"SDIPAY2001234567\", transferAmount=1000"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "Handled BusinessException (PAYOUT_AMOUNT_MISMATCH)",
+          "log_message": "inbound.record(..., Status.AMOUNT_MISMATCH)"
+        },
+        {
+          "suite": "SepayWebhookControllerTest",
+          "method": "rejectsMismatchedOutgoingAccount",
+          "input": "Wrong Inspector payout bank account",
+          "expected": "Outgoing account mismatch rejected",
+          "type": "A",
+          "result": "P",
+          "params": [
+            [
+              "webhookHeader",
+              "Authorization: \"Apikey test-sepay-key\""
+            ],
+            [
+              "webhookPayload",
+              "expectedAcc=\"07723264801\" vs payload acc=\"1017588888\", out, \"SDIPAY2001234567\", 8345455"
+            ]
+          ],
+          "return": "HTTP 200 OK, $.success=true",
+          "exception": "None",
+          "log_message": "inbound.record(..., Status.REJECTED); applyPayout never called"
+        }
       ]
     }
   ]
