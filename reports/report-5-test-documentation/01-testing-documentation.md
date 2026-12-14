@@ -39,7 +39,7 @@ Integration and system tests verify evidence pipelines, AI fallback behavior, pa
 
 ### 2.3 Supporting Tools
 
-| Purpose | Tool | Vendor/In-house | Version |
+| Purpose | Tool | Vendor or in-house | Version |
 | --- | --- | --- | --- |
 | Backend unit and integration testing | JUnit Jupiter, Spring Boot Test, MockMvc | Open Source and Broadcom | `JUnit 6.0.3` and `4.1.0` |
 | Containerized database and storage harness | Testcontainers (PostgreSQL 17 and S3Mock) | AtomicJar and Docker | `2.0.5` (`PostgreSQL 17`) |
@@ -55,7 +55,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ### 3.1 Human Resources
 
-| Worker/Doer | Role | Specific Responsibilities/Comments |
+| Team member | Role | Responsibilities and comments |
 | --- | --- | --- |
 | Trần Hoàng Trung Hiếu (`SE184212`) | Project Leader and Tester (`FE-01` to `FE-07`) | Owns test cases and regression runs for authentication, OTP, and 4-role RBAC (`FE-01`), partner admission (`FE-02`), drone fleet (`FE-03`), airspace map (`FE-04`), financial ledger (`FE-05`), building asset registry and reference documents (`FE-06`), and restricted-airspace advisories (`FE-07`), plus Customer Mobile co-testing. |
 | Phùng Trung Quốc (`SE170027`) | Backend and Mobile Engineer and Tester (`FE-08` to `FE-12`) | Owns test cases and regression runs for service requests, inspection checkpoints, and VND quotes (`FE-08`), signed contracts and dispatch (`FE-09`), Order, Partner, and Inspection Chat (`FE-10`), assignment timeout (`FE-11`), and notifications (`FE-12`). |
@@ -65,7 +65,7 @@ The test plan assigns feature ownership across all four team members, specifies 
 
 ### 3.2 Test Environment
 
-| Purpose | Tool | Vendor/In-house | Version |
+| Purpose | Tool | Vendor or in-house | Version |
 | --- | --- | --- | --- |
 | Application runtime | Java 21 with Spring Boot Modulith | Eclipse Temurin and Broadcom | `Java 21` (`4.1.0`) |
 | Relational database | PostgreSQL with 59 application tables and two infrastructure tables, 61 in total | PostgreSQL Global Development Group | `17` |

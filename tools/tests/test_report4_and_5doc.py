@@ -109,7 +109,7 @@ class Report4And5DocTests(unittest.TestCase):
         result = assert_word_export(self, export_report5_doc)
         tables = [b for b in export_report5_doc.blocks(REPORTS) if b.kind == "table"]
         self.assertEqual(result["tables"], len(tables))
-        self.assertTrue(any("Test Level" in str(t.rows) for t in tables))
+        self.assertTrue(any(t.rows[0] == ["Type of Tests", "Unit", "Integration", "System", "Acceptance"] for t in tables))
         self.assertTrue(result["format_parts_preserved"])
 
     def test_project_tracking_workbook_populates_all_four_sheets(self):

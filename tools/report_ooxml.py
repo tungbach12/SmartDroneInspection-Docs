@@ -118,6 +118,7 @@ class Block:
     keep_with_next: bool = False
     page_break_before: bool = False
     table_widths: tuple[int, ...] | None = None
+    restart_numbering: bool = False
 
 
 def split_row(line):
@@ -230,7 +231,8 @@ def parse_markdown(path, strict_tables=True):
             match = re.match(r"^\s*(?:[-*+] |(\d+)\. )(.*)$", line)
             ordered = match[1] is not None
             blocks.append(Block("list", match[2], level=level // 2,
-                                language="ordered" if ordered else "bullet", source=path))
+                                language="ordered" if ordered else "bullet", source=path,
+                                restart_numbering=match[1] == "1" and level == 0))
             i += 1
         else:
             para = [line.lstrip("> ") if line.startswith(">") else line]
@@ -261,7 +263,7 @@ def key_values(path, first_header="Field"):
 class WordDocument:
     def __init__(self, template, *, fallback_table_header_fill=None):
         self.package = Package(template)
-        self.fallback_table_header_fill = fallback_table_header_fill
+        self.fallback_table_header_fill = fallback_table_header_fill or "FFE8E1"
         self.doc = self.package.xml("word/document.xml")
         self.body = descendants(self.doc, "body")[0]
         original = children(self.body)
@@ -305,20 +307,24 @@ class WordDocument:
             (p.cloneNode(True) for p in original
              if p.localName == "p" and descendants(p, "drawing")), None)
         self.run_prototype = element(self.doc, W, "w:r")
-        # Reuse a real template list paragraph so bullets, indents and the
-        # numbering definition stay the originals instead of being invented.
-        self.list_prototype = next(
-            (p.cloneNode(True) for p in original
-             if p.localName == "p" and descendants(p, "numPr")), None)
-        self.list_num_id = ""
-        if self.list_prototype is not None:
-            ids = [n.getAttribute("w:val")
-                   for n in descendants(self.list_prototype, "numId")]
-            self.list_num_id = ids[0] if ids else ""
+        styles = self.package.xml("word/styles.xml")
+        for style in descendants(styles, "style"):
+            name = style.getAttribute("w:styleId")
+            if re.fullmatch(r"Heading[1-5]", name) and name not in self.headings:
+                p = element(self.doc, W, "w:p")
+                props = p.appendChild(element(self.doc, W, "w:pPr"))
+                props.appendChild(element(self.doc, W, "w:pStyle", {"w:val": name}))
+                self.headings[name] = p
+        self.numbering = self.package.xml("word/numbering.xml")
+        self.list_ids = {}
         self.cover = original[:first_heading]
         self.section = next(n.cloneNode(True) for n in original if n.localName == "sectPr")
         for node in original[first_heading:]:
             self.body.removeChild(node)
+        page = descendants(self.section, "pgSz")[0]
+        margins = descendants(self.section, "pgMar")[0]
+        self.body_width = int(page.getAttribute("w:w")) - sum(
+            int(margins.getAttribute("w:" + side) or 0) for side in ("left", "right", "gutter"))
         self.warnings = []
         self.heading_count = 0
         self.list_count = 0
@@ -441,27 +447,44 @@ class WordDocument:
             if val == "comment" or re.fullmatch(r"Heading[1-9]", val):
                 ppr.removeChild(pstyle)
 
-    def list_paragraph(self, text, level=0):
-        """Render one list item as a real Word list, not text starting with '-'."""
-        if self.list_prototype is None:
-            return self.paragraph(text)
-        p = self.list_prototype.cloneNode(True)
-        properties = (children(p, "pPr") or [None])[0]
-        if properties is not None:
-            # Drop the inherited numPr as well; keeping it would duplicate the
-            # element and leave Word resolving an ambiguous list definition.
-            remove_children(properties, ("pStyle",))
-            if self.list_num_id:
-                num_pr = element(self.doc, W, "w:numPr")
-                num_pr.appendChild(element(self.doc, W, "w:ilvl",
-                                           {"w:val": str(min(level, 2))}))
-                num_pr.appendChild(element(self.doc, W, "w:numId",
-                                           {"w:val": self.list_num_id}))
-                properties.insertBefore(num_pr, properties.firstChild)
-        for r in children(p, "r"):
-            p.removeChild(r)
-        p = self.fill_paragraph(p, text)
-        return p
+    def list_paragraph(self, text, level=0, kind="bullet", restart=False):
+        # Keep template definitions intact. Each ordered sequence starts at one.
+        doc = self.numbering
+        root = doc.documentElement
+        if kind not in self.list_ids or (kind == "ordered" and restart):
+            if kind not in self.list_ids:
+                abstract_id = str(1 + max(int(n.getAttribute("w:abstractNumId"))
+                                          for n in children(root, "abstractNum")))
+                abstract = element(doc, W, "w:abstractNum", {"w:abstractNumId": abstract_id})
+                for depth in range(3):
+                    lvl = abstract.appendChild(element(doc, W, "w:lvl", {"w:ilvl": depth}))
+                    for tag, value in (("start", "1"), ("numFmt", "decimal" if kind == "ordered" else "bullet"),
+                                       ("lvlText", f"%{depth + 1}." if kind == "ordered" else "•")):
+                        lvl.appendChild(element(doc, W, "w:" + tag, {"w:val": value}))
+                    pp = lvl.appendChild(element(doc, W, "w:pPr"))
+                    pp.appendChild(element(doc, W, "w:ind", {"w:left": (depth + 1) * 360, "w:hanging": 360}))
+                root.insertBefore(abstract, children(root, "num")[0])
+            else:
+                abstract_id = self.list_ids[kind][0]
+            num_id = str(1 + max(int(n.getAttribute("w:numId")) for n in children(root, "num")))
+            num = root.appendChild(element(doc, W, "w:num", {"w:numId": num_id}))
+            num.appendChild(element(doc, W, "w:abstractNumId", {"w:val": abstract_id}))
+            self.list_ids[kind] = abstract_id, num_id
+        p = element(self.doc, W, "w:p")
+        props = p.appendChild(element(self.doc, W, "w:pPr"))
+        props.appendChild(element(self.doc, W, "w:pStyle", {"w:val": "ListParagraph"}))
+        numbering = props.appendChild(element(self.doc, W, "w:numPr"))
+        numbering.appendChild(element(self.doc, W, "w:ilvl", {"w:val": min(level, 2)}))
+        numbering.appendChild(element(self.doc, W, "w:numId", {"w:val": self.list_ids[kind][1]}))
+        return self.fill_paragraph(p, text)
+
+    def fit_widths(self, widths):
+        total = sum(widths)
+        if total <= self.body_width:
+            return widths
+        fitted = [width * self.body_width // total for width in widths]
+        fitted[-1] += self.body_width - sum(fitted)
+        return fitted
 
     def paragraph(self, text, heading=None):
         if heading:
@@ -494,9 +517,13 @@ class WordDocument:
         template only has 2- and 3-column tables). Avoids inheriting heading
         borders, merged headers and negative indents from the wrong prototype."""
         table = element(self.doc, W, "w:tbl")
-        tbl_pr = element(self.doc, W, "w:tblPr", {
+        tbl_pr = element(self.doc, W, "w:tblPr")
+        tbl_pr.appendChild(element(self.doc, W, "w:tblW", {
             "w:w": "0", "w:type": "auto",
-        })
+        }))
+        margins = tbl_pr.appendChild(element(self.doc, W, "w:tblCellMar"))
+        for side in ("top", "left", "bottom", "right"):
+            margins.appendChild(element(self.doc, W, "w:" + side, {"w:w": 60, "w:type": "dxa"}))
         table.appendChild(tbl_pr)
         borders = element(self.doc, W, "w:tblBorders")
         for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
@@ -543,7 +570,7 @@ class WordDocument:
         if (merged_header and not has_two_row_merged_header
                 or not any(len(children(row, "tc")) == ncols for row in prototypes)):
             table = self.clean_table(ncols)
-            widths = widths or self.column_widths(rows, 9000)
+            widths = self.fit_widths(widths or self.column_widths(rows, 9000))
             grid = children(table, "tblGrid")[0]
             for column, width in zip(children(grid, "gridCol"), widths):
                 column.setAttributeNS(W, "w:w", str(width))
@@ -597,6 +624,7 @@ class WordDocument:
                     deficit = needed - widths[col_idx]
                     widths[col_idx] = needed
                     widths[-1] = max(650, widths[-1] - deficit)
+        widths = self.fit_widths(widths)
         for row in children(table, "tr"):
             table.removeChild(row)
         grid = (children(table, "tblGrid") or [None])[0]
@@ -609,7 +637,7 @@ class WordDocument:
         tbl_pr = (children(table, "tblPr") or [None])[0]
         if tbl_pr is not None:
             for tbl_w in children(tbl_pr, "tblW"):
-                if tbl_w.getAttribute("w:type") == "pct":
+                if tbl_w.getAttribute("w:type") in {"pct", "dxa"}:
                     tbl_w.setAttributeNS(W, "w:w", str(sum(widths)))
                     tbl_w.setAttributeNS(W, "w:type", "dxa")
         start_index = 0
@@ -645,6 +673,11 @@ class WordDocument:
                 if properties is not None:
                     for span in children(properties, "gridSpan") + children(properties, "vMerge") + children(properties, "noWrap"):
                         properties.removeChild(span)
+                    if index == 0:
+                        for shading in children(properties, "shd"):
+                            properties.removeChild(shading)
+                        properties.appendChild(element(self.doc, W, "w:shd", {
+                            "w:val": "clear", "w:fill": self.fallback_table_header_fill}))
                     for valign in children(properties, "vAlign"):
                         if valign.getAttribute("w:val") == "bottom":
                             properties.removeChild(valign)
@@ -754,7 +787,7 @@ class WordDocument:
             index = paras.index(title)
             for p in paras[index + 1:]:
                 if not self.text(p) and not descendants(p, "drawing"):
-                    self.fill_paragraph(p, project_name)
+                    self.fill_paragraph(p, f"**{project_name}**", size=44)
                     break
         for p in paras:
             if "Hanoi" in self.text(p) and location:
@@ -778,6 +811,8 @@ class WordDocument:
 
     def append(self, blocks):
         toc_entries = []
+        depth = re.search(r'1-([1-9])', self.toc_instruction) if self.toc_content is not None else None
+        toc_depth = int(depth[1]) if depth else 3
         current_page = 3
         page_lines = 0
         separator = self.cover[-1] if self.cover else None
@@ -793,13 +828,14 @@ class WordDocument:
             self.body.removeChild(self.cover.pop())
 
         for index, block in enumerate(blocks):
-            page_break_before = block.page_break_before or (separate_toc and index == 0)
+            page_break_before = block.page_break_before or (separate_toc and index == 0) or (
+                block.kind == "heading" and block.level == 1 and block.text.startswith("II. "))
             if page_break_before and page_lines > 0:
                 current_page += 1
                 page_lines = 0
             if block.kind == "heading":
                 hp = self.paragraph(block.text, block.level)
-                if block.level in (1, 2, 3):
+                if block.level <= toc_depth:
                     bm_id = str(900000 + len(toc_entries) + 1)
                     anchor = f"_Toc{bm_id}"
                     bm_start = element(self.doc, W, "w:bookmarkStart", {"w:id": bm_id, "w:name": anchor})
@@ -868,13 +904,16 @@ class WordDocument:
                     self.body.appendChild(self.paragraph(block.text))
                     page_lines += max(1, len(block.text) // 80)
             elif block.kind == "list":
-                self.body.appendChild(self.list_paragraph(block.text, block.level))
+                self.body.appendChild(self.list_paragraph(
+                    block.text, block.level, block.language or "bullet",
+                    block.restart_numbering))
                 self.list_count += 1
                 page_lines += 1
             else:
                 paragraph = self.paragraph(block.text)
                 if (index > 0 and blocks[index - 1].kind == "image"
                         and block.text.lstrip("*").startswith("Figure ")):
+                    paragraph = self.plain_paragraph(block.text, centered=True)
                     for spacing in descendants(paragraph, "spacing"):
                         spacing.setAttributeNS(W, "w:before", "20")
                         spacing.setAttributeNS(W, "w:after", "80")
@@ -930,7 +969,7 @@ class WordDocument:
                     pPr = element(self.doc, W, "w:pPr")
                     pPr.appendChild(element(self.doc, W, "w:pStyle", {"w:val": f"TOC{lvl}"}))
                     tabs = element(self.doc, W, "w:tabs")
-                    tabs.appendChild(element(self.doc, W, "w:tab", {"w:val": "right", "w:leader": "dot", "w:pos": "9040"}))
+                    tabs.appendChild(element(self.doc, W, "w:tab", {"w:val": "right", "w:leader": "dot", "w:pos": str(self.body_width - 10)}))
                     pPr.appendChild(tabs)
                     if len(toc_entries) >= 38:
                         pPr.appendChild(element(self.doc, W, "w:spacing", {
@@ -995,6 +1034,11 @@ class WordDocument:
                     self.toc_content.appendChild(p)
 
                 p_end = element(self.doc, W, "w:p")
+                # The end field needs no visible line below the last TOC entry.
+                # A normal paragraph here can push a full TOC onto a blank page.
+                end_props = p_end.appendChild(element(self.doc, W, "w:pPr"))
+                end_props.appendChild(element(self.doc, W, "w:spacing", {
+                    "w:before": "0", "w:after": "0", "w:line": "20", "w:lineRule": "exact"}))
                 r_end = element(self.doc, W, "w:r")
                 r_end_pr = element(self.doc, W, "w:rPr")
                 r_end_pr.appendChild(element(self.doc, W, "w:b"))
@@ -1005,6 +1049,8 @@ class WordDocument:
                 p_end.appendChild(r_end)
                 self.toc_content.appendChild(p_end)
         self.body.appendChild(self.section)
+        if self.list_ids:
+            self.package.set_xml("word/numbering.xml", self.numbering)
         self.package.set_xml("word/document.xml", self.doc)
         settings = self.package.xml("word/settings.xml")
         if self.image_count:
@@ -1027,7 +1073,7 @@ class WordDocument:
         self.package.set_xml("word/settings.xml", settings)
 
     def save(self, path):
-        allowed = {"word/document.xml", "word/settings.xml",
+        allowed = {"word/document.xml", "word/numbering.xml", "word/settings.xml",
                    "word/_rels/document.xml.rels"}
         if self.image_count:
             # Embedded images require the media parts, their relationships and,

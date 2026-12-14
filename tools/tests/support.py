@@ -17,11 +17,16 @@ def assert_word_export(test, exporter):
         test.assertTrue(result["format_parts_preserved"])
         test.assertTrue(result["content_complete"])
         source, generated = Package(template), Package(output)
-        for part in ("word/styles.xml", "word/numbering.xml", "word/fontTable.xml"):
+        for part in ("word/styles.xml", "word/fontTable.xml"):
             test.assertEqual(source.parts[part], generated.parts[part], part)
         test.assertEqual(
             [node.toxml() for node in descendants(source.xml("word/document.xml"), "sectPr")],
             [node.toxml() for node in descendants(generated.xml("word/document.xml"), "sectPr")])
+        for tag in ("abstractNum", "num"):
+            original_defs = descendants(source.xml("word/numbering.xml"), tag)
+            output_defs = descendants(generated.xml("word/numbering.xml"), tag)
+            test.assertEqual([n.toxml() for n in original_defs],
+                             [n.toxml() for n in output_defs[:len(original_defs)]])
         document = generated.xml("word/document.xml")
         def visible(node):
             if node.nodeType == node.ELEMENT_NODE and node.localName == "t":

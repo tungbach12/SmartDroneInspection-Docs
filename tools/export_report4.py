@@ -32,7 +32,7 @@ def blocks(reports):
             elif block.rows[0][:2] == ["No", "Package"]:
                 block.table_widths = (650, 3250, 5450)
             elif block.rows[0][:2] == ["No", "Table"]:
-                block.table_widths = (650, 3900, 4800)
+                block.table_widths = (650, 5070, 3630)
             elif block.rows[0][:2] == ["No", "Class or Component"]:
                 block.table_widths = (650, 3700, 5000)
             elif header == "Step":

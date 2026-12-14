@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$OutputDirectory,
+    [switch]$SaveRefreshedWord,
     [switch]$ExportPdf
 )
 
@@ -14,6 +15,10 @@ if ($ExportPdf) {
         throw 'Use a fresh preview directory; existing previews will not be overwritten.'
     }
     New-Item -Path $previewDirectory -ItemType Directory | Out-Null
+}
+if ($SaveRefreshedWord) {
+    $refreshed = Join-Path $directory 'word-refreshed'
+    New-Item -Path $refreshed -ItemType Directory | Out-Null
 }
 $results = @()
 $word = $null
@@ -47,7 +52,17 @@ try {
                 }
                 Write-Output ($artifact.report + ': reading page count')
                 $document.Repaginate()
+                if ($SaveRefreshedWord) {
+                    foreach ($toc in $document.TablesOfContents) {
+                        $toc.UpdatePageNumbers()
+                    }
+                    $copy = Join-Path $refreshed ([IO.Path]::GetFileName($path))
+                    $document.SaveAs2($copy, 12)
+                }
                 $pages = $document.ComputeStatistics(2)
+                if ($artifact.report -in @('report3', 'report4') -and $pages -lt 100) {
+                    throw "$($artifact.report) has $pages pages. At least 100 pages are required."
+                }
                 if ($ExportPdf) {
                     Write-Output ($artifact.report + ': exporting PDF')
                     $document.ExportAsFixedFormat($pdfPath, 17)
@@ -105,8 +120,8 @@ try {
                     $subtotalRow = 11 + $featureSheets.Count
                     $result['totalCases'] = [int]$statistics.Range("H$subtotalRow").Value2
                     $result['passed'] = [int]$statistics.Range("D$subtotalRow").Value2
-                    $result['coverage'] = $statistics.Range("E$($subtotalRow + 5)").Value2
-                    $result['successfulCoverage'] = $statistics.Range("E$($subtotalRow + 6)").Value2
+                    $result['coverage'] = $statistics.Range("E$($subtotalRow + 2)").Value2
+                    $result['successfulCoverage'] = $statistics.Range("E$($subtotalRow + 3)").Value2
                     $result['round1Passed'] = $result['passed']
                     $result['round2Pending'] = 0
                     $result['round3Pending'] = 0

@@ -37,7 +37,7 @@ def project_metadata(reports):
     else:
         place = next((m[1] for m in re.finditer(r"([^.,;\n]*Ho Chi Minh City[^.,;\n]*)", text)), "")
     city = "Hanoi" if "Hanoi" in place else ("Ho Chi Minh City" if "Ho Chi Minh City" in place else place)
-    location = f"- {city}, November 2026 -" if city else ""
+    location = f"- {city}, {datetime.now():%B %Y} -" if city else ""
     return {"project": value("Project name").split(":", 1)[0],
             "code": value("Project code"), "group": value("Group name"),
             "location": location}

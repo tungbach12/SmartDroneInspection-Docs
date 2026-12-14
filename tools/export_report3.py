@@ -25,7 +25,7 @@ TABLE_WIDTHS = {
     ("Hardware / Telemetry Feed", 4): (1950, 1750, 1750, 3482),
     ("Artifact Category", 4): (2000, 1750, 1650, 3532),
     ("External Interface", 3): (2050, 1850, 5032),
-    ("NFR ID", 6): (850, 1250, 2350, 1450, 1650, 1450),
+    ("NFR ID", 6): (810, 1810, 1980, 1590, 1400, 1460),
     ("Product Feature", 6): (850, 2150, 750, 750, 3432, 1150),
     ("Reference Source", 3): (2400, 1750, 4782),
     ("Use Case Element", 2): (2100, 6832),
@@ -38,6 +38,8 @@ def blocks(reports):
     for relative in SOURCES:
         result.extend(parse_markdown(reports / relative, strict_tables=False))
     for block in result:
+        if block.kind == "heading" and block.text in {"2. User Requirements", "4. Non-Functional Requirements"}:
+            block.page_break_before = True
         if block.kind == "table" and block.rows:
             key = (block.rows[0][0], len(block.rows[0]))
             if key in TABLE_WIDTHS:

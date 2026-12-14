@@ -17,26 +17,35 @@ Finally, the team thanks the open-source communities behind Spring Boot, Spring 
 
 | Acronym | Definition |
 | --- | --- |
-| `ADMIN` | Platform Administrator |
 | AI | Artificial Intelligence |
 | API | Application Programming Interface |
 | `BR` | Business Rule |
 | CAAV | Civil Aviation Authority of Vietnam |
+| CC | Cross-cutting work |
+| CI | Continuous integration |
+| CPU | Central processing unit |
 | CSV | Comma-Separated Values |
-| `CUSTOMER` | Building owner or customer account holder |
+| DBMS | Database management system |
+| DOCX | Office Open XML document |
 | ERD | Entity Relationship Diagram |
 | EXIF | Exchangeable Image File Format |
 | `FE` | Feature |
 | FFmpeg | Fast Forward Moving Picture Experts Group (media toolkit) |
+| FK | Foreign key |
+| GPS | Global Positioning System |
 | GPX | GPS Exchange Format |
 | HMAC | Hash-based Message Authentication Code |
 | HNSW | Hierarchical Navigable Small World (vector index) |
-| `INSPECTOR` | Partner Drone Inspector |
+| HTTPS | Hypertext Transfer Protocol Secure |
+| ID | Identifier |
+| JPG | Joint Photographic Experts Group image |
+| JSON | JavaScript Object Notation |
 | JSONB | Binary JavaScript Object Notation |
 | JWT | JSON Web Token |
 | KML | Keyhole Markup Language |
+| KPI | Key performance indicator |
 | LLM | Large Language Model |
-| `MANAGER` | Platform Manager |
+| MAVLink | Micro Air Vehicle Link |
 | MBDD2025 | Multi-Building Drone Defect 2025 benchmark dataset |
 | `MF` | Main Flow |
 | MinIO | High-performance S3-compatible object storage |
@@ -45,18 +54,31 @@ Finally, the team thanks the open-source communities behind Spring Boot, Spring 
 | MTOW | Maximum Takeoff Weight |
 | NFR | Non-Functional Requirement |
 | OAuth | Open Authorization |
+| OCR | Optical character recognition |
 | OTP | One-Time Password |
 | PDF | Portable Document Format |
 | pgvector | Vector similarity search extension for PostgreSQL |
+| PK | Primary key |
+| PNG | Portable Network Graphics |
+| QA | Quality assurance |
+| QR | Quick Response |
+| RACI | Responsible, accountable, consulted and informed |
 | RAG | Retrieval-Augmented Generation |
+| RAM | Random access memory |
 | RBAC | Role-Based Access Control |
+| REST | Representational State Transfer |
 | SDD | Software Design Description |
 | Sepay | VietQR bank-transfer payment gateway |
 | SHA-256 | Secure Hash Algorithm 256-bit |
+| SQL | Structured Query Language |
 | SRS | Software Requirement Specification |
 | SRT | SubRip Subtitle telemetry format |
+| TCP | Transmission Control Protocol |
+| UAV | Unmanned aerial vehicle |
 | `UC` | Use Case |
+| UI | User interface |
 | VietQR | Vietnam Quick Response payment standard |
 | VND | Vietnamese Dong |
 | VNPay | Vietnam Payment Solution Joint Stock Company gateway |
+| WBS | Work breakdown structure |
 | YOLO | You Only Look Once (object detection model family) |

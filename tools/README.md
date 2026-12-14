@@ -23,7 +23,7 @@ tools/
   export_report5_doc.py  Test Documentation Word report
   export_report5.py    Test Report workbook and three-round evidence (FE-01..FE-24)
   export_report5_unit.py  Unit Test workbook (14 functional groups)
-  export_report6.py    Release Package & User Guides Word report (71 annotated screenshots)
+  export_report6.py    Release Package & User Guides Word report (61 clean screenshots)
   export_report7.py    Final report assembled directly from Reports 1–6 sources
   export_weekly.py     Weekly tables, one workbook per week
   export_all.py        Calls exporters and collects the manifest only
@@ -63,12 +63,12 @@ avoids overwriting an Office workbook already open or edited by someone.
 | Report 3 Project Tracking | `project-tracking/project-tracking.md` | Generated XLSX |
 | Report 4 SDD | Record of changes, architecture, database design, detailed design and diagram assets | Generated DOCX |
 | Report 5 Test Documentation | Two ordered sources in `report-5-test-documentation/` | Generated DOCX |
-| Report 5 Test Report (`Feature 1`–`Feature 24`) | Cover, history, case index, statistics and 24 feature sheets (`83` cases) | Generated XLSX |
+| Report 5 Test Report (`Feature 1`–`Feature 24`) | Cover, history, case index, statistics and 24 feature sheets (`80` cases) | Generated XLSX |
 | Report 5 Unit Test (`Function 1`–`Function 14`) | `report-5-unit-test/unit-test-data.json` (`14` functional groups) | Generated XLSX |
-| Report 6 User Guides | `report-6-software-user-guides/` (Cover, history, deliverable package, install, 71 annotated user-guide screenshots) | Generated DOCX |
-| Report 7 Final Project Report | Assembled directly from Reports 1–6 sources, plus `report-7-final-project-report/00-record-of-changes.md` and `07-submission-index.md` | Generated DOCX |
+| Report 6 User Guides | `report-6-software-user-guides/` (Cover, history, deliverable package, install, 61 clean user-guide screenshots) | Generated DOCX |
+| Report 7 Final Project Report | Assembled directly from Reports 1–6 sources, with acknowledgements and acronyms | Generated DOCX |
 | Review 2 Submission Pack (`BM01`–`BM04`) | `review-2-registration/`, `review-2-design-brief/`, `review-2-self-review/` (`export_review2_pack.py`) | Generated DOCX |
-| Project Weekly Report | `weekly-project-reports/week-01.md` through `week-07.md` | One XLSX per week |
+| Project Weekly Report | `weekly-project-reports/week-01.md` through `week-13.md` | One XLSX per week |
 
 Student guides, sample schedules and example reference images are not report
 content sources. The generator does not invent new requirements, test results,
@@ -77,14 +77,14 @@ reports describe an earlier product baseline.
 
 Edit the corresponding standalone report to update a chapter of the Report 7
 Word export. Report 7 keeps the figures and references from each chapter's
-source and uses its own cover, change table, and table of contents.
+source and uses its own cover, acknowledgements, acronym list and table of contents.
 
 ## Fidelity contract
 
 The exporter copies each original Office ZIP package and changes only relevant
 content XML. Unchanged members are copied byte-for-byte. The manifest lists all
 changed/added package parts, original SHA-256, sources, content counts and
-warnings. Styles, numbering, themes, fonts, headers/footers, original media,
+warnings. Styles, existing numbering definitions, themes, fonts, headers/footers, original media,
 printer settings and unrelated relationships are preserved.
 
 New paragraphs/cells/table rows are cloned from actual template elements;
@@ -146,7 +146,7 @@ Markdown is a source format, not a rendering target. Three rules keep the
 generated document readable, and `tests/test_readability.py` enforces them:
 
 - **List markers never reach the page.** A `-` item becomes a real Word list
-  (`ListParagraph` + `numPr` on the template's own numbering definition),
+  (`ListParagraph` + `numPr` with dedicated bullet and decimal definitions),
   not a paragraph whose first character happens to be a dash.
 - **One blank line does not end a table.** Long change rows are often followed
   by a stray blank line in the editor; `read_table()` continues across it so a
