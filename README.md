@@ -156,7 +156,7 @@ Mỗi report độc lập tự lưu bản copy ảnh của chính nó trong thư
 
 | Loại ảnh | Thư mục lưu trữ | Quy ước đặt tên | Ghi chú đồng bộ |
 | --- | --- | --- | --- |
-| **Ảnh màn hình ứng dụng (Reports 3, 5, 6)** | `reports/report-3-software-requirement-specification/assets/screens/`<br>`reports/report-5-test-documentation/assets/screens/`<br>`reports/report-6-software-user-guides/assets/screens/` | `{portal}-{screen}.png` hoặc `{portal}-ws-{tab}.png` (`public-`, `admin-`, `manager-`, `client-`, `inspector-`, `mob-`) | Ảnh chụp sạch không gắn số callout; thêm/sửa ảnh dùng chung phải đồng bộ giữa các report liên quan. |
+| **Ảnh màn hình ứng dụng (Reports 3, 5, 6)** | `reports/report-3-software-requirement-specification/assets/screens/`<br>`reports/report-5-test-documentation/assets/screens/`<br>`reports/report-6-software-user-guides/assets/manual/` | `{portal}-{screen}.png` hoặc `{portal}-ws-{tab}.png` (`public-`, `admin-`, `manager-`, `client-`, `inspector-`, `mob-`) | Ảnh chụp sạch không gắn số callout; thêm/sửa ảnh dùng chung phải đồng bộ giữa các report liên quan. |
 | **Ảnh hướng dẫn (Report 6 -> Report 7 Chương VI)** | `reports/report-6-software-user-guides/assets/manual/` | `wf<1..6>-*`, `mob-*`, `cus-*`, `mgr-*`, `adm-*`, `ins-*` | Là nguồn duy nhất cho Report 6 và Chương VI của Report 7. |
 | **Ảnh sơ đồ từ `.drawio` / Mermaid** | `reports/report-<n>/assets/` hoặc `assets/diagrams/` (như Report 4 `assets/diagrams/arch-system-architecture.png`) | Theo hash Mermaid (`<12-hex>.png`) hoặc tên sơ đồ chuẩn (`arch-*.png`, `cls-*.png`, `seq-*.png`...) | Xuất PNG từ `diagrams/*.drawio` (nền trắng, `200%`–`300%`) rồi copy vào từng report nhúng hình đó. |
 
