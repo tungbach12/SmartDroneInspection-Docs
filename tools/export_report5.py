@@ -227,15 +227,6 @@ def discard_stale_calculation_chain(book):
 def export(template, reports, output):
     report = reports / SOURCES[0]
     cases, index, summaries, _ = validate_cases(report)
-    round_executed = lambda idx: Counter(
-        row[idx]
-        for group in cases.values()
-        for _, row, _ in group
-        if row[idx] in {"Passed", "Failed"}
-    )
-    round1_executed_counts = round_executed(5)
-    round2_executed_counts = round_executed(8)
-    round3_executed_counts = round_executed(11)
     cover = key_values(report / "00-cover/cover.md")
     stats_meta = key_values(report / "02-test-statistics/test-statistics.md")
     index_meta = key_values(report / "01-test-cases/test-case-list.md")
@@ -257,6 +248,9 @@ def export(template, reports, output):
         "B6": cover.get("Document Code", "Not supplied"),
     }.items():
         book.put("Cover", coord, value)
+    code = f"{cover['Project Code']}_Test_Report_v{version}"
+    book.put("Cover", "B6", code, 'B5&"_Test_Report_v"&F6')
+    book.cell("Cover", "B6").setAttribute("t", "str")
     proto = book.row_template("Cover", 11)
     book.clear_rows("Cover", 11)
     for row_no, row in enumerate(history[1:], 11):
@@ -337,22 +331,9 @@ def export(template, reports, output):
         # row 12 on a sheet that ends at row 10 makes Excel treat the file as
         # damaged, so report the real last row.
         book.dimensions(sheet, "R", max(10, row_no - 1))
-        # Extend only the status columns' dropdown to the new case range.
-        # The template's sqref mixes several disjoint ranges (headers, sample
-        # cells, data), so rewriting every range corrupts the validation and
-        # Excel rejects the file.
-        status_columns = "GHIJKLMN"
         for validation in descendants(book.sheet(sheet), "dataValidation"):
-            sqref = validation.getAttribute("sqref")
-            parts = []
-            for part in sqref.split():
-                match = re.fullmatch(r"([A-Z]+)(\d+):([A-Z]+)(\d+)", part)
-                if match and match[1] == match[3] and match[1] in status_columns:
-                    col = match[1]
-                    parts.append(f"{col}11:{col}1000")
-                else:
-                    parts.append(part)
-            validation.setAttribute("sqref", " ".join(parts))
+            if validation.getAttribute("type") == "list":
+                validation.setAttribute("sqref", " ".join(f"{c}12:{c}{row_no - 1}" for c in "FIL"))
     reviewer = cover.get("Reviewer/Approver", "").strip()
     header_cells = {
         "C3": cover["Project Name"], "C4": cover["Project Code"],
@@ -366,8 +347,10 @@ def export(template, reports, output):
             book.cell("Test Statistics", coord).setAttribute("s", "42")
         elif coord in ("G3", "G4", "H5"):
             book.cell("Test Statistics", coord).setAttribute("s", "56")
+    book.put("Test Statistics", "C5", code, "Cover!B6")
+    book.cell("Test Statistics", "C5").setAttribute("t", "str")
     # Test Statistics layout for N modules: header row 10, module rows,
-    # current/historical Round 1 subtotals, Round 3 totals/subset, spacer, coverage.
+    # Round 3 totals, spacer and coverage.
     module_proto = book.row_template("Test Statistics", 12)
     subtotal_proto = book.row_template("Test Statistics", 14)
     spacer = book.row_template("Test Statistics", BLANK_SPACER_ROW)
@@ -377,10 +360,7 @@ def export(template, reports, output):
     first_module_row = 11
     last_module_row = first_module_row + len(FEATURE_SHEETS) - 1
     subtotal_row = last_module_row + 1
-    round1_row = subtotal_row + 1
-    round2_row = round1_row + 1
-    round3_row = round2_row + 1
-    coverage_row = round3_row + 2
+    coverage_row = subtotal_row + 2
     success_row = coverage_row + 1
     totals, total_cases = Counter(), 0
     set_col_widths(book, "Test Statistics", {3: 48, 8: 62})
@@ -401,17 +381,6 @@ def export(template, reports, output):
         book.put("Test Statistics", f"H{stat_row}", len(cases[sheet]), f"'{sheet}'!B4")
     book.clone_row("Test Statistics", subtotal_row, subtotal_proto)
     book.put("Test Statistics", f"C{subtotal_row}", "Sub total")
-    for row_idx, label, round_counts in (
-        (round1_row, "Round 1 executed", round1_executed_counts),
-        (round2_row, "Round 2 executed", round2_executed_counts),
-        (round3_row, "Round 3 executed", round3_executed_counts),
-    ):
-        book.clone_row("Test Statistics", row_idx, subtotal_proto)
-        book.put("Test Statistics", f"C{row_idx}", label)
-        for column, status in zip("DEFG", ("Passed", "Failed", "Pending", "N/A")):
-            book.put("Test Statistics", f"{column}{row_idx}", round_counts[status])
-        book.put("Test Statistics", f"H{row_idx}", sum(round_counts.values()))
-    # Keep the template's spacer immediately before the coverage rows.
     book.clone_row("Test Statistics", coverage_row - 1, spacer)
     book.clone_row("Test Statistics", coverage_row, coverage_proto)
     book.clone_row("Test Statistics", success_row, success_proto)
@@ -435,6 +404,11 @@ def export(template, reports, output):
     # declared dimension contradicts the rows it actually contains.
     book.dimensions("Test Statistics", "H", success_row)
     workbook = book.package.xml("xl/workbook.xml")
+    for name in list(descendants(workbook, "definedName")):
+        if name.getAttribute("name") in {"ACTION", "_xlnm._FilterDatabase"}:
+            name.parentNode.removeChild(name)
+    # Feature sheets have no autoFilter. The template names refer to its sample rows.
+    book.package.set_xml("xl/workbook.xml", workbook)
     calc = descendants(workbook, "calcPr")
     if calc:
         calc[0].setAttribute("fullCalcOnLoad", "1")

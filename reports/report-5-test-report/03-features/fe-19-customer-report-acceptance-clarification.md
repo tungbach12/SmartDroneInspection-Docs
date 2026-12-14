@@ -1,7 +1,5 @@
 # FE-19: Customer Report Acceptance & Clarification Workflow
 
-Synchronized with Report 3 SRS v2.2 and Report 4 SDD v2.4; upstream of the `(FE-19)` test sheet in `Report5_Test Report.xlsx`.
-
 ## Feature sheet summary
 
 Values for the `Feature 19` summary block (`A2:E8` in the workbook).

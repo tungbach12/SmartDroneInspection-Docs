@@ -1,7 +1,5 @@
 # FE-24: Post-Remediation Re-inspection & Defect Verification
 
-Synchronized with Report 3 SRS v2.2 and Report 4 SDD v2.4; upstream of the `(FE-24)` test sheet in `Report5_Test Report.xlsx`.
-
 ## Feature sheet summary
 
 Values for the `Feature 24` summary block (`A2:E8` in the workbook).

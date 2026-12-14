@@ -11,7 +11,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from export_common import run_single
-from report_ooxml import Spreadsheet, descendants
+from report_ooxml import Spreadsheet, descendants, element
 
 TEMPLATE_NAME = "Report5_Unit Test.xls"
 OUTPUT_NAME = "Report5UnitTest.xlsx"
@@ -60,6 +60,8 @@ def validate_data(data: dict) -> list[str]:
         if not cases:
             errors.append(f"{sheet} has no cases")
         for c_idx, case in enumerate(cases, 1):
+            if case.get("suite") not in fn.get("source_tests", [])[:3]:
+                errors.append(f"{sheet} case {c_idx} has an unknown source suite")
             if case.get("type") not in {"N", "A", "B"}:
                 errors.append(f"{sheet} case {c_idx} invalid type {case.get('type')!r}")
             if case.get("result") not in {"P", "F", "U"}:
@@ -101,8 +103,17 @@ def discard_calc_chain(book: Spreadsheet) -> None:
                 for ch in list(dn.childNodes):
                     dn.removeChild(ch)
                 dn.appendChild(workbook.createTextNode("Functions!$A$1:$H$30"))
-            elif lsid not in ("0", "1") and lsid != stats_sid and lsid != fns_sid:
+            elif lsid not in ("0", "1"):
                 dn.parentNode.removeChild(dn)
+    names = descendants(workbook, "definedNames")[0]
+    for sid, sheet in enumerate(sheet_names):
+        if sheet.startswith("Function "):
+            ref = descendants(book.sheet(sheet), "dimension")[0].getAttribute("ref")
+            end = re.search(r"([A-Z]+)42$", ref)[1]
+            area = element(workbook, names.namespaceURI, "definedName",
+                           {"name": "_xlnm.Print_Area", "localSheetId": str(sid)})
+            area.appendChild(workbook.createTextNode(f"'{sheet}'!$A$1:${end}$42"))
+            names.appendChild(area)
     book.package.set_xml("xl/workbook.xml", workbook)
 
 
@@ -401,11 +412,11 @@ def populate_statistics(book: Spreadsheet, data: dict) -> dict:
         ("xl/charts/chart1.xml", "Statistics!$F$17:$H$17", f"Statistics!$F${sub_row}:$H${sub_row}", (tot["N"], tot["A"], tot["B"])),
     ):
         if chart_path in book.package.parts:
-            ctxt = book.package.parts[chart_path].decode("utf-8")
-            ctxt = ctxt.replace(old_ref, new_ref)
-            ctxt = ctxt.replace("Statistics!$C$16:$E$16", f"Statistics!$C${sub_row - 1}:$E${sub_row - 1}")
-            ctxt = ctxt.replace("Statistics!$F$16:$H$16", f"Statistics!$F${sub_row - 1}:$H${sub_row - 1}")
-            ctxt = ctxt.replace("Statistics!#REF!", new_ref)
+            # Each pie displays one series, the subtotal for all functions.
+            chart = book.package.xml(chart_path)
+            for series in descendants(chart, "ser")[1:]:
+                series.parentNode.removeChild(series)
+            ctxt = chart.toxml(encoding="UTF-8").decode("utf-8").replace(old_ref, new_ref)
             ctxt = ctxt.replace('<c:numFmt formatCode="0%" sourceLinked="0"/>', '<c:numFmt formatCode="0%;;&quot;&quot;" sourceLinked="0"/>')
             ctxt = ctxt.replace('<c:showCatName val="1"/>', '<c:showCatName val="0"/>')
             # Refresh the cached pt idx=0..2 numbers cleanly
@@ -429,6 +440,9 @@ def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> No
     end_letter = col_letter(end_col_idx)
     right_col_idx = max(end_col_idx, 20)
 
+    for validation in descendants(book.sheet(sheet), "dataValidation"):
+        ref = validation.getAttribute("sqref")
+        validation.setAttribute("sqref", ref.replace(":T", ":" + col_letter(right_col_idx)))
     ensure_cols_up_to(book, sheet, right_col_idx, width=4.8)
     set_col_widths(book, sheet, {1: 7.5, 2: 13.0, 3: 10.5, 4: 48.0, 5: 1.8})
     extend_top_merges(book, sheet, right_col_idx)
@@ -482,7 +496,7 @@ def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> No
     book.put(sheet, "D16", "Invalid / rejected input")
     book.put(sheet, "D17", "Boundary / state transition")
 
-    book.put(sheet, "B18", "JUnit 5 Suites")
+    book.put(sheet, "B18", "JUnit 6 Suites")
     suites = fn.get("source_tests", [])
     for idx_s, s_name in enumerate(suites[:3]):
         book.put(sheet, f"D{19 + idx_s}", s_name)
@@ -491,18 +505,23 @@ def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> No
     book.put(sheet, "D32", "Expected output asserted")
     book.put(sheet, "D33", "Fallback / edge state asserted")
     book.put(sheet, "D35", "Guard / exception raised")
-    book.put(sheet, "D37", "Verified pass in JUnit 5")
-    book.put(sheet, "D38", "Error path verified in JUnit 5")
+    book.put(sheet, "D37", "Verified pass in JUnit 6")
+    book.put(sheet, "D38", "Error path verified in JUnit 6")
 
     # Populate UTCID columns F..{end}
     exec_short = fn["executed_date"][8:10] + "/" + fn["executed_date"][5:7]
     for idx, case in enumerate(cases):
         col_i = 6 + idx
         cl = col_letter(col_i)
-        # Clone styles from col F (if col > T) cleanly for every matrix row 9..42
-        if col_i > 20:
+        if col_i >= 20 and right_col_idx > 20:
             for r_no in range(9, 43):
-                ensure_cell_with_style(book, sheet, f"{cl}{r_no}", f"F{r_no}")
+                source = "T" if col_i == right_col_idx else "S"
+                if col_i == 20:
+                    book.cell(sheet, f"{end_letter}{r_no}").setAttribute(
+                        "s", book.cell(sheet, f"T{r_no}").getAttribute("s"))
+                if source == "S":
+                    book.cell(sheet, f"{cl}{r_no}").setAttribute(
+                        "s", book.cell(sheet, f"S{r_no}").getAttribute("s"))
 
         book.put(sheet, f"{cl}9", f"UTCID{idx + 1:02d}")
         book.put(sheet, f"{cl}11", "O")
@@ -522,7 +541,7 @@ def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> No
             book.put(sheet, f"{cl}38", "O")
 
         # Mark corresponding JUnit suite row (row 19..21)
-        suite_offset = idx % max(1, min(3, len(suites)))
+        suite_offset = suites.index(case["suite"])
         book.put(sheet, f"{cl}{19 + suite_offset}", "O")
 
         book.put(sheet, f"{cl}39", ctype)

@@ -1,7 +1,5 @@
 # FE-18: Inspection Report Compilation, Independent Review & Official Publication
 
-Synchronized with Report 3 SRS v2.2 and Report 4 SDD v2.4; upstream of the `(FE-18)` test sheet in `Report5_Test Report.xlsx`.
-
 ## Feature sheet summary
 
 Values for the `Feature 18` summary block (`A2:E8` in the workbook).

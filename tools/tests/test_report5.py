@@ -5,7 +5,7 @@ from zipfile import ZipFile
 
 from support import OFFICIAL, REPORTS, original
 from export_report5 import TEMPLATE_NAME, export, validate_cases
-from report_ooxml import Spreadsheet, sha256
+from report_ooxml import Spreadsheet, descendants, sha256
 
 
 class Report5Tests(unittest.TestCase):
@@ -40,8 +40,7 @@ class Report5Tests(unittest.TestCase):
                     self.assertEqual(row[7], owner)
                     self.assertEqual(row[13], owner)
                     self.assertNotEqual(row[10], owner)
-                    if number not in range(8, 13):
-                        self.assertLessEqual(len(row[2].split("<br>")), 4)
+                    self.assertLessEqual(len(row[2].split("<br>")), 4)
             if owner == "Trần Tùng Bách":
                 bach_count += len(case_group)
         self.assertEqual(bach_count, 19)
@@ -106,21 +105,18 @@ class Report5Tests(unittest.TestCase):
             self.assertEqual(book.value("Test Statistics", "H35"), "80")
             self.assertEqual(book.value("Test Statistics", "D35"), "80")
             self.assertEqual(book.value("Test Statistics", "F35"), "0")
-            self.assertEqual(book.value("Test Statistics", "G35"), "0")
-            self.assertEqual(book.value("Test Statistics", "C36"), "Round 1 executed")
-            self.assertEqual(book.value("Test Statistics", "D36"), "80")
-            self.assertEqual(book.value("Test Statistics", "F36"), "0")
-            self.assertEqual(book.value("Test Statistics", "H36"), "80")
-            self.assertEqual(book.value("Test Statistics", "C37"), "Round 2 executed")
-            self.assertEqual(book.value("Test Statistics", "D37"), "80")
-            self.assertEqual(book.value("Test Statistics", "H37"), "80")
-            self.assertEqual(book.value("Test Statistics", "C38"), "Round 3 executed")
-            self.assertEqual(book.value("Test Statistics", "D38"), "80")
-            self.assertEqual(book.value("Test Statistics", "F38"), "0")
-            self.assertEqual(book.value("Test Statistics", "G38"), "0")
-            self.assertEqual(book.value("Test Statistics", "H38"), "80")
-            self.assertAlmostEqual(float(book.value("Test Statistics", "E40")), 100.0, places=2)
-            self.assertAlmostEqual(float(book.value("Test Statistics", "E41")), 100.0, places=2)
+            self.assertEqual(book.value("Cover", "B6"), book.value("Test Statistics", "C5"))
+            for sheet in list(book.sheets)[3:]:
+                lists = [v for v in descendants(book.sheet(sheet), "dataValidation") if v.getAttribute("type") == "list"]
+                last = 11 + int(book.value(sheet, "B4"))
+                self.assertEqual([v.getAttribute("sqref") for v in lists], [f"F12:F{last} I12:I{last} L12:L{last}"])
+            self.assertFalse(book.value("Test Statistics", "C36"))
+            for num in range(1, 25):
+                sheet = f"Feature {num}"
+                for row in range(6, 9):
+                    self.assertEqual(book.value(sheet, f"B{row}"), book.value(sheet, "B4"))
+            self.assertAlmostEqual(float(book.value("Test Statistics", "E37")), 100.0, places=2)
+            self.assertAlmostEqual(float(book.value("Test Statistics", "E38")), 100.0, places=2)
             self.assertEqual(book.value("Cover", "E4"), "Creator")
             self.assertEqual(book.value("Test Statistics", "C3"), "SmartDroneInspection")
             self.assertNotIn("<List enviroment", book.value("Test Cases", "D5"))
@@ -136,6 +132,12 @@ class Report5Tests(unittest.TestCase):
             cases, _, _, _ = validate_cases(REPORTS / "report-5-test-report")
             for sheet_grp in cases.values():
                 for _, row, _ in sheet_grp:
+                    self.assertNotIn("?", "".join(row))
+                    self.assertNotIn("...", "".join(row))
+                    steps = row[2].split("<br>")
+                    self.assertLessEqual(len(steps), 4, row[0])
+                    for number, step in enumerate(steps, 1):
+                        self.assertTrue(step.startswith(f"{number}. "), row[0])
                     self.assertTrue(row[2].startswith("1. "), f"Missing step numbering in {row[0]}")
                     self.assertNotRegex(row[2], r"(?<!^)(?<!<br>)\s+\d+\.\s+", f"Unsplit step in {row[0]}")
                     self.assertLessEqual(len(row[14]), 140, f"Note too long on {row[0]}: {row[14]}")

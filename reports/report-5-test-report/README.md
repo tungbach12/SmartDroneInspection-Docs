@@ -1,53 +1,8 @@
-# Report 5 — Test Report working folder
+# Report 5 — Test Report
 
-This folder separates the contents of the supplied `Report5_Test Report.xlsx`
-template so the team can update test cases without repeatedly rebuilding the
-whole workbook.
+Version 3.41 covers 80 acceptance cases on 24 feature sheets. The team recorded 80 passes in each of three rounds. See the [case index](01-test-cases/test-case-list.md), [statistics](02-test-statistics/test-statistics.md) and [layout](template-layout.md).
 
-Version 3.41 lists 80 workbook cases across 24 features and records both supporting verification (`WF1-022` to `WF1-026` for Partner Inspector sign-up, application layout, identity scan feedback, expiry-date validation, and Inspector review decisions under `WF1-032`) and supplemental automated verification for FE-02, FE-05, and FE-08 through FE-12. The team confirmed 80 Passed in each workbook round. Dates and tester assignments for those results follow the v3.31 round schedule. See the [test statistics](02-test-statistics/test-statistics.md), [historical regression evidence](regression-evidence-2026-11-26.md), and [December MF4 regression record](mf4-december-regression.md).
-
-The original workbook template remains unchanged; generated copies contain twenty-four active feature sheets (`Feature 1`–`Feature 24`).
-
-## Naming layers and mapping
-
-The supplied template has two feature sheets (`Feature 1`, `Feature 2`). Generated
-workbooks extend it to twenty-four active feature sheets (`Feature 1`–`Feature 24`), one per
-current Report 3 feature (`FE-01`–`FE-24`). Sheet `Feature N` contains SRS feature `FE-0N`.
-
-| Layer | Meaning | Example |
-| --- | --- | --- |
-| Workbook sheet | Generated Report 5 grouping; one sheet per FE | `Feature 24` |
-| SRS feature | Product capability from Report 3 | `FE-24 — Post-Remediation Re-inspection & Defect Verification` |
-| WF test ID | Business-flow traceability ID | `TC-24-02` |
-
-## Source of truth and template rule
-
-- `template/Report5_Test Report.xlsx` is an unchanged copy of the supplied
-  workbook. Do not edit this copy to add new sections or rename sheets.
-- Exactly twenty-four active FE-specific Markdown files in `03-features/` are the editable
-  feature sources (`fe-01` through `fe-24`). Keep test case IDs stable when a
-  case is reworded or re-tested.
-- When the report is ready for submission, use the exporter to produce a copy
-  of the official template with twenty-four generated feature sheets. Read
-  [template-layout.md](template-layout.md) first: it carries the exact cell
-  addresses, the per-sheet summary block, and the template defects that will
-  otherwise corrupt an export.
-
-## Folder map
-
-| Folder/file | Workbook area | Purpose |
-| --- | --- | --- |
-| `00-cover/` | `Cover` | Project metadata and record of changes. |
-| `01-test-cases/` | `Test Cases` | Complete index of all 80 active test cases (`TC-01-01`–`TC-24-03`, 0 N/A) across `Feature 1`–`Feature 24`. |
-| `02-test-statistics/` | `Test Statistics` | Module totals, coverage, and execution summary across active `Feature 1`–`Feature 24`. |
-| `03-features/fe-01-*.md` – `fe-07-*.md` | `Feature 1`–`7` sheets | Owner: Trần Hoàng Trung Hiếu (`FE-01`–`FE-07`, 23 cases). |
-| `03-features/fe-08-*.md` – `fe-12-*.md` | `Feature 8`–`12` sheets | Owner: Phùng Trung Quốc (`FE-08`–`FE-12`, 22 cases). |
-| `03-features/fe-13-*.md` – `fe-18-*.md` | `Feature 13`–`18` sheets | Owner: Trần Tùng Bách (`FE-13`–`FE-18`, 24 cases). |
-| `03-features/fe-19-*.md` – `fe-24-*.md` | `Feature 19`–`24` sheets | Owner: Trương Thái Như (`FE-19`–`FE-24`, 14 cases). |
-| `template-layout.md` | All sheets | Exact sheet, column, and section reference. |
-| `template/Report5_Test Report.xlsx` | All sheets | Original-format workbook copy. |
-
-The `FE-01`–`FE-24` codes and their Report 3 sections are:
+## Feature ownership
 
 | FE | Report 3 § | Report 3 feature title | Owner | Cases |
 | --- | --- | --- | --- | ---: |
@@ -64,7 +19,7 @@ The `FE-01`–`FE-24` codes and their Report 3 sections are:
 | `FE-11` | `3.12` | Assignment Acceptance Timeout & Escalation Handling | Phùng Trung Quốc (`SE170027`) | 2 |
 | `FE-12` | `3.13` | System Notifications & Alert Center | Phùng Trung Quốc (`SE170027`) | 3 |
 | `FE-13` | `3.14` | Flight Permit Upload & Self-Attestation Gate | Trần Tùng Bách (`SE180220`) | 4 |
-| `FE-14` | `3.15` | On-Site Field Session & SmartDroneHub MAVLink Telemetry | Trần Tùng Bách (`SE180220`) | 3 |
+| `FE-14` | `3.15` | On-Site Field Session & SmartDroneHub Telemetry | Trần Tùng Bách (`SE180220`) | 3 |
 | `FE-15` | `3.16` | Field Evidence Intake & Chunked Video Processing Pipeline | Trần Tùng Bách (`SE180220`) | 3 |
 | `FE-16` | `3.17` | AI Defect Detection & Findings Confirmation | Trần Tùng Bách (`SE180220`) | 3 |
 | `FE-17` | `3.18` | AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary | Trần Tùng Bách (`SE180220`) | 3 |
@@ -76,28 +31,10 @@ The `FE-01`–`FE-24` codes and their Report 3 sections are:
 | `FE-23` | `3.24` | Evidence-Backed Refunds & Receivable Recovery | Trương Thái Như (`SE180082`) | 3 |
 | `FE-24` | `3.25` | Post-Remediation Re-inspection & Defect Verification | Trương Thái Như (`SE180082`) | 3 |
 
-Each feature sheet retains its Report 3 title. The FE-18 cases in this workbook cover Inspector report preparation and submission.
-
 ## Editing workflow
 
-1. Add or update the case in its owning active FE-specific file first (`fe-01`–`fe-24`).
-2. Assign sequential per-feature case IDs (`TC-XX-01`, `TC-XX-02`, ...) matching the owning `FE-XX` sheet, and align the `Tester` column to the feature owner shown above.
-3. Mirror every case in `01-test-cases/test-case-list.md`.
-4. Record execution only in the matching Round 1, Round 2, or Round 3 cell.
-   Use only `Passed`, `Failed`, `Pending`, or `N/A`.
-5. Update the corresponding module row and totals in
-   `02-test-statistics/test-statistics.md`. `Module code` must match the
-   feature sheet's `Feature` name (`B2`).
-6. Keep the current Round 1 subtotal, historical Round 1 subtotal, Round 3
-   executed subtotal, and V29 subset distinct in `test-statistics.md`; separately identify later schema cases such as V33–V35 that remain Pending.
-7. Before exporting, check that the number of cases, IDs, statuses, dates, and
-   testers agree across all Markdown files and the workbook.
-
-## Generate and verify a workbook copy
-
-Run from the docs repository root:
-
-```powershell
-python -I tools/export_report5.py
-python -I -m unittest discover -s tools/tests -p "test_*.py" -v
-```
+1. Edit the feature file under `03-features/`. Give each case a unique sequential ID, one observable result and up to four numbered actions separated by `<br>`.
+2. Record the outcome, date and tester for each executed round. Keep unexecuted cases pending with blank dates and names.
+3. Synchronize the index, totals and cover metadata with the feature sheets.
+4. Run `python -I -m unittest discover -s tools/tests -p "test_report5*.py" -v` from the repository root.
+5. Run `python -I tools/export_report5.py` to generate the workbook. Keep the supplied template intact.

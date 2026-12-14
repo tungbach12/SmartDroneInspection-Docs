@@ -9,7 +9,7 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Document Code | Report5_Test Report |
-| Test round | The team confirmed 80 Passed in each round. Newly recorded dates and tester assignments follow the v3.31 round schedule. |
+| Test round | Round 3, all 24 features |
 | Last updated | 2026-12-05 (Report 5 v3.41). |
 
 ## Module summary
@@ -29,7 +29,7 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 | 11 | Assignment Acceptance Timeout & Escalation Handling | 2 | 0 | 0 | 0 | 2 |
 | 12 | System Notifications & Alert Center | 3 | 0 | 0 | 0 | 3 |
 | 13 | Flight Permit Upload & Self-Attestation Gate | 4 | 0 | 0 | 0 | 4 |
-| 14 | On-Site Field Session & SmartDroneHub MAVLink Telemetry | 3 | 0 | 0 | 0 | 3 |
+| 14 | On-Site Field Session & SmartDroneHub Telemetry | 3 | 0 | 0 | 0 | 3 |
 | 15 | Field Evidence Intake & Chunked Video Processing Pipeline | 3 | 0 | 0 | 0 | 3 |
 | 16 | AI Defect Detection & Findings Confirmation | 3 | 0 | 0 | 0 | 3 |
 | 17 | AI Case & Standard Retrieval (Semantic RAG), Note Drafting & Report Summary | 3 | 0 | 0 | 0 | 3 |
@@ -53,40 +53,4 @@ Module rows show Round 3. The workbook calculates round counts from the 24 featu
 - Round 1 and Round 2 execution coverage is **100.00%** (80 of 80).
 - Round 3 execution coverage is **100.00%** (80 of 80).
 
-All executed cases passed. Version 3.31 is the historical release baseline with 83 Round 3 passes. Its results refer to the procedures in that version.
-
-## Supporting verification
-
-| Feature | Passed | Failed | Pending | N/A | Total |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Partner Inspector landing section and Customer sign-up | 1 | 0 | 0 | 0 | 1 |
-| Partner Inspector application document layout | 1 | 0 | 0 | 0 | 1 |
-| Partner Inspector identity scan feedback and manual address | 1 | 0 | 0 | 0 | 1 |
-| Inspector licence and drone registration expiry | 2 | 0 | 0 | 0 | 2 |
-| Inspector decision controls and rejection confirmation | 1 | 0 | 0 | 0 | 1 |
-
-Supporting execution coverage is **100.00%** (6 of 6). The module summary records workbook rounds.
-
-## Supplemental automated verification
-
-The December 5 local rerun and assignment retest covered four checkpoints. All four passed on their latest execution. The FE-11 evidence retains the initial failure alongside the passing retest.
-
-| Feature | Passed | Failed | Pending | N/A | Total |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [FE-10 chat separation](../03-features/fe-10-three-channel-messaging.md#supplemental-automated-verification) | 2 | 0 | 0 | 0 | 2 |
-| [FE-11 assignment recovery](../03-features/fe-11-assignment-acceptance-timeout-escalation.md#supplemental-automated-verification) | 2 | 0 | 0 | 0 | 2 |
-| **December 5 latest results** | **4** | **0** | **0** | **0** | **4** |
-
-The [FE-02 supplemental verification](../03-features/fe-02-partner-inspector-application-qualification.md#supplemental-automated-verification) records passing checks for the Admin application labels in English and Vietnamese.
-
-The [FE-09 supplemental verification](../03-features/fe-09-offline-signed-contract-occurrence-dispatch.md#supplemental-automated-verification) records three passing checks for the Customer web quote deposit description. The workbook round totals retain their existing scope.
-
-The [FE-05 supplemental verification](../03-features/fe-05-financial-history-revenue-payment-ledger.md#supplemental-automated-verification) records automated currency checks for the finance cards and Manager and Admin dashboards, plus eight browser layout checks. These checks are tracked apart from the workbook acceptance rounds.
-
-The [FE-08 supplemental verification](../03-features/fe-08-service-requests-vnd-quotations.md#supplemental-automated-verification) records passing checks for the Inspector profile photo and initial in Request Summary.
-
-The [FE-12 supplemental verification](../03-features/fe-12-system-notifications-alert-center.md#supplemental-automated-verification) records passing checks for channel visibility, account switching, and exact conversation links. These checks are tracked apart from the workbook acceptance rounds.
-
-The [December MF4 regression record](../mf4-december-regression.md) documents Web report revision checks and Backend rejection of simulated Sepay confirmations when the default configuration is active. These checks are separate from the historical workbook rounds.
-
-The December 5 Chrome retest passed three local checks. [FE-09](../03-features/fe-09-offline-signed-contract-occurrence-dispatch.md#browser-retest) verified the Customer quote description at 0% and 5%. [FE-11](../03-features/fe-11-assignment-acceptance-timeout-escalation.md#browser-retest) verified assignment of the released crew and drone to a second request in the same window.
+The team recorded 80 passes in each of the three rounds. These figures describe the recorded runs. Procedure edits do not constitute a fresh execution.

@@ -1,6 +1,4 @@
-# FE-14: On-Site Field Session & SmartDroneHub MAVLink Telemetry
-
-Synchronized with Report 3 SRS v2.2 and Report 4 SDD v2.4; upstream of the `(FE-14)` test sheet in `Report5_Test Report.xlsx`.
+# FE-14: On-Site Field Session & SmartDroneHub Telemetry
 
 ## Feature sheet summary
 
@@ -8,7 +6,7 @@ Values for the `Feature 14` summary block (`A2:E8` in the workbook).
 
 | Cell | Label | Value |
 | --- | --- | --- |
-| `B2` | Feature | On-Site Field Session & SmartDroneHub MAVLink Telemetry |
+| `B2` | Feature | On-Site Field Session & SmartDroneHub Telemetry |
 | `B3` | Test requirement | Inspection status changes on session start, completion and abort. |
 
 ## Test case execution records

@@ -62,6 +62,19 @@ class Report5UnitExportTests(unittest.TestCase):
                     ctxt = zf.read(chart_part).decode("utf-8")
                     self.assertNotIn("#REF!", ctxt, chart_part)
                     self.assertIn("$27", ctxt, chart_part)
+                    self.assertEqual(len(ET.fromstring(ctxt).findall(".//{*}ser")), 1)
+
+                areas = {el.text for el in wb_root.findall(".//s:definedName", NS)
+                         if el.get("name") == "_xlnm.Print_Area"}
+                for idx in range(1, 15):
+                    sheet = ET.fromstring(zf.read(f"xl/worksheets/sheet{idx + 4}.xml"))
+                    end = sheet.find("s:dimension", NS).get("ref").split(":")[-1].removesuffix("42")
+                    self.assertIn(f"'Function {idx}'!$A$1:${end}$42", areas)
+                validations = ET.fromstring(zf.read("xl/worksheets/sheet14.xml")).findall(".//s:dataValidation", NS)
+                self.assertTrue(any(":AE" in v.get("sqref") for v in validations))
+                first = sheet_cells(zf, "xl/worksheets/sheet5.xml")
+                self.assertEqual(first["G19"][0], "O")
+                self.assertEqual(first["K20"][0], "O")
 
                 for idx in range(1, 15):
                     row = 10 + idx
