@@ -12,6 +12,7 @@ Each report has one self-contained folder containing its maintained Markdown, of
 - [Report 3 - Software Requirement Specification (`FE-01`–`FE-24`)](report-3-software-requirement-specification/)
 - [Report 3 - Project Tracking Workbook (`Report3_Project Tracking.xlsx`)](project-tracking/project-tracking.md)
 - [Report 4 - Software Design Document (`FE-01`–`FE-24`)](report-4-software-design-document/)
+  - [Supporting design views](report-4-software-design-document/supplementary-design-views.md)
 - [Report 5 - Software Test Documentation (`Report5_Test Documentation.docx`)](report-5-test-documentation/)
 - [Report 5 - Software Test Report (`Report5_Test Report.xlsx`, `Feature 1`–`Feature 24`, 80 cases, v3.41)](report-5-test-report/)
 - [Report 5 - Unit Test Workbook](report-5-unit-test/unit-test-data.json)

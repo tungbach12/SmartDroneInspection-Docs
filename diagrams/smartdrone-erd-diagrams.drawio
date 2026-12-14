@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" pages="9">
+<mxfile host="app.diagrams.net" pages="10">
   <diagram id="sdi-chen-overview" name="Conceptual Overview (Chen)">
     <mxGraphModel adaptiveColors="none" dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1560" math="0" shadow="0">
       <root>
@@ -13970,6 +13970,696 @@
               <mxPoint x="769" y="865" />
             </Array>
           </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sdi-physical-delivery" name="Physical keys - Inspection delivery and settlement">
+    <mxGraphModel adaptiveColors="none" dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="phys-service_request_deposits" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_request_deposits" vertex="1">
+          <mxGeometry x="20" y="20" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r0" parent="phys-service_request_deposits" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r0-k" parent="phys-service_request_deposits-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK/FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r0-a" parent="phys-service_request_deposits-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="request_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r1" parent="phys-service_request_deposits" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r1-k" parent="phys-service_request_deposits-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r1-a" parent="phys-service_request_deposits-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="deposit_rate  numeric(5,2)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r2" parent="phys-service_request_deposits" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r2-k" parent="phys-service_request_deposits-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_deposits-r2-a" parent="phys-service_request_deposits-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="deposit_status  varchar(24)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_requests" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_requests" vertex="1">
+          <mxGeometry x="320" y="20" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_requests-r0" parent="phys-service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_requests-r0-k" parent="phys-service_requests-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_requests-r0-a" parent="phys-service_requests-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_requests-r1" parent="phys-service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_requests-r1-k" parent="phys-service_requests-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_requests-r1-a" parent="phys-service_requests-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="request_type  varchar(16)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_requests-r2" parent="phys-service_requests" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_requests-r2-k" parent="phys-service_requests-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_requests-r2-a" parent="phys-service_requests-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="requested_from  date" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_quotes" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_request_quotes" vertex="1">
+          <mxGeometry x="620" y="20" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r0" parent="phys-service_request_quotes" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r0-k" parent="phys-service_request_quotes-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r0-a" parent="phys-service_request_quotes-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r1" parent="phys-service_request_quotes" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r1-k" parent="phys-service_request_quotes-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r1-a" parent="phys-service_request_quotes-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="request_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r2" parent="phys-service_request_quotes" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r2-k" parent="phys-service_request_quotes-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_quotes-r2-a" parent="phys-service_request_quotes-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="created_at  timestamptz" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspection_reports" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspection_reports" vertex="1">
+          <mxGeometry x="20" y="180" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r0" parent="phys-inspection_reports" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r0-k" parent="phys-inspection_reports-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r0-a" parent="phys-inspection_reports-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r1" parent="phys-inspection_reports" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r1-k" parent="phys-inspection_reports-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r1-a" parent="phys-inspection_reports-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="inspection_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r2" parent="phys-inspection_reports" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r2-k" parent="phys-inspection_reports-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspection_reports-r2-a" parent="phys-inspection_reports-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="version_no  integer" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspections" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspections" vertex="1">
+          <mxGeometry x="320" y="180" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspections-r0" parent="phys-inspections" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspections-r0-k" parent="phys-inspections-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspections-r0-a" parent="phys-inspections-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspections-r1" parent="phys-inspections" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspections-r1-k" parent="phys-inspections-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspections-r1-a" parent="phys-inspections-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="status  varchar(32)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspections-r2" parent="phys-inspections" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspections-r2-k" parent="phys-inspections-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspections-r2-a" parent="phys-inspections-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="findings_confirmed_at  timestamptz" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_request_occurrences" vertex="1">
+          <mxGeometry x="620" y="180" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r0" parent="phys-service_request_occurrences" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r0-k" parent="phys-service_request_occurrences-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r0-a" parent="phys-service_request_occurrences-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r1" parent="phys-service_request_occurrences" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r1-k" parent="phys-service_request_occurrences-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r1-a" parent="phys-service_request_occurrences-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="request_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r2" parent="phys-service_request_occurrences" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r2-k" parent="phys-service_request_occurrences-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_request_occurrences-r2-a" parent="phys-service_request_occurrences-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="inspection_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-field_sessions" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="field_sessions" vertex="1">
+          <mxGeometry x="20" y="340" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-field_sessions-r0" parent="phys-field_sessions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-field_sessions-r0-k" parent="phys-field_sessions-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-field_sessions-r0-a" parent="phys-field_sessions-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-field_sessions-r1" parent="phys-field_sessions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-field_sessions-r1-k" parent="phys-field_sessions-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-field_sessions-r1-a" parent="phys-field_sessions-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="inspection_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-field_sessions-r2" parent="phys-field_sessions" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-field_sessions-r2-k" parent="phys-field_sessions-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-field_sessions-r2-a" parent="phys-field_sessions-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="started_at  timestamptz" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_payouts" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspector_payouts" vertex="1">
+          <mxGeometry x="320" y="340" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r0" parent="phys-inspector_payouts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r0-k" parent="phys-inspector_payouts-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK/FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r0-a" parent="phys-inspector_payouts-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="occurrence_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r1" parent="phys-inspector_payouts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r1-k" parent="phys-inspector_payouts-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r1-a" parent="phys-inspector_payouts-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="payout_status  varchar(24)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r2" parent="phys-inspector_payouts" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r2-k" parent="phys-inspector_payouts-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_payouts-r2-a" parent="phys-inspector_payouts-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="payout_held_for_refund  boolean" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_invoices" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_invoices" vertex="1">
+          <mxGeometry x="620" y="340" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_invoices-r0" parent="phys-service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_invoices-r0-k" parent="phys-service_invoices-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK/FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_invoices-r0-a" parent="phys-service_invoices-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="occurrence_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_invoices-r1" parent="phys-service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_invoices-r1-k" parent="phys-service_invoices-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_invoices-r1-a" parent="phys-service_invoices-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="total_price  numeric(15,2)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_invoices-r2" parent="phys-service_invoices" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_invoices-r2-k" parent="phys-service_invoices-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_invoices-r2-a" parent="phys-service_invoices-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="commission_rate  numeric(5,2)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-evidence" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="evidence" vertex="1">
+          <mxGeometry x="20" y="500" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-evidence-r0" parent="phys-evidence" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-evidence-r0-k" parent="phys-evidence-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-evidence-r0-a" parent="phys-evidence-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-evidence-r1" parent="phys-evidence" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-evidence-r1-k" parent="phys-evidence-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-evidence-r1-a" parent="phys-evidence-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="field_session_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-evidence-r2" parent="phys-evidence" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-evidence-r2-k" parent="phys-evidence-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-evidence-r2-a" parent="phys-evidence-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="file_name  varchar(500)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_refunds" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_refunds" vertex="1">
+          <mxGeometry x="320" y="500" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_refunds-r0" parent="phys-service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_refunds-r0-k" parent="phys-service_refunds-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_refunds-r0-a" parent="phys-service_refunds-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_refunds-r1" parent="phys-service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_refunds-r1-k" parent="phys-service_refunds-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_refunds-r1-a" parent="phys-service_refunds-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="occurrence_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_refunds-r2" parent="phys-service_refunds" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_refunds-r2-k" parent="phys-service_refunds-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_refunds-r2-a" parent="phys-service_refunds-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="amount  numeric(15,2)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_payments" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="service_payments" vertex="1">
+          <mxGeometry x="620" y="500" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_payments-r0" parent="phys-service_payments" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_payments-r0-k" parent="phys-service_payments-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK/FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_payments-r0-a" parent="phys-service_payments-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="occurrence_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_payments-r1" parent="phys-service_payments" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_payments-r1-k" parent="phys-service_payments-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_payments-r1-a" parent="phys-service_payments-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="payment_status  varchar(24)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_payments-r2" parent="phys-service_payments" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-service_payments-r2-k" parent="phys-service_payments-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-service_payments-r2-a" parent="phys-service_payments-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="payment_method  varchar(30)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-findings" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="findings" vertex="1">
+          <mxGeometry x="20" y="660" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-findings-r0" parent="phys-findings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-findings-r0-k" parent="phys-findings-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-findings-r0-a" parent="phys-findings-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-findings-r1" parent="phys-findings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-findings-r1-k" parent="phys-findings-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-findings-r1-a" parent="phys-findings-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="evidence_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-findings-r2" parent="phys-findings" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-findings-r2-k" parent="phys-findings-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-findings-r2-a" parent="phys-findings-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="severity  varchar(16)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivables" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspector_receivables" vertex="1">
+          <mxGeometry x="320" y="660" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r0" parent="phys-inspector_receivables" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r0-k" parent="phys-inspector_receivables-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r0-a" parent="phys-inspector_receivables-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r1" parent="phys-inspector_receivables" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r1-k" parent="phys-inspector_receivables-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r1-a" parent="phys-inspector_receivables-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="refund_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r2" parent="phys-inspector_receivables" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r2-k" parent="phys-inspector_receivables-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivables-r2-a" parent="phys-inspector_receivables-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="assessed_amount  numeric(15,2)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;whiteSpace=wrap;fillColor=#e8eef7;strokeColor=#000000;fontColor=#000000;strokeWidth=1.4;fontSize=11;" value="inspector_receivable_recoveries" vertex="1">
+          <mxGeometry x="620" y="660" width="244" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r0" parent="phys-inspector_receivable_recoveries" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="28" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r0-k" parent="phys-inspector_receivable_recoveries-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="PK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r0-a" parent="phys-inspector_receivable_recoveries-r0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r1" parent="phys-inspector_receivable_recoveries" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="49" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r1-k" parent="phys-inspector_receivable_recoveries-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="FK" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r1-a" parent="phys-inspector_receivable_recoveries-r1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="receivable_id  uuid" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r2" parent="phys-inspector_receivable_recoveries" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#ffffff;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry x="0" y="70" width="244" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r2-k" parent="phys-inspector_receivable_recoveries-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=9.5;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="42" height="21" as="geometry">
+            <mxRectangle height="21" width="42" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-inspector_receivable_recoveries-r2-a" parent="phys-inspector_receivable_recoveries-r2" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=1;fontSize=10;fontColor=#000000;overflow=hidden;whiteSpace=nowrap;html=1;" value="amount  numeric(15,2)" vertex="1">
+          <mxGeometry x="42" y="0" width="202" height="21" as="geometry">
+            <mxRectangle height="21" width="202" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-e1-0" edge="1" parent="1" source="phys-service_requests" target="phys-service_request_deposits" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e1-2" edge="1" parent="1" source="phys-service_requests" target="phys-service_request_quotes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e1-5" edge="1" parent="1" source="phys-service_requests" target="phys-service_request_occurrences" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.91;exitY=1;entryX=0.27;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="542" y="145" />
+              <mxPoint x="685" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-e4-3" edge="1" parent="1" source="phys-inspections" target="phys-inspection_reports" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e4-5" edge="1" parent="1" source="phys-inspections" target="phys-service_request_occurrences" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e4-6" edge="1" parent="1" source="phys-inspections" target="phys-field_sessions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.24;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="378" y="305" />
+              <mxPoint x="142" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="phys-e5-8" edge="1" parent="1" source="phys-service_request_occurrences" target="phys-service_invoices" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e8-7" edge="1" parent="1" source="phys-service_invoices" target="phys-inspector_payouts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e8-11" edge="1" parent="1" source="phys-service_invoices" target="phys-service_payments" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e6-9" edge="1" parent="1" source="phys-field_sessions" target="phys-evidence" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e9-12" edge="1" parent="1" source="phys-evidence" target="phys-findings" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e11-10" edge="1" parent="1" source="phys-service_payments" target="phys-service_refunds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e10-13" edge="1" parent="1" source="phys-service_refunds" target="phys-inspector_receivables" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToOne;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phys-e13-14" edge="1" parent="1" source="phys-inspector_receivables" target="phys-inspector_receivable_recoveries" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;strokeWidth=1.1;fontSize=10;labelBackgroundColor=#ffffff;startArrow=ERone;startFill=0;startSize=10;endArrow=ERzeroToMany;endFill=0;endSize=10;exitPerimeter=0;entryPerimeter=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
