@@ -6,9 +6,7 @@ weight: 30
 
 # Hướng dẫn tránh lỗi Capstone cho nhóm SmartDroneInspection
 
-> **Status — 02 November 2026:** This guide describes the five-role and eight-feature (`FE-01`–`FE-08`) target across `MF1`–`MF4`; it does not certify implementation completion.
->
-> **Implementation evidence:** Report 5 is the source for dated tested coverage. Its 02 Nov 2026 audit records the V25 migration/Testcontainers attempt as Pending because Docker was unavailable before assertions (attempt dated 01 Nov 2026). Historical scheduler and partner-application cases are not current coverage. Do not claim all MF1–MF4 or FE-01–FE-08 are implemented and verified.
+> [Báo cáo kiểm thử](../reports/report-5-test-report/) ghi nhận phạm vi và kết quả theo từng vòng. Đối chiếu các bước trong 24 tính năng với phiên bản thực hiện kiểm thử.
 
 Tài liệu này chuyển các lưu ý trong *Cẩm nang tránh lỗi Capstone SE* thành checklist thực hành cho nhóm. Nguyên tắc quan trọng nhất: **tài liệu, mã nguồn, dữ liệu kiểm thử và nội dung demo phải mô tả cùng một hệ thống**. Không ghi một tính năng là đã hoàn thành nếu chưa có mã nguồn và bằng chứng kiểm thử tương ứng.
 
@@ -35,17 +33,14 @@ Tài liệu này chuyển các lưu ý trong *Cẩm nang tránh lỗi Capstone S
 
 ## 3. Giữ mô hình hệ thống nhất quán
 
-### Actor và quyền (mục tiêu hiện tại)
+### Vai trò và phạm vi truy cập
 
-Năm role đăng nhập target của dự án (code/current state cần đối chiếu riêng) trên 3 phân vùng `ActorZone` (`PLATFORM`, `INSPECTOR_PARTNER`, `CUSTOMER_ORGANIZATION`) là:
+1. Admin quản lý tài khoản, thông số và danh mục.
+2. Manager xét hồ sơ đối tác, lập báo giá, điều phối, duyệt báo cáo và đối soát.
+3. Customer quản lý công trình, yêu cầu dịch vụ, nghiệm thu và thanh toán cho đơn hàng của mình.
+4. Inspector quản lý đội bay của mình và thực hiện các nhiệm vụ được giao.
 
-1. `ADMIN` (`ActorZone.PLATFORM`; platform-scope role)
-2. `MANAGER` (`ActorZone.PLATFORM`; legacy alias `PLATFORM_MANAGER`)
-3. Customer (`CUSTOMER` — `ActorZone.CUSTOMER_ORGANIZATION`, legacy alias `ORG_MANAGER`)
-4. Partner Inspector (`INSPECTOR` — `ActorZone.INSPECTOR_PARTNER`)
-5. Maintenance Engineer (`MAINTENANCE_ENGINEER` — `ActorZone.CUSTOMER_ORGANIZATION`)
-
-Không dùng lại các tên role cũ như Viewer, Inspection Manager, Service Manager, Client, hay Provider trong tài liệu mới. Use case phải có tên dạng **động từ + đối tượng**, ví dụ “Upload Mission Flight Permit”, không đặt tên chung chung như “Inspection Management”.
+Khi kiểm tra quyền, đối chiếu vai trò, chủ sở hữu, người được phân công và điều kiện nghiệp vụ ở máy chủ.
 
 ### Use case, workflow và activity diagram
 
@@ -58,28 +53,27 @@ Không dùng lại các tên role cũ như Viewer, Inspection Manager, Service M
 
 - ERD trong SRS nên là mô hình khái niệm hoặc mức cao; không trộn ký hiệu tùy ý hay biến nó thành bản dump database vật lý.
 - Mỗi quan hệ phải có cardinality hợp lý và phản ánh đúng workflow.
-- Architecture diagram phải thể hiện đúng stack thực tế (`Java 21`, `Spring Boot 4.1`, `Spring Modulith 2.1`, `PostgreSQL 17 pgvector`, `MinIO`, `FastAPI YOLO11`, `PayOS VietQR`, `Google OAuth2`, `React 19`, `Flutter`).
+- Architecture diagram phải thể hiện đúng stack thực tế (`Java 21`, `Spring Boot 4.1`, `Spring Modulith 2.1`, `PostgreSQL 17 pgvector`, `MinIO`, `FastAPI YOLO11`, `Sepay VietQR`, `VNPay`, `Google OAuth2`, `React 19`, `Flutter`).
 - Không tự thêm hệ thống hoặc tích hợp ngoài vào sơ đồ nếu workflow, code và phạm vi dự án không có. Ảnh và video `video/mp4` kiểm tra được tải lên từ SD card, máy tính hoặc thiết bị di động (`file_picker`).
 
 ## 4. Business rule và luồng ngoại lệ
 
-Mỗi business rule (`BR-01`–`BR-49`) cần có mã định danh, nội dung rõ ràng và liên kết đến requirement, code/policy và test. Với từng main flow (`MF1`–`MF4`), nhóm phải trả lời ít nhất năm câu hỏi:
+Mỗi business rule (`BR-01`–`BR-55`) cần có mã định danh, nội dung rõ ràng và liên kết đến requirement, code/policy và test. Với từng main flow (`MF1`–`MF4`), nhóm phải trả lời ít nhất năm câu hỏi:
 
 1. Nếu dữ liệu đầu vào thiếu hoặc sai thì sao?
-2. Nếu người dùng không có quyền hoặc truy cập sai organization / `ActorZone` thì sao?
+2. Nếu người dùng không có quyền hoặc truy cập đơn hàng của khách hàng khác thì sao?
 3. Nếu người dùng thao tác đồng thời hoặc gửi lại yêu cầu thì sao?
 4. Nếu dịch vụ ngoài, mạng hoặc lưu trữ tạm thời lỗi thì sao?
 5. Nếu người dùng từ chối, yêu cầu sửa hoặc hủy giữa luồng thì sao?
 
-Các rule quan trọng của target; migration source hiện có `V1`–`V25`, nhưng source version không thay thế test evidence:
+Các điều kiện chính cần kiểm tra gồm
 
-- Hợp đồng dịch vụ đã ký (`CONTRACT_SIGNED`) và phân công đối tác (`Mf2InspectionAssignmentAdapter`) không trùng lịch liên tổ chức phải hoàn tất trước khi thực hiện nhiệm vụ.
-- Partner Inspector phải được gán đúng inspection, có bằng lái còn hạn và đã upload giấy phép bay (`hasFlightPermit()`) mới bắt đầu phiên thực địa (`IN_PROGRESS`) được.
-- Khi mở tab Report sau khi xác nhận Findings baseline, báo cáo tự động biên dịch sang `SUBMITTED` kèm AI Executive Summary; `MANAGER` độc lập duyệt và phát hành PDF bất biến (`PUBLISHED`), và `CUSTOMER` thanh toán qua PayOS VietQR (`PAID`) để tải PDF.
-- AI chỉ tạo defect candidate (`PENDING`); Inspector phải confirm, modify hoặc soft-delete trước khi chốt Findings baseline.
-- `CUSTOMER` đóng vai trò độc lập duyệt ngân sách sửa chữa, yêu cầu bay lại đối chiếu 3 chiều (`REINSPECTION_REQUIRED`), và nghiệm thu hoàn thành bảo trì (`ACCEPTED`).
-- Công việc maintenance phải có bằng chứng trước/sau (`repair_proof_url`), nhật ký được Team Lead duyệt (`VERIFIED` / `batch-verify`), và phát sinh ngoài phạm vi cần Change Order.
-- Dữ liệu và thao tác phải bị giới hạn theo `ActorZone`, `organization_id`, hoặc assignment.
+- Manager ghi nhận hợp đồng đối tác đã ký trước khi duyệt hồ sơ Inspector.
+- Manager điều phối khi đơn dịch vụ có hợp đồng đã ký và tiền cọc theo yêu cầu. Kiểm tra lịch trống cho từng đợt.
+- Inspector được phân công phải đáp ứng điều kiện hành nghề và tự xác nhận giấy phép bay cho đúng drone và khung giờ. Khi kiểm tra điều kiện bắt đầu, đối chiếu cả danh sách kiểm tra trước chuyến bay.
+- Inspector rà soát các đề xuất còn chờ, xác nhận kết quả kiểm tra và gửi báo cáo. Manager độc lập duyệt và công bố báo cáo. Customer có quyền tải bản PDF khi báo cáo được công bố.
+- Customer nghiệm thu trước khi thanh toán số tiền còn lại qua Sepay VietQR hoặc VNPay. Kiểm tra trạng thái thanh toán trước khi chi trả cho Inspector.
+- Với đợt kiểm tra lại, Inspector đánh giá từng khuyết tật ban đầu bằng bằng chứng của đợt mới.
 
 ## 5. Tránh hardcode sai chỗ
 
@@ -97,14 +91,14 @@ Ghi chú: "có comment giải thích" **không** thoả điều kiện "có th�
 - Không dùng accuracy chung chung nếu bài toán cần precision, recall, F1 hoặc mAP.
 - Mô tả false positive, false negative và các điều kiện hình ảnh model hoạt động kém.
 - Lưu kết quả AI dưới dạng candidate kèm confidence và bounding box; không tự động biến candidate thành defect chính thức.
-- Inspector phải là người xác minh cuối cùng. Candidate bị reject hoặc chưa review không được đưa vào report hay maintenance ticket.
+- Inspector phải là người xác minh cuối cùng. Candidate bị reject hoặc chưa review không được đưa vào report.
 - Khi AI lỗi hoặc không khả dụng, hệ thống phải cho phép quy trình manual phù hợp và ghi nhận lỗi để theo dõi.
 
 ## 7. Kiểm thử và traceability
 
 - Test case phải xuất phát từ functional requirement, business rule và exception flow; không chỉ kiểm thử UI happy path.
 - Lưu kết quả chạy test thực tế. Không dùng bảng test “Pass” nếu chưa chạy hoặc không có evidence.
-- Ưu tiên test các ranh giới quyền của target workflow: cross-organization, unassigned Inspector/Engineer, report-author verification, ORG_MANAGER authority, PLATFORM_MANAGER vs ADMIN separation of duties và unauthorized transitions. Cross-organization và ORG_MANAGER authority cho MF1-02–MF1-07 đã có test chạy thật; các ranh giới còn lại vẫn là test obligations chưa có API tương ứng.
+- Kiểm tra việc truy cập đơn hàng của khách hàng khác, quyền của Inspector chưa được phân công và tính độc lập của người duyệt báo cáo.
 - Viết case idempotency/concurrency cho các target write paths; chỉ ghi kết quả khi implementation tồn tại và test thực sự chạy. Report 5 target cases remain Pending until then.
 - Ghi rõ khi test MinIO/AI adapters chưa chứng minh deployed integration hoặc workflow path.
 - Traceability tối thiểu nên nối: `Workflow → Use Case → Requirement → Business Rule → Test Case → Demo Step`.
@@ -113,7 +107,7 @@ Ghi chú: "có comment giải thích" **không** thoả điều kiện "có th�
 
 - Mỗi màn hình phải thể hiện quyền và trạng thái được hỗ trợ ở tested release; nút bị ẩn ở UI không thay thế authorization ở backend.
 - Thông báo lỗi phải nói người dùng cần làm gì tiếp theo, không chỉ hiển thị mã kỹ thuật.
-- Không lộ raw object-storage URL, token, secret, stack trace hoặc dữ liệu của organization khác.
+- Không lộ raw object-storage URL, token, secret, stack trace hoặc dữ liệu của khách hàng khác.
 - Chuẩn bị demo data nhỏ cho các workflow slices actually present and verified; không seed target behavior để trông như đã chạy.
 - Demo nên dùng một bộ dữ liệu ổn định; không sửa dữ liệu trực tiếp trong database giữa phần trình bày nếu không nằm trong kịch bản.
 
@@ -187,11 +181,11 @@ Nếu chưa làm, trả lời thẳng: “Chưa có trong phiên bản hiện t�
 
 ## 14. Câu hỏi nhóm phải tự trả lời được
 
-- Tại sao hệ thống có đúng **năm** role này và quyền của từng role nằm ở đâu?
-- Bằng cách nào ngăn truy cập chéo organization, và bằng chứng nào ghi nhận Inspector tác giả đã xác minh/chỉnh sửa report draft trước khi ORG_MANAGER phát hành?
+- Tại sao hệ thống có đúng **bốn** vai trò này và quyền của từng role nằm ở đâu?
+- Bằng cách nào ngăn truy cập chéo giữa các khách hàng, và bằng chứng nào ghi nhận Inspector tác giả đã xác minh/chỉnh sửa report draft trước khi Manager phát hành?
 - Nếu YOLO đưa kết quả sai hoặc ngừng hoạt động, workflow tiếp tục ra sao?
 - Requirement nào chứng minh một periodic request không bị tạo trùng?
-- Khi maintenance phát sinh ngoài quotation đã duyệt, ai duyệt và hệ thống chặn ở bước nào?
+- Khi Customer yêu cầu làm rõ báo cáo, hệ thống giới hạn số lần và kiểm soát quyền nghiệm thu thế nào?
 - Dữ liệu nào được lưu ở PostgreSQL, dữ liệu nào ở MinIO, và quyền tải file được kiểm tra ra sao?
 - Ảnh kiểm tra đi vào hệ thống bằng đường nào, được lưu ở đâu và ai có quyền truy cập?
 - Bằng chứng nào cho thấy test đã chạy trên sản phẩm hiện tại?
@@ -208,7 +202,7 @@ Chấm từng mục: `0 = chưa có`, `1 = có nhưng chưa đủ bằng chứng
 | Use case, ERD, architecture và UI không mâu thuẫn | |
 | Business rule có trace đến code và test | |
 | AI có metric/version/human verification/fallback | |
-| Authorization theo organization/assignment đã test | |
+| Quyền theo chủ sở hữu và nhiệm vụ đã test | |
 | Demo data và script đã chạy end-to-end | |
 | Test result có evidence thật | |
 | Feedback và contribution có lịch sử | |

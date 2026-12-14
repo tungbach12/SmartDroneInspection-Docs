@@ -43,15 +43,14 @@ def blocks(reports):
             if key in TABLE_WIDTHS:
                 block.table_widths = TABLE_WIDTHS[key]
     for image, caption in pairwise(result):
-        if (image.kind == "image" and Path(image.text).name.startswith("act-")
+        if (image.kind == "image" and image.text.startswith("assets/screens/")
                 and caption.kind == "paragraph" and caption.text.lstrip("*").startswith("Figure 3.")):
             image.keep_with_next = True
     return result
 
 
 def export(template, reports, output):
-    warnings = ["Historical change rows with extra reference cells are retained in the final description cell"]
-    return render_word(template, reports, output, blocks(reports), warnings)
+    return render_word(template, reports, output, blocks(reports))
 
 
 if __name__ == "__main__":

@@ -5,7 +5,4 @@ weight: 20
 
 # Report 2 - Project Management Plan
 
-This folder contains the AI-readable Markdown, the DOCX report extracted from the supplied Google Docs source, and its supporting images.
-
-- [Markdown content](report2-project-management-plan.md)
-- [DOCX source](report2-project-management-plan.docx)
+The [Markdown source](report2-project-management-plan.md) and its assets define the report. Run `python -I tools/export_report2.py` from the documentation root to build the Word document.

@@ -37,7 +37,7 @@ This section defines the external boundary interfaces through which human actors
 | **Site Inspection Photographs** | `JPEG`, `PNG`, `WEBP` upload | Max `10 MB` per file | Preserves EXIF timestamp and GPS metadata when embedded |
 | **Flight Inspection Video** | `MP4` resumable chunk upload | Max `2 GiB` per file (`10 MiB` chunks) | Background streamable transcoding; retains source for explicit retry |
 | **Offline Flight Logs** | `SRT`, `CSV`, `KML`, `GPX` import | Max `15 MB` per file | Tagged with file provenance; missing telemetry series shown as unavailable |
-| **Accountable Manual Declaration** | Inspector Web form submission | Explicit reason, altitude, and duration | Clearly badged as Inspector-declared when telemetry logs are absent |
+| **Accountable Manual Declaration** | Inspector Web form submission | Reason, duration, field note and optional altitude | Clearly badged as Inspector-declared when telemetry logs are absent |
 
 #### 4.1.3 Software and External Service Interfaces
 
@@ -46,23 +46,23 @@ This section defines the external boundary interfaces through which human actors
 | **Primary AI Defect Detection Service** | Candidate defect inference | Accepts inspection imagery and returns bounding boxes, labels across the five building defect classes (`crack`, `leakage`, `abscission`, `corrosion`, `bulge`), and confidence scores. Failures degrade gracefully to secondary fallback or manual finding entry. |
 | **Secondary Vision & Narrative Language Model** | Secondary detection fallback & advisory drafting | Invoked for secondary detection only when the primary detector returns empty or unavailable and the acting user enables AI assistance in Account Settings; drafts bilingual finding notes and single-shot report summaries strictly marked advisory. |
 | **Semantic Vector Retrieval (`DroneKnowledgeAI`)** | Historical case & engineering standard retrieval | Indexes confirmed findings at report publication and performs customer-isolated similarity lookup over prior cases and seeded standards; automatically falls back to keyword matching when vector search is unavailable. |
-| **Sepay VietQR & VNPay Gateways** | Online Customer settlement & Inspector VietQR payout | Configuration-gated online gateways. Generates VietQR or hosted checkout payloads, verifies cryptographic signatures or authenticated transfer notifications before marking `Paid`, records redundant or late callbacks idempotently, and supports authorized manual settlement when disabled. |
+| **Sepay VietQR and VNPay** | Contract deposits and final settlement | Customers pay by QR transfer or hosted checkout. Each confirmation must match the correct order and amount. Late or repeated confirmations remain available for reconciliation. |
 | **Google OAuth2 Identity Service** | Federated sign-in | Authenticates verified active accounts for Web and Customer Mobile while enforcing platform role assignment, account status checks, and session-rotation controls. |
-| **Private Object Storage & SMTP Mail** | Document and media persistence & email notices | Private bucket storage isolates permits, contracts, evidence, and PDFs behind server authorization and signed media tickets; SMTP email alerts run best-effort asynchronously so business transactions remain atomic even if mail delivery fails. |
+| **Private files and email notices** | Document access and alerts | Only authorized participants can open permits, contracts, evidence and reports. A missed email leaves the underlying decision in effect. |
 
 #### 4.1.4 Communications and Data Exchange Interfaces
 
-- **Transport & Data-Exchange Boundary.** Client-to-server traffic runs over HTTPS with TLS using structured data payloads and standardized, localized validation and problem messages (`MSG01`–`MSG50`).
-- **Webhook & Callback Integrity.** Payment gateway notifications (`Sepay` and `VNPay`) are accepted only after cryptographic signature or credential verification, receiving-account validation, exact whole-VND amount verification, and idempotent order-reference matching (`BR-45`, `BR-47`).
-- **Large-Media Transfer & Streaming.** Video uploads up to `2 GiB` use resumable `10 MiB` chunked transfers that resume from confirmed offsets after network interruption; playback uses HTTP byte-range streaming authorized by `5-minute` evidence-scoped signed tickets (`NFR-06`).
-- **Asynchronous Processing Decoupling.** Video transcoding, semantic knowledge indexing, scheduled expiry and timeout sweeps, and transactional notification fan-out execute asynchronously outside interactive request threads so heavy background jobs remain non-blocking.
+- **Secure communication.** Users exchange data over encrypted connections and receive validation messages in the selected language (`MSG01`–`MSG50`).
+- **Payment verification.** The system verifies the source of each payment notification, receiving account, exact amount in whole VND and order reference. Repeated notifications credit a payment once (`BR-45`, `BR-47`).
+- **Large videos.** The Inspector can resume an interrupted video upload up to 2 GiB from the last confirmed portion. Only users authorized for the evidence may play the video (`NFR-06`).
+- **Background work.** Users can continue working while the platform prepares videos, updates knowledge references, checks deadlines and delivers notices.
 
 #### 4.1.5 Document Storage and Upload Envelopes
 
 | Artifact Category | Allowed Formats | Maximum Size | Retention & Access Policy |
 | --- | --- | --- | --- |
 | **Citizen ID (CCCD) & Pilot Licence Scans** | `PNG`, `JPEG`, `WEBP` (`CCCD`); PDF or image (licence) | `10 MB` per file | Private storage restricted to owning Inspector, Manager, and Admin; purged automatically upon applicant rejection |
-| **Signed Paper Contracts & Replacement Scans** | `PDF`, `DOCX`, `JPEG`, `PNG` | `25 MB` per document | Restricted to owning Customer, assigned Manager, and Admin; replacement before dispatch purges prior scan best-effort |
+| **Signed Paper Contracts & Replacement Scans** | Web upload accepts `PDF`, `JPG` and `PNG`. The service also accepts `DOCX`. | `10 MB` per document | Restricted to owning Customer, assigned Manager, and Admin; replacement before dispatch purges prior scan best-effort |
 | **Self-Attested Mission Flight Permits** | `PDF`, `PNG`, `JPEG`, `WEBP` | `25 MB` per file | Restricted to mission stakeholders; resets permit readiness and requires Inspector re-upload if aircraft changes or window extends outside validity |
 | **Official Inspection & Financial PDFs** | Generated A4 `PDF` | Generated dynamically | Report PDFs cached immutably on publication; non-tax Payment Notice & Receipt PDFs respect role and acceptance gates |
 
@@ -81,7 +81,7 @@ This section defines the external boundary interfaces through which human actors
 - **Recovery and backup.** Service records and documents are backed up daily. The recovery-time target is thirty minutes or less. This is an acceptance target, not evidence that recovery has been tested.
 - **Degraded external services.** Unavailability of detection, narrative drafting, or a payment gateway must not cause the service to record an unconfirmed finding or an unconfirmed payment as confirmed. Detection may fall back to the secondary provider or to manual finding entry; narrative drafting may be skipped; payment may fall back to an authorised recorded confirmation.
 - **Upload resilience.** A large video upload may be resumed after interruption without re-sending bytes already accepted, and a failed transcode retains its source for an explicit retry.
-- **Financial and record integrity.** VND prices, applicable taxes, and platform fees are calculated and recorded consistently with their stated currency and agreed rules. Signed documents and published reports are protected from unauthorised alteration; changes to issued records are attributable and preserve prior versions.
+- **Financial and record integrity.** VND prices, contract deposits, and platform fees are calculated and recorded consistently with their stated currency and agreed rules. Signed documents and published reports are protected from unauthorised alteration; changes to issued records are attributable and preserve prior versions.
 - **Idempotency.** A retried event does not create a duplicate occurrence, evidence record, payment, or lifecycle notice.
 
 #### 4.2.3 Performance
@@ -105,8 +105,8 @@ This section defines the external boundary interfaces through which human actors
 #### 4.2.5 Maintainability and Portability
 
 - **Module boundaries.** The application service is organised into modules with enforced boundaries; a change that introduces a cross-module dependency outside the declared interface fails verification.
-- **Schema discipline.** Database evolution is forward-only, and automated migration checks verify the applied schema sequence so accidental changes fail before release.
-- **Deployment portability.** The service runs from container images orchestrated as an isolated service stack, with the database, object storage, detection service, and application as separate services.
+- **Data preservation.** Installation checks detect missing or inconsistent records before release.
+- **Deployment portability.** The installer can start the platform in a clean environment and verify that data, documents and image analysis are available.
 - **Bilingual content separation.** Display labels are separated from route identifiers and access rules, so copy changes and locale changes do not alter authorization.
 
 **Summary of Quantified Non-Functional Requirements (`NFR-01` to `NFR-08`)**
@@ -115,21 +115,11 @@ The thresholds below are requirements and acceptance targets. They are not evide
 
 | NFR ID | Category | Requirement Statement | Metric | Target Threshold | Verification Method |
 | :---: | --- | --- | --- | --- | --- |
-| `NFR-01` | Performance | Standard user actions, searches, and paged list views respond promptly under concurrent use. | 95th percentile response time and server error rate. | `p95 <= 2.0 s` and `0%` server errors under `50` concurrent users. | Concurrent user-journey and list-view assessment. |
+| `NFR-01` | Performance | Standard user actions, searches, and paged list views respond promptly under concurrent use. | 95th percentile response time and service error rate. | `p95 <= 2.0 s` and `0%` service errors under `50` concurrent users. | Concurrent user-journey and list-view assessment. |
 | `NFR-02` | Performance | Supported image analysis remains within interactive response limits. | Processing time per supported image. | `<= 5.0 s` per request. | Timed assessment of supported workflows. |
 | `NFR-03` | Security | Users are prevented from accessing records or actions outside their role, Customer ownership, partner relationship, or assignment. | Unauthorised and cross-scope access attempts blocked. | `100%` blocked; `0` unauthorised disclosures. | Role, ownership, and assignment access assessment across all four portals. |
 | `NFR-04` | Security | Sign-in resists repeated guessing and revoked access cannot continue to be used. | Failed-attempt lockout and sign-in request rate. | Restriction for `15 minutes` after `5` failures; more than `10` sign-in requests per minute per address blocked. | Sign-in and access-revocation assessment. |
 | `NFR-05` | Reliability | Signed documents, building documents, and published reports remain intact; published records cannot be silently altered. | File integrity and prevention of in-place changes. | `100%` integrity for retained records; `100%` of unauthorised in-place changes prevented. | Retention, access, and version-history assessment. |
 | `NFR-06` | Reliability | Large video evidence survives an interrupted upload and a failed transcode. | Resume success and retry availability. | `100%` of interrupted uploads resumable; `100%` of failed transcodes retained for retry. | Upload interruption and transcode-failure assessment. |
 | `NFR-07` | Maintainability | Core business rules and all twenty-four atomic product features (`FE-01`–`FE-24`) have repeatable verification, and module boundaries hold. | Business-rule and feature verification coverage; boundary violations. | All twenty-four features have applicable verification cases; `0` module boundary violations. | Review of test evidence and architecture-boundary test. |
-| `NFR-08` | Portability | The service can be rebuilt and started reliably from its stated container dependencies. | Clean-environment startup and schema readiness. | Starts cleanly from the container stack with all required application database migrations applied automatically and verified against the release schema baseline. | Clean-environment deployment assessment and schema verification tests. |
-
-### 4.3 Design and Operational Constraints
-
-The following operational constraints and system-level assumptions govern how requirements in §3 and §4 are delivered and verified:
-
-- **Single Canonical Role & Direct Customer Ownership.** Every human account holds exactly one of the four login roles (Admin, Manager, Customer, Inspector), and building ownership attaches directly to a Customer account without intermediate organizational hierarchies.
-- **Single-Currency VND Accounting.** All commercial quotations, invoices, contract deposits, platform commissions, payouts, refunds, and receivable recoveries are denominated and rounded in Vietnamese Dong (`VND`).
-- **Vietnam Time-Zone Business Anchoring.** Commercial lead times (Admin-configurable `0–365` calendar days, default `20`), recurring month-end clamping, permit validity windows, and daily expiry and overdue scans evaluate business dates in `Asia/Ho_Chi_Minh` (`UTC+07:00`).
-- **Client Token Storage Boundaries.** Web clients keep short-lived access tokens strictly in memory and rely on HTTP-only cookies for refresh rotation; the Customer Mobile client stores session credentials exclusively in platform-encrypted secure storage (`NFR-04`).
-- **Regulatory & Professional Non-Substitution.** Platform onboarding approvals, airspace classifications, self-attested permit records, AI defect suggestions, and published inspection reports constitute internal operational records only and never substitute for statutory civil-aviation permits or licensed structural-engineering certification (`BR-26`, `BR-40`).
+| `NFR-08` | Portability | The service can be rebuilt and started reliably from its stated container dependencies. | Clean-environment startup and data readiness. | 100% of required data structures are ready after installation, with zero startup errors. | Clean-environment deployment assessment and data readiness checks. |

@@ -22,7 +22,7 @@ Toàn bộ báo cáo chính thức (`Reports 1–7`), nhật ký theo dõi dự 
 
 Mọi tài liệu, sơ đồ và ảnh minh họa mới phải phản ánh đúng mã nguồn đang chạy trên nhánh `main` của các repo code:
 
-- **4 vai trò đăng nhập (không có vai trò thứ 5):** `ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR` (sở hữu tài sản gắn trực tiếp với `CUSTOMER`; không có thực thể tổ chức phân cấp hay `MAINTENANCE_ENGINEER`).
+- **4 vai trò đăng nhập** gồm `ADMIN`, `MANAGER`, `CUSTOMER`, `INSPECTOR`. Mỗi công trình thuộc một tài khoản Customer.
 - **4 actor tự động (không đăng nhập):** `SYSTEM`, `YOLO11`, `LLM`, `DroneKnowledgeAI` (chỉ mang tính gợi ý/hỗ trợ, mọi quyết định chính thức đều do con người xác nhận).
 - **4 luồng chính (`MF1`–`MF4`) và 24 tính năng nguyên tử (`FE-01`–`FE-24`):**
   - `MF1` (`FE-01`–`FE-04`, `FE-06`–`FE-07`): Xác thực & phân quyền 4 vai trò, tuyển chọn Partner Inspector, đăng ký Drone sở hữu cá nhân, sàng lọc vùng cấm bay trên bản đồ Việt Nam, quản lý công trình tòa nhà & cảnh báo vùng bay hạn chế khi onboarding.
@@ -61,8 +61,8 @@ SmartDroneInspection-docs/
 │   ├── report-4-software-design-document/
 │   ├── report-5-test-documentation/
 │   ├── report-5-test-report/       # Nguồn cho Report5_Test Report.xlsx (Cover, Index, Stats, fe-01..fe-24)
-│   ├── report-5-unit-test/         # Nguồn unit-test-data.json cho Report5_Unit Test.xlsx (14 module / 202 JUnit 5 cases)
-│   ├── report-6-software-user-guides/ # Nguồn User Manual chính thức (66 ảnh có callout trong assets/manual/)
+│   ├── report-5-unit-test/         # Nguồn unit-test-data.json cho Report5_Unit Test.xlsx (14 nhóm kiểm thử đơn vị)
+│   ├── report-6-software-user-guides/ # Nguồn User Manual chính thức (ảnh chụp giao diện trong assets/manual/)
 │   ├── report-7-final-project-report/ # Wrapper tự động ghép Chương I–VI từ Reports 1–6 (chỉ giữ 00-RoC, 07-Index, README)
 │   ├── project-tracking/           # Nguồn cho Report3_Project Tracking.xlsx
 │   ├── weekly-project-reports/     # Nguồn week-01.md .. week-07.md + tasks-import.csv
@@ -80,8 +80,6 @@ SmartDroneInspection-docs/
 - [Bản đồ tài liệu (`_index.md`)](_index.md)
 - [Hướng dẫn tránh lỗi Capstone (`project-reference/error-prevention.md`)](project-reference/error-prevention.md)
 - [Quy trình Git & Pull Request (`development/git-and-pull-requests.md`)](development/git-and-pull-requests.md)
-- [Kế hoạch đồng bộ sơ đồ (`development/diagram-synchronization-plan.md`)](development/diagram-synchronization-plan.md)
-- [Nhật ký thay đổi chờ gộp (`development/pending-docs-updates.md`)](development/pending-docs-updates.md)
 - [Hướng dẫn chi tiết bộ tool export (`tools/README.md`)](tools/README.md)
 - [Cấu trúc template Report 5 (`reports/report-5-test-report/template-layout.md`)](reports/report-5-test-report/template-layout.md)
 
@@ -98,7 +96,7 @@ SmartDroneInspection-docs/
    ```
 2. **Giữ nguyên các thay đổi chưa liên quan** đang có trong worktree; khi commit chỉ `git add` đích danh file mình sửa theo chuẩn Conventional Commits (`docs(srs): ...`, `fix(tools): ...`).
 3. **Kiểm chứng từ code thật trước khi viết.** Khi tài liệu cũ và mã nguồn khác nhau, phải đọc controller/service/migration/UI thực tế ở backend, frontend, mobile trước rồi mới cập nhật tài liệu — không chép lại prose lỗi thời.
-4. **Gom batch khi code đang biến động nhanh.** Trong lúc sửa code liên tục qua nhiều lượt, ghi nhận thay đổi vào [nhật ký chờ (`development/pending-docs-updates.md`)](development/pending-docs-updates.md), sau đó cập nhật đồng loạt vào Reports và `.drawio` trong một lượt thống nhất để tránh lệch giữa các chương.
+4. **Gom batch khi code đang biến động nhanh.** Trong lúc sửa code liên tục qua nhiều lượt, ghi nhận các tài liệu cần rà soát, sau đó cập nhật đồng loạt vào Reports và `.drawio` trong một lượt thống nhất để tránh lệch giữa các chương.
 5. **Không commit file sinh tự động.** Thư mục `reports/generated/`, file tạm Office `~$*.docx`, `__pycache__/` đã được liệt kê trong `.gitignore`.
 
 ### 2.2 Quy trình cập nhật chuẩn từ đầu đến cuối
@@ -150,7 +148,7 @@ SmartDroneInspection-docs/
   # 4. Đóng session khi hoàn tất
   agent-browser --session docs-shots close
   ```
-- **Gắn callout cho ảnh User Manual (`assets/manual/`):** Với tất cả các bước hướng dẫn sử dụng trong Report 6 (`reports/report-6-software-user-guides/01-user-guides.md`, được ghép trực tiếp sang Chương VI của Report 7), đánh số callout tròn đỏ (`❶`, `❷`, `❸`) lên các nút/vùng thao tác chính để khớp trực tiếp với từng mục mô tả `❶`, `❷`, `❸` trong bước đó.
+- **Ảnh User Manual:** Chụp giao diện tiếng Anh ở đúng bước thực hiện. Đặt số thứ tự, tên nút và hướng dẫn trong phần văn bản. Không vẽ khung, vòng tròn, mũi tên hoặc số lên ảnh.
 
 #### C. Nơi lưu trữ & quy ước đặt tên
 
@@ -159,7 +157,7 @@ Mỗi report độc lập tự lưu bản copy ảnh của chính nó trong thư
 | Loại ảnh | Thư mục lưu trữ | Quy ước đặt tên | Ghi chú đồng bộ |
 | --- | --- | --- | --- |
 | **Ảnh màn hình ứng dụng (Reports 3, 5, 6)** | `reports/report-3-software-requirement-specification/assets/screens/`<br>`reports/report-5-test-documentation/assets/screens/`<br>`reports/report-6-software-user-guides/assets/screens/` | `{portal}-{screen}.png` hoặc `{portal}-ws-{tab}.png` (`public-`, `admin-`, `manager-`, `client-`, `inspector-`, `mob-`) | Ảnh chụp sạch không gắn số callout; thêm/sửa ảnh dùng chung phải đồng bộ giữa các report liên quan. |
-| **Ảnh hướng dẫn có callout (Report 6 -> Report 7 Chương VI)** | `reports/report-6-software-user-guides/assets/manual/` | `wf<1..6>-*`, `mob-*`, `cus-*`, `mgr-*`, `adm-*`, `ins-*` (đủ **66 file**, đều gắn callout đỏ `❶ ❷ ❸`) | Là nguồn duy nhất cho Report 6 và Chương VI của Report 7. |
+| **Ảnh hướng dẫn (Report 6 -> Report 7 Chương VI)** | `reports/report-6-software-user-guides/assets/manual/` | `wf<1..6>-*`, `mob-*`, `cus-*`, `mgr-*`, `adm-*`, `ins-*` | Là nguồn duy nhất cho Report 6 và Chương VI của Report 7. |
 | **Ảnh sơ đồ từ `.drawio` / Mermaid** | `reports/report-<n>/assets/` hoặc `assets/diagrams/` (như Report 4 `assets/diagrams/arch-system-architecture.png`) | Theo hash Mermaid (`<12-hex>.png`) hoặc tên sơ đồ chuẩn (`arch-*.png`, `cls-*.png`, `seq-*.png`...) | Xuất PNG từ `diagrams/*.drawio` (nền trắng, `200%`–`300%`) rồi copy vào từng report nhúng hình đó. |
 
 #### D. Cách chèn vào Markdown & kiểm tra
@@ -212,7 +210,6 @@ Mỗi loại sơ đồ gom các biến thể/tính năng thành nhiều tab `<di
 | `diagrams/smartdrone-sequence-diagrams.drawio` | 84 | Luồng chính và luồng bổ sung của `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
 | `diagrams/smartdrone-process-diagrams.drawio` | 1 | `Agile Scrum Process` | Report 2 §2.1, Report 7 §II.2.1 |
 
-*(Xem thêm tiến độ đồng bộ và thay thế Mermaid bằng ảnh PNG xuất từ `.drawio` trong [development/diagram-synchronization-plan.md](development/diagram-synchronization-plan.md).)*
 
 ### 3.3 Các lệnh CLI của `drawio.mjs` để kiểm tra & mở edit local
 
@@ -276,7 +273,7 @@ Toolchain xuất Word trong `tools/report_ooxml.py` **chỉ chấp nhận file �
    - Với file `.drawio` có nhiều tab (`UC-1`..`UC-5`, `MF1A`..`MF4`, `FE-01`..`FE-24`), đặt tên PNG rõ ràng theo loại và tab, ví dụ: `uc-1-auth-public.png`, `act-mf3-permit-field-ai.png`, `seq-fe-13-flight-permit.png`.
    - Khi cập nhật một sơ đồ dùng chung giữa các report nguồn (ví dụ `arch-system-architecture.png`), nhớ cập nhật lại bản PNG trong từng report tham chiếu trước khi export.
 3. **Chèn vào Markdown & thay thế block Mermaid cũ:**
-   - Khi thay thế một block ```` ```mermaid ... ``` ```` cũ (theo lộ trình tại [diagram-synchronization-plan.md](development/diagram-synchronization-plan.md)), **xóa toàn bộ block `mermaid` đó** và thay bằng đường dẫn ảnh PNG tương đối từ file `.md` + caption ngay bên dưới:
+   - Khi thay thế một block ```` ```mermaid ... ``` ```` cũ, **xóa toàn bộ block `mermaid` đó** và thay bằng đường dẫn ảnh PNG tương đối từ file `.md` + caption ngay bên dưới:
      ```markdown
      ![FE-13 Flight permit upload and self-attestation sequence diagram](assets/diagrams/seq-fe-13-flight-permit.png)
 
@@ -328,9 +325,9 @@ Hoặc chạy lẻ từng exporter (tự xuất vào `reports/generated/<timesta
 | `python -I tools/export_report3.py` | `Report3SoftwareRequirementSpecification.docx` | 6 file `00`–`05` trong `reports/report-3-software-requirement-specification/` |
 | `python -I tools/export_report4.py` | `Report4SoftwareDesignDocument.docx` | 4 file `00`–`03` trong `reports/report-4-software-design-document/` |
 | `python -I tools/export_report5_doc.py` | `Report5TestDocumentation.docx` | 2 file `00`–`01` trong `reports/report-5-test-documentation/` |
-| `python -I tools/export_report5.py` | `Report5TestReport.xlsx` (clone đủ 24 sheet `Feature 1`–`Feature 24`, `90` dòng case) | `reports/report-5-test-report/` (`00-cover`, `01-test-cases`, `02-test-statistics`, `fe-01`..`fe-24`) |
-| `python -I tools/export_report5_unit.py` | `Report5UnitTest.xlsx` (`14` sheet `Function 1`–`Function 14`, `202` JUnit 5 cases + Pie Charts) | `reports/report-5-unit-test/unit-test-data.json` + `tools/templates/Report5_Unit Test.template.xlsx` |
-| `python -I tools/export_report6.py` | `Report6SoftwareUserGuides.docx` (`66` ảnh gắn callout đỏ) | `reports/report-6-software-user-guides/` (`00-record-of-changes.md`, `01-user-guides.md`, `assets/manual/`) |
+| `python -I tools/export_report5.py` | `Report5TestReport.xlsx` (clone đủ 24 sheet `Feature 1`–`Feature 24`, `80` ca kiểm thử) | `reports/report-5-test-report/` (`00-cover`, `01-test-cases`, `02-test-statistics`, `fe-01`..`fe-24`) |
+| `python -I tools/export_report5_unit.py` | `Report5UnitTest.xlsx` (`14` sheet `Function 1`–`Function 14`, biểu đồ kết quả) | `reports/report-5-unit-test/unit-test-data.json` + `tools/templates/Report5_Unit Test.template.xlsx` |
+| `python -I tools/export_report6.py` | `Report6SoftwareUserGuides.docx` (ảnh chụp giao diện nguyên bản) | `reports/report-6-software-user-guides/` (`00-record-of-changes.md`, `01-user-guides.md`, `assets/manual/`) |
 | `python -I tools/export_report7.py` | `Report7FinalProjectReport.docx` | Ghép tự động 6 chương từ Reports 1–6 kèm `report-7-final-project-report/00-record-of-changes.md` và `07-submission-index.md` |
 | `python -I tools/export_project_tracking.py` | `Report3ProjectTracking.xlsx` | `reports/project-tracking/project-tracking.md` (4 bảng: WBS, Issues, Defects, Q&A) |
 | `python -I tools/export_weekly.py [--week week-05]` | `ProjectWeeklyReport<group>WeekXX.xlsx` | `reports/weekly-project-reports/week-*.md` |
@@ -387,7 +384,7 @@ python -I .claude/skills/capstone-report-export/scripts/check_output.py reports/
    - Gọi đúng 4 vai trò (`Admin`/`Administrator` [`ADMIN`], `Manager` [`MANAGER`], `Customer` [`CUSTOMER`], `Inspector` [`INSPECTOR`]; trong văn xuôi SRS và hướng dẫn người dùng viết Title Case tự nhiên, chỉ giữ mã IN HOA trong bảng định nghĩa role/ma trận phân quyền và tài liệu kỹ thuật `Report 4`/Unit Test), 4 main flows (`MF1`–`MF4`), 24 features (`FE-01`–`FE-24`), tên tích hợp thật (`PostgreSQL 17 pgvector`, `MinIO`, `YOLO11`, `DroneKnowledgeAI`, `SmartDroneHub`, `Sepay VietQR`, `VNPay`, `Google OAuth 2.0`).
    - Số lượng bảng PostgreSQL, số lượng tính năng (`FE-01`–`FE-24`) và số lượng test case/test suite phải đồng bộ giữa các report ở cùng một thời điểm chốt mốc (không cần rải số phiên bản migration `V*` vào văn xuôi SDD).
 3. **Trung thực về phạm vi, hiện trạng (`STD-10`) & bằng chứng:**
-   - **Xóa hẳn cái đã bỏ, không viết văn phong diff trước-sau (`STD-10`):** Thành phần/cột/role đã loại bỏ (`MAINTENANCE_ENGINEER`, `VAT`, `TNCN`, sửa chữa bảo trì, dựng 3D, điều khiển bay tự động...) không mô tả trong tính năng đang chạy và xóa sạch khỏi thân báo cáo, bảng, `.drawio`/`.dbml` và test. Mô tả hành vi hiện tại trực tiếp bằng câu khẳng định (*hệ thống đang làm gì*), **tránh** câu phủ định/so sánh quá khứ (*"trước đây..."*, *"không còn VAT..."*, *"bỏ nút..."*, *"không cần chờ..."*); giữ nguyên thuật ngữ trạng thái domain thật (drone `Active` / `In Maintenance` / `Retired`, building `Retired`).
+   - **Xóa hẳn cái đã bỏ, không viết văn phong diff trước-sau (`STD-10`):** Thành phần/cột/role đã loại bỏ không mô tả trong tính năng đang chạy và xóa sạch khỏi thân báo cáo, bảng, `.drawio`/`.dbml` và test. Mô tả hành vi hiện tại trực tiếp bằng câu khẳng định (*hệ thống đang làm gì*), **tránh** câu phủ định/so sánh quá khứ (*"trước đây..."*, *"không còn VAT..."*, *"bỏ nút..."*, *"không cần chờ..."*); giữ nguyên thuật ngữ trạng thái domain thật (drone `Active` / `In Maintenance` / `Retired`, building `Retired`).
    - Phân biệt rạch ròi **mục tiêu yêu cầu (*acceptance target*)** với **kết quả đo đạc thực tế (*measured result*)**; không điền `Passed`, ngày test hay tên tester cho test case chưa chạy.
    - Mọi chỉnh sửa phải cập nhật đồng bộ cả ảnh/diagram liên quan và ghi vào `Record of Changes` trong ngân sách dòng cho phép (`STD-07`).
 
@@ -400,8 +397,8 @@ python -I .claude/skills/capstone-report-export/scripts/check_output.py reports/
 | **Report 3 — Software Requirement Specification (SRS)** | `reports/report-3-software-requirement-specification/` | **Thấp (Nghiệp vụ thuần, dễ đọc với cả Customer)** | Khách hàng (Customer), Reviewer nghiệp vụ, QA/Tester, và Dev | **Ngôn ngữ nghiệp vụ rõ ràng, đơn nghĩa, kiểm thử được**; câu chủ động nêu rõ vai trò bằng tên đọc tự nhiên (`Customer`, `Manager`, `Inspector`, `Admin`/`Administrator`, `System` — chỉ giữ mã IN HOA `CUSTOMER`, `MANAGER`, `INSPECTOR`, `ADMIN`, `SYSTEM` ở bảng Actors `§2.1` và ma trận phân quyền `§3.1.3`), trạng thái viết Title Case (`Open`, `Approved`, `Payment Due`, `Paid`), **giải thích hành vi và quy tắc ở mức người dùng hiểu được, tránh thuật ngữ lập trình/tên biến camelCase/endpoint/API/DB** | Chia 6 file (`00`–`05`): Overview & Domain Tòa nhà -> Actors & Use Cases (`Động từ + Đối tượng`, mỗi UC một mục tiêu nguyên tử) -> Screens Flow, Screen Descriptions, Screen Authorization (`All Records` / `Own Records`), System Rules, mô hình khái niệm, đặc tả hành vi `FE-01`..`FE-24` (Trigger, Precondition, Normal/Alternative/Exception flows, Screen layout thật) -> NFR (`NFR-01`..`NFR-08` đủ Metric + Threshold + Verification Method) -> Business Rules (`BR-01`..`BR-55`, **xóa/viết lại thẳng theo hiện trạng nếu đổi rule, không giữ dấu `SUPERSEDED`**), Common Requirements, `MSGxx` & Traceability Matrix 24 dòng. |
 | **Report 4 — Software Design Document (SDD)** | `reports/report-4-software-design-document/` | **Sâu vừa (Kiến trúc & Thiết kế chuẩn hóa)** | Kỹ sư phần mềm (Dev/Architect), thành viên bảo trì, Hội đồng chấm kỹ thuật | **Kiến trúc chuẩn xác (*steady-state as-built*), súc tích, dễ đọc**; tập trung vào ranh giới module, quan hệ DB, Class/Sequence diagram, API chính và bất biến — tránh rải lịch sử Flyway `V*`, DTO dump hay chi tiết hạ tầng thừa | Chia 4 file (`00`–`03`): System Design (Kiến trúc tổng thể + Package Diagram cho Backend Spring Modulith, Web Portal, Mobile App + bảng trách nhiệm package) -> Database Design (số bảng thật, ERD + bảng mô tả thực thể/quan hệ/ràng buộc chính, không viết dạng nhật ký `V60`/`V61`/`V62`) -> Detailed Design theo `FE-01`–`FE-24` với Class Diagram, Sequence Diagram theo thao tác và ghi chú quy tắc thiết kế cạnh hình. Tra ca kiểm thử bằng mã FE trong workbook Report 5. |
 | **Report 5 — Test Documentation** | `reports/report-5-test-documentation/` | **Vừa (Chiến lược, phạm vi & kết quả kiểm chứng)** | QA/Tester, Reviewer kiểm chứng chất lượng, Hội đồng chấm kiểm thử | **Thực chứng, khách quan, truy vết rõ ràng**; tập trung vào chiến lược, tiêu chí chấp nhận và bằng chứng chạy test, không giải thích sâu cấu trúc code nội bộ | Nêu rõ Scope (`FE-01`..`FE-24`, `NFR-01`..`NFR-08`), tách riêng **Items Not to be Tested**, mô tả Test Strategy (Equivalence Partitioning, Boundary Analysis, State Transition, Scope Isolation, AI Fallback), 4 Test Levels (Unit, Integration, System, Acceptance), môi trường test & số liệu chạy thực tế có ngày xác nhận. |
-| **Report 5 — Test Report & Unit Test (`.xlsx`)** | `reports/report-5-test-report/`, `reports/report-5-unit-test/` | **Vừa (Kịch bản thao tác & kết quả kiểm thử)** | QA Lead, Giảng viên & Hội đồng đối chiếu từng case kiểm thử | **Ngắn gọn, tái lập được (*reproducible*), trung thực trạng thái**; mô tả bước test theo từng bước xuống dòng (`1. ...<br>2. ...`), kết quả mong đợi & note súc tích | Bản `v3.22` gồm `90` dòng (`87` Passed, `3` retired `N/A`, `0` Failed/Pending) trong `Report5_Test Report.xlsx` và `14` function / `202` unit tests trong `Report5_Unit Test.xlsx` theo đúng template SEP490; chuẩn hóa 4 Tester thuộc nhóm. |
-| **Report 6 — Software User Guides** | `reports/report-6-software-user-guides/` | **Thấp (Thao tác người dùng cuối & cài đặt cơ bản)** | Người dùng cuối theo 4 vai trò (`CUSTOMER`, `INSPECTOR`, `MANAGER`, `ADMIN`) và người cài đặt/demo hệ thống | **Hướng dẫn thực hành (*how-to / imperative*), rõ ràng, thân thiện**; phần User Manual tránh hoàn toàn thuật ngữ kỹ thuật/API/DB nội bộ | Phần 1: Deliverable Package. Phần 2: System Requirements & Installation Guide. Phần 3: User Manual đầu-cuối (`§3.2–§3.7`), Mobile (`§3.8`) và Web Recovery (`§3.9`) với **66 ảnh gắn khung đỏ + số `❶ ❷ ❸`** khớp từng bước. |
+| **Report 5 — Test Report & Unit Test (`.xlsx`)** | `reports/report-5-test-report/`, `reports/report-5-unit-test/` | **Vừa (Kịch bản thao tác & kết quả kiểm thử)** | QA Lead, Giảng viên & Hội đồng đối chiếu từng case kiểm thử | **Ngắn gọn, tái lập được (*reproducible*), trung thực trạng thái**; mô tả bước test theo từng bước xuống dòng (`1. ...<br>2. ...`), kết quả mong đợi & note súc tích | Bản `v3.41` gồm 80 ca kiểm thử trong 24 trang tính và 14 nhóm kiểm thử đơn vị theo mẫu SEP490, chuẩn hóa 4 Tester thuộc nhóm. |
+| **Report 6 — Software User Guides** | `reports/report-6-software-user-guides/` | **Thấp (Thao tác người dùng cuối & cài đặt cơ bản)** | Người dùng cuối theo 4 vai trò (`CUSTOMER`, `INSPECTOR`, `MANAGER`, `ADMIN`) và người cài đặt/demo hệ thống | **Hướng dẫn thực hành (*how-to / imperative*), rõ ràng, thân thiện**; phần User Manual tránh hoàn toàn thuật ngữ kỹ thuật/API/DB nội bộ | Phần 1: Deliverable Package. Phần 2: System Requirements & Installation Guide. Phần 3: User Manual hướng dẫn từng quy trình trên Web và Mobile bằng ảnh nguyên bản, kèm các bước đánh số trong văn bản. |
 | **Report 7 — Final Project Report** | `reports/report-7-final-project-report/` (wrapper) + Reports 1–6 | **Tổng hợp (Phân tầng theo từng chương)** | **Hội đồng bảo vệ khóa luận tốt nghiệp** (đọc tổng hợp toàn bộ dự án trong một quyển duy nhất) | **Học thuật trang trọng, mạch lạc, cô đọng và dễ đọc** cho hội đồng không cần đọc hết từng report lẻ | `export_report7.py` tự động hợp nhất Chương I–VI trực tiếp từ `Reports 1–6` kèm `00-record-of-changes.md` và `07-submission-index.md`, bảo đảm ảnh, sơ đồ (`arch-system-architecture.png`), danh sách `FE-01`..`FE-24` và số liệu test khớp 100%. |
 | **Project Tracking & Weekly Reports** | `reports/project-tracking/`, `reports/weekly-project-reports/` | **Vừa (Nhật ký công việc & lỗi)** | Giảng viên hướng dẫn theo dõi tiến độ hàng tuần & Leader điều phối | **Súc tích dạng nhật ký vận hành (*log style*), định hướng hành động** | `project-tracking.md`: giữ đúng 4 bảng (WBS, Issues, Defects, Q&A), mỗi lỗi đóng phải ghi rõ commit/PR/test xác nhận. `week-XX.md`: giữ đúng 4 bảng 5 cột (*Status Report, Project Issues, Next Week Plan, Other Matters*), gắn mã Jira `SCRUM-*`, người phụ trách và trạng thái. |
 | **Review 2 Package (`Registration`, `BM01`–`BM04`)** | `reports/review-2-*/` | **Vừa (Tóm tắt quyết định & phạm vi)** | Hội đồng chấm Review 2 đọc lướt nhanh trong buổi đánh giá | **Cực kỳ cô đọng (*scannable*), tập trung vào điểm thay đổi & quyết định** | Viết dạng bảng súc tích: `BM03` làm rõ thay đổi so với đăng ký gốc; `BM01` nêu quyết định thiết kế (`D1`–`D5`), top risks, gaps; `BM02` ghi trung thực kết quả self-review + phản hồi nhóm; `BM04` khóa phạm vi 4 workflow & kịch bản demo (`DS-*`). |

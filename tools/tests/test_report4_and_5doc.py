@@ -107,7 +107,9 @@ class Report4And5DocTests(unittest.TestCase):
 
     def test_report5_documentation_preserves_merged_header_table_and_styles(self):
         result = assert_word_export(self, export_report5_doc)
-        self.assertEqual(result["tables"], 13)
+        tables = [b for b in export_report5_doc.blocks(REPORTS) if b.kind == "table"]
+        self.assertEqual(result["tables"], len(tables))
+        self.assertTrue(any("Test Level" in str(t.rows) for t in tables))
         self.assertTrue(result["format_parts_preserved"])
 
     def test_project_tracking_workbook_populates_all_four_sheets(self):
@@ -116,12 +118,14 @@ class Report4And5DocTests(unittest.TestCase):
             output = Path(temp) / export_project_tracking.TEMPLATE_NAME
             result = export_project_tracking.export(template, REPORTS, output)
             self.assertTrue(result["format_parts_preserved"])
-            self.assertEqual(result["wbs_items"], 25)
-            self.assertEqual(result["issues"], 5)
-            self.assertEqual(result["defects"], 6)
-            self.assertEqual(result["qa_items"], 4)
+            self.assertEqual(result["wbs_items"], 24)
+            self.assertEqual(result["issues"], 2)
+            self.assertEqual(result["defects"], 5)
+            self.assertEqual(result["qa_items"], 3)
             book = Spreadsheet(output)
-            self.assertEqual(book.value("WBS", "B8"), "Organization Registration & User Sign-In")
+            self.assertEqual(book.value("WBS", "B8"), "Account Authentication, OTP & 4-Role Access Control")
+            self.assertEqual([book.value("WBS", f"C{row}") for row in range(8, 32)],
+                             [f"FE-{n:02d}" for n in range(1, 25)])
             self.assertEqual(book.value("Defects", "F4"), "Closed")
 
 
