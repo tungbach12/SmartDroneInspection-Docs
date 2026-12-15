@@ -207,7 +207,6 @@ Mỗi loại sơ đồ gom các biến thể/tính năng thành nhiều tab `<di
 | `diagrams/smartdrone-screen-flow-diagrams.drawio` | 5 | `Admin`, `Manager`, `Customer`, `Inspector`, `Customer mobile` navigation | Report 3 §3.1.1, Report 7 §III.3.1.1 |
 | `diagrams/smartdrone-class-diagrams.drawio` | 24 | Class Diagram theo `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
 | `diagrams/smartdrone-sequence-diagrams.drawio` | 63 | Luồng chính và luồng bổ sung hợp nhất của `FE-01`–`FE-24` | Report 4 §3, Report 7 §IV.3 |
-| `diagrams/smartdrone-process-diagrams.drawio` | 1 | `Agile Scrum Process` | Report 2 §2.1, Report 7 §II.2.1 |
 
 
 ### 3.3 Các lệnh CLI của `drawio.mjs` để kiểm tra & mở edit local

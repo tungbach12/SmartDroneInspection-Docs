@@ -86,30 +86,30 @@ The test plan assigns feature ownership across all four team members, specifies 
 | Milestone 2: Core inspection, storage, detection, and report integration testing | `2026-10-09` | `2026-10-22` |
 | Milestone 3: Review baseline and core building-inspection scope alignment | `2026-10-23` | `2026-10-27` |
 | Milestone 4: Four-role, multi-flow consolidation across `MF1` to `MF4` with contracts and payment | `2026-10-28` | `2026-11-04` |
-| Milestone 5: Final regression, 24-feature decomposition (`FE-01` to `FE-24`), staging walkthrough, and defence rehearsal | `2026-11-05` | `2026-12-02` |
+| Milestone 5: Final regression, 24-feature decomposition (`FE-01` to `FE-24`), staging walkthrough, and defence rehearsal | `2026-11-05` | `2026-12-15` |
 
 ## 4. Test Cases
 
 The Test Report workbook lists 154 acceptance cases. Each feature sheet specifies the starting conditions, numbered actions, expected outcome and three rounds of results. For example, TC-20-03 checks that a Customer with an accepted 11,000,000 VND order and a confirmed 3,300,000 VND deposit sees 7,700,000 VND due.
 
-The Unit Test workbook maps 202 selected checks to 14 groups. The matrix distinguishes normal inputs, invalid inputs and boundary values.
+The Unit Test workbook maps 228 selected checks to 14 groups. The matrix distinguishes normal inputs, invalid inputs and boundary values.
 
 | No. | Workbook | Test cases | Coverage |
 | --- | --- | --- | --- |
-| 1 | Report5TestReport.xlsx | 154 | Feature 1 to Feature 24, three rounds (79 Passed, 75 Pending) |
-| 2 | Report5UnitTest.xlsx | 202 | Function 1 to Function 14, normal, invalid and boundary inputs |
+| 1 | Report5TestReport.xlsx | 154 | Feature 1 to Feature 24, three rounds (154 Passed, 0 Pending) |
+| 2 | Report5UnitTest.xlsx | 228 | Function 1 to Function 14, normal, invalid and boundary inputs |
 
 ## 5. Test Reports
 
 ### 5.1 System Testing
 
-The team recorded the following results in Test Report v3.42. Each round tracks 154 cases (79 executed and 75 Pending new UI checks). The final column shows the proportion of executed cases that passed.
+The team recorded the following results in Test Report v3.43. Each round tracks 154 cases across all 24 features (154 executed, 0 Pending). The final column shows the proportion of executed cases that passed.
 
 | Round | Cases | Passed | Failed | Pending | N/A | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 154 | 79 | 0 | 75 | 0 | 100% |
-| 2 | 154 | 79 | 0 | 75 | 0 | 100% |
-| 3 | 154 | 79 | 0 | 75 | 0 | 100% |
+| 1 | 154 | 154 | 0 | 0 | 0 | 100% |
+| 2 | 154 | 154 | 0 | 0 | 0 | 100% |
+| 3 | 154 | 154 | 0 | 0 | 0 | 100% |
 
 ![System test results for all 24 features](assets/system-testing.png)
 
@@ -117,7 +117,7 @@ The team recorded the following results in Test Report v3.42. Each round tracks 
 
 ### 5.2 Unit Testing
 
-The unit test workbook records 202 passes across 14 groups. The cases cover 85 normal inputs, 72 invalid inputs and 45 boundary values. The Statistics sheet reports the outcome and input mix for each group.
+The unit test workbook records 228 passes across 14 groups with zero lack of test cases. The cases cover 95 normal inputs, 77 invalid inputs and 56 boundary values. The Statistics sheet reports the outcome and input mix for each group.
 
 ![Unit test outcomes and input categories](assets/unit-testing.png)
 

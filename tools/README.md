@@ -103,7 +103,7 @@ reported separately from package/style preservation.
   `FE-01`–`FE-24`. The original workbook is read-only and is never modified.
 - Each generated sheet keeps its own worksheet relationships; comments and
   their VML anchors from the source sheet are not copied to the clones.
-- `Test Statistics` covers 154 cases in 24 feature sheets and three test rounds in `v3.42`.
+- `Test Statistics` covers 154 cases in 24 feature sheets and three test rounds in `v3.43`.
 - Companion `Report5UnitTest.xlsx` (`export_report5_unit.py`) uses
   `tools/templates/Report5_Unit Test.template.xlsx` and populates 14 functional
   sheets with decision-table `"O"` matrices and Pie Charts.

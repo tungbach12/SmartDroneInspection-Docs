@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram id="sdi-use-case-overview" name="Use Cases Diagram">
-    <mxGraphModel dx="2644" dy="1818" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1815" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="826" dy="568" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1815" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -289,7 +289,7 @@
           <mxGeometry height="32" width="142" x="644" y="796" as="geometry" />
         </mxCell>
         <mxCell id="uc5_rev" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.9;fontFamily=Helvetica;fontSize=9;fontColor=#000000;align=center;verticalAlign=middle;" value="Review Partner Application" vertex="1">
-          <mxGeometry height="32" width="146" x="484" y="800" as="geometry" />
+          <mxGeometry height="32" width="146" x="484" y="826" as="geometry" />
         </mxCell>
         <mxCell id="uc06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.9;fontFamily=Helvetica;fontSize=9;fontColor=#000000;align=center;verticalAlign=middle;" value="Manage Inspector Drones" vertex="1">
           <mxGeometry height="34" width="148" x="696" y="848" as="geometry" />
@@ -307,7 +307,7 @@
           <mxGeometry height="34" width="136" x="710" y="946" as="geometry" />
         </mxCell>
         <mxCell id="uc9_dsp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.9;fontFamily=Helvetica;fontSize=9;fontColor=#000000;align=center;verticalAlign=middle;" value="Assign Crew and Drone" vertex="1">
-          <mxGeometry height="32" width="142" x="700" y="902" as="geometry" />
+          <mxGeometry height="32" width="142" x="714" y="892" as="geometry" />
         </mxCell>
         <mxCell id="uc9_exp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.9;fontFamily=Helvetica;fontSize=9;fontColor=#000000;align=center;verticalAlign=middle;" value="Expire Unaccepted Offer" vertex="1">
           <mxGeometry height="34" width="144" x="932" y="994" as="geometry" />

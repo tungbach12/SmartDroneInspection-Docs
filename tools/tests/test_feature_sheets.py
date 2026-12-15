@@ -95,9 +95,9 @@ class FeatureSheetTests(unittest.TestCase):
                 self.assertEqual(book.value(stats, f"C{row}"), book.value(sheet, "B2"))
                 self.assertEqual(book.value(stats, f"B{row}"), str(number))
             self.assertEqual(book.value(stats, "H35"), "154")
-            self.assertEqual(book.value(stats, "D35"), "79")
+            self.assertEqual(book.value(stats, "D35"), "154")
             self.assertEqual(book.value(stats, "E35"), "0")
-            self.assertEqual(book.value(stats, "F35"), "75")
+            self.assertEqual(book.value(stats, "F35"), "0")
             self.assertFalse(book.value("Test Statistics", "C36"))
             for num in range(1, 25):
                 sheet = f"Feature {num}"
@@ -106,8 +106,8 @@ class FeatureSheetTests(unittest.TestCase):
                     self.assertEqual(str(round_sum), book.value(sheet, "B4"))
             self.assertEqual(book.value(stats, "C37"), "Test coverage")
             self.assertEqual(book.value(stats, "C38"), "Test successful coverage")
-            self.assertAlmostEqual(float(book.value(stats, "E37")), 79 * 100 / 154, places=2)
-            self.assertAlmostEqual(float(book.value(stats, "E38")), 79 * 100 / 154, places=2)
+            self.assertAlmostEqual(float(book.value(stats, "E37")), 154 * 100 / 154, places=2)
+            self.assertAlmostEqual(float(book.value(stats, "E38")), 154 * 100 / 154, places=2)
 
 if __name__ == "__main__":
     unittest.main()
