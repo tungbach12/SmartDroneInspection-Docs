@@ -778,7 +778,9 @@ Check the contract value and commission in **Payout breakdown**, then verify the
 
 *Figure 6.47 — Inspector payouts and transfer eligibility.*
 
-**Step 11 — Transfer the payout and check confirmation.**
+**If the Customer invoice is overdue:** Open **Inspector Payout**. After the platform transfers the full **Inspector net payout**, select **Record advance payout**. Check **Advance amount (VND)**, enter **Transfer reference** and **Reason**, then select **Save advance payout**. The action records a transfer; it does not send money. When the Customer later pays, check the recovered amount and confirm **Remaining to pay Inspector** is zero.
+
+**Step 11 — Transfer the ordinary payout and check confirmation.**
 
 1. In **Inspector payout VietQR**, verify the **Transfer amount** and recipient details, then scan the code from your banking app. If the QR is unavailable, enter the displayed bank details and amount in your banking app.
 
@@ -878,13 +880,13 @@ Open **Accounts & partners** and select **Platform accounts**.
 
 #### 3.6.2 Global financial rates and AI threshold settings
 
-**Step 3 — Configure contract deposit rate and platform commission.**
+**Step 3 — Configure deposit, commission, and payment terms.**
 
-Open **Platform settings → Finance & Commission**.
+Open **Platform settings**, then select **Finance & Commission**.
 
-1. Review or adjust **Contract Deposit Rate (%)** and **Commission Rate (%)**.
-
-2. Verify the live **Sample Settlement Breakdown** preview for a reference order, then select **Save Rates** to apply changes prospectively to newly issued quotations.
+1. Review **Contract Deposit Rate (%)** and **Commission Rate (%)** in the **Sample Settlement Breakdown**.
+2. Enter a whole number from 1 to 365 in **Payment Term (days)**. The default is 7 calendar days.
+3. Select **Save changes**, then **Confirm save**. The term applies to reports accepted after saving. Existing invoice deadlines stay unchanged.
 
 ![Finance & Commission tab with deposit rate, commission rate, and live settlement breakdown](assets/manual/wf9-02-adm-finance-settings.png)
 

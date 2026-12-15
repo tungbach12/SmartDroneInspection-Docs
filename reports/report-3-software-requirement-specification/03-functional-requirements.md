@@ -231,7 +231,7 @@ The table describes all 59 entities in the diagram. Each chat attachment belongs
 | 33 | Service Payment | Customer payment attempt and settlement record tracking gateway order reference, due date, overdue notice state, and refund totals. |
 | 34 | Payment Callback Audit Record | Deduplicated log of inbound payment-gateway notifications for reconciliation and prevention of duplicate settlement. |
 | 35 | Service Refund | Refund record tracking pending payout hold, external bank-transfer reference, and three-bucket commission-only accounting allocation (`Inspector payout reduction`, `Platform commission adjustment`, `Platform absorbed amount`). |
-| 36 | Inspector Payout | Partner disbursement record tracking eligibility after Customer payment, payout hold status, and settled VietQR or manual bank transfer reference. |
+| 36 | Inspector Payout | Partner disbursement record tracking eligibility, refund holds, confirmed transfers, and recorded advances for overdue invoices. |
 | 37 | Inspector Receivable | Recoverable partner balance created when a customer refund follows an already-disbursed payout. |
 | 38 | Receivable Recovery | Attributable collection record reducing an outstanding Inspector receivable. |
 | 39 | Finance Settings | Platform-level settings for contract deposit rate, platform commission rate, gateway enablement, and default payment-due window. |
@@ -996,16 +996,17 @@ The table describes all 59 entities in the diagram. Each chat attachment belongs
 *Figure 3.77 — Administrator commission, contract deposit, and payment gateway configuration.*
 
 - **Function trigger**: Customer report acceptance creates and stamps an invoice and due deadline; a daily background check monitors unpaid due windows; or an authorized Customer, Manager, or assigned Inspector downloads the payment notice or receipt PDF.
-- **Actors**: Customer, Manager, Inspector, System.
+- **Actors**: Customer, Manager, Inspector, Admin, System.
 - **Function description**: Snapshot commission and commercial terms onto per-occurrence invoices, enforce configurable payment-due deadlines with a single overdue reminder while preserving report access, and generate role-scoped non-tax-invoice payment notice and receipt PDFs. The published report PDF is an inspection record available to in-scope actors from publication onward.
 - **Screen layout**: Payment-due countdown badge in Customer and Manager views, the Web settlement card for Managers and Admins showing the agreed order total, earned platform commission, and net Inspector share, the Customer Web card showing the contract total, confirmed deposit deduction, and **Amount to pay** balance, and actions to download a payment notice or receipt as a PDF across Web and Mobile.
 
 **Function Details**
 
 - Every service invoice captures the agreed VND price and configured platform commission percentage at creation time.
-- Accepting a report stamps the payment due date as `accepted date + configured window` (`15` days by default). When an unpaid invoice passes its due date, the system sends at most one overdue reminder notification to the owning Customer and active Managers while preserving `Payment Due` state and published report access. Once payment is confirmed, the Customer can download the payment receipt and the Inspector payout becomes eligible.
+- The Admin can set the payment term to a whole number from 1 to 365 calendar days. The default is 7 days. The system sets the due date when the Customer accepts the report and preserves that date when the Admin changes the term.
+- When an unpaid invoice passes its due date, the system sends at most one overdue reminder to the owning Customer and active Managers. The Customer retains access to the published report. Confirmed payment makes the receipt available and makes any unsettled Inspector payout eligible.
 - Requesting the payment document PDF is refused before report acceptance (`MSG48`), renders an internal A4 Payment Notice while payment is due (showing the due date and exact amount due), and renders a Payment Receipt once paid (showing the full amount paid, recorded method, available gateway order reference, and recorded confirmation timestamp). Both PDFs present the stored commission-only contract total along with the paid deposit and installment breakdown when a deposit is confirmed, carry an internal non-tax-invoice notice, keep payment state read-only, and restrict access to the owning Customer, assigned Inspector, Manager, and Admin. A paid receipt remains available regardless of live gateway availability.
-- **Normal cases**: Customer reads the published report and its official PDF from publication onward, accepts it (`due +15d` stamped), downloads the notice PDF, pays later, and downloads the verified receipt PDF on Web or Mobile.
+- **Normal cases**: The Customer reads the published report and accepts it. The system sets the due date using the active payment term. The Customer downloads the notice, pays the balance, and downloads the receipt on Web or Mobile.
 - **Abnormal cases**: Requesting payment document before report acceptance (`MSG48`), another Customer or unassigned Inspector requesting the document, or repeated daily checks firing duplicate overdue alerts is prevented cleanly.
 
 ---
@@ -1018,19 +1019,20 @@ The table describes all 59 entities in the diagram. Each chat attachment belongs
 
 *Figure 3.78 — Manager Inspector payouts reconciliation queue.*
 
-- **Function trigger**: The Customer's final payment is confirmed, making the Partner Inspector payout eligible for the assigned Manager to settle.
+- **Function trigger**: The Customer's final payment is confirmed, or an accepted report has an overdue unpaid invoice and the Manager needs to record a platform-funded advance.
 - **Actors**: Manager, Inspector, Customer.
 - **Function description**: Settle the Inspector's net earnings separately from report publication and Customer collection. Require complete Inspector bank details, reconcile verified outgoing Sepay transfers or Manager-recorded manual transfers, and respect refund holds and role-based access.
 - **Screen layout**: Manager `Inspector Payout` and `Inspector payouts` views show the eligible net amount, the Inspector's receiving account, and Sepay VietQR or manual settlement actions. Inspectors configure their receiving account in their profile.
 
 **Function Details**
 
-- The payout stays `Pending` while Customer payment is outstanding, even after report publication. Confirmed Customer payment makes it `Eligible`. It becomes `Paid` only after a verified outgoing Sepay transfer for the correct amount or attributable Manager confirmation.
+- Confirmed Customer payment makes an unsettled payout eligible. A verified Sepay transfer for the correct amount or a recorded manual transfer settles the ordinary payout.
+- For an overdue unpaid invoice, the Manager can record a platform-funded advance for the full net amount owed to the Inspector. The Manager records the transfer reference and reason after the platform has made the transfer. The system marks the Inspector payout as paid and leaves the Customer invoice due. When the Customer pays, the system records recovery of the advance and prevents a second Inspector disbursement.
 - Inspectors configure their complete receiving bank details (standardized VietQR bank name, account number, account holder, and optional branch) before any payout link or disbursement can be created, using the Inspector's registered account rather than a platform merchant account. Manager, Admin, and Inspector views display those bank details cleanly while Customer views mask them.
 - Final payable amount is capped after verified refund reductions, and any active pending refund or unreconciled historical refund holds payout disbursement until resolved or released.
 - Finance views hide internal platform commission, payout references, bank account details, and receivable and recovery ledgers from Customer users while showing Manager and Inspector permitted fields cleanly.
 - **Normal cases**: The Manager publishes the report. The Customer accepts it and settles the balance. The Manager pays the now-eligible Inspector using Sepay VietQR or records a manual transfer. The payout is marked `Paid` after confirmation.
-- **Abnormal cases**: Payout is blocked while Customer payment is outstanding, the Inspector's bank details are incomplete, or a refund hold is active. An outgoing transfer with a mismatched amount or account does not settle payout. Customers cannot perform payout actions or view Inspector bank details.
+- **Abnormal cases**: The system blocks an ordinary payout while Customer payment is outstanding. It rejects an advance before the deadline, a partial advance, and a repeat payout. Incomplete bank details or an active refund hold block disbursement. An outgoing transfer with a mismatched amount or account does not settle payout. Customers cannot perform payout actions or view Inspector bank details.
 
 ---
 
