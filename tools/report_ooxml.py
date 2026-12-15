@@ -874,7 +874,11 @@ class WordDocument:
         toc_entries = []
         depth = re.search(r'1-([1-9])', self.toc_instruction) if self.toc_content is not None else None
         toc_depth = int(depth[1]) if depth else 3
-        current_page = 3
+        toc_heading_count = sum(
+            1 for b in blocks if b.kind == "heading" and b.level <= toc_depth
+        )
+        toc_pages = max(1, (toc_heading_count + 33) // 34) if self.toc_content is not None else 0
+        current_page = 1 + toc_pages if self.toc_content is not None else 3
         page_lines = 0
         separator = self.cover[-1] if self.cover else None
         separate_toc = (
@@ -922,10 +926,25 @@ class WordDocument:
                         if not children(props, "keepNext"):
                             props.insertBefore(element(self.doc, W, "w:keepNext"), props.firstChild)
                 self.body.appendChild(table)
-                page_lines += len(block.rows) + 2
-            elif block.kind in {"caption", "index"}:
+                wrapped_lines = sum(
+                    max(
+                        1,
+                        max((len(cell) // 34 + cell.count("\n")) for cell in row) if row else 1,
+                    )
+                    for row in block.rows
+                )
+                page_lines += wrapped_lines + 2
+            elif block.kind == "caption":
                 self.body.appendChild(self.reference_field(block))
                 page_lines += 1
+            elif block.kind == "index":
+                self.body.appendChild(self.reference_field(block))
+                caption_count = sum(
+                    1
+                    for b in blocks
+                    if b.kind == "caption" and b.text.startswith(f"{block.text} ")
+                )
+                page_lines += max(1, (caption_count + 37) // 38) * 38
             elif block.kind == "image":
                 img_p = self.image(block.source.parent / block.text, block.language)
                 self.body.appendChild(img_p)
@@ -972,7 +991,7 @@ class WordDocument:
                         page_lines += 12
                 else:
                     self.body.appendChild(self.paragraph(block.text))
-                    page_lines += max(1, len(block.text) // 80)
+                    page_lines += max(1, len(block.text) // 80 + block.text.count("\n"))
             elif block.kind == "list":
                 self.body.appendChild(self.list_paragraph(
                     block.text, block.level, block.language or "bullet",
@@ -990,7 +1009,7 @@ class WordDocument:
                         spacing.setAttributeNS(W, "w:after", "80")
                         spacing.setAttributeNS(W, "w:line", "240")
                 self.body.appendChild(paragraph)
-                page_lines += max(1, len(block.text) // 80)
+                page_lines += max(1, len(block.text) // 80 + block.text.count("\n"))
 
             if block.keep_with_next:
                 paragraph = self.body.lastChild
@@ -1074,6 +1093,8 @@ class WordDocument:
                     r_text = element(self.doc, W, "w:r")
                     r_text_pr = element(self.doc, W, "w:rPr")
                     r_text_pr.appendChild(element(self.doc, W, "w:rStyle", {"w:val": "Hyperlink"}))
+                    if lvl == 1:
+                        r_text_pr.appendChild(element(self.doc, W, "w:b"))
                     r_text_pr.appendChild(element(self.doc, W, "w:noProof"))
                     r_text.appendChild(r_text_pr)
                     t = element(self.doc, W, "w:t")
