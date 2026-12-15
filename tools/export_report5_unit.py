@@ -56,10 +56,14 @@ def validate_data(data: dict) -> list[str]:
         for field in ("created_by", "executed_by"):
             if fn.get(field) not in ALLOWED_TESTERS:
                 errors.append(f"{sheet} {field}={fn.get(field)!r} is not one of the 4 canonical team testers")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(fn.get("executed_date", ""))):
+            errors.append(f"{sheet} invalid executed_date={fn.get('executed_date')!r}")
         cases = fn.get("cases", [])
         if not cases:
             errors.append(f"{sheet} has no cases")
         for c_idx, case in enumerate(cases, 1):
+            if "executed_date" in case and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(case.get("executed_date", ""))):
+                errors.append(f"{sheet} case {c_idx} invalid executed_date={case.get('executed_date')!r}")
             if case.get("suite") not in fn.get("source_tests", [])[:3]:
                 errors.append(f"{sheet} case {c_idx} has an unknown source suite")
             if case.get("type") not in {"N", "A", "B"}:
@@ -237,14 +241,14 @@ def ensure_cols_up_to(book: Spreadsheet, sheet_name: str, max_col: int, width: f
 
 
 def extend_top_merges(book: Spreadsheet, sheet_name: str, right_col_idx: int) -> None:
-    """Extend Function N header/counter merges from col T to right_col_idx when cases > 15."""
-    if right_col_idx <= 20:
-        return
+    """Extend Function N top header/counter merges cleanly across F..right_col_idx."""
     right_letter = col_letter(right_col_idx)
     sheet = book.sheet(sheet_name)
     for mc in descendants(sheet, "mergeCell"):
         ref = mc.getAttribute("ref")
-        if ":T" in ref:
+        if ref == "L3:N3":
+            mc.setAttribute("ref", f"L3:{right_letter}3")
+        elif right_col_idx > 20 and ":T" in ref:
             mc.setAttribute("ref", re.sub(r":T(\d+)$", f":{right_letter}\\1", ref))
 
 
@@ -667,8 +671,9 @@ def populate_function_sheet(book: Spreadsheet, fn: dict, kloc_target: int) -> No
     book.put(sheet, "O7", n_cases, f"COUNTA(F9:{end_letter}9)")
 
     # Populate UTCID header row 9 & Result markers across F..{end}
-    exec_short = fn["executed_date"][8:10] + "/" + fn["executed_date"][5:7]
     for idx, case in enumerate(cases):
+        c_date = case.get("executed_date", fn["executed_date"])
+        exec_short = c_date[8:10] + "/" + c_date[5:7]
         cl = col_letter(6 + idx)
         book.put(sheet, f"{cl}9", f"UTCID{idx + 1:02d}")
         book.put(sheet, f"{cl}{res_type}", case["type"])

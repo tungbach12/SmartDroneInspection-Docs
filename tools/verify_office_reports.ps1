@@ -2,6 +2,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$OutputDirectory,
     [switch]$SaveRefreshedWord,
+    [switch]$UpdateInPlace,
+    [switch]$WordOnly,
     [switch]$WordPdf,
     [switch]$ExportPdf
 )
@@ -19,7 +21,7 @@ if ($ExportPdf -or $WordPdf) {
 }
 if ($SaveRefreshedWord) {
     $refreshed = Join-Path $directory 'word-refreshed'
-    New-Item -Path $refreshed -ItemType Directory | Out-Null
+    New-Item -Path $refreshed -ItemType Directory -Force | Out-Null
 }
 $results = @()
 $word = $null
@@ -39,12 +41,27 @@ try {
         $before = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
         $document = $null
         $workbook = $null
+        $savedTemp = $null
         try {
             if ([IO.Path]::GetExtension($path) -eq '.docx') {
-                # ConfirmConversions=false, ReadOnly=true, AddToRecentFiles=false.
+                # ConfirmConversions=false, AddToRecentFiles=false.
+                # Edit a working copy whenever saving refreshed output so SaveAs2
+                # on a read-only source never blocks Word COM.
+                $openPath = $path
+                $readOnlyOpen = $true
+                if ($SaveRefreshedWord -or $UpdateInPlace) {
+                    $savedTemp = if ($SaveRefreshedWord) {
+                        Join-Path $refreshed ([IO.Path]::GetFileName($path))
+                    } else {
+                        [IO.Path]::Combine([IO.Path]::GetDirectoryName($path), '._tmp_' + [IO.Path]::GetFileName($path))
+                    }
+                    Copy-Item -LiteralPath $path -Destination $savedTemp -Force
+                    $openPath = $savedTemp
+                    $readOnlyOpen = $false
+                }
                 Write-Output ($artifact.report + ': opening in Word')
-                $document = $word.Documents.Open($path, $false, $true, $false)
-                if ($SaveRefreshedWord -or $WordPdf -or $ExportPdf) {
+                $document = $word.Documents.Open($openPath, $false, $readOnlyOpen, $false)
+                if ($SaveRefreshedWord -or $UpdateInPlace -or $WordPdf -or $ExportPdf) {
                     $section = $document.Sections.Item(1)
                     $section.PageSetup.DifferentFirstPageHeaderFooter = -1
                     $footer = $section.Footers.Item(1)
@@ -59,11 +76,32 @@ try {
                 $document.Repaginate()
                 Write-Output ($artifact.report + ': updating table of contents')
                 for ($i = 1; $i -le $document.TablesOfFigures.Count; $i++) {
-                    $document.TablesOfFigures.Item($i).Update()
+                    $tof = $document.TablesOfFigures.Item($i)
+                    $tof.Update()
+                    if ($SaveRefreshedWord -or $UpdateInPlace -or $WordPdf -or $ExportPdf) {
+                        $tof.Range.Font.Bold = 0
+                        $tof.Range.Font.Name = 'Calibri'
+                        $tof.Range.Font.Size = 11
+                    }
+                    [void][Runtime.InteropServices.Marshal]::ReleaseComObject($tof)
                 }
                 for ($tocIndex = 1; $tocIndex -le $document.TablesOfContents.Count; $tocIndex++) {
                     $toc = $document.TablesOfContents.Item($tocIndex)
                     $toc.Update()
+                    if ($SaveRefreshedWord -or $UpdateInPlace -or $WordPdf -or $ExportPdf) {
+                        $toc.Range.Font.Bold = 0
+                        $toc.Range.Font.Name = 'Calibri'
+                        $toc.Range.Font.Size = 11
+                        $find = $toc.Range.Find
+                        $find.ClearFormatting()
+                        $find.Style = -20 # wdStyleTOC1
+                        $find.Replacement.ClearFormatting()
+                        $find.Replacement.Font.Bold = 1
+                        $find.Text = ''
+                        $find.Replacement.Text = ''
+                        $null = $find.Execute('', $false, $false, $false, $false, $false, $true, 0, $true, '', 2)
+                        [void][Runtime.InteropServices.Marshal]::ReleaseComObject($find)
+                    }
                     [void][Runtime.InteropServices.Marshal]::ReleaseComObject($toc)
                 }
                 Write-Output ($artifact.report + ': reading page count')
@@ -71,12 +109,11 @@ try {
                 for ($i = 1; $i -le $document.TablesOfFigures.Count; $i++) {
                     $document.TablesOfFigures.Item($i).UpdatePageNumbers()
                 }
-                if ($SaveRefreshedWord) {
-                    for ($i = 1; $i -le $document.TablesOfContents.Count; $i++) {
-                        $document.TablesOfContents.Item($i).UpdatePageNumbers()
-                    }
-                    $copy = Join-Path $refreshed ([IO.Path]::GetFileName($path))
-                    $document.SaveAs2($copy, 12)
+                for ($i = 1; $i -le $document.TablesOfContents.Count; $i++) {
+                    $document.TablesOfContents.Item($i).UpdatePageNumbers()
+                }
+                if ($SaveRefreshedWord -or $UpdateInPlace) {
+                    $document.Save()
                 }
                 $pages = $document.ComputeStatistics(2)
                 if ($artifact.report -in @('report3', 'report4') -and $pages -lt 100) {
@@ -95,7 +132,7 @@ try {
                 }
                 Write-Output ($artifact.report + ': Word opened; ' + $pages + ' pages; PDF requested=' + [bool]($ExportPdf -or $WordPdf))
             }
-            elseif ([IO.Path]::GetExtension($path) -eq '.xlsx') {
+            elseif ([IO.Path]::GetExtension($path) -eq '.xlsx' -and -not $WordOnly) {
                 # Create Excel only when needed; a long Word pass can leave an
                 # idle Excel instance busy with activation/background work.
                 if (-not $excel) {
@@ -198,8 +235,16 @@ try {
                 $excel = $null
             }
         }
-        $after = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
-        if ($before -ne $after) { throw ('Office modified the generated package: ' + $path) }
+        if ($UpdateInPlace -and $savedTemp -and (Test-Path -LiteralPath $savedTemp)) {
+            if ($SaveRefreshedWord) {
+                Copy-Item -LiteralPath $savedTemp -Destination $path -Force
+            } else {
+                Move-Item -LiteralPath $savedTemp -Destination $path -Force
+            }
+        } elseif (-not $UpdateInPlace) {
+            $after = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+            if ($before -ne $after) { throw ('Office modified the generated package: ' + $path) }
+        }
     }
 }
 finally {

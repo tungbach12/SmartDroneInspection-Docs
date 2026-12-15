@@ -260,7 +260,7 @@ def export(template, reports, output):
         if book.fit_height("Cover", row_no, row, [14, 9, 24, 7, 88, 50]):
             warnings.append(f"Cover history row {row_no} reaches Excel's row-height limit")
     book.dimensions("Cover", "F", len(history) + 9)
-    set_col_widths(book, "Cover", {3: 24, 5: 56, 6: 68})
+    set_col_widths(book, "Cover", {3: 24, 5: 56, 6: 82})
     for r_no in range(11, 11 + len(history) - 1):
         for col_ch in ("C", "E"):
             book.cell("Cover", f"{col_ch}{r_no}").setAttribute("s", "141")

@@ -37,7 +37,7 @@ class Report5UnitExportTests(unittest.TestCase):
             result = export_report5_unit.export(OFFICIAL / "2_SEP490" / "Report5_Unit Test.xls", REPORTS, out)
             self.assertEqual(result["warnings"], [])
             self.assertEqual(result["functions"], 14)
-            self.assertEqual(result["cases"], 202)
+            self.assertEqual(result["cases"], 228)
             with zipfile.ZipFile(out, "r") as zf:
                 wb_root = ET.fromstring(zf.read("xl/workbook.xml"))
                 names = [el.attrib["name"] for el in wb_root.findall(".//s:sheet", NS)]
