@@ -24,3 +24,4 @@ Formal project reports live under [reports/](../reports/), one folder per report
 - [Report 3 — Software Requirement Specification (SRS)](../reports/report-3-software-requirement-specification/)
 - [Report 4 — Software Design Document (SDD) & Database Design](../reports/report-4-software-design-document/)
 - [Report 5 — Software Test Report](../reports/report-5-test-report/)
+- MF4 reporting and settlement in Vietnamese — [plan](MF4-PLAN.md), [specification and 72 exception cases](MF4-SPEC.md), [Word](MF4-SPEC.docx) and [PDF](MF4-SPEC.pdf).
