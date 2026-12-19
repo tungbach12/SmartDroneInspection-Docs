@@ -171,8 +171,18 @@ notice or receipt are separate documents.
 - Rate limiting per IP for OTP and login (`AuthRateLimitFilter`).
 - Password policy, Argon2id hashing, forced password change flag.
 - Google OAuth2 web and mobile callbacks (`smartdrone://auth/callback`).
+- Customer web Sign in and Create an account offer **Sign in with Google** when the backend has a Google OAuth Web client configured. A verified Gmail address must match an active Customer account. New Customers create their accounts through email registration and OTP verification.
+- Customer registration requires an unused email address. The email check ignores letter case and surrounding whitespace. The form flags an existing address before sending OTP or if another registration claims it during verification.
 - OTP delivery by email (SMTP) and SMS (Twilio).
 - Bootstrap administrator disabled by default (`AUTH_BOOTSTRAP_ENABLED=false`).
+
+#### Customer web Google Sign-In configuration
+
+Set `GOOGLE_CLIENT_ID` on the backend to the OAuth client ID of a **Web application** in Google Cloud. Add each customer web origin to **Authorized JavaScript origins**, including `http://localhost:3000` for local testing and the customer site's HTTPS origin for deployment. Google Identity Services uses the public client ID for this browser flow.
+
+`GET /api/v1/auth/google` returns the public client ID. The browser submits the Google credential to `POST /api/v1/auth/google` with the standard browser CSRF token. The backend verifies the credential using Google's public keys and checks its issuer, audience, validity period, and verified Gmail address before issuing a standard browser session.
+
+For acceptance testing on a configured site, sign in with a registered Customer Gmail address from both customer forms and confirm that the Customer workspace opens. Repeat with an unregistered or disabled account and a non-Customer account to confirm that each remains signed out. Verify that Staff and Inspector sign-in screens offer their respective credential flows.
 
 ---
 
