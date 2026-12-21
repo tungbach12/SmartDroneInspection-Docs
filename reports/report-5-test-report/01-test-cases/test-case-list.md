@@ -10,7 +10,7 @@ fixed: `No`, `Function Name`, `Sheet Name`, `Description`, `Pre-Condition`.
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Test environment | Cloud Staging (https://smartdroneinspection.duckdns.org) and local Docker/Testcontainers environment with PostgreSQL 17, MinIO Object Storage, FFmpeg/FFprobe media transcoding runtime, FastAPI Ultralytics YOLO11 (MBDD2025) + OpenAI-Compatible Vision Inference Fallback, SmartDroneHub Telemetry Service, Sepay VietQR & VNPay v2.1.0, Spring Boot 4.1.0 (Java 21), React 19.2.8, and Flutter 3.47.2 with Dart 3.13.2. |
-| Baseline | Version 3.43 covers 154 acceptance cases across 24 features (154 Passed, 0 Pending). |
+| Baseline | Version 3.44 covers 154 acceptance cases across 24 features (154 Passed, 0 Pending). |
 
 ## Case index
 
@@ -140,7 +140,7 @@ The index follows `Feature 1` through `Feature 24` (154 active cases: 154 Passed
 | 120 | [TC-18-05] FE-18 — Return report and compile new version | Feature 18 | Version 1 becomes Returned with the reason visible, and resubmission creates Submitted version 2. | Independent Manager reviewing a Submitted report version 1. |
 | 121 | [TC-18-06] FE-18 — Block self-review and publish independently | Feature 18 | The author sees the separation-of-duties notice without decision actions, while the second Manager publishes directly. | Report submitted by Manager A alongside an independent Manager B account. |
 | 122 | [TC-19-01] FE-19 — Download the published report | Feature 19 | The official report PDF downloads for the selected report. | Customer owns an inspection with a published official report. |
-| 123 | [TC-19-02] FE-19 — Request clarification | Feature 19 | The workspace confirms the clarification submission and returns the report for revision. | Customer owns a published report awaiting acceptance. |
+| 123 | [TC-19-02] FE-19 — Request clarification | Feature 19 | The Customer enters clarification details and submits the request; the report returns for revision. | Customer owns a published report awaiting acceptance. |
 | 124 | [TC-19-03] FE-19 — Accept the published report | Feature 19 | The report is marked Accepted and advances to Service Payment. | Customer owns an unaccepted published report with no unresolved clarification request. |
 | 125 | [TC-19-04] FE-19 — Enforce two-clarification limit | Feature 19 | Online clarification submission is blocked with the maximum of two requests notice. | Customer owns a published report version 3 with two prior clarifications. |
 | 126 | [TC-19-05] FE-19 — Submit a Customer Inspector rating | Feature 19 | The rating saves and displays the score with Edit rating. | Customer owns an eligible published inspection within the rating window. |
