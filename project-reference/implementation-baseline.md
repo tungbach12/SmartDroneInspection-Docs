@@ -188,6 +188,10 @@ notice or receipt are separate documents.
 | Partner Inspector landing section | The public landing page shows **Become a Partner Inspector** below **About us**. **Create an account** opens the Customer sign-up form at `/register`. Prospective Inspectors can open the reviewed application at `/inspector/register` via **Register as Inspector** on the Inspector sign-in screen. |
 | Registration expiry validation | Web Inspector applications and drone registrations accept expiry dates after the browser's current calendar date. The Inspector submission API requires a future `pilotLicenseExpiresAt` instant and rejects missing or expired values before OTP verification. Drone registration APIs validate the registration expiry instant on submission and resubmission. |
 
+### Drone registration lists
+
+The Inspector's submitted applications and the Manager's review queue use `submittedAt` for display and chronological sorting before pagination. A successful `DRONE_REGISTRATION_RESUBMITTED` event supplies the latest submission time for a correction or renewal. Applications with no such event use their original `createdAt`. Review decisions affect `reviewedAt` only. The default is descending submission time, with the application ID breaking ties. The web client also accepts responses containing only `createdAt`.
+
 ### Navigation and access
 
 See the [screen matrix](../reports/report-3-software-requirement-specification/03-functional-requirements.md) for all four roles. Admin manages platform accounts and reviews contract versions, flight logs and finance history. The Manager opens the partner roster through Partner network and handles reconciliation and payouts in Finance & payouts. Customer and Inspector views use account ownership and inspection assignment respectively. The Reports directory is an Admin view. Other users open a report through its inspection.

@@ -10,11 +10,13 @@ fixed: `No`, `Function Name`, `Sheet Name`, `Description`, `Pre-Condition`.
 | Project Name | SmartDroneInspection |
 | Project Code | GFA26SE139 |
 | Test environment | Cloud Staging (https://smartdroneinspection.duckdns.org) and local Docker/Testcontainers environment with PostgreSQL 17, MinIO Object Storage, FFmpeg/FFprobe media transcoding runtime, FastAPI Ultralytics YOLO11 (MBDD2025) + OpenAI-Compatible Vision Inference Fallback, SmartDroneHub Telemetry Service, Sepay VietQR & VNPay v2.1.0, Spring Boot 4.1.0 (Java 21), React 19.2.8, and Flutter 3.47.2 with Dart 3.13.2. |
-| Baseline | Version 3.43 covers 154 acceptance cases across 24 features (154 Passed, 0 Pending). |
+| Baseline | Version 3.44 covers 154 acceptance cases across 24 features (154 Passed, 0 Pending). |
 
 ## Case index
 
 The index follows `Feature 1` through `Feature 24` (154 active cases: 154 Passed, 0 Failed, 0 Pending, 0 N/A).
+
+Supporting verification for [FE-03, Feature 3](../03-features/fe-03-inspector-owned-drone-registration-fleet.md#submission-order) covers TC-03-01, TC-03-06 and TC-03-07. It checks submission order when an Inspector has an older approved registration and resubmits a correction on the same day.
 
 | No | Function Name | Sheet Name | Description | Pre-Condition |
 | ---: | --- | --- | --- | --- |

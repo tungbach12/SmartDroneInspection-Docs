@@ -9,6 +9,19 @@ Values for the `Feature 3` summary block (`A2:E8` in the workbook).
 | `B2` | Feature | Inspector-Owned Drone Registration & Fleet Management |
 | `B3` | Test requirement | Owned drone registration, OCR spec extraction, fleet state changes, and dispatch readiness. |
 
+## Submission order
+
+Supporting verification for TC-03-01, TC-03-06 and TC-03-07 uses an Inspector with six approved registrations and an older rejected application on page two. The Manager can view all seven applications.
+
+1. As the Inspector, open **My drones** and select **Submitted Applications**.
+2. On page two, select **Resubmit Application**, correct the details and select **Submit Application**.
+3. Check the first page and the displayed submission time.
+4. As the Manager, open **Drone Registrations** with **All** and compare **Newest first** with **Oldest first**.
+
+The Inspector returns to page one. Both lists show the latest submission first by default, including same-day corrections. Oldest first reverses the time order. A later review decision or failed submission leaves the last successful submission time unchanged.
+
+**Passed on 2026-12-23.** Codex ran automated checks with separate web and service fixtures. They verified the return from page two, same-day ordering in both views, oldest-first sorting before pagination, and exclusion of failed attempts and review decisions. These checks supplement the three recorded rounds.
+
 ## Test case execution records
 
 | Test Case ID | Test Case Description | Test Case Procedure | Expected Results | Pre-conditions | Round 1 | Test date | Tester | Round 2 | Test date | Tester | Round 3 | Test date | Tester | Note |
